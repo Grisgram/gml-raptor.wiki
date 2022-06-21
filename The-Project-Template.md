@@ -10,5 +10,7 @@ Copy the `.yyz` project template from this repository to the folder set here.
 ## Create a game project from the template
 ![image](https://user-images.githubusercontent.com/19487451/174784039-44204ac3-b2d9-419f-a49e-cd32ea91980b.png)
 
-Having the template in place, you simply click on `New` at the start screen of GameMaker, switch the template view to `User Templates` and the red demon eye of the template should appear.
+Having the template in place, you simply click on `New` at the start screen of GameMaker,<br/>
+switch the template view to `User Templates` and the red demon eye of the template should appear.
+
 Click it, set a name and folder for your project and you're ready to go!
