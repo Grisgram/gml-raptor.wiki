@@ -1,0 +1,14 @@
+# Installing the template
+GameMaker has a folder setting, where the project templates are stored.
+You can find it in Edit -> Preferences -> Paths
+
+![image](https://user-images.githubusercontent.com/19487451/174782164-2640ded3-bc5f-4e55-8fa6-dbf386243a65.png)
+
+Copy the `.yyz` project template from this repository to the folder set here.
+**NOTE:** It may be necessary to restart GameMaker, if the template was not in the folder when the program started.
+
+## Create a game project from the template
+![image](https://user-images.githubusercontent.com/19487451/174783011-db0c264e-79c2-448b-97d7-95ad592272cf.png)
+
+Having the template in place, you simply click on `New` at the start screen of GameMaker, switch the template view to `User Templates` and the red demon eye of the template should appear.
+Click it, set a name and folder for your project and you're ready to go!
