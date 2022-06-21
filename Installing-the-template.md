@@ -15,4 +15,4 @@ switch the template view to `User Templates` and the raptor logo of the template
 
 Click it, set a name and folder for your project and you're ready to go!
 
-Continue in [[Project Template Details]].
+Continue in [[Project Template Overview]].
