@@ -4,7 +4,7 @@ You can find it in Edit -> Preferences -> Paths
 
 ![image](https://user-images.githubusercontent.com/19487451/174782164-2640ded3-bc5f-4e55-8fa6-dbf386243a65.png)
 
-Copy the `.yyz` project template from this repository to the folder set here.
+Extract the `gml-raptor-template-x.y.zip` project template from this repository to the folder set here.
 **NOTE:** It may be necessary to restart GameMaker, if the template was not in the folder when the program started.
 
 ## Create a game project from the template
