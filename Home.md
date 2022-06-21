@@ -1,15 +1,27 @@
 # gml-raptor Wiki Home
 
 Welcome to the `raptor` wiki!
-Before diving into development with the platform, take the time to understand the main concepts and the motivation behind this repository.
 
-In over 35 years of experience as a developer I have seen many platforms, engines and technologies rise (and fall). If there's one thing, I have learned in that time, then it was this: No platform, no framework, no engine lasts forever.<br/>
-This platform here is currently up-to-date with GameMaker Studio 2.3+ and I plan to keep it updated as long as I do game development with GameMaker. At the current state of mine, this will be for some time, no worries ;-)
+When you create a new game from the template, you will find a preset structure of folders and rooms in the project.
+Of course, you are not forced to work in this structure, but the way it is set up currently allows you to press F5 immediately after creating the project and you have your initialization, all libraries, external files, snap, scribble and the required controller objects at hand, initialized and working.
 
-I love to solve problems, but I try to solve them only *once*. So I always try to write *generic code* that can be used in many ways and under very different conditions. Still, I have my thinking patterns of what I consider *reusable* and *flexible* code. This pattern may or may not match yours.
+* [[The Project Template]]
+*All details about the contents of the template and how to start developing your game*
 
-That said, lets take a look at the basic concepts of `raptor`
+* [[Savegame System]]
+*All you need to know when saving/loading your game state*
 
+* [[RACE - The Random Content Engine]]
+*Endless ways to create random content*
+
+* [[StateMachine & Animation]]
+*Control your objects, control your game*
+
+* [[Ui Basic Controls]]
+*Basic Ui support*
+
+* [[Tools - Other Objects and helpers]]
+*Lots of stuff here*
 
 
 ●►
