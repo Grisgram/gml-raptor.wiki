@@ -8,7 +8,7 @@ Extract the `gml-raptor-template-x.y.zip` project template from this repository 
 **NOTE:** It may be necessary to restart GameMaker, if the template was not in the folder when the program started.
 
 ## Create a game project from the template
-![image](https://user-images.githubusercontent.com/19487451/174800696-cf363e8a-c72b-4c83-a600-0373f70eda8f.png)
+![image](https://user-images.githubusercontent.com/19487451/174821557-d90a6c24-1c55-4430-ab46-34e9863c5c06.png)
 
 Having the template in place, you simply click on `New` at the start screen of GameMaker,<br/>
 switch the template view to `User Templates` and the raptor logo of the template should appear.
