@@ -14,3 +14,5 @@ Having the template in place, you simply click on `New` at the start screen of G
 switch the template view to `User Templates` and the raptor logo of the template should appear.
 
 Click it, set a name and folder for your project and you're ready to go!
+
+Continue in [[Project Template Details]].
