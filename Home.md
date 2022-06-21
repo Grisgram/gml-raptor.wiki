@@ -1,5 +1,3 @@
-# gml-raptor Wiki Home
-
 Welcome to the `raptor` wiki!
 
 When you create a new game from the template, you will find a preset structure of folders and rooms in the project.
