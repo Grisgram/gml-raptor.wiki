@@ -10,6 +10,9 @@ Of course, you are not forced to work in this structure, but the way it is set u
 * [[Project Template Overview]] → 
 *All details about the contents of the template and how to start developing your game*
 
+* [[Starting for the first time]] → 
+*Please read [[Project Template Overview]] first!*
+
 
 # All subsystems explained
 
