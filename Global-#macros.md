@@ -5,7 +5,7 @@ All those declare macros that are named identical to their object name, but uppe
 You can access this from anywhere in your game. It holds the active `GameController` object, that has been persistently created in `rmStartup`.
 
 ### ROOMCONTROLLER
-The `RoomController` object is not persistent and **it must not be persistent!**.
+The `RoomController` object is not persistent and **it must not be persistent!**
 With this macro you can always access the controller of the currently active room.
 
 Why may a RoomController not be persistent?
