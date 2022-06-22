@@ -57,3 +57,27 @@ The default room contains one animated flag just to show, that everything is up 
 
 Finally, this section contains the two required library from [@JujuAdams](https://github.com/JujuAdams): [Scribble](https://github.com/JujuAdams/scribble) and [SNAP](https://github.com/JujuAdams/SNAP).<br/>
 The same rules apply here: Do not change them, unless you know what you're doing and keep in mind, that they might very well get overwritten with the next release of the platform!
+
+## The Rooms
+
+By default, I have set up two rooms, `rmMain` (meant to be the main menu, the _landing page_, if you want) and `rmPlay` meant to be the action room, where the game happens.
+
+### rmMain
+This room is the first visible room of the game. It contains a single animated flag to have something to show when the game starts. 
+Of course, you are not required, to have this as the starting room, but `rmMain` is a quite common and generic name, so even if you just want to use it for your intro, it should be ok.
+
+### rmPlay
+`rmPlay` is meant to be the "action room", where the game happens.
+This room is empty, but also contains the default layers I use for my games. You can delete it without any consequences if you don't want it.
+
+### How to get rid of rmMain
+In case, you really can't accept `rmMain` as room name, you must change one setting in the `rmStartup` room up in the green `_GAME_SETUP_` section.
+Open the room editor for `rmStartup` and find the `GameStarter` object. 
+
+![image](https://user-images.githubusercontent.com/19487451/174997182-cdc73ef6-eb5c-4033-ac42-73bf14bf5bc0.png)
+
+Double Click it and open the `Variables` window.
+You see a variable there, that points to `rmMain`. This is the trampoline target, the GameStarter shall move to after initialization.
+You need to set this to the room that you want to launch after init.
+
+That's it for the project structure! Head on now to [[Starting for the first time]].
