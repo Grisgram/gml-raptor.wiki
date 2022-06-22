@@ -61,7 +61,7 @@ These can be used inside objects (`self` must be an object instance).<br/>
 ||||
 |SELF_MOVE_DELTA_X|Moved horizontal distance since last frame|`(x - xprevious)`|
 |SELF_MOVE_DELTA_Y|Moved vertical distance since last frame|`(y - yprevious)`|
-|SELF_HAVE_MOVED|true/false whether we have moved|`(SELF_MOVE_DELTA_X != 0 \|\| SELF_MOVE_DELTA_Y != 0)`|
+|SELF_HAVE_MOVED|true/false whether we have moved|`(SELF_MOVE_DELTA_X!=0\|\|SELF_MOVE_DELTA_Y!=0)`|
 ||||
 ||These macros include the position in the room||
 |SELF_VIEW_CENTER_X|Own horizontal center point in the room|`(x + SELF_CENTER_X)`|
