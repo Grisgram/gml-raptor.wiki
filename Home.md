@@ -33,10 +33,13 @@ Of course, you are not forced to work in this structure, but the way it is set u
 * [[RACE - The Random Content Engine]] → 
 *Endless ways to create random content*
 
-* [[StateMachine & Animation]] → 
+* [[StateMachine]] → 
 *Control your objects, control your game*
 
-* [[Ui Basic Controls]] → 
+* [[Animation]] → 
+*Powerful and more easy to use than sequences*
+
+* [[UI Basic Controls]] → 
 *Basic Ui support*
 
 * [[Tools - Other Objects and helpers]] → 
