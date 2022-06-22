@@ -1,4 +1,4 @@
-There is big list of macros defined in `raptor` that shall help when it comes to positioning, especially with camera movements, active viewports and different sprite offsets, scales, etc.
+There is a big list of macros defined in `raptor` that shall help when it comes to positioning, especially with camera movements, active viewports and different sprite offsets, scales, etc.
 
 They are grouped in three major sections: **VIEW** macros, **SELF** macros and **CAM** macros (for the camera).
 
