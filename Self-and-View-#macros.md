@@ -4,6 +4,20 @@ They are grouped in three major sections: **VIEW** macros, **SELF** macros and *
 
 Ok, lets go ahead and take a closer look at each of those groups.
 
+### CAMERA macros
+| Macro Name | Description | Code |
+|------------|-------------|------|
+|CAM|The active camera|`view_camera[CAM_INDEX]`|
+|CAM_WIDTH|The active camera's view width|`camera_get_view_width(CAM)`|
+|CAM_HEIGHT|The active camera's view height|`camera_get_view_height(CAM)`|
+|CAM_CENTER_X|Horizontal Camera center|`(CAM_LEFT_EDGE + CAM_WIDTH  / 2)`|
+|CAM_CENTER_Y|Vertical Camera center|`(CAM_TOP_EDGE  + CAM_HEIGHT / 2)`|
+|CAM_LEFT_EDGE|Left edge of camera's view|`camera_get_view_x(CAM)`|
+|CAM_TOP_EDGE|Top edge of camera's view|`camera_get_view_y(CAM)`|
+|CAM_RIGHT_EDGE|Right edge of camera's view|`(CAM_LEFT_EDGE + CAM_WIDTH - 1)`|
+|CAM_BOTTOM_EDGE|Bottom edge of camera's view|`(CAM_TOP_EDGE  + CAM_HEIGHT - 1)`|
+|CAM_ASPECT_RATIO|Camera view dimension ratio|`(CAM_WIDTH / CAM_HEIGHT)`|
+
 ### VIEW macros
 Those look at the scene from the active `Viewport`'s point of view.
 
