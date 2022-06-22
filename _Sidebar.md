@@ -14,6 +14,7 @@
 
 
 * All subsystems explained
+    * [[raptor's object model]]
     * [[Savegame System]]
     * [[RACE - The Random Content Engine]]
     * [[StateMachine]]
