@@ -31,3 +31,13 @@ A local function dump macro ("logd" means "logdump") which accepts any number of
 `***VALUE DUMP***|342|144|0|90`<br/>
 This is a very convenient way, to dump out some variables quickly if you want to see whats going on.
 
+### SECONDS_TO_FRAMES & FRAMES_TO_SECONDS
+These macros resolves to `* room_speed` or `/ room_speed` respectively, which creates a neat declaration form for variables, that depend on frames or seconds.
+
+For instance, if you want something flicker twice a second you could declare
+
+`var flicker_time = 0.5 SECONDS_TO_FRAMES;`
+
+Which creates a very nicely readable form and as a bonus makes you independent of the actual room_speed and the frames per second the game processes.
+
+
