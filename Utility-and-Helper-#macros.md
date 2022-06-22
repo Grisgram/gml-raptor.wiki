@@ -7,7 +7,7 @@ So, instead of calling `game_end();`, just write `EXIT_GAME;` when you want to q
 
 
 ### IS_HTML
-Convenience replacement of the always-reappearing `(os_browser != browser_not_a_browser)`
+Convenience replacement of the always-reappearing `(os_browser != browser_not_a_browser)`.
 
 
 ### IS_SCRIBBLE_LOADED
