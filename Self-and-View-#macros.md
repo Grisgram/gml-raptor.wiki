@@ -84,5 +84,5 @@ This function activates another camera and/or viewport index. After calling this
 Both parameters are optional and default to 0.
 
 ### macro_camera_viewport_index_switch_back()
-After you are finished with your calculations for another camera/viewport, simply call this function to restore the values that have been active before.
+After you are finished with your calculations for another camera/viewport, simply call this function to restore the index values that have been active before.
 
