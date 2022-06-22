@@ -32,6 +32,9 @@ Of course, you are not forced to work in this structure, but the way it is set u
 
 # All subsystems explained
 
+* [[raptor's object model]] → 
+*The most important objects, and their hierarchy, raptor provides*
+
 * [[Savegame System]] → 
 *All you need to know when saving/loading your game state*
 
