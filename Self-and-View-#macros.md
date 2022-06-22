@@ -40,3 +40,33 @@ Those look at the scene from the active `Viewport`'s point of view.
 |VIEW_CENTER_Y	|The vertical center of the active viewport|`(VIEW_TOP_EDGE  + VIEW_HEIGHT / 2)`|
 |VIEW_ASPECT_RATIO|The viewports' dimension ratio|`(VIEW_WIDTH / VIEW_HEIGHT)`|
 
+### SELF macros
+These can be used inside objects (`self` must be an object instance)
+
+| Macro Name | Description | Code |
+|------------|-------------|------|
+|SELF_WIDTH					||`sprite_width										 `|
+|SELF_HEIGHT					||`sprite_height									 `|
+|SELF_WIDTH_UNSCALED			||`sprite_get_width(sprite_index)					 `|
+|SELF_HEIGHT_UNSCALED		||`	sprite_get_height(sprite_index)					 `|
+|SELF_CENTER_X				||`(sprite_width / 2 - sprite_xoffset)				 `|
+|SELF_CENTER_Y				||`(sprite_height / 2 - sprite_yoffset)				 `|
+|SELF_CENTER					||`SELF_CENTER_X, SELF_CENTER_Y						 `|
+|SELF_LEFT_EDGE				||`-sprite_xoffset									 `|
+|SELF_TOP_EDGE				||`-sprite_yoffset									 `|
+|SELF_RIGHT_EDGE				||`(sprite_width - 1 - sprite_xoffset)				 `|
+|SELF_BOTTOM_EDGE			||`	(sprite_height - 1 - sprite_yoffset)			 `|
+|SELF_ASPECT_RATIO			||`(SELF_WIDTH / SELF_HEIGHT)						 `|
+|							||`													 `|
+|SELF_MOVE_DELTA_X			||`(x - xprevious)									 `|
+|SELF_MOVE_DELTA_Y			||`(y - yprevious)									 `|
+|SELF_HAVE_MOVED				||`(SELF_MOVE_DELTA_X != 0 || SELF_MOVE_DELTA_Y != 0)`|
+|							||`													 `|
+|e include the absolute posit||`ion (x/y of the object)							 `|
+|SELF_VIEW_CENTER_X			||`(x + SELF_CENTER_X)								 `|
+|SELF_VIEW_CENTER_Y			||`(y + SELF_CENTER_Y)								 `|
+|SELF_VIEW_CENTER			||`	SELF_VIEW_CENTER_X, SELF_VIEW_CENTER_Y			 `|
+|SELF_VIEW_LEFT_EDGE			||`(x + SELF_LEFT_EDGE)								 `|
+|SELF_VIEW_TOP_EDGE			||`(y + SELF_TOP_EDGE)								 `|
+|SELF_VIEW_RIGHT_EDGE		||`	(x + SELF_RIGHT_EDGE)							 `|
+|SELF_VIEW_BOTTOM_EDGE		||`(y + SELF_BOTTOM_EDGE)							 `|
