@@ -52,20 +52,22 @@ These can be used inside objects (`self` must be an object instance).<br/>
 |SELF_HEIGHT_UNSCALED|Own sprites' original height|`sprite_get_height(sprite_index)`|
 |SELF_CENTER_X|Own horizontal center|`(sprite_width / 2 - sprite_xoffset)`|
 |SELF_CENTER_Y|Own vertical center|`(sprite_height / 2 - sprite_yoffset)`|
-|SELF_CENTER|"x,y" coordinate pair of own center<br/>Very neat on function calls that take x,y params)|`SELF_CENTER_X, SELF_CENTER_Y`|
+|SELF_CENTER|"x,y" coordinate pair of own center.<br/>Neat on function calls that take x,y params|`SELF_CENTER_X, SELF_CENTER_Y`|
 |SELF_LEFT_EDGE|Own left edge|`-sprite_xoffset`|
 |SELF_TOP_EDGE|Own top edge|`-sprite_yoffset`|
 |SELF_RIGHT_EDGE|Own right edge|`(sprite_width - 1 - sprite_xoffset)`|
 |SELF_BOTTOM_EDGE|Own bottom edge|`(sprite_height - 1 - sprite_yoffset)`|
 |SELF_ASPECT_RATIO|Own dimension ratio|`(SELF_WIDTH / SELF_HEIGHT)`|
 ||||
-|SELF_MOVE_DELTA_X|Moved distance since last frame|`(x - xprevious)`|
-|SELF_MOVE_DELTA_Y|Moved distance since last frame|`(y - yprevious)`|
-|SELF_HAVE_MOVED|true/false whether we have moved|`(SELF_MOVE_DELTA_X != 0 || SELF_MOVE_DELTA_Y != 0)`|
-|SELF_VIEW_CENTER_X			||`(x + SELF_CENTER_X)								 `|
-|SELF_VIEW_CENTER_Y			||`(y + SELF_CENTER_Y)								 `|
-|SELF_VIEW_CENTER			||`	SELF_VIEW_CENTER_X, SELF_VIEW_CENTER_Y			 `|
-|SELF_VIEW_LEFT_EDGE			||`(x + SELF_LEFT_EDGE)								 `|
-|SELF_VIEW_TOP_EDGE			||`(y + SELF_TOP_EDGE)								 `|
-|SELF_VIEW_RIGHT_EDGE		||`	(x + SELF_RIGHT_EDGE)							 `|
+|SELF_MOVE_DELTA_X|Moved horizontal distance since last frame|`(x - xprevious)`|
+|SELF_MOVE_DELTA_Y|Moved vertical distance since last frame|`(y - yprevious)`|
+|SELF_HAVE_MOVED|true/false whether we have moved|`(SELF_MOVE_DELTA_X != 0 \|\| SELF_MOVE_DELTA_Y != 0)`|
+||||
+||These macros include the position in the room||
+|SELF_VIEW_CENTER_X|Own horizontal center point in the room|`(x + SELF_CENTER_X)`|
+|SELF_VIEW_CENTER_Y|Own vertical center point in the room|`(y + SELF_CENTER_Y)`|
+|SELF_VIEW_CENTER|"x,y" pair similar to SELF_CENTER|`SELF_VIEW_CENTER_X, SELF_VIEW_CENTER_Y`|
+|SELF_VIEW_LEFT_EDGE			||`(x + SELF_LEFT_EDGE)`|
+|SELF_VIEW_TOP_EDGE			||`(y + SELF_TOP_EDGE)`|
+|SELF_VIEW_RIGHT_EDGE		||`	(x + SELF_RIGHT_EDGE)`|
 |SELF_VIEW_BOTTOM_EDGE		||`(y + SELF_BOTTOM_EDGE)							 `|
