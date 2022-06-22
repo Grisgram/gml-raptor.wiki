@@ -4,7 +4,7 @@ They are grouped in three major sections: **VIEW** macros, **SELF** macros and *
 
 Ok, lets go ahead and take a closer look at each of those groups.
 
-### CAMERA macros
+## CAMERA macros
 | Macro Name | Description | Code |
 |------------|-------------|------|
 |CAM|The active camera|`view_camera[CAM_INDEX]`|
@@ -18,7 +18,7 @@ Ok, lets go ahead and take a closer look at each of those groups.
 |CAM_BOTTOM_EDGE|Bottom edge of camera's view|`(CAM_TOP_EDGE  + CAM_HEIGHT - 1)`|
 |CAM_ASPECT_RATIO|Camera view dimension ratio|`(CAM_WIDTH / CAM_HEIGHT)`|
 
-### VIEW macros
+## VIEW macros
 Those look at the scene from the active `Viewport`'s point of view.
 
 | Macro Name | Description | Code |
@@ -40,7 +40,7 @@ Those look at the scene from the active `Viewport`'s point of view.
 |VIEW_CENTER_Y	|The vertical center of the active viewport|`(VIEW_TOP_EDGE  + VIEW_HEIGHT / 2)`|
 |VIEW_ASPECT_RATIO|The viewports' dimension ratio|`(VIEW_WIDTH / VIEW_HEIGHT)`|
 
-### SELF macros
+## SELF macros
 These can be used inside objects (`self` must be an object instance).<br/>
 **NOTE:** All **SELF** macros respect the sprite x/y offset and deliver ready-to-use values!
 
@@ -70,4 +70,19 @@ These can be used inside objects (`self` must be an object instance).<br/>
 |SELF_VIEW_TOP_EDGE|Own top edge in the room|`(y + SELF_TOP_EDGE)`|
 |SELF_VIEW_RIGHT_EDGE|Own right edge in the room|`(x + SELF_RIGHT_EDGE)`|
 |SELF_VIEW_BOTTOM_EDGE|Own bottom edge in the room|`(y + SELF_BOTTOM_EDGE)`|
+
+
+## Advanced options for the CAM and VIEW macros
+If you looked closely at the code of the macros above, you might have recognized the `CAM_INDEX` and `VIEWPORT_INDEX` macros used in some of them, but those are never declared here.<br/>
+This is, because they are not macros, they are global variables, which you can modify.
+
+There are two functions available that help, if you have more than one camera and/or viewport active.<br/>
+You do not need to remember the old values, when switching the camera or the viewport.
+
+### macro_camera_viewport_index_switch_to(cam, viewport)
+This function activates another camera and/or viewport index. After calling this, all the macros above deliver the values of the now active camera/viewport.<br/>
+Both parameters are optional and default to 0.
+
+### macro_camera_viewport_index_switch_back()
+After you are finished with your calculations for another camera/viewport, simply call this function to restore the values that have been active before.
 
