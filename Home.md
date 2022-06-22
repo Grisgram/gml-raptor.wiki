@@ -15,10 +15,10 @@ Of course, you are not forced to work in this structure, but the way it is set u
 
 
 # Platform-wide macros
-* [[Global macros]] → 
+* [[Global #macros]] → 
 *Many platform objects fill global variables with `self` to have easy access to them*
 
-* [[Self and View macros]] → 
+* [[Self and View #macros]] → 
 *Macros that help in positioning and calculating object positions*
 
 * [[Utility and Helper #macros]] → 
