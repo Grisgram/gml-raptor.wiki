@@ -14,6 +14,17 @@ Of course, you are not forced to work in this structure, but the way it is set u
 *Please read [[Project Template Overview]] first!*
 
 
+# Platform-wide macros
+* [[Global macros]] → 
+*Many platform objects fill global variables with `self` to have easy access to them*
+
+* [[Self and View macros]] → 
+*Macros that help in positioning and calculating object positions*
+
+* [[Utility and helper macros]] → 
+*QoL macros that make some of the GML stuff a bit easier to read*
+
+
 # All subsystems explained
 
 * [[Savegame System]] → 
