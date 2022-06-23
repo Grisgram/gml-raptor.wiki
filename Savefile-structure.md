@@ -22,6 +22,8 @@ All `RaceTable` objects known at the time of saving the game will be part of the
 They are implemented to be saved and restored automatically with all required data.
 
 ## Data in the file
+This information is saved for each object instance in addition to the `data` variable. You do not need to store position or movement information in data. It's taken directly from the object instance.
+
 | | |
 |---|---|
 |`seed`|The current seed of the randomizer|
@@ -41,29 +43,8 @@ They are implemented to be saved and restored automatically with all required da
 |`image_speed`|Sprite animation speed|
 |`image_alpha` and `image_blend`|Transparency and color blend|
 |`image_angle`, `image_xscale` and `image_yscale`|Rotation and scaling|
-	
-IN ADDITION: All instance variables of indie platform objects (like the Race...
-objects) will automatically save their states and even restore their instance
-links (like the RaceController variable on a RaceTable object)!
-You do not need to save "race_table_name" and other race variables manually.
-	
-NOTE: The user event 14 (onGameSaving) will be invoked before the contents of
-the data variable (or whatever onGameSaving returns, if you override it)
-are written to the savegame file.
-The function onGameSaving below will be called by the savegame
-scripts when the game gets saved. Override this event and (re)declare that
-function and return any struct you like. It will be part of the savegame!
-Use it to store more important data than the default properties saved by
-the savegame script.
-	
-NOTE: If you create a instance variable called "data", it will be automatically
-saved and loaded, as long as it's a struct.
-	
-The same is true for the onGameLoaded function and user event 15 (onGameLoaded). 
-It receives the exact struct you returned from onGameSaving.
-	
-In addition, there is a post-save function onGameSaved which gets invoked after
-ALL data has been written to the file and an onGameLoading function which will
-by default assign the struct from the savegame to the data variable.
-Override an re-declare this function if you need another behavior.
-	
+
+In addition to the list above: All `raptor` platform objects (like the Race...objects) will automatically save their states and even restore their instance links (like the `RaceController` variable on a `RaceTable` object)!<br/>
+You do not need to save `race_table_name` and other `RACE` variables manually.
+
+Continue reading in [[Workflow & User Events]].
