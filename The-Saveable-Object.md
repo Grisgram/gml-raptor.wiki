@@ -25,6 +25,7 @@ last_enemy_slain = undefined;
 
 Details on the `User Events` and when you want to (or *have to*) inherit them are covered in [[Workflow & User Events]].
 
-That's it! It's as easy as that: If you want something to be persisted in the savegame, put it in `data`.
+That's it! It's as easy as that: If you want something to be persisted in the savegame, put it in `data`.<br/>
+If you want the entire object to be excluded from the savegame, set `add_to_savegame` to `false`.
 
 Continue reading in [[Savefile structure]].
