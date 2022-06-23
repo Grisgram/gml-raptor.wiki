@@ -12,7 +12,7 @@ To name the most useful contents of the `Tools` folder, here is an almost-comple
 |`ListPool`|A simple list extension with a `process_all` method. It's the base for the [[StateMachine]] and [[Animation]] pools of `raptor`|
 |`Files`|A group of _very handy_ helpers to load/save files with high performance due to buffer usage. This is one of the most important bases for the [[Savegame system]].|
 |`Strings`|String helper functions, like `sprintf`, `starts_with`, `ends_with`, `skip_start`, `skip_end` and many more|
-|`Structs`|Some struct enhancements for nested structs, like `set_by_path`, `get_by_path`,...|
+|`Structs`|Some struct enhancements for nested structs, like `set_by_path`, `get_by_path`, `integrate`, `join`...|
 |`Sequences`|Sequence helpers that allow exchanging instances, storing data in sequences at runtime and much more|
 |`PopupManager`|A basic helper system for overlays and popups|
 |`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
