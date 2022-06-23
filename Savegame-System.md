@@ -6,7 +6,7 @@ All this data wants to be:
 * Protected from cheating (encrypted)
 * Plain readable for debugging during development
 
-It gets even more complicated if you generate procedural levels and need to persist the entire level and all objects in it. This is, where the `random seed` comes into play. The Savegame system also persists the seed of the current session, so, after loading a savegame file, even the randomizer will continue with the same sequence of random numbers that he would have generated if the game would not have been saved at this point.
+It gets even more complicated if you generate procedural levels and need to persist the entire level and all objects in it. This is, where the `random seed` comes into play. The `Savegame` system also persists the seed of the current session, so, after loading a savegame file, even the randomizer will continue with the same sequence of random numbers that he would have generated if the game would not have been saved at this point.
 
 This is a very useful small feature that prevents players from "save/load cheating", where they just keep loading the same savegame until they get that perfect setup of monsters or loot in the next room, when the next chest opens, whatever.
 
