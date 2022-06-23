@@ -23,6 +23,7 @@
         * [[Workflow and User Events]]
         * [[Savegame functions]]
     * [[LG Localization]]
+        * [[LG Functions]]
     * [[RACE - The Random Content Engine]]
     * [[StateMachine]]
     * [[Animation]]
