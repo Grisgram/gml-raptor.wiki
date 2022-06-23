@@ -10,7 +10,7 @@
     * [[Starting for the first time]]
 
 
-* Platform-wide macros
+* Macros
     * [[Global #macros]]
     * [[Self and View #macros]]
     * [[Utility and Helper #macros]]
