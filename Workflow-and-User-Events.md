@@ -32,15 +32,19 @@ Let's play through this with a short example of an object that holds 25 `Bullet`
 // Create event
 
 // Note: this is NOT held in .data! A normal instance variable!
-// The object "Bullet" is assumed to be also a Saveable object!
+// The objects `Bullet` and `AnimatedShield` are assumed to be also a Saveable objects!
 
 // Take care, to create bullets only, if you are not currently restored from a savegame
 my_bullets = array_create(25);
+my_orbiting_shield = undefined;
+
 if (!SAVEGAME_LOAD_IN_PROGRESS) {
     var i = 0; repeat(array_length(my_bullets)) {
         my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
         i++;
     }
+
+    my_orbiting_shield = instance_create_layer(x, y, "Instances", AnimatedShield);
 }
 ```
 
@@ -50,6 +54,7 @@ if (!SAVEGAME_LOAD_IN_PROGRESS) {
 // The function array_map_get_id_array_of saves the instance ids of the bullets to an array.
 // This array is stored in data.my_bullet_ids and will therefore be written to the savegame.
 data.my_bullet_ids = array_map_get_id_array_of(my_bullets);
+data.my_shield_id = my_orbiting_shield.id;
 ```
 
 ```JS
@@ -61,6 +66,7 @@ data.my_bullet_ids = array_map_get_id_array_of(my_bullets);
 // So it can find out, which id the object had when it was saved and can find the exact object
 // after loading
 my_bullets = array_map_get_instance_array_of(data.my_bullet_ids);
+my_orbiting_shield = savegame_get_instance(data.my_shield_id);
 ```
 
 You can see, storing and restoring of linked objects is done in a single line of code!
