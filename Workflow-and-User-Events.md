@@ -26,7 +26,7 @@ GameMaker assigns each object an unique `id` when it gets created. This will ver
 
 This sounds more complicated than it actually is.
 
-Let's play through this with a short example of an object that holds 25 `Bullet` private child instances.
+Let's play through this with a short example of an object that holds 25 `Bullet` private child instances and another instance of a `AnimatedShield` Object that surrounds this object as a kind of a visual damage shield.
 
 ```JS
 // Create event
