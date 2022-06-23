@@ -1,4 +1,3 @@
-# The LG(...) function
 This is the core function, the heart of `LG`. It will resolve all your strings and has a huge load of powerful features.
 
 To resolve a string, call `LG` with a `path` to the string to retrieve.<br/>
