@@ -24,7 +24,7 @@ Now create a configuration called "release" and add this line right below of you
 
 Having done that, you can simply save your game with
 
-`savegame_save_file(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
+`savegame_save_game(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
 
 And depending on your active configuration (`default` or `release`) when you compile, the file will be encrypted or not.
 
