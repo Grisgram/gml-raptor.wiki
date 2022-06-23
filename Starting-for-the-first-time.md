@@ -1,1 +1,63 @@
-.
+# The version.json file
+`raptor` tries to read a file named `version.json` at startup from the included files root folder.<br/>
+This file has a very simple structure, and a default of it is included in the project template.
+You enter the game version as a whole string and in parts (major/minor/build) in this file.
+
+In your running game, you have these macros available to access the values stored in the file:
+
+| Macro                 | Data type |
+|-----------------------|-----------|
+|`GAME_VERSION_STRING`|string|
+|`GAME_VERSION_MAJOR`|int|
+|`GAME_VERSION_MINOR`|int|
+|`GAME_VERSION_BUILD`|int|
+
+
+The file looks like this:
+```json
+{
+	"version": "0.1.0",
+	"major": 0,
+	"minor": 1,
+	"build": 0,
+}
+```
+
+
+# Will this be a HTML game?
+This is the first question you have to ask yourself. If the answer is 'Yes' and this will (also) support the HTML5 runtime, then there are a few steps you have to do *only once* per project. You need to get the project ID assigned by GameMaker to your game.<br/>
+Don't worry, this is nothing complicated, here is a step-by-step todo list, how to get your project ready for the HTML5 runtime.
+
+The information shown here can also be found directly in the IDE in the `!_NEW_GAME_README_!` file,<br/>which is in the root folder, visible at the bottom of your `Asset Browser`.
+
+---
+
+**You have to do this only once in a project!**
+
+---
+
+## If you're making a HTML game:
+
+Do these steps before you do ANYTHING ELSE
+
+- Set `rmMain`, `rmPlay` and `rmStartup` (green \_GAME_SETUP\_ folder) to `1920x940` resolution (room, camera, viewport)!<br/>
+
+- Game Options → HTML → General → index.html back to DEFAULT!<br/>
+
+- Set target to HTML5 and start the game<br/>
+
+- In the Browser press Shift-Ctrl-I (inspect) and look at the Source of `index.html`
+		
+- In line ~82/83 you find something like that:<br/>
+`  <script type="text/javascript" src="game/default-game.js?AWDAC=1242070312"></script>`
+		  
+- This `src` part contains the name of your game project and its ID
+`  src="game/default-game.js?AWDAC=1242070312"`
+		  
+- Copy this part at the corresponding position in `index.html` in the included files
+
+- Then you can set back to "index.html" in the game options
+		
+- TEST NOW!!
+		
+- If you see the flag in the browser, all is good. Go ahead, start developing!
