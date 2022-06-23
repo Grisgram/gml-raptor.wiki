@@ -16,11 +16,11 @@ It's a powerful tool that can provide dynamically set `#macro` values based on t
 
 So, if you want your savegame to be encrypted in a release compile but always be plain text while you develop and debug it, you could do a setup like this:
 
-In the active default configuration define a macro as an empty string, like that:
+In the active default configuration define a macro as an empty string, like that:<br/>
 `#macro SAVEGAME_CRYPT_KEY     ""`
 
-Now create a configuration called "release" and add this line right below of your definition of the macro:
-`#macro release:SAVEGAME_CRYPT_KEY.release    "fjdif(98/F8>f8u0q03874=(ZSOFIHA?§§%.,aoufpaÖKPPOJM"`
+Now create a configuration called "release" and add this line right below of your definition of the macro:<br/>
+`#macro release:SAVEGAME_CRYPT_KEY    "fjdif(98/F8>f8u0q03874=(ZSOFIHA?§§%.,aoufpaÖKPPOJM"`
 
 Having done that, you can simply save your game with
 
