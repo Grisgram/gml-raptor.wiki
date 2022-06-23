@@ -19,7 +19,7 @@ But before I go into detail on that, let's take a look on the timing in the work
 
 You can see, the present time `...ing` (Sav_ing, Load_ing) functions are invoked while the progress variables are `true` and the past tense `...ed` function are invoked, after the flags returned to `false`. So, from a timing view, after the process has completed, but before the control is given back to the game. On a call stack view, we are still in the `save` or `load` function respectively.
 
-## Saving and restoring instance connections
+# Saving and restoring instance connections
 GameMaker assigns each object an unique `id` when it gets created. This is will very likely _not_ be the same, when the game gets saved and loaded back into memory. So we need some kind of reference that allows us to "re-link" objects after they have been loaded.
 
 `raptor` offers two helper functions for this task. You have to do this in one direction when the game gets saved (in `User Event 14` or in your implementation of `onGameSaving`) and restore it in `User Event 15` or your implementation of `onGameLoaded`.
@@ -63,4 +63,21 @@ data.my_bullet_ids = array_map_get_id_array_of(my_bullets);
 my_bullets = array_map_get_instance_array_of(data.my_bullet_ids);
 ```
 
+## array_map_get_id_array_of
+```JS
+/// @function				array_map_get_id_array_of(instance_array)
+/// @description			Maps an array of object instances to an array of their id's only.
+///					Useful if you want to persist linked objects in a savegame.
+/// @param {array} instance_array	An array of object instances.
+/// @returns {array}			Returns an array containing the ids of the instances (in the same order).
+```
 
+
+## array_map_get_instance_array_of
+```JS
+/// @function				array_map_get_instance_array_of(id_array)
+/// @description			Maps an array of object ids to an array of instances.
+///					NOTE: Only works with stored ids of savegames!
+/// @param {array} id_array		An array of object ids.
+/// @returns {array}			Returns an array containing the ids of the instances (in the same order).
+```
