@@ -10,7 +10,7 @@ In addition, LG offers some `#macro` definitions that shall help you create bett
 They follow the same scheme: Some start with `LG_` and are here for you to be used, some are internal and start with `__LG`.
 
 # Macros
-Most of the macros available for LG are configuration macros and have their docs directly in the `LG_Configuration` file. You can find this file in the `_GAME_SETUP_` section of the project template.<br/>
+Most of the macros available for `LG` are configuration macros and have their docs directly in the `LG_Configuration` file. You can find this file in the `_GAME_SETUP_` section of the project template.<br/>
 
 ### Configuration macros
 | Macro | Default | Description |
@@ -64,4 +64,44 @@ Here is a part of default language_en.json file that comes with the project temp
 
 You can create as many json objects (or groups, if you prefer that name) as you like.
 More complex games will likely have more group levels. Feel free to cascade as deep as you want, LG can handle it!
+
+# The LG(...) function
+This is the core function of `LG` that will resolve all your strings and has a huge load of powerful features.
+This is the heart of LG. To resolve a string, you call LG with the required parameters to find it.
+	NOTE: The key parameters support also "path" syntax, so it's the same, whether you call:
+	a) LG("key1", "subkey", "keybelow")
+	   OR
+	b) LG("key1/subkey/keybelow")
+	You may even mix the formats: LG("key", "subkey/keybelow") will work just fine!
+	LG supports string references. Use [?key] to reference a string from within another string.
+	Reference resolve even works recursively!
+	References are resolved only once and the result gets cached, so you don't have to worry about
+	performance too much when you create lots of references.
+	Only the first resolve consumes the CPU time. Subsequent ones will resolve through a cache hit.
+	
+	LG supports "random picks", if some character should say "one out of x" possible statements,
+	like greetings, curses or cheers when something happens in game.
+	To have LG pick one string random, you must either create a sub object in json or create
+	a group of strings that all start with the same prefix.
+	Then put an asterisk (*) as wildcard marker at the end of your query string when you call LG
+	(see examples below)
+
+EXAMPLE FOR STRING REFERENCES:
+	"author" : "Mike"
+	"credit" : "Written by [?author]." -> Will resolve to "Written by Mike."
+
+EXAMPLE FOR RANDOM PICKS:
+	"greetings": {
+		"greet_1" : "Hi.",
+		"greet_2" : "Hello.",
+		"greet_3" : "Welcome.",
+	}
+	LG("greetings/*");
+	or
+	LG("greetings/greet*");
+
+	@param {string}	key		At least one key parameter must be supplied.
+							You can add as many as you like for sub-key/sub-objects in the json.
+	
+	@returns {string}		The resolved string or "??? [key] ???" if no string was found.
 
