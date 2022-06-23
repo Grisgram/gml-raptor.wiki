@@ -46,8 +46,8 @@ Here is a part of default language_en.json file that comes with the project temp
 		"game_name"	: "enter-game-name-here",
 		"company"	: "risingdemons.com",
 		"copyright" 	: "(c)2022 risingdemons.com",
-		"locale_author" : "Mike Barthold aka Haerion aka @Grisgram",
-		"developer" 	: "Mike Barthold aka Haerion aka @Grisgram",
+		"locale_author" : "Haerion aka @Grisgram",
+		"developer" 	: "Haerion aka @Grisgram",
 	},
 
 	"credits" : {
