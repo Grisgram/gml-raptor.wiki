@@ -1,7 +1,11 @@
 ![image](https://user-images.githubusercontent.com/19487451/175268689-debfdd8c-8748-4827-a36b-5469d6c374b2.png)
 
 The object itself has a very simple structure, where the most important part are the `Variable definitions`.
+The `Saveable` object is a base object, containing function prototypes you may override (redefine),
+and also two user events that get invoked before data is written on save and after it has been loaded.
+It acts as a base class for all objects that shall be contained in a save game.
 
+## Variable definitions
 Two variables are provided on each `Saveable` object:
 
 | | |
@@ -23,7 +27,42 @@ last_enemy_slain = undefined;
 
 ```
 
-Details on the `User Events` and when you want to (or *have to*) inherit them are covered in [[Workflow & User Events]].
+## Function prototypes
+You can redefine any of these functions in your child object. They get invoked by `Savegame` during the process of saving or loading data.
+It is totally up to you, whether you prefer functions in the Create event or inherit the `User Events` invoked by `Savegame`. Practice showed me, that the code is cleaner and better isolated, if I use the `User Events`, but that's personal taste.
+More on the exact timing and what you should do, when using the `User Events` or redefine some of the functions shown here can be found in [[Workflow & User Events]].
+
+```JS
+/// @function		onGameSaving()
+/// @description	invoked per instance during game save
+/// @returns {struct}	data struct to be saved
+onGameSaving = function() {
+	log(MY_NAME + ": onGameSaving (auto-apply data variable)");
+	return data;
+};
+
+/// @function		onGameSaved()
+/// @description	Invoked AFTER all objects have been saved
+onGameSaved = function() {
+	log(MY_NAME + ": onGameSaved");
+}
+
+/// @function		onGameLoading(loaded_data)
+/// @description	occurs when this object has been loaded
+/// @param {struct}	loaded_data - the data struct loaded
+onGameLoading = function(loaded_data) {
+	log(MY_NAME + ": onGameLoading (auto-apply data variable)");
+	data = loaded_data;
+}
+
+/// @function		onGameLoaded()
+/// @description	occurs after all objects have been loaded
+onGameLoaded = function() {
+	log(MY_NAME + ": onGameLoaded");
+}
+```
+
+---
 
 That's it! It's as easy as that: If you want something to be persisted in the savegame, put it in `data`.<br/>
 If you want the entire object to be excluded from the savegame, set `add_to_savegame` to `false`.
