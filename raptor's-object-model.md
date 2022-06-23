@@ -3,7 +3,7 @@ In the diagram below you see some objects with a thick yellow border.<br/>
 These are the most important objects when working with `raptor` and you should consider making one them the parent to each of your GameObjects you create.
 
 ### \_raptorBase
-The base of all objects is the `_raptorBase`. It doesn't do much, but it ensures that you have a correct `log output` from the `Create` and `CleanUp` events, so you can see *every* created/destroyed object in the log. It uses the [`MY_NAME`](https://github.com/Grisgram/gml-raptor/wiki/Utility-and-Helper-%23macros#my_name) macro to ensure, that the instance id is part of the log.<br/>
+The base of all objects is the `_raptorBase`. It doesn't do much, but it ensures that you have a correct `log output` from the `Create` and `CleanUp` events, so you can *see every created/destroyed object* in the log. It uses the [`MY_NAME`](https://github.com/Grisgram/gml-raptor/wiki/Utility-and-Helper-%23macros#my_name) macro to ensure, that the instance id is part of the log.<br/>
 Instead of "None", consider to make it at least a child of \_raptorBase, so your log output is complete.
 
 ### Saveable
