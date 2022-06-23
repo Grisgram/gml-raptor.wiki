@@ -1,0 +1,31 @@
+Before we dive deeper into the details of the save and load process, I want to answer the most important question first:
+
+*How can I save and load my game and how can I encrypt it?*
+
+# savegame_save_game(filename, cryptkey)
+Let's start with saving your game.
+
+It is as easy as calling this function!
+If you want the file to be encrypted, provide any (long, complicated, random characters) string as the cryptkey parameter or simply omit that parameter to have the file saved as plain text in json format.
+
+---
+
+**PRO TIPP**<br/>
+If you are not familiar with *Configurations* in GameMaker, take a look at the manual here: [GameMaker Configurations](https://manual.yoyogames.com/Settings/Configurations.htm).<br/>
+It's a powerful tool that can provide dynamically set `#macro` values based on the active configuration.
+
+So, if you want your savegame to be encrypted in a release compile but always be plain text while you develop and debug it, you could do a setup like this:
+
+In the active default configuration define a macro as an empty string, like that:
+`#macro SAVEGAME_CRYPT_KEY     ""`
+
+Now create a configuration called "release" and add this line right below of your definition of the macro:
+`#macro release:SAVEGAME_CRYPT_KEY.release    "fjdif(98/F8>f8u0q03874=(ZSOFIHA?§§%.,aoufpaÖKPPOJM"`
+
+Having done that, you can simply save your game with
+
+`savegame_save_file(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
+
+And depending on your active configuration (`default` or `release`) when you compile, the file will be encrypted or not.
+
+---
