@@ -20,6 +20,3 @@ To name the most useful contents of the `Tools` folder, here is an almost-comple
 |`override`|A helper function that lets you override object methods by keeping a reference to the original as `base`|
 |`LittleHelpers`|A group of functions that did not fit anywhere else, like `is_any_of(..)`, `is_between(..)` and similar micro functions|
 |`UnitTest`|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
-
-
-TBD - this list is very long, will happen after the initial release
