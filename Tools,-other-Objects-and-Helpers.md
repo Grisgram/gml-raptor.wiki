@@ -1,0 +1,26 @@
+Beside all the subsystems and objects in `raptor`, as in any other platform, there's also some functions, scripts and little helpers around, that can make your life easier.
+
+At the time of writing this, putting them all together here would take too much time and delay the first release unnecessary.
+
+For now, I want to encourage you, to take a look into the `Tools` folder of the project template inside the `_gml_raptor_` folder.
+Almost all of the utils have a quite comprehensive File Comment Header at the top, explaining what the class is used for.
+
+Some of the most useful key classes in there are:
+
+| | |
+|---|---|
+|`ObjectPool`|Push/Pull instances instead of creating and destroying them|
+|`LinqArray`|If you know C#, then you know Linq. This is an array implementation that lets you work with methods like `.Where(..).Skip(2).Select(...)` as you know it from the .net world|
+|`ListPool`|A simple list extension with a `process_all` method. It's the base for [[StateMachine]] and [[Animation]] pools of `raptor`|
+|`Files`|A group of _very handy_ helpers to load/save files with high performance due to buffer usage. This is the base for the [[Savegame]] subsystem.|
+|`Strings`|String helper functions, like `sprintf`, `starts_with`, `ends_with`, `skip_start`, `skip_end` and many more|
+|`Structs`|Some struct enhancements for nested structs, like `set_by_path`, `get_by_path`,...|
+|`Sequences`|Sequence helpers that allow exchanging instances, storing data in sequences at runtime and much more|
+|`PopupManager`|A basic helper system for overlays and popups|
+|`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
+|`ParticleManager`|Helps in organizing particle systems, types and emitters|
+|`override`|A helper function that lets you override object methods by keeping a reference to the original as `base`|
+|`UnitTest`|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
+
+
+TBD - this list is very long, will happen after the initial release
