@@ -17,7 +17,7 @@ Most of the macros available for LG are configuration macros and have their docs
 |---|---|---|
 |`LG_DEFAULT_LANGUAGE`|`"en"`|Fallback language. Should contain 100% of all strings.|
 |`LG_AUTO_INIT_ON_STARTUP`|`true`|If true, LG_Init() will be called for you.|
-|`LG_ROOT_FOLDER`|`"locale/"`|Location of the locale files. An english and german default is included in the project template.|
+|`LG_ROOT_FOLDER`|`"locale/"`|Location of the locale files in the included files folder.<br/>An english and german default is included in the project template.|
 |`LG_SCRIBBLE_COMPATIBLE`|`true`|If you use scribble too, leave this true.|
 
 ### Runtime macros
@@ -27,3 +27,41 @@ These macros hold valid values after the first run of `LG_Init()`.
 |`LG_AVAIL_LOCALES`|An array of two-letter-strings holding the available locales in this game.|
 |`LG_OS_LANGUAGE`|The active locale of the underlying operating system.|
 |`LG_CURRENT_LOCALE`|The currently active locale (= strings of this locale are currently loaded).|
+
+
+# How LG works
+You organize the strings of your game in .json files that follow this naming convention:
+
+`locale_<language>.json`
+		
+So, your english strings are in `locale_en.json`, your german ones in `locale_de.json`, spanish in `locale_es.json`, etc...
+
+The json structure is as simple as possible, it's just key/value pairs and `LG` will read the entire file recursively.<br/>
+You can organize the json objects in any way you like.
+
+---
+
+**NOTE:** As for the random pick feature of LG, there _is one single rule_ you should follow. See below at the explanation of the random picks.
+
+---
+
+Here is a part of default language_en.json file that comes with the project template:
+```json
+{
+	"legal" : {
+		"game_name"	: "enter-game-name-here",
+		"company"	: "risingdemons.com",
+		"copyright" 	: "(c)2022 risingdemons.com",
+		"locale_author" : "Mike Barthold aka Haerion aka @Grisgram",
+		"developer" 	: "Mike Barthold aka Haerion aka @Grisgram",
+	},
+
+	"credits" : {
+		"credits_title" : "Credits",
+	},
+}
+```
+
+You can create as many json objects (or groups, if you prefer that name) as you like.
+More complex games will likely have more group levels. Feel free to cascade as deep as you want, LG can handle it!
+
