@@ -38,6 +38,9 @@ Of course, you are not forced to work in this structure, but the way it is set u
 * [[Savegame System]] → 
 *All you need to know when saving/loading your game state*
 
+* [[LG Localization]] → 
+*Powerful and feature-rich engine to localize your game*
+
 * [[RACE - The Random Content Engine]] → 
 *Endless ways to create random content*
 
