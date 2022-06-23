@@ -7,7 +7,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 * This wiki and `raptor` are not for "first time users of GameMaker".
 * I can not explain every part of the UI of GameMaker. GameMaker has a very comprehensive manual. Use it.
 * You should know, what `Included Files` are, where they are and how to edit them.
-* You should be familiar with GML code.
+* You should be familiar with GML Code.
 * You should know the difference between an `Object` and an `Instance`.
 * You should be familiar with structs, constructors, and know, what `inheritance` means.
 * You should be familiar with scoping, `self` and `other` and the `with` statement are no black magic for you.
