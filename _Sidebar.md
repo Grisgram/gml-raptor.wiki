@@ -19,6 +19,9 @@
 * All subsystems explained
     * [[raptor's object model]]
     * [[Savegame System]]
+        * [[The Saveable Object]]
+        * [[Savefile structure]]
+        * [[Workflow & User Events]]
     * [[LG Localization]]
     * [[RACE - The Random Content Engine]]
     * [[StateMachine]]
