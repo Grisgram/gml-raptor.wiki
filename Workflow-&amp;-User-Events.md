@@ -12,7 +12,11 @@ But before I go into detail on that, let's take a look on the timing in the work
 |---|---|
 | Saving				| Loading				|
 | `SAVEGAME_SAVE_IN_PROGRESS = true`	| `SAVEGAME_LOAD_IN_PROGRESS = true`	|
-| onGameSaving (user event)		| onGameLoading (function)		|
+| onGameSaving (User Event 14)		| onGameLoading (function)		|
 | onGameSaving (function)		| `SAVEGAME_LOAD_IN_PROGRESS = false`	|
 | `SAVEGAME_SAVE_IN_PROGRESS = false`	| onGameLoaded  (function)		|
-| onGameSaved  (function)		| onGameLoaded  (user event)		|
+| onGameSaved  (function)		| onGameLoaded  (User Event 15)		|
+
+You can see, the present time `...ing` (Sav_ing_, Load_ing_) functions are invoked while the progress variables are `true` and the past tense `...ed` function are invoked, after the flags returned to `false`. So, from a timing view, after the process has completed, but before the control is given back to the game. On a call stack view, we are still in the `save` or `load` function respectively.
+
+
