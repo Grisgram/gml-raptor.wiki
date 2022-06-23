@@ -60,4 +60,4 @@ You can create as many json objects (or groups, if you prefer that name) as you 
 More complex games will likely have more group levels. Feel free to cascade as deep as you want, LG can handle it!
 
 Find all details about how to use, access and resolve the strings from the json files in [[The LG(...) Function]],<br/>
-or go to [[LG Functions]] for all other functions, `LG` has to offer.
+or go to [[Other LG Functions]] for all other functions, `LG` has to offer.
