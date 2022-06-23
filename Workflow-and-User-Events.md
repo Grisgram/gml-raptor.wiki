@@ -22,7 +22,7 @@ You can see, the present time `...ing` (Sav_ing, Load_ing) functions are invoked
 # Saving and restoring instance connections
 GameMaker assigns each object an unique `id` when it gets created. This will very likely _not_ be the same, when the game gets saved and loaded back into memory. So we need some kind of reference that allows us to "re-link" objects after they have been loaded.
 
-`raptor` offers two helper functions for this task. You have to do this in one direction when the game gets saved (in `User Event 14` or in your implementation of `onGameSaving`) and restore it in `User Event 15` or your implementation of `onGameLoaded`.
+`raptor` offers two helper functions for this task.<br/>You have to do this in one direction when the game gets saved (in `User Event 14` or in your implementation of `onGameSaving`) and restore it in `User Event 15` or your implementation of `onGameLoaded`.
 
 This sounds more complicated than it actually is.
 
