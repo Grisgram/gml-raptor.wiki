@@ -9,7 +9,7 @@ It is as easy as calling this function!
 
 `savegame_save_game(filename, cryptkey);`
 
-If you want the file to be encrypted, provide any (long, complicated, random characters) string as the `cryptkey` parameter or simply omit that parameter to have the file saved as plain text in json format.
+If you want the file to be encrypted, provide any (long, complicated, random characters) string as the `cryptkey` parameter or simply omit that parameter to have the file saved as plain text in `json` format.
 
 ---
 
