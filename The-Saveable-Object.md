@@ -18,7 +18,7 @@ data.inventory = new Inventory();
 data.hp = 10;
 data.max_hp = 10;
 
-// this value will NOT be part of the savegame
+// this value will NOT be part of the savegame (because it's not part of data.xxx)
 last_enemy_slain = undefined;
 
 ```
