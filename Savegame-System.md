@@ -8,7 +8,9 @@ All this data wants to be:
 
 It gets even more complicated if you generate procedural levels and need to persist the entire level and all objects in it. This is, where the `random seed` comes into play. The Savegame system also persists the seed of the current session, so, after loading a savegame file, even the randomizer will continue with the same sequence of random numbers that he would have generated if the game would not have been saved at this point.
 
-This is a very useful small feature that prevents players from "save/load cheating", where they just keep loading the same savegame until they get that perfect setup of monsters or loot in the next room, when the next chest opens, whatever. 
+This is a very useful small feature that prevents players from "save/load cheating", where they just keep loading the same savegame until they get that perfect setup of monsters or loot in the next room, when the next chest opens, whatever.
+
+There are many things, `Savegame` needs to take care of, one of them being the performance. As far as I can tell at the time of writing this, `Savegame` is as performant as it can be. Files are read and written through [SNAP](https://github.com/JujuAdams/SNAP) utilizing buffers for fast processing and not simple string concatenation.
 
 With that introduction, let's step ahead and take a look at how Savegame works.
 
