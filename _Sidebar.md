@@ -19,7 +19,7 @@
     * [[Savegame System]]
         * [[The Saveable Object]]
         * [[Savefile structure]]
-        * [[Workflow &amp; User Events]]
+        * [[Workflow and User Events]]
     * [[LG Localization]]
     * [[RACE - The Random Content Engine]]
     * [[StateMachine]]
