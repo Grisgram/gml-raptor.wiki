@@ -63,6 +63,10 @@ data.my_bullet_ids = array_map_get_id_array_of(my_bullets);
 my_bullets = array_map_get_instance_array_of(data.my_bullet_ids);
 ```
 
+You can see, storing and restoring of linked objects is done in a single line of code!
+
+---
+
 ## array_map_get_id_array_of
 ```JS
 /// @function				array_map_get_id_array_of(instance_array)
