@@ -7,7 +7,7 @@ The base of all objects is the `_raptorBase`. It doesn't do much, but it ensures
 Instead of "None", consider to make it at least a child of `_raptorBase`, so your log output is complete.
 
 ### Saveable
-All `Saveable` objects will be automatically part of the savegame. This (or one of its children) is by far the most important object to derive from. See the documentation of the [[[Savegame System](https://github.com/Grisgram/gml-raptor/wiki/Savegame-System)]] on how to work with objects of that type.
+All `Saveable` objects will be automatically part of the savegame. This (or one of its children) is by far the most important object to derive from. See the documentation of the [[Savegame System]] on how to work with objects of that type.
 
 ### LGTextObject
 Is also `Saveable` but in addition offers an instance variable `text` that will automatically resolve to a localized string from the [[LG Localization]] subsystem.
