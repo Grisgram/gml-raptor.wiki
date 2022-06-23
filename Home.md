@@ -33,5 +33,5 @@ Of course, you are not forced to work in this structure, but the way it is set u
 |[[StateMachine]]|*Control your objects, control your game*|
 |[[Animation]]|*Powerful and more easy to use than sequences*|
 |[[UI Basic Controls]]|*Basic Ui support*|
-|[[Tools - Other Objects and helpers]]|*Lots of stuff here*|
+|[[Tools, other Objects and Helpers]]|*Lots of stuff here*|
 
