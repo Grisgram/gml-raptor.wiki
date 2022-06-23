@@ -17,6 +17,8 @@ Here is a code example to show how it works.
 ```JS
 // This is the Create event of your object
 
+event_inherited();
+
 // those values will automatically be saved in the savegame
 data.inventory = new Inventory();
 data.hp = 10;
