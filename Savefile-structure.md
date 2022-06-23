@@ -47,4 +47,4 @@ This information is saved for each object instance in addition to the `data` var
 In addition to the list above: All `raptor` platform objects (like the Race...objects) will automatically save their states and even restore their instance links (like the `RaceController` variable on a `RaceTable` object)!<br/>
 You do not need to save `race_table_name` and other `RACE` variables manually.
 
-Continue reading in [[Workflow & User Events]].
+Continue reading in [[Workflow and User Events]].
