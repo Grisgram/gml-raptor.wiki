@@ -29,4 +29,4 @@
     * [[StateMachine]]
     * [[Animation]]
     * [[UI Basic Controls]]
-    * [[Tools - Other Objects and Helpers]]
+    * [[Tools, other Objects and Helpers]]
