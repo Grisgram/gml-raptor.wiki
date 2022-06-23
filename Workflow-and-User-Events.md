@@ -19,4 +19,48 @@ But before I go into detail on that, let's take a look on the timing in the work
 
 You can see, the present time `...ing` (Sav_ing, Load_ing) functions are invoked while the progress variables are `true` and the past tense `...ed` function are invoked, after the flags returned to `false`. So, from a timing view, after the process has completed, but before the control is given back to the game. On a call stack view, we are still in the `save` or `load` function respectively.
 
+## Saving and restoring instance connections
+GameMaker assigns each object an unique `id` when it gets created. This is will very likely _not_ be the same, when the game gets saved and loaded back into memory. So we need some kind of reference that allows us to "re-link" objects after they have been loaded.
+
+`raptor` offers two helper functions for this task. You have to do this in one direction when the game gets saved (in `User Event 14` or in your implementation of `onGameSaving`) and restore it in `User Event 15` or your implementation of `onGameLoaded`.
+
+This sounds more complicated than it actually is.
+
+Let's play through this with a short example of an object that holds 25 `Bullet` private child instances.
+
+```JS
+// Create event
+
+// Note: this is NOT held in .data! A normal instance variable!
+// The object "Bullet" is assumed to be also a Saveable object!
+
+// Take care, to create bullets only, if you are not currently restored from a savegame
+my_bullets = array_create(25);
+if (!SAVEGAME_LOAD_IN_PROGRESS) {
+    var i = 0; repeat(array_length(my_bullets)) {
+        my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
+        i++;
+    }
+}
+```
+
+```JS
+// User Event 14 (onGameSaving)
+
+// The function array_map_get_id_array_of saves the instance ids of the bullets to an array.
+// This array is stored in data.my_bullet_ids and will therefore be written to the savegame.
+data.my_bullet_ids = array_map_get_id_array_of(my_bullets);
+```
+
+```JS
+// User Event 15 (onGameLoaded)
+
+// The function array_map_get_instance_array_of takes the stored ids and restores the corresponding
+// instances after all objects have been loaded.
+// This mapping is possible, because Savegame saves the ids of ALL existing objects in the savegame.
+// So it can find out, which id the object had when it was saved and can find the exact object
+// after loading
+my_bullets = array_map_get_instance_array_of(data.my_bullet_ids);
+```
+
 
