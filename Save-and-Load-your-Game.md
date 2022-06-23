@@ -35,7 +35,7 @@ And depending on your active configuration (`default` or `release`) when you com
 
 # savegame_load_game
 
-This is the mirror function to saving the game. It will load a previously saved game and restore all instances at their locations, depth, frame, whatever. 
+This is the mirror function to saving the game. It will load a previously saved game and restore all instances at their locations, depth, frame,... 
 
 `savegame_load_game(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
 
