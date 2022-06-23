@@ -10,8 +10,8 @@ Two variables are provided on each `Saveable` object:
 
 | | |
 |---|---|
-|add_to_savegame|A boolean (default: `true`) telling the `Savegame` engine to persist this object to a file. If you don't want to save this object, set it to false.<br/>In [[raptor's object model]] you can see, that even the UI controls are children of `Saveable`. This could not be avoided due to the need, that they all have to be `LGTextObjects` to make the UI localizable. However, this `add_to_savegame` variable is set to `false` by default beginning with the `_baseControl` object and from there for all its children.|
-|data = {}|The allmighty `data`.<br/>Everything you put into `data` will be serialized into the savegame. So just store your variables that shall be persisted inside data and not in the root of your game object. It's as easy as that!|
+|`add_to_savegame`|A boolean (default: `true`) telling the `Savegame` engine to persist this object to a file. If you don't want to save this object, set it to false.<br/>In [[raptor's object model]] you can see, that even the UI controls are children of `Saveable`. This could not be avoided due to the need, that they all have to be `LGTextObjects` to make the UI localizable. However, this `add_to_savegame` variable is set to `false` by default beginning with the `_baseControl` object and from there for all its children.|
+|`data = {}`|The allmighty `data`.<br/>Everything you put into `data` will be serialized into the savegame. So just store your variables that shall be persisted inside data and not in the root of your game object. It's as easy as that!|
 
 Here is a code example to show how it works.
 ```JS
