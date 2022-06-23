@@ -73,6 +73,16 @@ See [[Workflow and User Events]] for an example when to use these.
 /// @returns {struct}			The instance or [noone], if it does not exist.
 ```
 
+## savegame_get_instance_array_of
+```JS
+/// @function				savegame_get_instance_array_of(id_array)
+/// @description			Maps an array of object ids to an array of instances.
+///					NOTE: Only works with stored ids of savegames 
+///					through savegame_get_id_array_of!
+/// @param {array} id_array		An array of object ids.
+/// @returns {array}			Returns an array containing the ids of the instances (in the same order).
+```
+
 ## savegame_get_id_array_of
 ```JS
 /// @function				savegame_get_id_array_of(instance_array)
@@ -80,13 +90,4 @@ See [[Workflow and User Events]] for an example when to use these.
 ///					Useful if you want to persist linked objects in a savegame.
 /// @param {array} instance_array	An array of object instances.
 /// @returns {array}			Returns an array containing the instances (in the same order).
-```
-
-## savegame_get_instance_array_of
-```JS
-/// @function				savegame_get_instance_array_of(id_array)
-/// @description			Maps an array of object ids to an array of instances.
-///					NOTE: Only works with stored ids of savegames through savegame_get_id_array_of!
-/// @param {array} id_array		An array of object ids.
-/// @returns {array}			Returns an array containing the ids of the instances (in the same order).
 ```
