@@ -9,50 +9,28 @@ Of course, you are not forced to work in this structure, but the way it is set u
 *The examples shall help you understand how your thinking pattern should work when doing things "the raptor way"*
 
 # Create a game
-* [[Installing the Template]] → 
-*Step-by-Step how to get the template working in your GameMaker installation*
+| | |
+|------------|-------------|
+|[[Installing the Template]]|*Step-by-Step how to get the template working in your GameMaker installation*|
+|[[Project Template Overview]]|*All details about the contents of the template and how to start developing your game*|
+|[[Starting for the first time]]|*Please read [[Project Template Overview]] first!*|
 
-* [[Project Template Overview]] → 
-*All details about the contents of the template and how to start developing your game*
-
-* [[Starting for the first time]] → 
-*Please read [[Project Template Overview]] first!*
-
-
-# Platform-wide macros
-* [[Global #macros]] → 
-*Many platform objects fill global variables with `self` to have easy access to them*
-
-* [[Self and View #macros]] → 
-*Macros that help in positioning and calculating object positions*
-
-* [[Utility and Helper #macros]] → 
-*QoL macros that make some of the GML stuff a bit easier to read*
-
+# Macros
+| | |
+|------------|-------------|
+|[[Global #macros]]|*Some platform objects fill global variables with `self` to have easy access to them*|
+|[[Self and View #macros]]|*Macros that help in positioning and calculating object positions*|
+|[[Utility and Helper #macros]]|*QoL macros that make some of the GML stuff a bit easier to read*|
 
 # All subsystems explained
-
-* [[raptor's object model]] → 
-*The most important objects, and their hierarchy, raptor provides*
-
-* [[Savegame System]] → 
-*All you need to know when saving/loading your game state*
-
-* [[LG Localization]] → 
-*Powerful and feature-rich engine to localize your game*
-
-* [[RACE - The Random Content Engine]] → 
-*Endless ways to create random content*
-
-* [[StateMachine]] → 
-*Control your objects, control your game*
-
-* [[Animation]] → 
-*Powerful and more easy to use than sequences*
-
-* [[UI Basic Controls]] → 
-*Basic Ui support*
-
-* [[Tools - Other Objects and helpers]] → 
-*Lots of stuff here*
+| | |
+|------------|-------------|
+|[[raptor's object model]]|*The most important objects and their hierarchy, raptor provides*|
+|[[Savegame System]]|*All you need to know when saving/loading your game state*|
+|[[LG Localization]]|*Powerful and feature-rich engine to localize your game*|
+|[[RACE - The Random Content Engine]]|*Endless ways to create random content*|
+|[[StateMachine]]|*Control your objects, control your game*|
+|[[Animation]]|*Powerful and more easy to use than sequences*|
+|[[UI Basic Controls]]|*Basic Ui support*|
+|[[Tools - Other Objects and helpers]]|*Lots of stuff here*|
 
