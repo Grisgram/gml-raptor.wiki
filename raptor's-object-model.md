@@ -10,7 +10,7 @@ Instead of "None", consider to make it at least a child of `_raptorBase`, so you
 All `Saveable` objects will be automatically part of the savegame. This (or one of its children) is by far the most important object to derive from. See the documentation of the [[Savegame System]] on how to work with objects of that type.
 
 ### LGTextObject
-Is also `Saveable` but in addition offers an instance variable `text` that will automatically resolve to a localized string from the [[LG Localization]] subsystem.
+Is also `Saveable`, but in addition offers an instance variable `text` that will automatically resolve to a localized string from the [[LG Localization]] subsystem.
 
 ### StatefulObject
 This (or its child, the `RaceObject`) will very likely be the base object for all your living and interactive objects in the game. Be it switches, doors, monsters or even the player object itself. Use the power of the [[StateMachine]].
