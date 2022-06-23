@@ -1,11 +1,9 @@
 Beside all the subsystems and objects in `raptor`, as in any other platform, there's also some functions, scripts and little helpers around, that can make your life easier.
 
-At the time of writing this, putting them all together here would take too much time and delay the first release unnecessary.
-
-For now, I want to encourage you, to take a look into the `Tools` folder of the project template inside the `_gml_raptor_` folder.
+I want to encourage you, to take a look into the `Tools` folder of the project template inside the `_gml_raptor_` folder.
 Almost all of the utils have a quite comprehensive File Comment Header at the top, explaining what the class is used for.
 
-Some of the most useful key classes in there are:
+To name the most useful contents of the `Tools` folder, here is an almost-complete list:
 
 | | |
 |---|---|
@@ -20,6 +18,7 @@ Some of the most useful key classes in there are:
 |`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
 |`ParticleManager`|Helps in organizing particle systems, types and emitters|
 |`override`|A helper function that lets you override object methods by keeping a reference to the original as `base`|
+|`LittleHelpers`|A group of functions that did not fit anywhere else, like `is_any_of(..)`, `is_between(..)` and similar micro functions|
 |`UnitTest`|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
 
 
