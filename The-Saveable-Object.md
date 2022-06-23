@@ -29,6 +29,13 @@ last_enemy_slain = undefined;
 
 ```
 
+---
+
+That's it! It's as easy as that: If you want something to be persisted in the savegame, put it in `data`.<br/>
+If you want the entire object to be excluded from the savegame, set `add_to_savegame` to `false`.
+
+---
+
 ## Function prototypes
 You can redefine any of these functions in your child object. They get invoked by `Savegame` during the process of saving or loading data.
 It is totally up to you, whether you prefer functions in the Create event or inherit the `User Events` invoked by `Savegame`. Practice showed me, that the code is cleaner and better isolated, if I use the `User Events`, but that's personal taste.
@@ -65,8 +72,5 @@ onGameLoaded = function() {
 ```
 
 ---
-
-That's it! It's as easy as that: If you want something to be persisted in the savegame, put it in `data`.<br/>
-If you want the entire object to be excluded from the savegame, set `add_to_savegame` to `false`.
 
 Continue reading in [[Savefile structure]].
