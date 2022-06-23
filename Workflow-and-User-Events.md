@@ -28,6 +28,7 @@ This sounds more complicated than it actually is.
 
 Let's play through this with a short example of an object that holds 25 `Bullet` private child instances and another instance of an `AnimatedShield` Object that surrounds this object as a kind of a visual damage shield.
 
+### Create
 ```JS
 // Create event
 
@@ -48,25 +49,30 @@ if (!SAVEGAME_LOAD_IN_PROGRESS) {
 }
 ```
 
+---
+
+### onGameSaving (User Event 14)
+The function `savegame_get_id_array_of` saves the instance ids of the `Bullet`s to an array.<br/>
+This array is stored in `data.my_bullet_ids` and will therefore be written to the savegame.
+
 ```JS
 // User Event 14 (onGameSaving)
-
-// The function array_map_get_id_array_of saves the instance ids of the bullets to an array.
-// This array is stored in data.my_bullet_ids and will therefore be written to the savegame.
-data.my_bullet_ids = array_map_get_id_array_of(my_bullets);
+data.my_bullet_ids = savegame_get_id_array_of(my_bullets);
 data.my_shield_id = my_orbiting_shield.id;
 ```
 
+---
+
+### onGameLoaded (User Event 15)
+The function `savegame_get_instance_array_of` takes the stored ids and restores the corresponding instances after all objects have been loaded.<br/>
+This mapping is possible, because Savegame saves the ids of _all_ existing objects in the savegame.<br/>
+So it can find out, which id the object had when it was saved and can find the exact object after loading.
+
+
 ```JS
 // User Event 15 (onGameLoaded)
-
-// The function array_map_get_instance_array_of takes the stored ids and restores the corresponding
-// instances after all objects have been loaded.
-// This mapping is possible, because Savegame saves the ids of ALL existing objects in the savegame.
-// So it can find out, which id the object had when it was saved and can find the exact object
-// after loading
-my_bullets = array_map_get_instance_array_of(data.my_bullet_ids);
-my_orbiting_shield = savegame_get_instance(data.my_shield_id);
+my_bullets = savegame_get_instance_array_of(data.my_bullet_ids);
+my_orbiting_shield = savegame_get_instance_of(data.my_shield_id);
 ```
 
 You can see, storing and restoring of linked objects is done in a single line of code!
