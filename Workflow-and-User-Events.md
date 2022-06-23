@@ -71,7 +71,8 @@ my_orbiting_shield = savegame_get_instance(data.my_shield_id);
 
 You can see, storing and restoring of linked objects is done in a single line of code!
 
----
+More details on the helper function above and all other available supporting functions of the `Savegame` system can be found in [[Savegame functions]].
+
 
 ## array_map_get_id_array_of
 ```JS
