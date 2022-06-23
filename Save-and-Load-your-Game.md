@@ -2,10 +2,13 @@ Before we dive deeper into the details of the save and load process, I want to a
 
 *How can I save and load my game and how can I encrypt it?*
 
-# savegame_save_game(filename, cryptkey)
+# savegame_save_game
 Let's start with saving your game.
 
 It is as easy as calling this function!
+
+`savegame_save_game(filename, cryptkey);`
+
 If you want the file to be encrypted, provide any (long, complicated, random characters) string as the cryptkey parameter or simply omit that parameter to have the file saved as plain text in json format.
 
 ---
@@ -29,3 +32,20 @@ Having done that, you can simply save your game with
 And depending on your active configuration (`default` or `release`) when you compile, the file will be encrypted or not.
 
 ---
+
+# savegame_load_game
+
+This is the mirror function to saving the game. It will load a previously saved game and restore all instances at their locations, depth, frame, whatever. 
+
+`savegame_load_game(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
+
+---
+
+You must provide the exact same crypt key that has been used when saving the game!
+
+---
+
+Saving and loading the game has many aspects and may need your manual assistance for specific linked object instances.
+
+I _highly recommend_ that you read the other parts of the `Savegame` documentation as well to avoid surprises!<br/>
+Continue with [[The Saveable Object]].
