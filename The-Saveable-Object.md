@@ -32,7 +32,7 @@ last_enemy_slain = undefined;
 ## Function prototypes
 You can redefine any of these functions in your child object. They get invoked by `Savegame` during the process of saving or loading data.
 It is totally up to you, whether you prefer functions in the Create event or inherit the `User Events` invoked by `Savegame`. Practice showed me, that the code is cleaner and better isolated, if I use the `User Events`, but that's personal taste.
-More on the exact timing and what you should do, when using the `User Events` or redefine some of the functions shown here can be found in [[Workflow & User Events]].
+More on the exact timing and what you should do, when using the `User Events` or redefine some of the functions shown here can be found in [[Workflow and User Events]].
 
 ```JS
 /// @function		onGameSaving()
