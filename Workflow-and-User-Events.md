@@ -34,10 +34,10 @@ Let's play through this with a short example of an object that holds 25 `Bullet`
 // Note: this is NOT held in .data! A normal instance variable!
 // The objects `Bullet` and `AnimatedShield` are assumed to be also a Saveable objects!
 
-// Take care, to create bullets only, if you are not currently restored from a savegame
 my_bullets = array_create(25);
 my_orbiting_shield = undefined;
 
+// Take care, to create bullets only, if you are not currently restored from a savegame
 if (!SAVEGAME_LOAD_IN_PROGRESS) {
     var i = 0; repeat(array_length(my_bullets)) {
         my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
