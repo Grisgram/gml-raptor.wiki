@@ -27,7 +27,7 @@ An example table is contained in the project template in the file `race/demotabl
 
 * Different `item types` to drop
 * The `Enabled`, `Unique`, `Always` and `Chance` flags
-* Custom attributes
+* Custom `attributes`
 * Table `link` references
 * Table `copy` references
 
