@@ -5,6 +5,8 @@ Almost all of the utils have a quite comprehensive File Comment Header at the to
 
 To name the most useful contents of the `Tools` folder, here is an almost-complete list:
 
+*This page will be updated after the initial release of `raptor`, but for now the list of classes here is too long to delay the release only for documentation*
+
 | | |
 |---|---|
 |`ObjectPool`|Push/Pull instances instead of creating and destroying them|
