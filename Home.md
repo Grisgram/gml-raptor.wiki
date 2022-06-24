@@ -29,7 +29,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 |[[raptor's object model]]|*The most important objects and their hierarchy, raptor provides*|
 |[[Savegame System]]|*All you need to know when saving/loading your game state*|
 |[[LG Localization]]|*Powerful and feature-rich engine to localize your game*|
-|[[RACE - The Random Content Engine]]|*Endless ways to create random content*|
+|[[RACE (The Random Content Engine)]]|*Endless ways to create random content*|
 |[[StateMachine]]|*Control your objects, control your game*|
 |[[Animation]]|*Powerful and more easy to use than sequences*|
 |[[UI Basic Controls]]|*Basic Ui support*|
