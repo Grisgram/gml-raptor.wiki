@@ -34,12 +34,12 @@ NOTE: Deserializing methods from json may or may not work - it's best to attach 
 	
 To create custom attributes already in the json file, here is an example, what this would look like:
 ```json
-"object1": {"type": "TestDrop1_1", "always": 0, "unique": 1, "enabled": 1, "chance": 10.25,	
+    "object1": {"type": "TestDrop1_1", "always": 0, "unique": 1, "enabled": 1, "chance": 10.25,	
         "attributes" : {
             "gold_value" : 105.00,
             "min_level" : 25,
         },
-},
+    },
 ```
 
 In this item, two custom attributes are added, the `gold_value` and a `min_level`.<br/>
