@@ -26,6 +26,7 @@
         * [[The LG(...) Function]]
         * [[Other LG Functions]]
     * [[RACE (The Random Content Engine)]]
+        * [[Race File Specifications]]
     * [[StateMachine]]
     * [[Animation]]
     * [[UI Basic Controls]]
