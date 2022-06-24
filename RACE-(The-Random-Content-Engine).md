@@ -18,7 +18,7 @@ In general, there are two types of functions:
 * Functions that start with `race_` are end-user-functions and are here for you to be called.
 * Functions that start with two underscores `__race` are internal functions and should not be called directly.
 
-In addition, Race offers some `#macro` definitions that shall help you create better readable code.
+In addition, Race offers some `#macro` definitions that shall help you create better readable code.<br/>
 They follow the same scheme: Some start with `RACE_` and are here for you to be used, some are internal and start with `__RACE`.
 
 # Macros
