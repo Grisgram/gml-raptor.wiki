@@ -25,7 +25,7 @@
     * [[LG Localization]]
         * [[The LG(...) Function]]
         * [[Other LG Functions]]
-    * [[RACE - The Random Content Engine]]
+    * [[RACE (The Random Content Engine)]]
     * [[StateMachine]]
     * [[Animation]]
     * [[UI Basic Controls]]
