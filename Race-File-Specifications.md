@@ -82,3 +82,5 @@ To add a subtable as a copy, use a plus sign (`+`) together with the table name 
 
 NOTE: By default, Copy-References are resolved on first hit of such an entry. Very deep structures can have a minor performance impact on that frame,
 where the deep copy takes place. But they are resolved only once, with the values the copied table has at the point when the copy is performed.
+
+Continue reading in [[Race Objects]].
