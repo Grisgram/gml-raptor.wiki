@@ -13,16 +13,16 @@ First, lets look at a "standard" race table:
     },
 }
 ```
-"demotable" is the name of this race table.
-It contains the table property loot_count, which defines the number of items to drop when this table gets queried.
+`demotable` is the name of this race table.<br/>
+It contains the table property `loot_count`, which defines the number of items to drop when this table gets queried.
 
-"items" is the list of items this table contains (the things that can "drop" in game).
-each of them has a name ("object1", "DemoItem1", etc...) and also contains the standard race properties type, always, unique, enabled and chance.
+`items` is the list of items this table contains (the things that can "drop" in game).
+Each of them has a name ("object1", "DemoItem1", etc...) and also contains the standard race properties `type`, `always`, `unique`, `enabled` and `chance`.
 
-However, the most important value here is "type".
-This field holds the NAME of the object in the asset browser (the object name) that can drop.
-The table will call instance_create_layer() with this name to create an instance of the object when it drops.
-Each RaceTable object has a variable race_drop_on_layer which must hold the layer name, where to drop the loot.
+However, the most important value here is `type`.<br/>
+This field holds the **name** of the _object in the asset browser_ (the object name) that can drop.<br/>
+The table will call `instance_create_layer()` with this name to create an instance of the object when it drops.
+Each `RaceTable` object has a variable `race_drop_on_layer` which must hold the _layer name_, where to drop the loot.
 
 ## Custom named attributes
 Race supports adding custom attributes to each item in a table. This can be done either from the json or at runtime through the
@@ -42,7 +42,7 @@ To create custom attributes already in the json file, here is an example, what t
 In this item, two custom attributes are added, the "gold_value" and a "min_level".
 They can be retrieved at runtime with race_get_attribute(table, item_name, attribute_name) or even set/modified.
 	
-# Sub References (Table recursion)
+## Sub References (Table recursion)
 To understand, how recursion is implemented in the json structs, let's look at a standard item first:
 
 		"CoolWeapon": 		{"type" : "WeaponObject",		"always" : 0,	"unique" : 1,	"enabled" : 1,	"chance" : 36.0,	},
