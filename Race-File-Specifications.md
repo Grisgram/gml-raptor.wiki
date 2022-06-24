@@ -22,25 +22,28 @@ Each of them has a name ("object1", "DemoItem1", etc...) and also contains the s
 However, the most important value here is `type`.<br/>
 This field holds the **name** of the _object in the asset browser_ (the object name) that can drop.<br/>
 The table will call `instance_create_layer()` with this name to create an instance of the object when it drops.
-Each `RaceTable` object has a variable `race_drop_on_layer` which must hold the _layer name_, where to drop the loot.
+Each `RaceTable` object has a variable `race_drop_on_layer` which must hold the _layer name_, where to drop the loot.<br/>
+If you do not use the `RaceTable` object, but instead invoke the `race_query()` method directly in code, you must supply the _layer name_ as a parameter to this function call. More on that at the [[Race Functions]] page.
 
 ## Custom named attributes
 Race supports adding custom attributes to each item in a table. This can be done either from the json or at runtime through the
-race_get_attribute/race_set_attribute functions.
-With the first attribute you set, a "attributes" sub-struct is created on that item, which will hold all attributes.
+`race_get_attribute()/race_set_attribute()` functions.
+With the first attribute you set, an `attributes` sub-struct is created on that item, which will hold all attributes.
 You can assign any value or datatype to an attribute, even methods!
 NOTE: Deserializing methods from json may or may not work - it's best to attach functions at runtime and not in the json file.
 	
 To create custom attributes already in the json file, here is an example, what this would look like:
-	"object1": 		{"type" : "TestDrop1_1",	"always" : 0,	"unique" : 1,	"enabled" : 1,	"chance" : 10.25,	
-		"attributes" : {
-			"gold_value" : 105.00,
-			"min_level" : 25,
-		},
-	},
-	
-In this item, two custom attributes are added, the "gold_value" and a "min_level".
-They can be retrieved at runtime with race_get_attribute(table, item_name, attribute_name) or even set/modified.
+```json
+"object1": {"type": "TestDrop1_1", "always": 0, "unique": 1, "enabled": 1, "chance": 10.25,	
+        "attributes" : {
+            "gold_value" : 105.00,
+            "min_level" : 25,
+        },
+},
+```
+
+In this item, two custom attributes are added, the `gold_value` and a `min_level`.
+They can be retrieved and set at runtime with `race_get_attribute(table, item_name, attribute_name)`.
 	
 ## Sub References (Table recursion)
 To understand, how recursion is implemented in the json structs, let's look at a standard item first:
