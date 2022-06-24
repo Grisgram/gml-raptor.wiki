@@ -21,7 +21,7 @@ In general, there are two types of functions:
 In addition, Race offers some `#macro` definitions that shall help you create better readable code.<br/>
 They follow the same scheme: Some start with `RACE_` and are here for you to be used, some are internal and start with `__RACE`.
 
-# How RACE works
+# How Race works
 Race is organized in tables (loot-tables). These are created in `.json` files.<br/>
 An example table is contained in the project template in the file `race/demotable.json` in the `Included Files` folder. This demo file contains all the most important options you have with a `RaceTable`:
 
