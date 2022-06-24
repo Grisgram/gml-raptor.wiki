@@ -1,4 +1,3 @@
-# RACE File Specifications
 Race files are normal json files containing the properties of items to drop, plus any additional information you want to store as custom attributes.
 
 First, lets look at a "standard" race table:
@@ -25,8 +24,7 @@ This field holds the NAME of the object in the asset browser (the object name) t
 The table will call instance_create_layer() with this name to create an instance of the object when it drops.
 Each RaceTable object has a variable race_drop_on_layer which must hold the layer name, where to drop the loot.
 
-Custom named attributes
-=======================
+## Custom named attributes
 Race supports adding custom attributes to each item in a table. This can be done either from the json or at runtime through the
 race_get_attribute/race_set_attribute functions.
 With the first attribute you set, a "attributes" sub-struct is created on that item, which will hold all attributes.
@@ -44,8 +42,7 @@ To create custom attributes already in the json file, here is an example, what t
 In this item, two custom attributes are added, the "gold_value" and a "min_level".
 They can be retrieved at runtime with race_get_attribute(table, item_name, attribute_name) or even set/modified.
 	
-Sub References (Table recursion)
-================================
+# Sub References (Table recursion)
 To understand, how recursion is implemented in the json structs, let's look at a standard item first:
 
 		"CoolWeapon": 		{"type" : "WeaponObject",		"always" : 0,	"unique" : 1,	"enabled" : 1,	"chance" : 36.0,	},
@@ -67,15 +64,13 @@ If you add a table "as a copy", the entire structure of this table (including al
 table. All properties are copied as well, meaning, you can adapt each single item in this structure without affecting all other copies of this 
 table and its subs.
 
-ADD BY_REFERENCE
-----------------
+## ADD BY_REFERENCE
 To add a subtable by_reference, use an equals sign (=) together with the referenced table name in the "type" field, like this:
 		"Weapons": 		{"type" : "=weapons_table",	"always" : 0,	"unique" : 1,	"enabled" : 1,	"chance" : 36.0,	},
 
 When a query hits this entry, the query simple continues in the "weapons_table", using the properties found there.
 
-ADD AS A COPY
--------------
+## ADD AS A COPY
 To add a subtable as a copy, use a plus sign (+) together with the table name to copy in the "type" field, like this:
 "Weapons": 		{"type" : "+weapons_table",	"always" : 0,	"unique" : 1,	"enabled" : 1,	"chance" : 36.0,	},
 
