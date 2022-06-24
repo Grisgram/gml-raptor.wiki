@@ -1,1 +1,14 @@
-.
+# Introduction
+
+RACE will help you with your game development in all of these situations (and more!):
+
+* Generate Random Maps
+* Drop Loot
+* Spawn Monsters
+* Fill any board/array with random objects
+* Roll dice
+
+But the most important thing about RACE is:
+
+**The elements have different chances to be picked. It is a *weighted* randomizer!**
+
