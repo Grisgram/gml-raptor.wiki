@@ -65,7 +65,7 @@ Race is a recursive System, so a table can be contained in another table, limite
 ### Functions
 | | |
 |---|---|
-|`query(drop_on_layer)`|To make the table "drop loot", call this function. The `drop_on_layer` parameter is optional and be used to override the `race_drop_on_layer` instance variable of this table, in case you a special loot situation that shall not follow the normal loot rules.<br/>This function returns the same array of [[Race Result Entry]] structs as it's function counterpart [race_query](https://github.com/Grisgram/gml-raptor/wiki/Race-Functions#race_query)|
+|`query(drop_on_layer)`|To make the table "drop loot", call this function. The `drop_on_layer` parameter is optional and be used to override the `race_drop_on_layer` instance variable of this table, in case you have a special loot situation that shall not follow the normal loot rules.<br/>This function returns the same array of [[Race Result Entry]] structs as it's function counterpart [race_query](https://github.com/Grisgram/gml-raptor/wiki/Race-Functions#race_query)|
 |`set_table(table_name)`|Change the table this object is controlling. This table _must_ be contained in the same race file as the previous table, if you have attached this `RaceTable` object to a `RaceController` instance. A `RaceController` always controls only one single race file!|
 		
 ### Instance variables
