@@ -16,17 +16,17 @@ Here is the documentation and signature of those two callbacks:
 ```JS
 /// @function		onQueryStarted(first_query_table, current_query_table)
 /// @description	A query started (on this table or controller / depends on the parent object)
-/// @param {race_table} first_query_table	Holds the struct of the topmost table, that started the current query
-/// @param {race_table} current_query_table	Holds the struct of the table where the dropped item here is contained in
+/// @param {race_table} first_query_table	The struct of the topmost table, that started the current query
+/// @param {race_table} current_query_table	The struct of the table where the dropped item here is contained in
 ```
 
 ### onQueryHit
 ```JS
 /// @function		onQueryHit(first_query_table, current_query_table, item_dropped)
 /// @description	An item got dropped
-/// @param {race_table} first_query_table	Holds the struct of the topmost table, that started the current query
-/// @param {race_table} current_query_table	Holds the struct of the table where the dropped item here is contained in
-/// @param {race_item} 	item_dropped		Holds the race struct (race_result_entry) that just dropped.
+/// @param {race_table} first_query_table	The struct of the topmost table, that started the current query
+/// @param {race_table} current_query_table	The struct of the table where the dropped item here is contained in
+/// @param {race_item} 	item_dropped		The race struct (race_result_entry) that just dropped.
 ```
 
 # RaceController
