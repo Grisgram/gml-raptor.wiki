@@ -44,7 +44,7 @@ The following pages will explain the contents of `race_data` in detail. Read on.
 # How to drop things
 It's as easy as invoking the `race_query(table, layer);` method or simply call `query` on a `RaceTable` object in your room (Spawner objects jump to mind... If they were `RaceTables`, they would create their instances on the fly when they spawn something. No further code required!)
 
-So, with the information, that dropping loot is a one-liner, and a big benefit for your randomization waits at the end of this road-to-race-knowledge, lets, read on in [[Race File Specifications]].
+So, with the information, that dropping loot is a one-liner, and a big benefit for your randomization waits at the end of this road-to-race-knowledge, lets, read on in [[Race Flags and the Chance]].
 
 
 # Macros
