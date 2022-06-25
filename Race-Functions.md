@@ -129,7 +129,53 @@ Here is a full list of all functions, `race` offers.
 ```
 
 # Table Getter/Setter functions
+These functions retrieve or modify the table data.
 
+## race_table_get_item
+```JS
+/// @function		race_table_get_item(table, item_name)
+/// @description	Gets a single item from the table.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+/// @param {struct} table	The table to search
+/// @param {string} item_name	The item to get
+/// @returns {struct}		The sub-struct containing the item's properties
+```
+
+## race_table_get_items
+```JS
+/// @function		race_table_get_items(table)
+/// @description	Gets the items contained in a table.
+///			If the table is not found, undefined is returned.
+/// @param {struct} table	The table to search
+/// @returns {struct}		The items sub-struct of the table.
+```
+
+## race_table_get_item_names
+```JS
+/// @function		race_table_get_item_names(table)
+/// @description	Gets the names of the items contained in a table.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+/// @param {struct} table	The table to search
+/// @returns {array}		A string array containing all item names.
+```
+
+## race_table_get_loot_count / race_table_set_loot_count
+```JS
+/// @function		race_table_get_loot_count(table)
+/// @description	Gets the loot count of a table.
+///			If the table is not found, undefined is returned.
+/// @param {struct} table	The table to search
+/// @returns {integer}		The loot count of this table.
+```
+
+## race_table_get_name / race_table_set_name
+```JS
+/// @function		race_table_get_name(table)
+/// @description	Gets the name of a table.
+///			If the table is not found, undefined is returned.
+/// @param {struct} table	The table to search
+/// @returns {string}		The name of the table.
+```
 
 # Item level functions
 The functions listed here focus on items in a table.<br/>
@@ -207,68 +253,55 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 
 # Item Getter/Setter functions
 These functions work on item level too, but accept an item struct as parameter and not a table struct.<br/>
-They are mostly used while iterating over the `items` of a table.
+They are mostly used while iterating over the `items` of a table or when you retrieved an item struct via `race_table_get_item(...)`.
 
+## race_item_get_type / race_item_set_type
 ```JS
+/// @function		race_item_get_type(item_struct)
+/// @description	Gets the type of an item.
+/// @param {struct} item_struct	The item to retrieve the type
+/// @returns {string}		The type of the item.
 ```
 
+## race_item_is_enabled / race_item_set_enabled
 ```JS
+/// @function		race_item_is_enabled(item_struct)
+/// @description	Gets the enabled state of an item.
+/// @param {struct} item_struct	The item to retrieve the enabled state
+/// @returns {bool}		True, if this item is set to "enabled", otherwise false.
 ```
 
+## race_item_is_always / race_item_set_always
 ```JS
+/// @function		race_item_is_always(item_struct)
+/// @description	Gets the always state of an item.
+/// @param {struct} item_struct	The item to retrieve the always state
+/// @returns {bool}		True, if this item is set to "always", otherwise false.
 ```
 
+## race_item_is_unique / race_item_set_unique
 ```JS
+/// @function		race_item_is_unique(item_struct)
+/// @description	Gets the unique state of an item.
+/// @param {struct} item_struct	The item to retrieve the unique state
+/// @returns {bool}		True, if this item is set to "unique", otherwise false.
 ```
 
+## race_item_get_chance / race_item_set_chance
 ```JS
+/// @function		race_item_get_chance(item_struct)
+/// @description	Gets the drop chance of an item.
+/// @param {struct} item_struct	The item to retrieve the drop chance
+/// @returns {real}		The drop chance for this item.
 ```
 
+## race_item_get_attribute / race_item_set_attribute
 ```JS
+/// @function		race_item_get_attribute(item_struct, attribute_name)
+/// @description	Gets a custom named attribute from an item.
+///			If the attribute is not found, undefined is returned.
+/// @param {struct} item_struct		The item to retrieve the attribute from
+/// @param {string} attribute_name	The attribute to get.
+/// @returns {any}			{any} datatype, you must know what you get! 
+///					Custom attributes are not restricted!
 ```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
