@@ -68,4 +68,15 @@ If you set the chance of one of these to 5, it only has a 33% chance ("5 out of 
 This chance system allows you to _weighten_ drops _in relation to all other items in the table_.
 There are helper functions available to modify or multiply all chances by a given amount, or to modify only enabled items,... almost all thinkable combinations are available for batch-processing chances on your loot items.
 
+---
+
+⚠️ **PRO TIPP**<br/>
+Let's combine the example of spawning monsters or dropping items based on the area_level I showed in the `enabled` documentation above with the knowledge about the `chance` property.
+
+Nobody said, that the chance is constant or may not vary between queries. You could create an `AnimCurve` that ranges from min_level to max_level (or 0..1 and you calculate the running value of the current area) and the curve value represents the chance!
+
+With that you could easily create an "increasing chance" for something to happen the closer the player comes to the max_level of the area. This could be random mini bosses, elite monsters, special epic equipment. You can create high dynamics in the chance value with designed `AnimCurves` for your race tables.
+
+---
+
 Now, that you know what flags and settings exist, it is time to take a closer look at the [[Race File Specifications]].
