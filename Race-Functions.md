@@ -14,7 +14,7 @@ One point in time, where these macros become handy, is the `Create` event of you
 
 # Querying a table / dropping loot
 
-## query
+## race_query
 This is the heart of race on function level. With this function you create loot, you _drop_ items (= object instances) into the world.
 
 **NOTE:** This function returns an array of [[Race Result Entry]] structs.
@@ -22,7 +22,7 @@ This is the heart of race on function level. With this function you create loot,
 Alternatively to creating loot via a function call, take a look at the [[Race Objects]], which allow you to drop loot more or less automatically through controller and table objects. It depends on the situation and type of game, which way is to prefer. According to my experience it's a mixture of both.
 
 ```JS
-/// @function		query(table_name, drop_on_layer = "")
+/// @function		race_query(table_name, drop_on_layer = "")
 /// @description	Performs a loot drop on this table.
 /// @param {string}	table_name	The name of the table to query.
 /// @param {string=""}	drop_on_layer	Optional. If not supplied or if this is an empty string, the
