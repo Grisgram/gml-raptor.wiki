@@ -30,14 +30,16 @@ To avoid confusion about `item name` and `asset name` I want to post a simple ex
 
 If this item
 ```json
-
+    "EpicWeapon1": {"type": "Thunderstrike", "always": 0, "unique": 1, "enabled": 1, "chance": 1.05,
+        "attributes" : { "base_damage": 1250.0, },
+    },
 ```
 
 drops in a query, the result struct looks like this:
 | | |
 |---|---|
-|`name`|item name|
-|`type`|objecttype (asset name)|
-|`data`|race data_struct (enabled, chance, ...)|
-|`attributes`|attributes of this item (= `data.attributes`)|
-|`instance`|dropped instance (or `undefined`)|
+|`name`|`string` "EpicWeapon1"|
+|`type`|`string` "Thunderstrike"|
+|`data`|`struct`<br/>`{"type": "Thunderstrike", "always": 0, "unique": 1, "enabled": 1, "chance": 1.05, "attributes" : { "base_damage": 1250.0, } }`|
+|`attributes`|`struct`<br/>`{ "base_damage": 1250.0, }`|
+|`instance`|Thunderstrike(1000036) <- a "living" instance in the room (or `undefined`)|
