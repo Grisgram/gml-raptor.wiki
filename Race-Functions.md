@@ -47,7 +47,7 @@ Alternatively to creating loot via a function call, take a look at the [[Race Ob
 ```
 
 # Table level functions
-Here is a full list of all functions, `race` offers.
+These functions work on table and/or file level.
 
 ## race_load_file
 ```JS
