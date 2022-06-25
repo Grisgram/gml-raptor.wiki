@@ -33,10 +33,19 @@ An example table is contained in the project template in the file `race/demotabl
 
 Don't get confused about all these new terms, we go through them, one by one.
 
-## How to drop things
+# Race and Savegames
+As I said on the landing page of the wiki, the systems of `raptor` work closely together. This is especially true for Race and the [[Savegame System]].
+If you already read the pages about Savegames, you know, that every `Saveable` object contains a `data` member, that holds all values, that shall be part of the savegame file. 
+
+I also mentioned, that all `RaceObjects` _automatically_ save their data in the savegame. Well, we know, that software does nothing _automatically_ unless a developer tells it to do so. In this case, the _automatic saving_ is implemented as `data.race_data`.
+Every `RaceObject` instance adds a `race_data` struct in the `data` struct of the `Saveable` object.
+The following pages will explain the contents of `race_data` in detail. Read on.
+
+# How to drop things
 It's as easy as invoking the `race_query(table, layer);` method or simply call `query` on a `RaceTable` object in your room (Spawner objects jump to mind... If they were `RaceTables`, they would create their instances on the fly when they spawn something. No further code required!)
 
 So, with the information, that dropping loot is a one-liner, and a big benefit for your randomization waits at the end of this road-to-race-knowledge, lets, read on in [[Race File Specifications]].
+
 
 # Macros
 |Macro|Description|
