@@ -15,7 +15,7 @@ I decided to provide these values in macros to keep the signature of those metho
 
 A second point in time, where these macros become handy, is the `Create` event of your `RaceObjects`. If `RACE_TABLE_CURRENT` is anything but `undefined` you know, that there is currently a query running, and if `RACE_ITEM_DROPPED == self` you know, that it was this currently running `Create` event that has just been dropped. There might be situations where this can be of interest.
 
-# Functions
+# Functions - Table level
 Here is a full list of all functions, `race` offers.
 
 ## race_load_file
@@ -33,29 +33,97 @@ Here is a full list of all functions, `race` offers.
 ///					to the values loaded from file. Set to false to preserve any existing in-memory states.
 ```
 
+## race_get_table
 ```JS
+/// @function		race_get_table(table_name)
+/// @description	Gets a race table from __RACE_GLOBAL.
+///			If table_name is not found in the globals, undefined is returned.
+/// @param {string} table_name	The table to get
+/// @returns {struct}		The race table struct.
 ```
 
+## race_get_table_names
 ```JS
+/// @function		race_get_table_names()
+/// @description	Gets a list of currently loaded race table names.
+///			This list also contains all names of dynamically created
+///			tables through recursive queries.
+///			Dynamically created table names always start with '$'
+/// @returns {array}	An array of all known race table names.
 ```
 
+## race_add_table
 ```JS
+/// @function		race_add_table(table_name, table_struct, overwrite_existing = true)
+/// @description	Adds a table to __RACE_GLOBAL.
+///			This function can be used to import a table that has not been loaded
+///			through a regular race file, but from somewhere else, maybe the savegame
+///			or it has been created in code.
+///			NOTE: Overwriting an existing table means: Another INSTANCE is assigned!
+///			All your current pointers to table old table are 
+///			now invalid/target the wrong struct!
+///			Make sure to call set_table() on all object instances of the 
+///			RaceTable object in your current room that use this table!
+/// @param {string} table_name		The name of the table to add.
+/// @param {struct} table_struct	The race table struct to add.
+/// @param {bool}   overwrite_existing	Default=true. Overwrite the table in race if it does already exist.
 ```
 
+## race_table_exists
 ```JS
+/// @function		race_table_exists(table_name)
+/// @description	Test whether the specified table exists and is loaded.
+/// @param {string} table_name	The table to get
+/// @returns {bool} True, if that table exists and is loaded, otherwise false.
 ```
 
+## race_table_reset
 ```JS
+/// @function		race_table_reset(table_name, recursive = false)
+/// @description	Resets a table to the originl state when it was added or loaded from a file.
+///			All temp-tables (clones from "+" types) are destroyed.
+///			Referenced subtables ("=" types) are only reset if you set recursive to true.
+///			If table_name is not found in the globals, undefined is returned.
+/// @param {string} 	table_name	The table to reset
+/// @param {bool}	recursive	(Default false). Set to true to have referenced sub tables reset also.
+/// @returns {struct}	The reset race table struct.
 ```
 
+## race_table_clone
 ```JS
+/// @function		race_table_clone(table_name)
+/// @description	Clones a race table and returns the new name.
+///			Use this function if specific objects need their own
+///			private copy of a table. Make sure, to remember the return value
+///			of this function. The new name is your only access point to the clone.
+/// @param {string}	table_name	The name of the table to clone. If it does not exist, undefined is returned.
+/// @returns {string}	The name of the clone or undefined, if table_name does not exist or is not loaded.
 ```
 
+## race_table_dump
 ```JS
+/// @function		race_table_dump(table_name)
+/// @description	Dumps the table and all items to the debug console.
+/// @param {string|struct} table_name	The table to iterate over. Can be the name of the table OR the table struct.
 ```
 
+## race_table_foreach_item
 ```JS
+/// @function		race_table_foreach_item(table_name, func, args)
+/// @description	Iterates over all items of a table, calling a specified function
+///			on each of the items. This method is similar to juju's foreach from SNAP
+///			but only sends the name and the struct to the callback.
+///			The function will receive 2 parameters:
+///				item_name -> the name of the item
+///				item	  -> the struct of the item from the table
+/// @param {string|struct} table_name	The table to iterate over. Can be the name of the table OR the table struct.
+/// @param {function} func		The function to call for each item.
+/// @param {any} args			Optional. Provide any value or an array or a struct to be passed to the function.
+///					This parameter allows you to send additionally any parameter to the function while
+///					iterating over the table.
 ```
+
+# Functions - Item level
 
 ```JS
 ```
