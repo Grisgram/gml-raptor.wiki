@@ -26,7 +26,7 @@ A note on `attributes`: If the race entry had not attributes, this member contai
 ---
 
 ### Example
-To avoid confusion about `item name` and `asset name` I want to post a simple example here, that shows the link between one item line in the json file of a race table and the result struct when this item drops.
+To avoid confusion about `item name` and `asset name`, I want to post a simple example here, that shows the link between one item line in the json file of a race table and the result struct when this item drops.
 
 If this item
 ```json
