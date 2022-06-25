@@ -92,3 +92,17 @@ You can even _drop_ `RaceTable` instances (or childs of) from a query in another
 ---
 
 # RaceObject
+A `RaceObject` is a `Saveable` `StatefulObject` (see [[Savegame System]] and [[StateMachine]]) and must be the parent of all objects that you want to drop through a `RaceTable`.<br/>
+It can receive the `onQueryHit` callback.
+
+### Functions
+None.
+		
+### Instance variables
+None.
+		
+### Callbacks
+| |
+|---|
+|`onQueryHit`|
+
