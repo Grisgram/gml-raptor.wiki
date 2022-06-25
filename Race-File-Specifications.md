@@ -209,4 +209,6 @@ This is the source code of `One (K)niht alone` that creates _all_ dungeon levels
 ```  
 </details>
 
+---
+
 Continue reading in [[Race Objects]].
