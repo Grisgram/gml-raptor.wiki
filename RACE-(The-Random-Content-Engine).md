@@ -38,7 +38,7 @@ As I said on the landing page of the wiki, the systems of `raptor` work closely 
 If you already read the pages about Savegames, you know, that every `Saveable` object contains a `data` member, that holds all values, that shall be part of the savegame file. 
 
 I also mentioned, that all `RaceObjects` _automatically_ save their data in the savegame. Well, we know, that software does nothing _automatically_ unless a developer tells it to do so. In this case, the _automatic saving_ is implemented as `data.race_data`.
-Every `RaceObject` instance adds a `race_data` struct in the `data` struct of the `Saveable` object.
+Each `RaceObject` instance adds a `race_data` struct in the `data` struct of the `Saveable` object.
 The following pages will explain the contents of `race_data` in detail. Read on.
 
 # How to drop things
