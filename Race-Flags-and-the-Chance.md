@@ -1,22 +1,71 @@
-Every Race entry offers three flags, `enabled`, `always` and `unique`, as well as a `chance` value.<br>
-The flags are booleans, which means in terms of a `json` file, `1 = true` and `0 = false`.
+Each _race table_ has a property `loot_count`. It defines, _how many_ items will drop, when this table is queried.<br/>
+Each _race entry_ in a table has three flags: `enabled`, `always` and `unique`, as well as a `chance` value.
+
+`loot_count` is an integer value and should be zero or greater. It is undefined (not tested and makes no sense), if you set this to a negative value.<br/>
+The `flags` are booleans, which means in terms of a json file, `1 = true` and `0 = false`.
 
 Even though race tables are created through a json config file, they are all but read-only!<br/>
 `Race` is _designed for manipulating these tables at runtime_.
 
-There is a `get...` and a `set...` function for each single entry, property or value, a race table contains. This is especially true for the `flags` and the `chance`.
+There is a `get...` and a `set...` function for each single entry, property or value, a race table contains.
+
+## loot\_count
+Defines, how many items will drop from this table when it is queried.<br/>
+**NOTE:** This may not be true, if several items with the flag `always = 1` are in the table! See below at the `always` documentation.
 
 ## enabled
 Any item in a race table can be `enabled` or `disabled`.<br/>
 
-The thought behind this flag is:<br/>
+_The thought behind this flag is:_<br/>
 Say, you build a loot table of all weapons in your game (or all armor, or even all _monsters_). You would not want, that the player can find the "ultimate legendary raid boss endgame weapon" from beating a critter rabbit in the level 1 dungeon of the starting area of your game.
 
-So, you will very likely have attributes on all those items, two of them might read `area_min_level` and `area_max_level` which shall define, in what level range this item can drop.<br/>
-When calculating loot after a monster has been slain, you loop through the table and set all items to `enabled = 1` where their `area_min_level` and `area_max_level` covers the area level of the current region where your player is, all others to `enabled = 0` and et voilá: You can be sure, the player can _not_ find that legendary weapon inside this poor rabbit!
+So, you will very likely have `attributes` on all those items, two of them might read `area_min_level` and `area_max_level` which shall define, in what level range this item can drop.<br/>
+When calculating loot after a monster has been slain, you loop through the table and set all items to `enabled = 1` where their `area_min_level` and `area_max_level` covers the area level of the current region where your player is, and you set all others to `enabled = 0` and et voilá: You can be sure, the player can _not_ find that legendary weapon in this poor rabbit!
 
-This example works 1:1, if you create random maps or want to spawn random monsters in a dungeon/an area. In a race-organized game you will have one or more race tables containing monsters, treasures, etc. So, when creating the level, you enabled/disable all monsters and treasures whose area_level fits (or does not fit) the area level you are just generating. And with such a simple loop you can generate entire random worlds with only a handful of race tables.
+This example works 1:1, if you create random maps or want to spawn random monsters in a dungeon/an area. In a race-organized game you will have one or more race tables containing monsters, treasures, etc. So, when creating the level, you enable/disable all monsters and treasures whose area_level fits (or does not fit) the area level you are just generating. And with such a simple loop you can generate entire random worlds with only a handful of race tables.
 
+## always
+If you set `always = 1` on an item, it will drop guaranteed every time when this table is queried.
 
+_The thought behind this flag is:_<br/>
+It could be a random amount of gold/coins that shall drop from every monster or it could be `quest items` that get `enabled` for specific monsters in a specific area, if the player is currently active on this quest. And you want, that every monster shall drop one of the quest items. Then you should use `always`.
 
+**The always flag overrules the loot_count of a table!**
+
+So, if you set `loot_count = 1` on the table, but it contains 5 items that are `always = 1`, each query will deliver exactly those 5 items!<br/>
+This is necessary for scenarios like I said above (quest items for instance).
+
+The calculation during the query of a table works like this:
+
+* As first step, all `always = 1` items are added to the result set
+* Then, the number of items in the result set is subtracted from `loot_count`
+* If `loot_count` is now still greater than zero, that many random picks will drop
+
+Example:
+
+* loot_count = 5
+* 2 items are `always = 1`
+* those two items get added to result set
+* 5 - 2 = 3 items remaining
+* the result set gets filled up with three random picks
+
+Those remaining random picks could _again_ be some of the already dropped `always = 1` items! In that case, multiple copies of this item would drop, unless you set it to `unique = 1`. See below.
+
+## unique
+Defines, whether an item can be part of the result set only once, or can receive multiple hits.<br/>
+This does _not_ means, that it's a guaranteed drop, it just means, _if this item gets hit by a query, it gets hit only once_.
+
+You can combine these flags in any way.
+
+## How chance works
 I said in the introduction of the Race pages, that Race is a _weighted_ randomizer. Let's take a closer look at this.
+
+When you query a table, it looks through all the items contained in the table and builds the _sum of all chance-values_.<br/>
+So, in a table with 2 entries, each with a chance of 10, the sum is 20.<br/>
+Which means, each entry has equal chance of 50%, or, in other words a chance of "10 out of 20".<br/>
+If you set the chance of one of these to 5, it only has a 33% chance ("5 out of 15"), and the other one a 66% chance ("10 out of 15").
+
+This chance system allows you to _weighten_ drops _in relation to all other items in the table_.
+There are helper functions available to modify or multiply all chances by a given amount, or to modify only enabled items,... almost all thinkable combinations are available for batch-processing chances on your loot items.
+
+Now, that you know what flags and settings exist, it is time to take a closer look at the [[Race File Specifications]].
