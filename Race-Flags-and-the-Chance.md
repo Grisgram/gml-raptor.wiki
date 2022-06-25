@@ -55,7 +55,7 @@ Those remaining random picks could _again_ be some of the already dropped `alway
 Defines, whether an item can be part of the result set only once, or can receive multiple hits.<br/>
 This does _not_ means, that it's a guaranteed drop, it just means, _if this item gets hit by a query, it gets hit only once_.
 
-You can combine these flags in any way.
+You can combine all of these flags freely.
 
 ## How chance works
 I said in the introduction of the Race pages, that Race is a _weighted_ randomizer. Let's take a closer look at this.
