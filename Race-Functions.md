@@ -15,7 +15,7 @@ I decided to provide these values in macros to keep the signature of those metho
 
 A second point in time, where these macros become handy, is the `Create` event of your `RaceObjects`. If `RACE_TABLE_CURRENT` is anything but `undefined` you know, that there is currently a query running, and if `RACE_ITEM_DROPPED == self` you know, that it was this currently running `Create` event that has just been dropped. There might be situations where this can be of interest.
 
-# Functions - Table level
+# Table level functions
 Here is a full list of all functions, `race` offers.
 
 ## race_load_file
@@ -128,14 +128,16 @@ Here is a full list of all functions, `race` offers.
 ///					to the function while iterating over the table.
 ```
 
-# Functions - Item level
+# Table Getter/Setter functions
+
+
+# Item level functions
 The functions listed here focus on items in a table.<br/>
 These are symmetrical pairs of functions, a `_get_` and `_set_` for each of the members. To avoid bloating up the documentation too much, only the `_get_` function header is listed here.
 
 For all `_set_` functions: They accept an additional parameter `new_value`.
 
-## race_get_type
-## race_set_type
+## race_get_type / race_set_type
 ```JS
 /// @function		race_get_type(table, item_name)
 /// @description	Gets the type of an item.
@@ -146,8 +148,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 /// @returns {string}		The type of the item.
 ```
 
-## race_is_always
-## race_set_always
+## race_is_always / race_set_always
 ```JS
 /// @function		race_is_always(table, item_name)
 /// @description	Gets the always state of an item.
@@ -158,8 +159,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 /// @returns {bool}		True, if this item is set to "always", otherwise false.
 ```
 
-## race_is_unique
-## race_set_unique
+## race_is_unique / race_set_unique
 ```JS
 /// @function		race_is_unique(table, item_name)
 /// @description	Gets the unique state of an item.
@@ -170,8 +170,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 /// @returns {bool}		True, if this item is set to "unique", otherwise false.
 ```
 
-## race_is_enabled
-## race_set_enabled
+## race_is_enabled / race_set_enabled
 ```JS
 /// @function		race_is_enabled(table, item_name)
 /// @description	Gets the enabled state of an item.
@@ -182,8 +181,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 /// @returns {bool}		True, if this item is set to "enabled", otherwise false.
 ```
 
-## race_get_chance
-## race_set_chance
+## race_get_chance / race_set_chance
 ```JS
 /// @function		race_get_chance(table, item_name)
 /// @description	Gets the drop chance of an item.
@@ -194,8 +192,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 /// @returns {real}		The drop chance for this item.
 ```
 
-## race_get_attribute
-## race_set_attribute
+## race_get_attribute / race_set_attribute
 ```JS
 /// @function		race_get_attribute(table, item_name, attribute_name)
 /// @description	Gets a custom named attribute from an item.
@@ -208,7 +205,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 ///					Custom attributes are not restricted!
 ```
 
-# Functions Item Getters/Setters
+# Item Getter/Setter functions
 These functions work on item level too, but accept an item struct as parameter and not a table struct.<br/>
 They are mostly used while iterating over the `items` of a table.
 
