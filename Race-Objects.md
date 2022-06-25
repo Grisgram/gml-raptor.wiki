@@ -4,7 +4,9 @@ Race comes with three objects:
 |---|---|
 |`RaceController`|A `Saveable` controller object that auto-loads and manages a race file for you|
 |`RaceTable`|A `Saveable` race table that connects to a `RaceController` and offers a `query(...)` method|
-|`RaceObject`|A `Saveable` item that can drop. _All_ your lootables must be `RaceObjects`!<br/>**NOTE:** `RaceObjects` are also `StatefulObjects`. See [[StateMachine]] for details on this.|
+|`RaceObject`|A `Saveable` item that can drop. _All_ your lootables must be `RaceObjects`!|
+
+<br/>**NOTE:** `RaceTable` and `RaceObject` are also `StatefulObjects`. See [[StateMachine]] for details on this.
 
 # onQueryStarted / onQueryHit callbacks
 There are two method variables defined in those objects, which you may override (redefine) to have code executed, when `Race` is active.<br/>
@@ -80,5 +82,13 @@ Race is a recursive System, so a table can be contained in another table, limite
 |---|
 |`onQueryStarted`|
 |`onQueryHit`|
+
+---
+
+⚠️ **PRO TIPP**<br/>
+A great possibility of use for this object are _spawners_. Create a child of a `RaceTable`, set the variables and let it act as a normal living game item in your game, that reacts on events, has its states (see [[StateMachine]]) and spawns new items/enemies by simply invoking `query()`.<br/>
+You can even _drop_ `RaceTable` instances (or childs of) from a query in another table to have random spawners dropped in your scene.
+
+---
 
 # RaceObject
