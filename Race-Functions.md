@@ -28,9 +28,11 @@ Here is a full list of all functions, `race` offers.
 ///			If you do not want that (if you want to preserve in-memory values, set the second
 ///			parameter of this function (overwrite_existing) to false.
 /// @param {string} filename_to_load	The file to load. RACE_ROOT_FOLDER will be used as prefix for the path
-///					(default is "race/". See Race_Configuration script!). ".json" will be appended for you.
+///					(default is "race/". See Race_Configuration script!). 
+///					".json" will be appended for you.
 /// @param {bool} overwrite_existing	Defaults to true. If true, any already loaded table in memory will be reset
-///					to the values loaded from file. Set to false to preserve any existing in-memory states.
+///					to the values loaded from file. Set to false to preserve any existing 
+///					in-memory states.
 ```
 
 ## race_get_table
@@ -96,7 +98,7 @@ Here is a full list of all functions, `race` offers.
 ///			Use this function if specific objects need their own
 ///			private copy of a table. Make sure, to remember the return value
 ///			of this function. The new name is your only access point to the clone.
-/// @param {string}	table_name	The name of the table to clone. If it does not exist, undefined is returned.
+/// @param {string}	table_name	The name of the table to clone. If it does not exist, undefined is returned
 /// @returns {string}	The name of the clone or undefined, if table_name does not exist or is not loaded.
 ```
 
@@ -104,7 +106,7 @@ Here is a full list of all functions, `race` offers.
 ```JS
 /// @function		race_table_dump(table_name)
 /// @description	Dumps the table and all items to the debug console.
-/// @param {string|struct} table_name	The table to iterate over. Can be the name of the table OR the table struct.
+/// @param {string|struct} table_name	The table to iterate over. Can be the name of the table OR the table struct
 ```
 
 ## race_table_foreach_item
@@ -116,11 +118,13 @@ Here is a full list of all functions, `race` offers.
 ///			The function will receive 2 parameters:
 ///				item_name -> the name of the item
 ///				item	  -> the struct of the item from the table
-/// @param {string|struct} table_name	The table to iterate over. Can be the name of the table OR the table struct.
+/// @param {string|struct} table_name	The table to iterate over. 
+///					Can be the name of the table OR the table struct.
 /// @param {function} func		The function to call for each item.
-/// @param {any} args			Optional. Provide any value or an array or a struct to be passed to the function.
-///					This parameter allows you to send additionally any parameter to the function while
-///					iterating over the table.
+/// @param {any} args			Optional. Provide any value or an array or a struct to be 
+///					passed to the function.
+///					This parameter allows you to send additionally any parameter
+///					to the function while iterating over the table.
 ```
 
 # Functions - Item level
