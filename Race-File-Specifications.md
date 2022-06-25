@@ -47,7 +47,7 @@ They can be retrievedat runtime with `race_get_attribute(table, item_name, attri
 ## Null drops (no drop)
 To create a variable amount of items dropped by a query, you can add a `null drop` value to the table. This is a special item, that will drop "nothing". Based on the chance and uniqueness of such a null drop you can create queries that drop for instance "up-to-four items".
 
-To create a null drop, set the `type` of the item to the string `"\<null\>"`.
+To create a null drop, set the `type` of the item to the string `"<null>"`.
 The real example below shows this in the attached race table file.
 
 ## Sub References (Table recursion)
