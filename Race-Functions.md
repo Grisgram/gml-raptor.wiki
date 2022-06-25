@@ -22,7 +22,7 @@ This is the heart of race on function level. With this function you create loot,
 
 **NOTE:** This function returns an array of [[Race Result Entry]] structs.
 
-Alternatively to creating loot via a function call, take a look at the [[Race Objects]], which allow you to drop loot more or less automatically through controller and table objects. It depends on the situation and type of game, which way is to prefer. My experience showed me: It's a mixture of both.
+Alternatively to creating loot via a function call, take a look at the [[Race Objects]], which allow you to drop loot more or less automatically through controller and table objects. It depends on the situation and type of game, which way is to prefer. My experience is: It's a mixture of both.
 
 ```JS
 /// @function		query(table_name, drop_on_layer = "")
