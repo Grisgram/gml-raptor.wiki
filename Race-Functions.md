@@ -24,7 +24,8 @@ Here is a full list of all functions, `race` offers.
 /// @description	Loads race tables from the specified file into __RACE_GLOBAL. 
 ///			NOTE: If you (re)load a file that has already been loaded, all tables
 ///			in memory that match tables in that file will be replaced by a new instance of the struct!
-///			(in other words: reloading a file overwrites in-memory values and your pointers become invalid).
+///			(in other words: reloading a file overwrites in-memory values and your pointers 
+///			become invalid).
 ///			If you do not want that (if you want to preserve in-memory values, set the second
 ///			parameter of this function (overwrite_existing) to false.
 /// @param {string} filename_to_load	The file to load. RACE_ROOT_FOLDER will be used as prefix for the path
@@ -128,24 +129,88 @@ Here is a full list of all functions, `race` offers.
 ```
 
 # Functions - Item level
+The functions listed here focus on items in a table.<br/>
+These are symmetrical pairs of functions, a `_get_` and `_set_` for each of the members. To avoid bloating up the documentation too much, only the `_get_` function header is listed here.
 
+For all `_set_` functions: They accept an additional parameter `new_value`.
+
+## race_get_type
+## race_set_type
 ```JS
+/// @function		race_get_type(table, item_name)
+/// @description	Gets the type of an item.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+///			If item_name is not found in the table, undefined is returned.
+/// @param {struct} table	The table to search
+/// @param {string} item_name	The item to retrieve the type
+/// @returns {string}		The type of the item.
 ```
 
+## race_is_always
+## race_set_always
 ```JS
+/// @function		race_is_always(table, item_name)
+/// @description	Gets the always state of an item.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+///			If item_name is not found in the table, undefined is returned.
+/// @param {struct} table	The table to search
+/// @param {string} item_name	The item to retrieve the always state
+/// @returns {bool}		True, if this item is set to "always", otherwise false.
 ```
 
+## race_is_unique
+## race_set_unique
 ```JS
+/// @function		race_is_unique(table, item_name)
+/// @description	Gets the unique state of an item.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+///			If item_name is not found in the table, undefined is returned.
+/// @param {struct} table	The table to search
+/// @param {string} item_name	The item to retrieve the unique state
+/// @returns {bool}		True, if this item is set to "unique", otherwise false.
 ```
 
+## race_is_enabled
+## race_set_enabled
 ```JS
+/// @function		race_is_enabled(table, item_name)
+/// @description	Gets the enabled state of an item.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+///			If item_name is not found in the table, undefined is returned.
+/// @param {struct} table	The table to search
+/// @param {string} item_name	The item to retrieve the enabled state
+/// @returns {bool}		True, if this item is set to "enabled", otherwise false.
 ```
 
+## race_get_chance
+## race_set_chance
 ```JS
+/// @function		race_get_chance(table, item_name)
+/// @description	Gets the drop chance of an item.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+///			If item_name is not found in the table, undefined is returned.
+/// @param {struct} table	The table to search
+/// @param {string} item_name	The item to retrieve the drop chance
+/// @returns {real}		The drop chance for this item.
 ```
 
+## race_get_attribute
+## race_set_attribute
 ```JS
+/// @function		race_get_attribute(table, item_name, attribute_name)
+/// @description	Gets a custom named attribute from an item.
+///			NOTE: This method may crash if table does not exist or is not loaded!
+///			If the attribute is not found, undefined is returned.
+/// @param {struct} table		The table to search
+/// @param {string} item_name		The item to retrieve the attribute from
+/// @param {string} attribute_name	The attribute to get.
+/// @returns {any}			{any} datatype, you must know what you get! 
+///					Custom attributes are not restricted!
 ```
+
+# Functions Item Getters/Setters
+These functions work on item level too, but accept an item struct as parameter and not a table struct.<br/>
+They are mostly used while iterating over the `items` of a table.
 
 ```JS
 ```
