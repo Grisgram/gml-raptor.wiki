@@ -15,6 +15,35 @@ I decided to provide these values in macros to keep the signature of those metho
 
 A second point in time, where these macros become handy, is the `Create` event of your `RaceObjects`. If `RACE_TABLE_CURRENT` is anything but `undefined` you know, that there is currently a query running, and if `RACE_ITEM_DROPPED == self` you know, that it was this currently running `Create` event that has just been dropped. There might be situations where this can be of interest.
 
+# Querying a table / dropping loot
+
+## query
+This is the heart of race on function level. With this function you create loot, you _drop_ items (= object instances) into the world.
+
+**NOTE:** This function returns an array of [[Race Result Entry]] structs.
+
+```JS
+/// @function		query(table_name, drop_on_layer = "")
+/// @description	Performs a loot drop on this table.
+/// @param {string}	table_name	The name of the table to query.
+/// @param {string=""}	drop_on_layer	Optional. If not supplied or if this is an empty string, the
+///					instance variable race_drop_on_layer will be used to determine
+///					on which layer to drop the loot. This parameter can override
+///					this instance variable (without changing it!) for this one query,
+///					in case, this time the items shall drop on another layer.
+///					If this is an empty string, no instances will be dropped.
+/// @returns {array}	Returns the "loot". This is a struct of type race_result_entry.
+///			It contains:
+///				name		= item name
+///				type		= objecttype (asset name)
+///				data		= race data_struct (enabled, chance, ...)
+///				attributes	= attributes of this item (= data.attributes)
+///				instance	= dropped instance (or undefined)
+///			All contained instances already exist on the layer.
+///			Their onCreate and onQueryHit events have already been executed.
+///			If no drop was generated, instance contains undefined.
+```
+
 # Table level functions
 Here is a full list of all functions, `race` offers.
 
