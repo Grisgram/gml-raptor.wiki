@@ -45,14 +45,3 @@ The following pages will explain the contents of `race_data` in detail. Read on.
 It's as easy as invoking the `race_query(table, layer);` method or simply call `query` on a `RaceTable` object in your room (Spawner objects jump to mind... If they were `RaceTables`, they would create their instances on the fly when they spawn something. No further code required!)
 
 So, with the information, that dropping loot is a one-liner, and a big benefit for your randomization waits at the end of this road-to-race-knowledge, let's read on in [[Race Flags and the Chance]].
-
-
-# Macros
-|Macro|Description|
-|---|---|
-|`RACE_TABLE_QUERIED`|Holds the struct of the topmost table, that started the current query.|
-|`RACE_TABLE_CURRENT`|Holds the struct of the table where the dropped item here is contained in.|
-|`RACE_ITEM_DROPPED`|Holds the race struct (race_result_entry) that just dropped.|
-
-The `RACE_TABLE_*` macros _may_hold the same value, but in a recursive scenario, they might be different.
-
