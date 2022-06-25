@@ -83,11 +83,11 @@ To add a subtable as a copy, use a plus sign (`+`) together with the table name 
 NOTE: By default, Copy-References are resolved on first hit of such an entry. Very deep structures can have a minor performance impact on that frame,
 where the deep copy takes place. But they are resolved only once, with the values the copied table has at the point when the copy is performed.
 
-## A real example
+# A real example
 To let this things come to life a bit more clear, I want to show you here a real-life example of one of the race files I used in the game [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) which I did for a game jam in 2022.
 This was the file that created all the dungeon levels, chests, barrels, monsters and even decided, how much weapon-bonus you get when you use an anvil _and even "dropped" the string to use from LG what the hero will say when the anvil is used!_
 
-Take a few minutes and look closely at the file - I hope it will inspire you, what can be done with race quite easily. In the jam game, there is no comlicated code for generating the random levels. It's just setting the `loot_count' to the number of fields to generate based on level size through `race_table_set_loot_count(...)` followed by a call to the `query` function.
+Take a few minutes and look closely at the file - I hope it will inspire you, what can be done with race quite easily. In the jam game, there is no comlicated code for generating the random levels. It's just setting the `loot_count` to the number of fields to generate based on level size through `race_table_set_loot_count(...)` followed by a call to the `race_query` function.
 
 This is the source code of `One (K)niht alone` that creates _all_ dungeon levels. No kidding. That's it...
 
