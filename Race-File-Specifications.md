@@ -43,7 +43,13 @@ To create custom attributes already in the json file, here is an example, what t
 
 In this item, two custom attributes are added, the `gold_value` and a `min_level`.<br/>
 They can be retrievedat runtime with `race_get_attribute(table, item_name, attribute_name)` or set through the `race_set_attribute(...)` function.
-	
+
+## Null drops (no drop)
+To create a variable amount of items dropped by a query, you can add a `null drop` value to the table. This is a special item, that will drop "nothing". Based on the chance and uniqueness of such a null drop you can create queries that drop for instance "up-to-four items".
+
+To create a null drop, set the `type` of the item to the string `"<null>"´.
+The real example below shows this in the attached race table file.
+
 ## Sub References (Table recursion)
 To understand, how recursion is implemented in the json structs, let's look at a standard item first:
 
