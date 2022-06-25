@@ -100,7 +100,7 @@ This is the source code of `One (K)niht alone` that creates _all_ dungeon levels
 ```
 
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Click to expand the full data file!</summary>
 
 ```json
 {
