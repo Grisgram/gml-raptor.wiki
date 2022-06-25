@@ -106,4 +106,6 @@ None.
 |---|
 |`onQueryHit`|
 
+---
+
 Continue reading in [[Race Functions]].
