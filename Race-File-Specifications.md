@@ -89,6 +89,16 @@ This was the file that created all the dungeon levels, chests, barrels, monsters
 
 Take a few minutes and look closely at the file - I hope it will inspire you, what can be done with race quite easily. In the jam game, there is no comlicated code for generating the random levels. It's just setting the `loot_count' to the number of fields to generate based on level size through `race_table_set_loot_count(...)` followed by a call to the `query` function.
 
+This is the source code of `One (K)niht alone` that creates _all_ dungeon levels. No kidding. That's it...
+
+```JS
+	var tbl = race_table_reset(RACE_FIELDS_TABLE_NAME);
+	// x * y -1 because field(0,0) is always empty (hero starts there)
+	race_table_set_loot_count(tbl, sizex * sizey - 1);
+	var result = race_query(RACE_FIELDS_TABLE_NAME, LAYER_FIELDS);
+
+```
+
 <details>
   <summary>Click to expand!</summary>
 
