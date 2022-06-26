@@ -85,4 +85,10 @@ And more or less, that's it for the creation of states. I _highly recommend_ tha
 
 ---
 
-Now read on in [[StatefulObject]] to see how this power is brought to your game objects and is even enhanced by event processing!
+Now read on in
+
+| | |
+|---|---|
+|[[StateMachine Functions]]|All available functions of the `StateMachine`|
+|[[StatefulObject]]|See how this power is brought to your game objects and is even enhanced by event processing!|
+
