@@ -34,9 +34,7 @@ Here are some examples, what you can achieve with this:
 |---|---|
 |Default Tooltip|Taken from the [[Example Project]]<br/>![image](https://user-images.githubusercontent.com/19487451/175800720-1f0fd61c-2c0d-454a-9158-334fce85d02f.png)|
 |Simple Icon Tooltip|Taken from my [Website](https://www.risingdemons.com)<br/>![image](https://user-images.githubusercontent.com/19487451/175800760-b0aba833-5b8e-483c-abea-8484a417c8f5.png)|
-|Multi-Color Stats Tooltip|Taken from one of my games<br/>![image](https://user-images.githubusercontent.com/19487451/175800805-4f7d3365-c9be-4ec4-9f3c-5377ff1d47c4.png)|
-
-
+|Multi-Color Stats Tooltip|Taken from one of my games currently in development<br/>![image](https://user-images.githubusercontent.com/19487451/175800805-4f7d3365-c9be-4ec4-9f3c-5377ff1d47c4.png)|
 
 ## Clickable Controls
 All controls that can be clicked (the `TextButton`, `ImageButton` and the `InputBox`) add three more variables to the pool:
@@ -48,6 +46,4 @@ Enter the name of a function _without braces_ here (it's an expression!) to have
 |---|---|
 |![image](https://user-images.githubusercontent.com/19487451/175800497-2582cf38-bfa7-4f45-a297-c42e19ff884b.png)|![image](https://user-images.githubusercontent.com/19487451/175800489-f5d95130-26bc-4b2b-bccf-0aeabf2252dc.png)|
 
-
-
-
+## Messageboxes
