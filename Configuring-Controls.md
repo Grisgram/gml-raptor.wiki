@@ -32,9 +32,9 @@ Here are some examples, what you can achieve with this:
 
 | | |
 |---|---|
-|Default Tooltip|Taken from the [[Example Project]]<br/>|
-|Simple Icon Tooltip|Taken from my [Website](https://www.risingdemons.com)<br/>|
-|Multi-Color Stats Tooltip|Taken from one of my games<br/>|
+|Default Tooltip|Taken from the [[Example Project]]<br/>![image](https://user-images.githubusercontent.com/19487451/175800720-1f0fd61c-2c0d-454a-9158-334fce85d02f.png)|
+|Simple Icon Tooltip|Taken from my [Website](https://www.risingdemons.com)<br/>![image](https://user-images.githubusercontent.com/19487451/175800760-b0aba833-5b8e-483c-abea-8484a417c8f5.png)|
+|Multi-Color Stats Tooltip|Taken from one of my games<br/>![image](https://user-images.githubusercontent.com/19487451/175800805-4f7d3365-c9be-4ec4-9f3c-5377ff1d47c4.png)|
 
 
 
