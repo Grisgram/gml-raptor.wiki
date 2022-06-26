@@ -1,7 +1,7 @@
 This is a quite simple class contained in the `Tools` folder of the `_gml_raptor_` section of the project template.<br>
 The `StateMachine` and the `Animation` class, both create one of these to manage their living instances.
 
-`raptor` defines two macros (with a global variable behind), which are called `STATEMACHINES` and `ANIMATIONS` respectively.<br>
+`raptor` defines two macros (with a global variable behind), which are named `STATEMACHINES` and `ANIMATIONS` respectively.<br>
 The [`ROOMCONTROLLER`](https://github.com/Grisgram/gml-raptor/wiki/Global-%23macros#roomcontroller) owns those two `ListPools` and processes them in its `Step` event.
 
 ---
