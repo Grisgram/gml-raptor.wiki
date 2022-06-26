@@ -32,6 +32,7 @@
         * [[Race Functions]]
         * [[Race Result Entry]]
     * [[StateMachine]]
+        * [[StatefulObject]]
     * [[Animation]]
     * [[UI Basic Controls]]
         * [[Configuring Controls]]
