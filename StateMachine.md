@@ -75,7 +75,7 @@ This `sdata` is owned by the `StateMachine`. It's by default an empty `struct` w
 ---
 
 **NOTE:** If the instance variable `add_to_savegame` is true, this data structure is also added to the savegame `data` with the name `state_data`. That's the same scheme, [[RACE (The Random Content Engine)]] uses to store its `race_data`.<br/>
-You do not need to care about saving your `StateMachine`s data.
+You do not need to care about saving your `StateMachine` data.
 
 ---
 
