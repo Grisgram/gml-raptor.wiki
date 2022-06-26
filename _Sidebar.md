@@ -2,7 +2,7 @@
 
 * [[Home]]
 * Working with raptor
-    * [[Example Projects]]
+    * [[Example Project]]
 
 * Create a Game
     * [[Installing the Template]]
