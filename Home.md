@@ -5,9 +5,9 @@ When you create a new game from the template, you will find a preset structure o
 Of course, you are not forced to work in this structure, but the way it is set up currently allows you to press F5 immediately after creating the project and you have your initialization, all libraries, external files, snap, scribble and the required controller objects at hand, initialized and working.
 
 # Working with raptor
-* [[Example Projects]] → 
-*A short description to each of the example projects contained in the repository*<br/>
-*The examples shall help you understand how your thinking pattern should work when doing things "the raptor way"*
+* [[Example Project]] → 
+*A short demo that shows most of raptor in a nutshell*<br/>
+*The example shall help you understand how your thinking pattern should work when doing things "the raptor way"*
 
 # Create a game
 | | |
