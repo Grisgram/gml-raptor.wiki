@@ -16,7 +16,7 @@ Is also `Saveable`, but in addition offers an instance variable `text` that will
 This (or its child, the `RaceObject`) will very likely be the base object for all your living and interactive objects in the game. Be it switches, doors, monsters or even the player object itself. Use the power of the [[StateMachine]].
 
 ### RaceObject
-Everything around random maps, random loot, random monster spawns and any dynamic content will utilize [[RACE - The Random Content Engine]]. If this is your parent, you're ready to be spawned dynamically, right out of a `.json` loot table.
+Everything around random maps, random loot, random monster spawns and any dynamic content will utilize [[RACE (The Random Content Engine)]]. If this is your parent, you're ready to be spawned dynamically, right out of a `.json` loot table.
 
 ## Object Hierarchy
 ![raptor-objects](https://user-images.githubusercontent.com/19487451/175257382-6d69b7e7-1c7d-4c08-9cca-aecd0f2acfd6.png)
