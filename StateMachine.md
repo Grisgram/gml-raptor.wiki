@@ -44,10 +44,10 @@ states
     function(sdata) {
     },
     // The second function is "step"
-    function {
+    function(sdata) {
     },
     // The third function is "onLeave"
-    function() {
+    function(sdata) {
     }
 )
 .add_state("another_state",
@@ -66,6 +66,18 @@ The most important thing here is the `.add_state` method, which takes 4 paramete
 * The `onLeave` method
 
 _All method parameters are optional! You can see in the second added state in the example above, that only the `onEnter` function was specified._
+
+### The allmighty data. Again!
+You can see in the example above, that each of the functions receive a parameter. I normally name it `sdata` (means "statedata") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
+
+This `sdata` is owned by the `StateMachine`. It's by default an empty `struct` where you can store anything you need in your `StateMachine`. This struct is shared over all states and all function in the entire `StateMachine`.
+
+---
+
+**NOTE:** If the instance variable `add_to_savegame` is true, this data structure is also added to the savegame `data` with the name `state_data`. That's the same scheme, [[RACE (The Random Content Engine)]] uses to store its `race_data`.<br/>
+You do not need to care about saving your `StateMachine`s data.
+
+---
 
 And more or less, that's it for the creation of states. I _highly recommend_ that you look at the source code of the [[Example Project]] to see, how a real running `StateMachine` works.
 
