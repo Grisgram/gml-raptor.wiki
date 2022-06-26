@@ -25,9 +25,9 @@ You don't have to declare a single keypress event to make the hero move! StateMa
 
 The monsters are designed to move faster than you, so they will always catch you. It's there to demonstrate the Animation system when used together with a StateMachine for spawning and despawning objects.
 
-Open the project, start it and look at the source code! The most important parts of `raptor` are covered here in a few lines of code -- and exactly this is, what `raptor` is made for: Create astounding result by combining objects that work well together at a great speed, high comfort and with very little code to write!
+Open the project, start it and look at the source code! The most important parts of `raptor` are covered here in a few lines of code -- and exactly this is, what `raptor` is made for: Create astounding results by combining objects that work well together at a great speed, high comfort and with very little code to write!
 
-Enjoy - I hope, you like raptor as much as I do
+Enjoy - I hope, you like `raptor` as much as I do
 
 Yours,
 Mike
