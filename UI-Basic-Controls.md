@@ -6,17 +6,10 @@ Available base objects (that work without inheriting from them, but normally you
 * A `Label`
 * An `InputBox` that supports text selection (with mouse and keyboard) and copy & paste
 * A highly configurable `Tooltip` object
+* A `Window` object with title bar and render area that supports dragging
+* A `MessageBox` implementation, including a helper class to create one-liner _Ok, OkCancel, YesNo_ questions.
 
 When you start the [[Example Project]] Demo, you see these objects in action.
-
----
-
-The UI library of raptor will see many extensions in the future. This part is in active development. At least the missing standard controls are on my roadmap to be added shortly:
-* Checkboxes
-* Radiobuttons
-* Password Textbox
-
----
 
 You can create your UI directly in the room editor and set properties in the `Variable definitions` of your UI objects directly there. It works a bit like good old _Windows Forms_ development we did in C# 10 years ago.
 
@@ -24,3 +17,8 @@ I found it very useful in the past to have that visual room editor available whe
 * Overlays, like a `Pause` screen
 * MessageBoxes for Error Messages or quick Yes/No questions to the user
 * The ability to enter a User/Profile name
+* Tooltips where you need them
+
+---
+
+With that said, lets take a closer look. Read on in [[Configuring Controls]].
