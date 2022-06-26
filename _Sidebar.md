@@ -34,4 +34,5 @@
     * [[StateMachine]]
     * [[Animation]]
     * [[UI Basic Controls]]
+        * [[Configuring Controls]]
     * [[Tools, other Objects and Helpers]]
