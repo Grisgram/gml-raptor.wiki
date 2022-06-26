@@ -35,4 +35,5 @@
     * [[Animation]]
     * [[UI Basic Controls]]
         * [[Configuring Controls]]
+        * [[The MsgBox Functions]]
     * [[Tools, other Objects and Helpers]]
