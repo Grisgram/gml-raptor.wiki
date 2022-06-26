@@ -16,3 +16,97 @@ msgbox = new MessageBox(MessageBoxWindow, "popup_instances", "=warnings/title", 
      })
    .show();
 ```
+
+From this example you see, that for the `title` and `text` parameters the same rules (starting with `=`) apply to have string automatically resolved through [[LG Localization]].
+
+---
+
+**NOTE:** Below you will find the docs for the `add_*` functions, which create standard buttons like `Yes`, `No`, `OK`, `Cancel`,... etc.<br/>
+Of course, even standard buttons need to be localized, so these functions all use the strings that come with `raptor` in the project template.
+
+The template contains a default `locale_en.json` and a `locale_de.json` that hold all those standard button texts.<br/>
+**You should not delete or remove those standard button strings from these files if you plan to use the MessageBox functions of `raptor`!**
+
+You find the button strings in the json at `"=global_words/buttons/*"`
+
+---
+
+## MessageBox (constructor)
+```JS
+/// @function		MessageBox(window_object, layer_name, message_title, message_text)
+/// @description	Create a new messagebox window with a specified window object
+/// @param {object} window_object	the object to create 			
+/// @param {string} layer_name		the layer where the object shall be created
+/// @param {string} message_title	title bar text
+/// @param {string} message_text	text to show
+/// @returns {struct}			the messagebox struct
+```
+
+## show
+```JS
+/// @function		show()
+/// @description	Displays the MessageBox on the specified layer in the constructor
+/// @returns {struct}	'self' for command chaining
+```
+
+## close
+```JS
+/// @function		close()
+/// @description	Closes the MessageBox
+```
+
+## add\_button
+```JS
+/// @function		add_button(button_object, button_text, on_click_callback)
+/// @description	add any custom button to the window
+/// @param {object}	button_object
+/// @param {string}	button_text (LG resolvable)
+/// @param {function	on_click_callback
+/// @param {enum=msgbox_key.none} hotkey
+/// @returns {struct}	'self' for command chaining
+```
+
+## add\_*
+This is a group of identical shortcut functions that add a standard button with localized text.<br/>
+As they are all the same, only the description of the `add_yes` function is shown here.
+
+Available are:
+* add_yes
+* add_no
+* add_ok
+* add_cancel
+* add_continue
+
+```JS
+/// @function		add_yes(yes_button_object, on_yes_callback)
+/// @description	add a yes-button to the window
+/// @param {object}	yes_button_object 			
+/// @param {function}	on_yes_callback
+/// @param {enum=msgbox_key.none} hotkey
+/// @returns {struct}	'self' for command chaining
+```
+
+# The msg\_* functions
+The second way of using the MessageBox functions is to use the premade wrappers for standard MessageBoxes, which are easy to use and they do nothing else behind the scenes, than calling `new MessageBox(...)` and add all the buttons for you, to have that window showing up as a one-liner.
+
+## msg\_show\_ok
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
