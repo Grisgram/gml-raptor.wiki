@@ -65,10 +65,10 @@ In most `Animations` and `StateMachines` there is no need for a specific `Step` 
 /// @function		process_all(function_name = "step")
 /// @description	Invokes the named function on each element in the pool.
 ///			This is done via self[$ function_name]() and NOT through.
+///			script_execute, which would be very slow.
 ///			NOTE: The function is called SCOPED in a with(list[| i])
 ///			statement, which means, "self" in the function is the owner
 ///			of the function.
-///			script_execute, which would be very slow.
 /// @param {string} function_name The function to invoke on each element
 ```
 
