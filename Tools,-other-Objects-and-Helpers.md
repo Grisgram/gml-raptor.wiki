@@ -11,7 +11,7 @@ To name the most useful contents of the `Tools` folder, here is an almost-comple
 |---|---|
 |`ObjectPool`|Push/Pull instances instead of creating and destroying them|
 |`LinqArray`|If you know C#, then you know Linq. This is an array implementation that lets you work with methods like `.Where(..).Skip(2).Select(...)` as you know it from the .net world|
-|`ListPool`|A simple list extension with a `process_all` method. It's the base for the [[StateMachine]] and [[Animation]] pools of `raptor`|
+|`[[ListPool]]`|A simple list extension with a `process_all` method. It's the base for the [[StateMachine]] and [[Animation]] pools of `raptor`|
 |`Files`|A group of _very handy_ helpers to load/save files with high performance due to buffer usage. This is one of the most important bases for the [[Savegame system]].|
 |`Strings`|String helper functions, like `sprintf`, `starts_with`, `ends_with`, `skip_start`, `skip_end` and many more|
 |`Structs`|Some struct enhancements for nested structs, like `set_by_path`, `get_by_path`, `integrate`, `join`...|
