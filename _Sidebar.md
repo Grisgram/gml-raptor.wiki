@@ -37,3 +37,4 @@
         * [[Configuring Controls]]
         * [[The MsgBox Functions]]
     * [[Tools, other Objects and Helpers]]
+        * [[ListPool]]
