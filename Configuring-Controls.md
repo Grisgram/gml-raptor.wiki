@@ -5,7 +5,7 @@ All controls share the same base set of `Variable Definitions`.
 
 | | |
 |---|---|
-|`text`|The most important variable. It contains the text to be displayed on the control.<br/>You see the value `=text/not/set` as default entered here. This shall show you, how to enter text values.<br/><br/>You can enter any string directly like `Start Game` or `Exit Game`, but if the value start with an equals sign (`=`), it will be resolved through [[LG Localization]]. The path-string is the path in the LG file, which string to resolve.<br/>Look at the [[Example Project]] to see how this works|
+|`text`|The most important variable. It contains the text to be displayed on the control.<br/>You see the value `=text/not/set` as default entered here. This shall show you, how to enter text values.<br/><br/>You can enter any string directly like "Start Game" or "Exit Game", but if the value start with an equals sign (`=`), it will be resolved through [[LG Localization]]. The path-string is the path in the LG file, which string to resolve.<br/>Look at the [[Example Project]] to see how this works|
 |`text_color`<br/>`text_color_mouse_over`<br/>`draw_color`<br/>`draw_color_mouse_over`|These are the color properties how the control shall draw itself.<br/>I consider them to be self-explanatory|
 |`font_to_use`|You can use any font and also any _dynamically baked scribble font_ in this property. It is a string, not an asset or expression|
 |`min_widht`<br/>`min_height`|Minimum render dimensions|
@@ -14,4 +14,40 @@ All controls share the same base set of `Variable Definitions`.
 |`draw_on_gui`|The HTML5 runtime of GameMaker has many bugs, one of them is in the DrawGUI coordinate calculation. If you find your game is a victim of that bug, you can still consider drawing your controls outside of the UI layer by turning this off|
 |`autosize`|By default, every control will resize itself based on the (formatted) text dimensions of the underlying scribble text object|
 |`adopt_object_properties`|This enum allows you _apply properties to the scribble text object_.<br/>Options available are:<br/>`none` - Nothing is applied (the default)<br/>`alpha` - The `image_alpha` of the sprite will be applied to the scribble text<br/>`full` - In addition to `image_alpha`, scribble receives _also_ `image_xscale/yscale` and the `image_angle` values|
+
+**All controls** share this basic set of variables. `Tooltip`, `Window` and `MessageBox` use exactly this set without any further additions.
+
+## Controls With Tooltip
+The `Label`, `TextButton`, `ImageButton` and the `InputBox` can show a tooltip when the mouse hovers over them.<br/>
+They extend the variables by these entries:
+
+![image](https://user-images.githubusercontent.com/19487451/175800566-dce35fdf-5b64-480b-a649-2f7e2b3b4bd1.png)
+
+| | |
+|---|---|
+|`tooltip_text`|The text to display as tooltip.<br/>This value follows the same rules as the `text` property!<br/>If it starts with `=`, it will be resolved through [[LG Localization]]|
+|`tooltip_object`|The object to use to display the tooltip. `Tooltip` is the default Tooltip object of `raptor` but you can derive your own tooltip (it _must_ be a child of `Tooltip`) to have more feature-rich tooltips displayed|
+
+Here are some examples, what you can achieve with this:
+
+| | |
+|---|---|
+|Default Tooltip|Taken from the [[Example Project]]<br/>|
+|Simple Icon Tooltip|Taken from my [Website](https://www.risingdemons.com)<br/>|
+|Multi-Color Stats Tooltip|Taken from one of my games<br/>|
+
+
+
+## Clickable Controls
+All controls that can be clicked (the `TextButton`, `ImageButton` and the `InputBox`) add three more variables to the pool:
+![image](https://user-images.githubusercontent.com/19487451/175800442-85425ec0-d96c-41ab-9968-e43ec554ece7.png)
+
+Enter the name of a function _without braces_ here (it's an expression!) to have the callback invoked in the respective click event.
+
+|Right|Wrong|
+|---|---|
+|![image](https://user-images.githubusercontent.com/19487451/175800497-2582cf38-bfa7-4f45-a297-c42e19ff884b.png)|![image](https://user-images.githubusercontent.com/19487451/175800489-f5d95130-26bc-4b2b-bccf-0aeabf2252dc.png)|
+
+
+
 
