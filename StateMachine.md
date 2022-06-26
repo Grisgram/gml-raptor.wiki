@@ -2,5 +2,5 @@ The `StateMachine` is an easy-to-use but very powerful class that will help you 
 
 Before we dive deeper into the `StateMachine`, please take a minute or two to read about the [[ListPool]] class. This will increase your understanding of how the `StateMachine` works.
 
-
+I assume, that you already know, what the concept of a _finite state machine_ is. If I am wrong, you can read the theory of state machines [here at wikipedia](https://en.wikipedia.org/wiki/Finite-state_machine).
 
