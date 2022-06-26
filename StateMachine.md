@@ -32,9 +32,45 @@ This method allows you to return a `boolean` value (or nothing - if you don't re
 
 With this return value you can implement your transition rules by accepting or cancelling a state change away from the current state.
 
+## A real example
+Theory is good, but hands-on is better, so lets look at how such a `StateMachine` is declared in code.
+
+```JS
+// This is the Create event of your object, which is a child of StatefulObject
+
+states
+.add_state("idle",
+    // The first function is "onEnter"
+    function(sdata) {
+    },
+    // The second function is "step"
+    function {
+    },
+    // The third function is "onLeave"
+    function() {
+    }
+)
+.add_state("another_state",
+    function(sdata) {
+        // onEnter
+    }
+)
+.set_state("idle");
+```
+
+Lets go through that line by line.<br/>
+The most important thing here is the `.add_state` method, which takes 4 parameters:
+* The `name` of the state
+* The `onEnter` method
+* The `step` method
+* The `onLeave` method
+
+_All method parameters are optional! You can see in the second added state in the example above, that only the `onEnter` function was specified._
+
+And more or less, that's it for the creation of states. I _highly recommend_ that you look at the source code of the [[Example Project]] to see, how a real running `StateMachine` works.
 
 
 
 ---
 
-Now read on in [[StatefulObject]] to see how this power is brought to your game objects.
+Now read on in [[StatefulObject]] to see how this power is brought to your game objects and is even enhanced by event processing!
