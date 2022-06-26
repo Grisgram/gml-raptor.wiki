@@ -12,7 +12,7 @@ A `ListPool` uses a `ds_list` internally, so you have to make sure, to call the 
 
 ---
 
-The key element in this class (which you can use for your own purposes too, of course) is the `process_all` method, which will invoke a method on each instance contained in the pool.<br/>
+The key element in this class (which you can use for your own purposes too, of course) is the `process_all` method, which will invoke a method on each element contained in the pool.<br/>
 The `RoomController` does exactly that in its `Step` event for all active `StateMachines` and all active `Animations`. Without that, no `Animation` would run and no `StateMachine` would receive a `onStep` callback.
 
 In most `Animations` and `StateMachines` there is no need for a specific `Step` event, so under normal circumstances, this is no performance loss, as the `Step` methods are simply `undefined` in the `Animations` and `StateMachines`. But in those cases, where you need to do things each step, especially in the `StateMachines`, it is extremely handy, that you do not have to write extra code and declare an extra event (which would have to check the current state) to make this work.
