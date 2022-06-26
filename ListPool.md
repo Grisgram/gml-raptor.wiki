@@ -8,6 +8,8 @@ The [`ROOMCONTROLLER`](https://github.com/Grisgram/gml-raptor/wiki/Global-%23mac
 
 This means, the `StateMachine` and `Animation` classes only work, if you use a `RoomController` object (or a child of it) in your room!
 
+A `ListPool` uses a `ds_list` internally, so you have to make sure, to call the `destroy` method on the ListPool when you no longer need it or you risk a memory leak in your game!
+
 ---
 
 The key element in this class (which you can use for your own purposes too, of course) is the `process_all` method, which will invoke a method on each instance contained in the pool.<br/>
