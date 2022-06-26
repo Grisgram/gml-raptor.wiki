@@ -16,7 +16,7 @@ The main topics demonstrated in this project are:
 * [[Animation]]
 * [[RACE (The Random Content Engine)]]
 
-The game is a very simple thing that show a spawner object in the middle of the screen and your character.
+The game is a very simple thing that shows a spawner object in the middle of the screen and your character.
 
 You move with WASD keys and when you go closer to the spawner, a random monster (shown as super-dangerous red, green or blue dots! ;-)) will appear and walk around. Getting closer to the monster will make it hunt you. When it touches you, it explodes and vanishes.<br/>
 That's all what the game does, but it demonstrates the `Race` concept by spawning random monsters from a loot table, utilizes the StateMachine to react on the hero's position and even the hero's movement uses the StateMachines' callback functions for events!
