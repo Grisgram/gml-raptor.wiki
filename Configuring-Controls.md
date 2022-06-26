@@ -59,3 +59,10 @@ The `Window` object (and its child, the `MessageBoxWindow`) add a group of varia
 |`window_is_movable`|Allow window dragging yes/no|
 |`title_xoffset`<br/>`title_yoffset`|Same as the `text_offsets`, but for the title text|
 
+You should see the `Window` object as a generic Object that will draw a window frame and react on mouse events for dragging, but if you use a `Window` just with the `text` and `title` properties set, it's more or less just a MessageBox. Instead you should create a child of the `Window` object and draw the UI of your window in the `Draw` or `DrawGUI` events. At least, that's the thought behind the `Window` object.
+
+For MessageBoxes, there is a helper class available that allows quick creation of messages to the user.
+
+---
+
+See the [[Example Project]]'s source code to see how this is done and read the documentation at [[The MsgBox Functions]].
