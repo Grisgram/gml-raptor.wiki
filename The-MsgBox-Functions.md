@@ -91,22 +91,44 @@ The second way of using the MessageBox functions is to use the premade wrappers 
 
 ## msg\_show\_ok
 ```JS
+/// @function		msg_show_ok(title, text, ok_callback = undefined)
+/// @description	Show a MessageBox with only an OK button
+/// @param {string} title	title bar text
+/// @param {string} text	text to show
+/// @param {func}   ok_callback	Optional. Callback when OK is clicked
+/// @returns {struct}		The MessageBox struct
 ```
 
+## msg\_show\_ok\_cancel
 ```JS
+/// @function		msg_show_ok_cancel(title, text, ok_callback = undefined, cancel_callback = undefined)
+/// @description	Show a MessageBox with OK and Cancel buttons
+/// @param {string} title	    title bar text
+/// @param {string} text	    text to show
+/// @param {func}   ok_callback	    Optional. Callback when OK is clicked
+/// @param {func}   cancel_callback Optional. Callback when Cancel is clicked
+/// @returns {struct}		    The MessageBox struct
 ```
 
+## msg\_show\_yes\_no
 ```JS
+/// @function		msg_show_yes_no(title, text, yes_callback = undefined, no_callback = undefined)
+/// @description	Show a MessageBox with Yes and No buttons
+/// @param {string} title	 title bar text
+/// @param {string} text	 text to show
+/// @param {func}   yes_callback Optional. Callback when Yes is clicked
+/// @param {func}   no_callback	 Optional. Callback when No is clicked
+/// @returns {struct}		 The MessageBox struct
 ```
 
+## msg\_show\_yes\_no\_cancel
 ```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
+/// @function		msg_show_yes_no_cancel(title, text, yes_callback = undefined, no_callback = undefined, cancel_callback = undefined)
+/// @description	Show a MessageBox with Yes and No buttons
+/// @param {string} title	    title bar text
+/// @param {string} text	    text to show
+/// @param {func}   yes_callback    Optional. Callback when Yes is clicked
+/// @param {func}   no_callback	    Optional. Callback when No is clicked
+/// @param {func}   cancel_callback Optional. Callback when Cancel is clicked
+/// @returns {struct}		 The MessageBox struct
 ```
