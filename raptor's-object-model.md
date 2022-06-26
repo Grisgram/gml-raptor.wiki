@@ -4,7 +4,7 @@ These are the most important objects when working with `raptor` and you should c
 
 ### \_raptorBase
 The base of all objects is the `_raptorBase`. It doesn't do much, but it ensures that you have a correct `log output` from the `Create` and `CleanUp` events, so you can *see every created/destroyed object* in the log. It uses the [`MY_NAME`](https://github.com/Grisgram/gml-raptor/wiki/Utility-and-Helper-%23macros#my_name) macro to ensure, that the instance id is part of the log.<br/>
-Instead of "None", consider to make it at least a child of `_raptorBase`, so your log output is complete.
+Instead of `"None"`, consider to make it at least a child of `_raptorBase`, so your log output is complete.
 
 ### Saveable
 All `Saveable` objects will be automatically part of the savegame. This (or one of its children) is by far the most important object to derive from. See the documentation of the [[Savegame System]] on how to work with objects of that type.
