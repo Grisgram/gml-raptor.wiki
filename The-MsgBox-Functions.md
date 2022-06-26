@@ -123,7 +123,8 @@ The second way of using the MessageBox functions is to use the premade wrappers 
 
 ## msg\_show\_yes\_no\_cancel
 ```JS
-/// @function		msg_show_yes_no_cancel(title, text, yes_callback = undefined, no_callback = undefined, cancel_callback = undefined)
+/// @function		msg_show_yes_no_cancel(title, text, 
+///                        yes_callback = undefined, no_callback = undefined, cancel_callback = undefined)
 /// @description	Show a MessageBox with Yes and No buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
