@@ -7,7 +7,7 @@ This struct class creates a `MessageBoxWindow` and adds text and buttons to it.<
 All the `add_*` methods are chainable, so you can define your MessageBox in one go.
 
 ```JS
-var msgbox = new MessageBox(MessageBoxWindow, "popup_instances", "=warnings/warning_title", "=warnings/server_not_found_retry_yn")
+msgbox = new MessageBox(MessageBoxWindow, "popup_instances", "=warnings/title", "=warnings/server_error_retry_yn")
     .add_yes(function() {
         network_connect_to_server();
      })
