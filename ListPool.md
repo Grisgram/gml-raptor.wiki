@@ -18,3 +18,57 @@ The `RoomController` does exactly that in its `Step` event for all active `State
 In most `Animations` and `StateMachines` there is no need for a specific `Step` event, so under normal circumstances, this is no performance loss, as the `Step` methods are simply `undefined` in the `Animations` and `StateMachines`. But in those cases, where you need to do things each step, especially in the `StateMachines`, it is extremely handy, that you do not have to write extra code and declare an extra event (which would have to check the current state) to make this work.
 
 # ListPool functions
+
+
+## ListPool constructor
+```JS
+/// @function			ListPool(_name = "listPool")
+/// @description		Create a new ListPool. You must destroy this due to the use
+///				of a ds_list internally or you risk a memory leak!
+/// @param {string} _name	The name of the pool. For logging purposes only.
+```
+
+## add
+```JS
+/// @function		add(obj)
+/// @description	Adds an object to the pool
+/// @param {any} obj	The object to add
+```
+
+## remove
+```JS
+/// @function		remove(obj)
+/// @description	Removes an object from the pool
+/// @param {any} obj	The object to remove
+```
+
+## size
+```JS
+/// @function		size()
+/// @description	Get the number of elements in the pool
+```
+
+## clear
+```JS
+/// @function		clear()
+/// @description	Remove all elements from the pool
+```
+
+## destroy
+```JS
+/// @function		destroy()
+/// @description	Destroy the ds_list that is used internally
+```
+
+## process_all
+```JS
+/// @function		process_all(function_name = "step")
+/// @description	Invokes the named function on each element in the pool.
+///			This is done via self[$ function_name]() and NOT through.
+///			NOTE: The function is called SCOPED in a with(list[| i])
+///			statement, which means, "self" in the function is the owner
+///			of the function.
+///			script_execute, which would be very slow.
+/// @param {string} function_name The function to invoke on each element
+```
+
