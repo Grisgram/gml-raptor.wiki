@@ -46,4 +46,16 @@ Enter the name of a function _without braces_ here (it's an expression!) to have
 |---|---|
 |![image](https://user-images.githubusercontent.com/19487451/175800497-2582cf38-bfa7-4f45-a297-c42e19ff884b.png)|![image](https://user-images.githubusercontent.com/19487451/175800489-f5d95130-26bc-4b2b-bccf-0aeabf2252dc.png)|
 
-## Messageboxes
+## Windows & Messageboxes
+The `Window` object (and its child, the `MessageBoxWindow`) add a group of variables to the mix that allow definition of the windows' behavior:
+
+![image](https://user-images.githubusercontent.com/19487451/175802939-cb8c1750-d839-43a2-a2ae-c7df7bfa86cf.png)
+
+| | |
+|---|---|
+|`title`|The text in the title bar of the window. The same [[LG Localization]] options apply as for `text` and `tooltip_text`|
+|`title_color`|Text color of the title|
+|`scribble_title_align`|Same as `scribble_text_align`, but for the title text|
+|`window_is_movable`|Allow window dragging yes/no|
+|`title_xoffset`<br/>`title_yoffset`|Same as the `text_offsets`, but for the title text|
+
