@@ -27,7 +27,11 @@ _Of course_, you can create base objects and childs of those bases and you decla
 
 Imagine a state like `ev:mouse_enter` that shall do... maybe some sound effect when the mouse touches the object. This shall be used on any npc, any monster, but not on the player character, because this one has it's own sound effect. Oh, and on any interactive furniture too, but not on the stash, because it has it's own effect too.
 
-It doesn't matter, how many "parents" such a shared state has. You declare it, maybe in the `Create` event of the `RoomController` or even global in some script, and the key point is: _You have only one single code copy of the code of this state in your game!_ No copy/paste sessions and no horrible _"omg, no, I don't change this, I would need to replace that on 100 places"_ anymore.
+It doesn't matter, how many "parents" such a shared state has. You declare it, maybe in the `Create` event of the `RoomController` or even global in some script, and the key point is:
+
+_You have only one single code copy of the code of this state in your game!_ 
+
+No copy/paste sessions and no horrible _"omg, no, I don't change this, I would need to replace that on 100 places"_ anymore.
 
 ```JS
 // Somewhere in a script
