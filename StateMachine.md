@@ -126,7 +126,7 @@ You do not need to care about saving your `StateMachine` data, as long as you do
 
 And more or less, that's it for the creation of states. I _highly recommend_ that you look at the source code of the [[Example Project]] to see, how a real running `StateMachine` works.
 
-
+The _Spawner_ and the _Monsters_ show quite simple `StateMachines` and the _Player_ object shows a full-fletched StateMachine in a [[StatefulObject]] that even handles input signals and reacts with state changes.
 
 ---
 
