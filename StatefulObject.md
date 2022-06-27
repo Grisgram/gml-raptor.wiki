@@ -63,6 +63,7 @@ Of course, mouse events can be done in the same way, especially `mouse_enter` an
 ---
 
 Now let's drive this idea one step further.
+
 _What if we could define such event states only once, and all the objects would switch to an outlined view when the mouse enters them, and back to normal, when the mouse leaves them?_
 
 _What, if I have some more complex mixtures of animations, particle effects and shaders going on in a state and I don't want to recode that several times?_
