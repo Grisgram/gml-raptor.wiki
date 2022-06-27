@@ -54,9 +54,9 @@ So, now we have that cool shared states, and they are used in an unknown amount 
 
 First of all, if you use a _shared state_, you only have _one single instance_!
 So, just set 
-
-```JS global_mouse_enter.name = "ev:key_press_B"```
-
+```JS
+global_mouse_enter.name = "ev:key_press_B"
+```
 and you have renamed it _everywhere_. That's the big benefit on shared states!
 
 But of course, there might be other situations, where such a state is _not_ shared. Where an unknown amount of objects in your game owns a state that listens for a specific key (imagine a game like Diablo, when you press the `Alt` key, many many loot objects on the ground start rendering their name so you can see, what has dropped)
