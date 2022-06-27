@@ -1,11 +1,11 @@
-# StateMachine members
+## StateMachine members
 In addition to the functions below, the `StateMachine` holds some member variables that you should know.
 
 | | |
 |---|---|
-|`owner`|The owner of this `StateMachine`. This is always an object instance|
-|`data`|The state data that is shared amongst all states|
-|`active_state`|The currently active state. May be `undefined`|
+|`owner`|The owner of this `StateMachine`. This is always an object instance.|
+|`data`|The state data that is shared amongst all states.|
+|`active_state`|The currently active state. May be `undefined`.|
 
 ## StateMachine constructor
 You may specify any number of predefined `State` struct instances directly to the constructor. Read more about this concept in [[Shared States]].
