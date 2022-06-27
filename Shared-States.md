@@ -70,6 +70,7 @@ function rebind_key(old_key, new_key) {
     STATEMACHINES.process_all("rename_state", "ev:key_press_" + old_key, "ev:key_press_" + new_key);
 }
 ```
+Call this as `rebind_key("I", "B");` and _all states in all state machines, that listened for the `I` key will now listen for `B`_!
 
 ---
 
