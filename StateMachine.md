@@ -64,7 +64,7 @@ This method allows you returning of a `string` too, as the `on_enter` method doe
 /// @param {func}   original_on_leave 	If this is an override of on_leave, this parameter contains the 
 /// 					original on_leave event, so you can invoke it, if you need to.
 ```
-Invoked when the object _leaves_ a state.<br/>
+Invoked when the object _wants to leave_ a state.<br/>
 This method allows you to return a `boolean` value (or nothing - if you don't return anything, `true` is assumed), indicating whether it is ok to leave the state. If you want to forbid the state change, return `false`, otherwise return `true` or don't return anything.
 
 With this return value you can implement your transition rules by accepting or cancelling a state change away from the current state.
