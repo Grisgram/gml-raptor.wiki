@@ -1,5 +1,5 @@
 Shared states are more a concept than a physical existing class.<br/>
-As States are just struct classes, they are _references_. And references can be linked in multiple destinations. The problem hereby is the `data` member of the `StateMachine` that is shared with all states the `StateMachine` knows.
+As States are just struct classes, they are _references_. And references can be linked in multiple destinations. The problem hereby is the `data` member of the `StateMachine`, that is shared with all states the `StateMachine` knows.
 
 If we would assign the same `State` reference to multiple `StateMachines`, we would create a chaotic mix of the `data` pointers, and you could never be sure, whose `data` you are currently working with.
 
