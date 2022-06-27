@@ -45,6 +45,8 @@ global_mouse_enter = new State("ev:mouse_enter",
 
 With such a simple construct you can declare a game-wide state for an event, and then assign it to any `StateMachine` you want.
 
+**Remember:** To use events as states, your object must be a child of [[StatefulObject]].
+
 ---
 
 That's it for the [[StateMachine]].
