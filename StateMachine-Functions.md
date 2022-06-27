@@ -58,33 +58,33 @@ events_enabled = function() {
 ```JS
 /// @function 		has_active_state()
 /// @description	Check whether the StateMachine is currently in a valid state
-/// @returns {bool} true/false Is the object in a valid state?
+/// @returns {bool} 	true/false Is the object in a valid state?
 ```
 
 ## active_state_name
 ```JS
 /// @function 		active_state_name()
 /// @description	Get the name of the active state
-/// @returns {string} The name of the active state or undefined, if there is none.
+/// @returns {string} 	The name of the active state or undefined, if there is none.
 ```
 
 ```JS
-	/// @function get_state(name)
-
-```
-
-```JS
-	/// @function state_exists(name)
+/// @function get_state(name)
 
 ```
 
 ```JS
-	/// @function set_on_destroy(func)
+/// @function state_exists(name)
 
 ```
 
 ```JS
-	/// @function destroy()
+/// @function set_on_destroy(func)
+
+```
+
+```JS
+/// @function destroy()
 
 ```
 
