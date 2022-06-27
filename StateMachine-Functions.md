@@ -9,7 +9,7 @@ In addition to the functions below, the `StateMachine` holds some member variabl
 
 ## StateMachine constructor
 You may specify any number of predefined `State` struct instances directly to the constructor. Read more about this concept in [[Shared States]].
-```JS
+```Game Maker Language
 /// @function	 StateMachine(_owner) constructor
 /// @description Create a new state machine with a specified owner and an optional list of 
 /// 		 predefined states.
