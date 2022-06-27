@@ -119,7 +119,7 @@ _This struct is shared over all states and all function in the entire `StateMach
 
 ---
 
-**NOTE:** If the `StateMachine` is declared in a [[Stateful Object]] and the instance variable `add_to_savegame` is true _when the object is created_, this data structure is also added to the savegame `data` with the name `state_data`. That's the same scheme, [[RACE (The Random Content Engine)]] uses to store its `race_data`.<br/>
+**NOTE:** If the `StateMachine` is declared in a [[StatefulObject]] and the instance variable `add_to_savegame` is true _when the object is created_, this data structure is also added to the savegame `data` with the name `state_data`. That's the same scheme, [[RACE (The Random Content Engine)]] uses to store its `race_data`.<br/>
 You do not need to care about saving your `StateMachine` data, as long as you don't set a new struct in the `data` member of the `StateMachine`. Just use the struct provided and you're good to go. If you change it to any other custom struct, you have to take care for yourself to save that custom struct in the savegame.
 
 ---
