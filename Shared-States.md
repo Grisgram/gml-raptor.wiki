@@ -47,6 +47,26 @@ With such a simple construct you can declare a game-wide state for an event, and
 
 **Remember:** To use events as states, your object must be a child of [[StatefulObject]].
 
+## Redefining event states (like dynamic key bindings)
+Most games offer at least a little configuration UI and it is quite common, to allow the player to redefine key bindings. While I have seen some games, where "WASD" seemed to be hardcoded and I could not redefine them, most other keys, like _Inventory_, _Map_, and several other actions could be rebound. Some players prefer `I` for inventory, other like `B` for _Bag_ more. We, as developers, should respect that.
+
+So, now we have that cool shared states, and they are used in an unknown amount of `StateMachines` and now the player redefines _Inventory_ to be opened with `B` instead of `I`... How can we find all those, and more important, how can we adapt?
+
+First of all, if you use a _shared state_, you only have _one single instance_!
+So, just set `global_mouse_enter.name = "ev:key_press_B"` and you have renamed it _everywhere_. That's the big benefit on shared states!
+
+But of course, there might be other situations, where such a state is _not_ shared. Where an unknown amount of objects in your game owns a state that listens for a specific key (imagine a game like Diablo, when you press the `Alt` key, many many loot objects on the ground start rendering their name so you can see, what has dropped)
+
+To solve this, I want to refresh your memory on the [[ListPool]] class and the fact, that all `StateMachine` instances are globally managed by the `RoomController`. We have a global macro available, the [`STATEMACHINES`](https://github.com/Grisgram/gml-raptor/wiki/Global-%23macros#statemachines), and the [[ListPool]] offers a [`process_all`](https://github.com/Grisgram/gml-raptor/wiki/ListPool#process_all) method.<br/>
+We can remember, that the `StateMachine` offers a [`rename_state`](https://github.com/Grisgram/gml-raptor/wiki/StateMachine-Functions#rename_state) method.
+
+Now let's put 2 + 2 together, and we have everything we need, to adapt to dynamically changed keyboard shortcuts!
+```JS
+function rebind_key(old_key, new_key) {
+    STATEMACHINES.process_all("rename_state", "ev:key_press_" + old_key, "ev:key_press_" + new_key);
+}
+```
+
 ---
 
 That's it for the [[StateMachine]].
