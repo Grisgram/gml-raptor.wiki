@@ -77,14 +77,20 @@ Theory is good, but hands-on is better, so lets look at how such a `StateMachine
 
 states
 .add_state("idle",
-    // The first function is "on_enter"
     function(sdata) {
+        // The first function is "on_enter"
+        // Do things, when this state starts. Mostly this is some Animation
+        // and/or sound effect or a sprite change...
     },
-    // The second function is "step"
     function(sdata) {
+        // The second function is "step"
+        // IMPLEMENT ONLY WHEN YOU REALLY NEED IT
+        // This runs every frame
     },
-    // The third function is "on_leave"
     function(sdata) {
+        // The third function is "on_leave"
+        // Is it ok to leave the state now?
+        // return false, if not.
     }
 )
 .add_state("another_state",
