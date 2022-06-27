@@ -142,4 +142,5 @@ Now read on in
 |---|---|
 |[[StateMachine Functions]]|All available functions of the `StateMachine`|
 |[[StatefulObject]]|See how this power is brought to your game objects and is even enhanced by event processing!|
+|[[Shared States]]|Even more architectural options, by sharing states among multiple `StateMachines`|
 
