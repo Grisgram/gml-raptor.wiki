@@ -1,0 +1,75 @@
+## StateMachine constructor
+You may specify any number of predefined `State` struct instances directly to the constructor. More about this concept in [[Shared States]].
+```JS
+/// @function	 StateMachine(_owner) constructor
+/// @description Create a new state machine with a specified owner and an optional list of 
+/// 		 predefined states.
+/// @param {instance} _owner  The owner of the StateMachine. MUST be an object instance!
+/// @param {State...} states  Any number (up to 15) of State(...) instances that define the states
+```
+
+## events_enabled
+For a better understanding of this function, it is shown with its source code here.<br/>
+This is not meant to be a simple "return true" or "return false" function. You should _evaluate_ whether the current state of the game allows it to react on user inputs (paused or not, menu open or not, level running or not... things like that).
+```JS
+/// @function 	events_enabled()
+/// @description Invoked by the StateMachine when it needs to know, whether it should react
+///		 on input events like key strokes or mouse clicks.
+///		 The default implementation disables events if we are behind a popup or a 
+///		 MessageBox is currently open.
+///		 override/redefine if you need another condition
+///		 ATTENTION! If you redeclare this, do it always in a with(states) {...} bracket
+///		 in the create event of the object redefining it, otherwise you won't have access 
+///		 to the state machine's variables, like the owner.
+/// @returns {bool} y/n Shall the StateMachine react on input events?
+events_enabled = function() {
+    with(owner)
+	return !HIDDEN_BEHIND_POPUP;
+}
+```
+
+## add_state
+```JS
+/// @function		add_state(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined)
+/// @description	Defines a state for the StateMachine.
+/// @param {func} _on_enter  Optional. Callback to invoke when this state gets entered
+/// @param {func} step       Optional. Callback to invoke every frame while in this state
+/// @param {func} _on_leave  Optional. Callback to invoke when this state shall be left
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
+```JS
+
+```
+
