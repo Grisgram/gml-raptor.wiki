@@ -48,6 +48,7 @@ events_enabled = function() {
 ```
 
 ## add_state_shared
+Read all about [[Shared States]] to understand, when this is used.
 ```JS
 /// @function		 add_state_shared(_state)
 /// @description	 Adds a shared state to the StateMachine. 
