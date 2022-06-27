@@ -44,12 +44,11 @@ There are several scenarios, where this is useful. One them could be, that you w
 Invoked when the object _enters_ a state.<br/>
 
 This is one of the moments, where the design of `GML` really shines. You only have to declare as many parameters as you want to get. You are _not_ forced to declare all three, if they don't interest you!<br>
-Each of these declarations is perfectly and will compile fine:
-* function() {}
-* function(sdata) {}
-* function(sdata, prev_state) {}
-* function(sdata, prev_state, original) {}
-
+Each of these declarations is ok and will compile fine:
+* `function() {}`
+* `function(sdata) {}`
+* `function(sdata, prev_state) {}`
+* `function(sdata, prev_state, original) {}`
 
 You may return a `string` from this function, which must be the name of another state. If you do, the object will immediately `leave` the current state and `enter` the state you returned.<br/>
 If you do not return a `string` from this method, the object will stay in this state and process the `step` beginning with the next frame.
