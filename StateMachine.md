@@ -30,7 +30,7 @@ To set a new state in an object, you invoke the `.set_state(...)` method.
 /// @param {func} leave_override Override the on_leave of the current state for this change.
 ```
 It allows you overriding the `on_enter` and `on_leave` events for this one particular state change.
-There are several scenarios, where this is useful. One them could be, that you want to _force_ the state change to the new state and therefore need to disable the rules you have defined in the on_leave of the current state. In this case, you would provide an empty `function() {}` as `leave_override`. Then the rules won't be executed. Another one would be, that you know, the new state will raise some `Animation` or particle effects when entered, but in this case, the state change shall be animated differently. So you provide another implementation as the `enter_override` and it all will get a new look.
+There are several scenarios, where this is useful. One them could be, that you want to _force_ the state change to the new state and therefore need to disable the rules you have defined in the `on_leave` of the current state. In this case, you would provide an empty `function() {}` as `leave_override`. Then the rules won't be executed. Another one would be, that you know, the new state will raise some `Animation` or particle effects when entered, but in this case, the state change shall be animated differently. So you provide another implementation as the `enter_override` and it all will get a new look.
 
 ## on_enter
 ```JS
@@ -38,27 +38,32 @@ There are several scenarios, where this is useful. One them could be, that you w
 /// @description	The object enters a new state.
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {string} previous_state 	The state the object had before.
-/// @param {func}   original_on_enter 	If this is an override of on_enter this parameter contains the 
+/// @param {func}   original_on_enter 	If this is an override of on_enter, this parameter contains the 
 /// 					original on_enter event, so you can invoke it, if you need to.
 ```
 Invoked when the object _enters_ a state.<br/>
-
-This is one of the moments, where the design of `GML` really shines. You only have to declare as many parameters as you want to get. You are _not_ forced to declare all three, if they don't interest you!<br>
-Each of these declarations is ok and will compile fine:
-* `function() {}`
-* `function(sdata) {}`
-* `function(sdata, prev_state) {}`
-* `function(sdata, prev_state, original) {}`
-
 You may return a `string` from this function, which must be the name of another state. If you do, the object will immediately `leave` the current state and `enter` the state you returned.<br/>
 If you do not return a `string` from this method, the object will stay in this state and process the `step` beginning with the next frame.
 
 ## step
+```JS
+/// @function 		step(state_data)
+/// @description	Invoked onve per frame.
+/// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
+```
 Invoked every frame.<br/>
 In most cases, you will leave this function `undefined`, but there are states (like Monsters looking for a player or wandering around randomly) where a new decision might be available each frame.
 This method allows you returning of a `string` too, as the `onEnter` method does. If you do, the object will `leave` its current state immediately and even `enter` the new state immediately (in the same frame!).
 
 ## on_leave
+```JS
+/// @function 		on_leave(state_data, new_state, original_on_leave)
+/// @description	The object is about to leave its current state.
+/// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
+/// @param {string} new_state 		The state the object wants to go to.
+/// @param {func}   original_on_leave 	If this is an override of on_leave, this parameter contains the 
+/// 					original on_leave event, so you can invoke it, if you need to.
+```
 Invoked when the object _leaves_ a state.<br/>
 This method allows you to return a `boolean` value (or nothing - if you don't return anything, `true` is assumed), indicating whether it is ok to leave the state. If you want to forbid the state change, return `false`, otherwise return `true` or don't return anything.
 
@@ -72,19 +77,19 @@ Theory is good, but hands-on is better, so lets look at how such a `StateMachine
 
 states
 .add_state("idle",
-    // The first function is "onEnter"
+    // The first function is "on_enter"
     function(sdata) {
     },
     // The second function is "step"
     function(sdata) {
     },
-    // The third function is "onLeave"
+    // The third function is "on_leave"
     function(sdata) {
     }
 )
 .add_state("another_state",
     function(sdata) {
-        // onEnter
+        // on_enter
     }
 )
 .set_state("idle");
@@ -93,11 +98,18 @@ states
 Lets go through that line by line.<br/>
 The most important thing here is the `.add_state` method, which takes 4 parameters:
 * The `name` of the state
-* The `onEnter` method
+* The `on_enter` method
 * The `step` method
-* The `onLeave` method
+* The `on_leave` method
 
 _All method parameters are optional! You can see in the second added state in the example above, that only the `onEnter` function was specified._
+
+Another thing, I'd like to mention at this point is, that this is one of the moments, where the design of `GML` really shines. You only have to declare as many parameters as you want to get. From the function docs above you know, that `on_enter` and `on_leave` _could_ receive three parameters. You are _not_ forced to declare all three, if they don't interest you!<br>
+Each of these declarations is ok and will compile fine:
+* `function() {}`
+* `function(sdata) {}`
+* `function(sdata, prev_state) {}`
+* `function(sdata, prev_state, original) {}`
 
 ### The allmighty data. Again!
 You can see in the example above, that each of the functions receive a parameter. I normally name it `sdata` (means "statedata") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
