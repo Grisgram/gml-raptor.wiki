@@ -19,7 +19,7 @@ Read more on the concept of predefined states in [[Shared States]].
 A simple single variable definition would not be enough to justify an entire object, there must be more in a `StatefulObject`. And there is!<br/>
 _Much, much more._<br/>
 
-When you click the `Events` buttons in GameMaker Studio on a `StatefulObject` is smashes a huge list of defined events on the screen.
+When you click the `Events` buttons in GameMaker Studio on a `StatefulObject` it shows a huge list of defined events on the screen.
 
 No worries, this will not cost you performance! Most of those events fire rarely (or never). The `StatefulObject` just implements all of them with a one-liner call to `set_state(...)` when one of these events happens. If you look closely at the picture you can see in the description next to each event, what state will be set.<br/>
 And this is the great interactivity feature of the `StateMachine`. You can receive inputs as states! And directly change to the follow-up state based on the input.
