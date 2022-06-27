@@ -32,6 +32,7 @@
         * [[Race Functions]]
         * [[Race Result Entry]]
     * [[StateMachine]]
+        * [[StateMachine Functions]]
         * [[StatefulObject]]
         * [[Shared States]]
     * [[Animation]]
