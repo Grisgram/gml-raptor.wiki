@@ -58,7 +58,7 @@ Let me explain the `key_*` events explicitly:
 * Or any of the `vk_*` constants, GameMaker offers. See a full list [here in the GameMaker manual](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/Keyboard_Input.htm) 
 * Function keys are named `vk_f1` through `vk_f12`
 
-Of course, mouse events can be done in the same way, especially `mouse_enter` and `mouse_leave` are very useful, because the object might like to change its rendering (or switch to an outlined view, maybe through the [Outline Shader Drawer](https://github.com/Grisgram/gml-outline-shader-drawer)?) when mouse comes and goes.
+Of course, mouse events can be done in the same way, especially `mouse_enter` and `mouse_leave` are very useful, because the object might like to change its rendering (or switch to an outlined view, maybe through the [Outline Shader Drawer](https://github.com/Grisgram/gml-outline-shader-drawer)?) when the mouse comes and goes.
 
 ---
 
