@@ -53,7 +53,7 @@ If you do not return a `string` from this method, the object will stay in this s
 ```
 Invoked every frame.<br/>
 In most cases, you will leave this function `undefined`, but there are states (like Monsters looking for a player or wandering around randomly) where a new decision might be available each frame.
-This method allows you returning of a `string` too, as the `onEnter` method does. If you do, the object will `leave` its current state immediately and even `enter` the new state immediately (in the same frame!).
+This method allows you returning of a `string` too, as the `on_enter` method does. If you do, the object will `leave` its current state immediately and even `enter` the new state immediately (in the same frame!).
 
 ## on_leave
 ```JS
