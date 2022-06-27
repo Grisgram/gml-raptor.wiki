@@ -116,3 +116,7 @@ events_enabled = function() {
 /// @function destroy()
 /// @description	Destroy this StateMachine. The on_destroy callback will be invoked, if one is set.
 ```
+
+---
+
+Continue reading in [[StatefulObject]].
