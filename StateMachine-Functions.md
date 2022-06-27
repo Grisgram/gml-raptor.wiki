@@ -84,11 +84,22 @@ events_enabled = function() {
 /// @returns {State} 	The requested state or undefined, if there is none.
 ```
 
+## rename_state
+```JS
+/// @function rename_state(old_name, new_name)
+/// @description	Rename an existing state.
+///			Useful to rename event states if you redefine keys or similar reasons.
+///			NOTE: If the state to rename does not exist, the rename request is silently ignored.
+/// @param {string} old_name   The current name of the state
+/// @param {string} new_name   The new name to assign.
+```
+
 ## state_exists
 ```JS
 /// @function		state_exists(name)
 /// @description	Check whether the specified state exists
-/// @returns {bool} 	true/false State exists?
+/// @param {string} name   The name of the state to check
+/// @returns {bool} true/false State exists?
 ```
 
 ## set_on_destroy
