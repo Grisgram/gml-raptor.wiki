@@ -31,7 +31,7 @@ It doesn't matter, how many "parents" such a shared state has. You declare it, m
 
 _You have only one single code copy of the code of this state in your game!_ 
 
-No copy/paste sessions and no horrible _"omg, no, I don't change this, I would need to replace that on 100 places"_ anymore.
+No copy/paste sessions and no horrible _"omg, no, I don't change this, I would need to replace that in 100 places"_ anymore.
 
 ```JS
 // Somewhere in a script
