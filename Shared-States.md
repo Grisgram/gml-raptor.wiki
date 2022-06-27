@@ -48,7 +48,7 @@ With such a simple construct you can declare a game-wide state for an event, and
 **Remember:** To use events as states, your object must be a child of [[StatefulObject]].
 
 ## Redefining event states (like dynamic key bindings)
-Most games offer at least a little configuration UI and it is quite common, to allow the player to redefine key bindings. While I have seen some games, where "WASD" seemed to be hardcoded and I could not redefine them, most other keys, like _Inventory_, _Map_, and several other actions could be rebound. Some players prefer `I` for inventory, other like `B` for _Bag_ more. We, as developers, should respect that.
+Most games offer at least a little configuration UI and it is quite common, to allow the player to redefine key bindings. While I have seen some games, where "WASD" seemed to be hardcoded and I could not redefine them, most other keys, like _Inventory_, _Map_, and several other actions could be rebound. Some players prefer `I` for inventory, others like `B` for _Bag_ more. We, as developers, should respect that.
 
 So, now we have that cool shared states, and they are used in an unknown amount of `StateMachines` and now the player redefines _Inventory_ to be opened with `B` instead of `I`... How can we find all those, and more important, how can we adapt?
 
