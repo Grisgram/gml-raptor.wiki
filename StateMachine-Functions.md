@@ -21,7 +21,7 @@ This is not meant to be a simple "return true" or "return false" function. You s
 ///		 ATTENTION! If you redeclare this, do it always in a with(states) {...} bracket
 ///		 in the create event of the object redefining it, otherwise you won't have access 
 ///		 to the state machine's variables, like the owner.
-/// @returns {bool} y/n Shall the StateMachine react on input events?
+/// @returns {bool} true/false Shall the StateMachine react on input events?
 events_enabled = function() {
     with(owner)
 	return !HIDDEN_BEHIND_POPUP;
@@ -37,35 +37,54 @@ events_enabled = function() {
 /// @param {func} _on_leave  Optional. Callback to invoke when this state shall be left
 ```
 
+## set_state
 ```JS
+/// @function set_state(name, enter_override = undefined, leave_override = undefined)
+/// @description	Transition to a new state. If the specified state does not exist,
+///			an error is logged and the object stays in the current state.
+/// @param {func} enter_override  Optional. Replace the original on_enter for this transition with something else
+/// @param {func} leave_override  Optional. Replace the original on_leave for this transition with something else
+```
+
+## delete_state
+```JS
+/// @function 		delete_state(_name)
+/// @description	Delete a state from the StateMachine.
+///			If the object is currently in this state, the delete request is silently ignored.
+/// @param {string} 	_name  The name of the state to delete.
+```
+
+## has_active_state
+```JS
+/// @function 		has_active_state()
+/// @description	Check whether the StateMachine is currently in a valid state
+/// @returns {bool} true/false Is the object in a valid state?
+```
+
+## active_state_name
+```JS
+/// @function 		active_state_name()
+/// @description	Get the name of the active state
+/// @returns {string} The name of the active state or undefined, if there is none.
+```
+
+```JS
+	/// @function get_state(name)
 
 ```
 
 ```JS
+	/// @function state_exists(name)
 
 ```
 
 ```JS
+	/// @function set_on_destroy(func)
 
 ```
 
 ```JS
-
-```
-
-```JS
-
-```
-
-```JS
-
-```
-
-```JS
-
-```
-
-```JS
+	/// @function destroy()
 
 ```
 
