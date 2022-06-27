@@ -112,14 +112,15 @@ Each of these declarations is ok and will compile fine:
 * `function(sdata, prev_state, original) {}`
 
 ### The allmighty data. Again!
-You can see in the example above, that each of the functions receive a parameter. I normally name it `sdata` (means "statedata") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
+The first parameter, each of these callbacks receives, is a data struct. I normally name it `sdata` (means "state_data") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
 
-This `sdata` is owned by the `StateMachine`. It's by default an empty `struct` where you can store anything you need in your `StateMachine`. This struct is shared over all states and all function in the entire `StateMachine`.
+This `sdata` is owned by the `StateMachine`. It's by default an empty `struct` where you can store anything you need in your `StateMachine`.<br/>
+_This struct is shared over all states and all function in the entire `StateMachine`._
 
 ---
 
-**NOTE:** If the instance variable `add_to_savegame` is true, this data structure is also added to the savegame `data` with the name `state_data`. That's the same scheme, [[RACE (The Random Content Engine)]] uses to store its `race_data`.<br/>
-You do not need to care about saving your `StateMachine` data.
+**NOTE:** If the `StateMachine` is declared in a [[Stateful Object]] and the instance variable `add_to_savegame` is true _when the object is created_, this data structure is also added to the savegame `data` with the name `state_data`. That's the same scheme, [[RACE (The Random Content Engine)]] uses to store its `race_data`.<br/>
+You do not need to care about saving your `StateMachine` data, as long as you don't set a new struct in the `data` member of the `StateMachine`. Just use the struct provided and you're good to go. If you change it to any other custom struct, you have to take care for yourself to save that custom struct in the savegame.
 
 ---
 
