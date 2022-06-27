@@ -1,5 +1,5 @@
 ## StateMachine constructor
-You may specify any number of predefined `State` struct instances directly to the constructor. More about this concept in [[Shared States]].
+You may specify any number of predefined `State` struct instances directly to the constructor. Read more about this concept in [[Shared States]].
 ```JS
 /// @function	 StateMachine(_owner) constructor
 /// @description Create a new state machine with a specified owner and an optional list of 
@@ -68,10 +68,13 @@ events_enabled = function() {
 /// @returns {string} 	The name of the active state or undefined, if there is none.
 ```
 
+## get_state
 ```JS
 /// @function get_state(name)
-
+/// @description	Get the state instance with the given name
+/// @returns {State} 	The requested state or undefined, if there is none.
 ```
+
 
 ```JS
 /// @function state_exists(name)
