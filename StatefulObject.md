@@ -15,3 +15,12 @@ Read more on the concept of predefined states in [[Shared States]].
 
 `raptor` declares two children of the `StatefulObject`: The `RaceTable` and the `RaceObject`, which creates the benefit of random content being automatically stateful too.
 
+# Reacting on input events
+A simple single variable definition would not be enough to justify an entire object, there must be more in a `StatefulObject`. And there is!<br/>
+_Much, much more._<br/>
+
+When you click the `Events` buttons in GameMaker Studio on a `StatefulObject` is smashes a huge list of defined events on the screen:
+![image](https://user-images.githubusercontent.com/19487451/175946727-31478f3c-31b6-4b97-9fa5-07e8223fc175.png)
+![image](https://user-images.githubusercontent.com/19487451/175946815-bc1bca53-ebd1-4196-bfa4-c71bf6e82bce.png)
+
+
