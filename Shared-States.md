@@ -43,6 +43,6 @@ With such a simple construct you can declare a game-wide state for an event, and
 
 ---
 
-That's it for `StateMachines`.
+That's it for the [[StateMachine]].
 
 Let me repeat, that I _highly recommend_ to look at the source code of the [[Example Project]] to see how the `StateMachine` is used!
