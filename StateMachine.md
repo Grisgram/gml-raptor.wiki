@@ -10,9 +10,9 @@ All functions of the `StateMachine` are chainable, so you can declare all your s
 Lets start with the basic concepts and options you have with the `StateMachine`.<br/>
 Put simple, you just declare a list of named states your object can have.
 Each of those states supports three methods: 
-* `onEnter`
+* `on_enter`
 * `step` 
-* `onLeave`
+* `on_leave`
 
 Each of those allow you different things. All of them are optional.
 
@@ -32,8 +32,25 @@ To set a new state in an object, you invoke the `.set_state(...)` method.
 It allows you overriding the `on_enter` and `on_leave` events for this one particular state change.
 There are several scenarios, where this is useful. One them could be, that you want to _force_ the state change to the new state and therefore need to disable the rules you have defined in the on_leave of the current state. In this case, you would provide an empty `function() {}` as `leave_override`. Then the rules won't be executed. Another one would be, that you know, the new state will raise some `Animation` or particle effects when entered, but in this case, the state change shall be animated differently. So you provide another implementation as the `enter_override` and it all will get a new look.
 
-## onEnter
+## on_enter
+```JS
+/// @function 		on_enter(state_data, previous_state, original_on_enter)
+/// @description	The object enters a new state.
+/// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
+/// @param {string} previous_state 	The state the object had before.
+/// @param {func}   original_on_enter 	If this is an override of on_enter this parameter contains the 
+/// 					original on_enter event, so you can invoke it, if you need to.
+```
 Invoked when the object _enters_ a state.<br/>
+
+This is one of the moments, where the design of `GML` really shines. You only have to declare as many parameters as you want to get. You are _not_ forced to declare all three, if they don't interest you!<br>
+Each of these declarations is perfectly and will compile fine:
+* function() {}
+* function(sdata) {}
+* function(sdata, prev_state) {}
+* function(sdata, prev_state, original) {}
+
+
 You may return a `string` from this function, which must be the name of another state. If you do, the object will immediately `leave` the current state and `enter` the state you returned.<br/>
 If you do not return a `string` from this method, the object will stay in this state and process the `step` beginning with the next frame.
 
@@ -42,7 +59,7 @@ Invoked every frame.<br/>
 In most cases, you will leave this function `undefined`, but there are states (like Monsters looking for a player or wandering around randomly) where a new decision might be available each frame.
 This method allows you returning of a `string` too, as the `onEnter` method does. If you do, the object will `leave` its current state immediately and even `enter` the new state immediately (in the same frame!).
 
-## onLeave
+## on_leave
 Invoked when the object _leaves_ a state.<br/>
 This method allows you to return a `boolean` value (or nothing - if you don't return anything, `true` is assumed), indicating whether it is ok to leave the state. If you want to forbid the state change, return `false`, otherwise return `true` or don't return anything.
 
