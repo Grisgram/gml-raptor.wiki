@@ -19,8 +19,42 @@ Read more on the concept of predefined states in [[Shared States]].
 A simple single variable definition would not be enough to justify an entire object, there must be more in a `StatefulObject`. And there is!<br/>
 _Much, much more._<br/>
 
-When you click the `Events` buttons in GameMaker Studio on a `StatefulObject` is smashes a huge list of defined events on the screen:
-![image](https://user-images.githubusercontent.com/19487451/175946727-31478f3c-31b6-4b97-9fa5-07e8223fc175.png)
-![image](https://user-images.githubusercontent.com/19487451/175946815-bc1bca53-ebd1-4196-bfa4-c71bf6e82bce.png)
+When you click the `Events` buttons in GameMaker Studio on a `StatefulObject` is smashes a huge list of defined events on the screen.
 
+No worries, this will not cost you performance! Most of those events fire rarely (or never). The `StatefulObject` just implements all of them with a one-liner call to `set_state(...)` when one of these events happens. If you look closely at the picture you can see in the description next to each event, what state will be set.<br/>
+And this is the great interactivity feature of the `StateMachine`. You can receive inputs as states! And directly change to the follow-up state based on the input.
+
+See the example below, how this works out, and why this is a really cool time-saver when you develop your game!
+
+## The pre-declared events
+![image](https://user-images.githubusercontent.com/19487451/175947707-9ca50aed-2acb-4d5f-9b8f-2a52a58007e4.png)
+
+## A real example
+So, now how can we use this?
+
+```JS
+// This is the Create event - you do not need to override ANY other event!
+
+states
+.add_state("idle", function() { sprite_index = my_idle_animation; })
+.add_state("jump", function() { sprite_index = my_jump_animation; })
+.add_state("run",  function() { sprite_index = my_run_animation; })
+.add_state("walk", function() { sprite_index = my_walk_animation; })
+.add_state("ev:key_press_W", function { vspeed = -4; return keyboard_check_pressed(vk_shift) ? "run" : "walk"; })
+.add_state("ev:key_press_A", function { vspeed =  4; return keyboard_check_pressed(vk_shift) ? "run" : "walk"; })
+.add_state("ev:key_press_S", function { hspeed = -4; return keyboard_check_pressed(vk_shift) ? "run" : "walk"; })
+.add_state("ev:key_press_D", function { hspeed =  4; return keyboard_check_pressed(vk_shift) ? "run" : "walk"; })
+.add_state("ev:key_press_vk_space", function { direction = 45; speed = 6; return "jump"; })
+.set_state("idle);
+```
+
+So, what's going on here? 
+We created _event states_. These are states that trigger when an event happens. Their name always starts with `ev:` followed by the event name.<br/>
+You can see in the screenshot above, which events you can use and how they are named.
+
+Let me explain the `key_*` events explicitly:
+* The name is `key_press_*`
+* The `*` is either an alphanumeric character, as shown above,
+* Or any of the `vk_*` constants, GameMaker offers. See a full list [here in the GameMaker manual](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/Keyboard_Input.htm) 
+* Function key are named `vk_f1` through `vk_f12`
 
