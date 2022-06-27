@@ -40,10 +40,19 @@ events_enabled = function() {
 ## add_state
 ```JS
 /// @function		add_state(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined)
-/// @description	Defines a state for the StateMachine.
+/// @description	Defines a new state for the StateMachine.
+///			NOTE: If a state with that name already exists, it is overwritten!
 /// @param {func} _on_enter  Optional. Callback to invoke when this state gets entered
 /// @param {func} step       Optional. Callback to invoke every frame while in this state
 /// @param {func} _on_leave  Optional. Callback to invoke when this state shall be left
+```
+
+## add_state_shared
+```JS
+/// @function		 add_state_shared(_state)
+/// @description	 Adds a shared state to the StateMachine. 
+///			 NOTE: If a state with that name already exists, it is overwritten!
+/// @param {State} state The shared state to add
 ```
 
 ## set_state
