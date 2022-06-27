@@ -75,23 +75,24 @@ events_enabled = function() {
 /// @returns {State} 	The requested state or undefined, if there is none.
 ```
 
-
+## state_exists
 ```JS
-/// @function state_exists(name)
-
+/// @function		state_exists(name)
+/// @description	Check whether the specified state exists
+/// @returns {bool} 	true/false State exists?
 ```
 
+## set_on_destroy
 ```JS
 /// @function set_on_destroy(func)
-
+/// @description	Set a callback function to be invoked when this StateMachine is destroyed.
+///			Use this if you need to destroy/free resources allocated in the data of the
+///			StateMachine (like ds_lists or ds_maps).
+/// @param {func} 	func	Function to invoke when this StateMachine is destroyed.
 ```
 
+## destroy
 ```JS
 /// @function destroy()
-
+/// @description	Destroy this StateMachine. The on_destroy callback will be invoked, if one is set.
 ```
-
-```JS
-
-```
-
