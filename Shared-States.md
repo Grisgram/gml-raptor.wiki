@@ -59,7 +59,7 @@ global_mouse_enter.name = "ev:key_press_B"
 ```
 and you have renamed it _everywhere_. That's the big benefit on shared states!
 
-But of course, there might be other situations, where such a state is _not_ shared. Where an unknown amount of objects in your game owns a state that listens for a specific key (imagine a game like Diablo, when you press the `Alt` key, many many loot objects on the ground start rendering their name so you can see, what has dropped)
+But of course, there might be other situations, where such a state is _not_ shared. Where an unknown amount of objects in your game owns a state that listens for a specific key (imagine a game like Diablo, when you press the `Alt` key, many many loot objects on the ground start rendering their name so you can see, what has dropped).
 
 To solve this, I want to refresh your memory on the [[ListPool]] class and the fact, that all `StateMachine` instances are globally managed by the `RoomController`. We have a global macro available, the [`STATEMACHINES`](https://github.com/Grisgram/gml-raptor/wiki/Global-%23macros#statemachines), and the [[ListPool]] offers a [`process_all`](https://github.com/Grisgram/gml-raptor/wiki/ListPool#process_all) method.<br/>
 We can remember, that the `StateMachine` offers a [`rename_state`](https://github.com/Grisgram/gml-raptor/wiki/StateMachine-Functions#rename_state) method.
