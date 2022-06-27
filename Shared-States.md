@@ -7,7 +7,7 @@ But exactly this is managed by the `StateMachine`. It assigns its own `data` mem
 
 With that said, let's look at the `State` class.
 
-# The State class
+## State constructor
 ```JS
 /// @function		State(_name, _on_enter = undefined, _on_step, _on_leave = undefined)
 /// @description	Defines a state for a StateMachine.
