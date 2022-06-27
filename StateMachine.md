@@ -16,6 +16,22 @@ Each of those states supports three methods:
 
 Each of those allow you different things. All of them are optional.
 
+To set a new state in an object, you invoke the `.set_state(...)` method. 
+
+## set_state
+```JS
+/// @function 		set_state(name, enter_override = undefined, leave_override = undefined)
+/// @description	Set a new state in the object. You may override the defined state events
+///			for this one state change if you need to.
+///			NOTE: If you override a state, the original state is NOT lost!
+///			It is even still available as additional parameter when on_enter
+///			gets invoked. See on_enter/on_leave docs!
+/// @param {func} enter_override Override the on_enter of the new state for this change.
+/// @param {func} leave_override Override the on_leave of the current state for this change.
+```
+It allows you overriding the `on_enter` and `on_leave` events for this one particular state change.
+There are several scenarios, where this is useful. One them could be, that you want to _force_ the state change to the new state and therefore need to disable the rules you have defined in the on_leave of the current state. In this case, you would provide an empty `function() {}` as `leave_override`. Then the rules won't be executed. Another one would be, that you know, the new state will raise some `Animation` or particle effects when entered, but in this case, the state change shall be animated differently. So you provide another implementation as the `enter_override` and it all will get a new look.
+
 ## onEnter
 Invoked when the object _enters_ a state.<br/>
 You may return a `string` from this function, which must be the name of another state. If you do, the object will immediately `leave` the current state and `enter` the state you returned.<br/>
