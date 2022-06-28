@@ -83,19 +83,45 @@ If you reuse the animation often, it may become handy, to clear out all triggers
 /// @param {bool}	relative  If true, then the scale value is interpreted as multiplier
 ```
 
+## set_rotation_distance
 ```JS
+/// @function		set_rotation_distance(degrees)
+/// @description	Use this function if the animcurve holds a standard 0..1 value
+///			for image_angle and the curve value shall be a multiplier for the total
+///			distance you supply here (a "rotate by" curve).
+/// @param {real}	degrees  The number of degrees to rotate
 ```
 
+## set_rotation_target
 ```JS
+/// @function		set_rotation_target(degrees)
+/// @description	Use this function if the animcurve holds a standard 0..1 value
+///			for x/y and the curve value shall be a multiplier from the current
+///			to the target angle you supply here (a "rotate to" curve).
+///			Both default move functions for x and y respect this setting.
+/// @param {real}	degrees  The angle to rotate to
 ```
 
+## set_blend_range
 ```JS
+/// @function		set_blend_range(start_color = c_white, end_color = c_white)
+/// @description	set the two colors that shall be modified during an image_blend curve
+/// @param {color}	start_color  Color on animcurve value = 0. Default = c_white
+/// @param {color}	end_color    Color on animcurve value = 1. Default = c_white
 ```
 
+## play_forward
 ```JS
+/// @function 		play_forward()
+/// @description 	Animation shall play forward (this is default), but it may be useful
+///  			to set it back to forward if this animation got reused and ran backwards
+///			at any time in the past.
 ```
 
+## play_backwards
 ```JS
+/// @function 		play_backwards()
+/// @description 	Animation shall play backwards (Animcurve starts at 1 and goes back to 0)
 ```
 
 ```JS
