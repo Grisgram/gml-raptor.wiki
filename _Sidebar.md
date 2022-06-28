@@ -36,6 +36,8 @@
         * [[StatefulObject]]
         * [[Shared States]]
     * [[Animation]]
+        * [[Using AnimCurves]]
+        * [[Animation Functions]]
     * [[UI Basic Controls]]
         * [[Configuring Controls]]
         * [[The MsgBox Functions]]
