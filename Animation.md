@@ -25,4 +25,13 @@ As I mentioned above, one single `AnimCurve` asset can have multiple channels in
 
 ---
 
-Read all about the combination of `AnimCurves` and `Animations` in [[Using AnimCurves]].
+As the `Animation` is a quite powerful class, there's more to tell than a simple list of functions.<br/>
+Read on in
+
+| | |
+|---|---|
+|[[Using AnimCurves]]|How to use curves for animations|
+|[[Animation meets StateMachine]]|How they work together|
+|[[Animation Triggers]]|What triggers exist and how do they work?|
+|[[Animation Functions (Global)]]|A complete list of `Animation` support functions|
+|[[Animation Functions (Class)]]|A complete list of `Animation` functions|
