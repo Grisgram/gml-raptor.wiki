@@ -1,0 +1,10 @@
+Triggers are an extremely useful feature of `Animation`. You can define several points in time during the lifetime of a running `Animation` where you'd like to get informed to perform some action, like playing a sound or changing state (as shown in the examples of the previous page). You can even create a synchronization between multiple concurrent running `Animations` on different objects through triggers, when you set/change the state of other objects (like starting the "Hit" animation on an enemy when the own "Strike" animation reaches frame X, where the sword touches the enemy).
+
+This is the list of available triggers in `Animation`:
+
+| Trigger | Function | Description |
+|---|---|---|
+|Started|`add_started_trigger(func)|Invoked on the first frame of an `Animation`.|
+|Finished|`add_finished_trigger(func)|Invoked on the last frame of an `Animation`.|
+|Frame|`add_frame_trigger(frame,func,interval)|Invoked on a specified _frame_ and if you set _interval_ to true, then _every x frames_.|
+|Loop|`add_loop_trigger(func)|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached)|
