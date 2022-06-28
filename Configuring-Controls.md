@@ -47,7 +47,7 @@ Enter the name of a function _without braces_ here (it's an expression!) to have
 |![image](https://user-images.githubusercontent.com/19487451/175800497-2582cf38-bfa7-4f45-a297-c42e19ff884b.png)|![image](https://user-images.githubusercontent.com/19487451/175800489-f5d95130-26bc-4b2b-bccf-0aeabf2252dc.png)|
 
 ## The InputBox
-This is a text box allowing the user to input data. It extends the `clickable controls` by these additional `Variable Definitions`:<br/>
+This is a text box allowing the user to input data. It extends the `Clickable Controls` by these additional `Variable Definitions`:<br/>
 ![image](https://user-images.githubusercontent.com/19487451/176224843-d4cc24fe-d9b4-4bff-a2e9-863adebe11d2.png)
 
 | | |
@@ -61,7 +61,7 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 | Action | Description |
 |---|---|
 |`Home`, `End`|Jump to the start / end of the string |
-|`Cursor keys`|Move the cursor.<br/>`Ctrl+Cursor Keys` jumps word-wise<br/>`Shift+Cursor Keys` Selects Text|
+|`Cursor keys`|Move the cursor.<br/>`Ctrl+Cursor Keys` jumps word-wise<br/>`Shift+Cursor Keys` Selects Text<br/>`Ctrl+Shift+Cursor Keys` Selects Text word-wise|
 |`Mouse Click`|Position the Cursor|
 |`Click & Drag`|Select text with mouse|
 |`Ctrl-A`|Select all|
