@@ -88,11 +88,11 @@ This is a group of identical shortcut functions that add a standard button with 
 As they are all the same, only the description of the `add_yes` function is shown here.
 
 Available are:
-* add_yes
-* add_no
-* add_ok
-* add_cancel
-* add_continue
+* `add_yes`
+* `add_no`
+* `add_ok`
+* `add_cancel`
+* `add_continue`
 
 ```JS
 /// @function		add_yes(yes_button_object, on_yes_callback)
