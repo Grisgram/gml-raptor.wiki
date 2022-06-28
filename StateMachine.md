@@ -120,8 +120,15 @@ Each of these declarations is ok and will compile fine:
 ### The allmighty data. Again!
 The first parameter, each of these callbacks receives, is a data struct. I normally name it `sdata` (means "state_data") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
 
-This `sdata` is owned by the `StateMachine`. It's by default an empty `struct` where you can store anything you need in your `StateMachine`.<br/>
-_This struct is shared over all states and all function in the entire `StateMachine`._
+This `data` is owned by the `StateMachine`. It's by default an empty `struct` where you can store anything you need in your `StateMachine`.
+
+Each `StateMachine` puts one member into the `data` struct it holds. A pointer to itself in the `data.state_machine` variable. This line runs in every `StateMachine` constructor:
+
+`data.state_machine = self;`
+
+So, you can easily access the running `StateMachine` from within any state function by using `data.state_machine` variable in the function.
+
+_This `data` struct is shared over all states and all function in the entire `StateMachine`._
 
 ---
 
