@@ -43,6 +43,7 @@
         * [[Animation Functions (Global)]]
     * [[UI Basic Controls]]
         * [[Configuring Controls]]
-        * [[The MsgBox Functions]]
+        * [[InputBox]]
+        * [[MessageBox Functions]]
     * [[Tools, other Objects and Helpers]]
         * [[ListPool]]
