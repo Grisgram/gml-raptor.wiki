@@ -52,7 +52,7 @@ When spawned, the Bat simply fades in from alpha 0 to 1 and switches into the "i
 )
 ```
 
-With these two example you can imagine the scheme that is going on for most game objects:
+With these two examples you can imagine the scheme that is going on for most game objects:
 * When _entering_ a state, the matching `Animation` for that state is played
 * Normally you'd want to add a _finished_ trigger (more on Triggers in [[Animation Triggers]]) to do, whatever is the next step after the animation
 
@@ -61,3 +61,10 @@ As mentioned in then [[StateMachine]] and [[Animation]] main pages, both of thes
 
 Call scoping means, that the [[ListPool]] controls, who is `self` when invoking a callback.<br/>
 In both cases, inside an `on_enter`, `step` and `on_leave` event of a `State` as well as in _any trigger_ of an `Animation`, the `self` pointer always points to the `owner` of the object, which is the game object (in the example above: _The Bat_) that holds these instances.
+
+---
+
+**NOTE:** There is no limit on the count of parallel `Animations` running for one object. The `RoomController` manges _all active animations_, and if you have 2 independent `Animations` running on the same object (like one for fading in/out and parallel one that rotates the object or changes the _blend\_color_, than this is perfectly ok!
+
+---
+
