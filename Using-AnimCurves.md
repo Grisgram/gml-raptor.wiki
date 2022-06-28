@@ -44,10 +44,12 @@ I want to show you some `AnimCurves` I used in the game [One (K)night alone](htt
 
 ### Floating Text Animation
 This curve lets the damage/heal text float above the target's height upwards, fading softly in and out.
+
 ![image](https://user-images.githubusercontent.com/19487451/176103372-cbbc97e2-50a1-4dd9-a84b-eb39900ae329.png)
 
 ### Enter / Leave a Level
 Those curves let the player enter the level (it climbs up stairs and moves to the start field) and exit (leave through the portal door and scales down to minimum to simulating "walking away".
+
 ![image](https://user-images.githubusercontent.com/19487451/176103431-f710df7b-f22e-495e-96fc-03461ff2e727.png)
 ![image](https://user-images.githubusercontent.com/19487451/176103488-5573ba0e-ffbd-40dc-ad12-12f88e0e64c4.png)
 
@@ -59,5 +61,5 @@ These values can be configured with one of the functions shown below to tell the
 
 | Channel | Function | Description |
 |---|---|---|
-|`x` and `y`|`set_move_distance(xd, yd)`|Set the _amount of pixels_ to move absolute.<br/>Example: set_move_distance(150,50) will make the object move by 150x and 50y pixels over the time in a 0..1 channel. The channel value is the percent multiplier of how-much of that distance is already done each frame.|
-|`x` and `y`|`set_move_target(xt, yt)`|Set the _absolute final position_ where this `Animation` shall end. The 0..1 range is again interpreted as percent value to reach this point.|
+|`x` and `y`|`set_move_distance(xd, yd)`|Set the _amount of pixels_ to move absolute.<br/>Example: set_move_distance(150,50) will make the object move<br/<by 150x and 50y pixels over the time in a 0..1 channel.<br/>The channel value is the percent multiplier of<br/>how-much of that distance is already done each frame.|
+|`x` and `y`|`set_move_target(xt, yt)`|Set the _absolute final position_ where this `Animation` shall end.<br/>The 0..1 range is again interpreted as percent value to reach this point.|
