@@ -67,6 +67,9 @@ These values can be configured with one of the functions shown below to tell the
 
 | Channel | Function | Description |
 |---|---|---|
-|`x`,`y`|`set_move_distance(xd,yd)`|Set the _amount of pixels_ to move absolute.<br/>Example: set_move_distance(150,50) will make the object move<br/>by 150x and 50y pixels over the time in a 0..1 channel.<br/>The channel value is the percent multiplier of<br/>how-much of that distance is already done each frame.|
+|`x`,`y`|`set_move_distance(xd,yd)`|Set the _amount of pixels_ to move absolute.<br/>_Example:_ set_move_distance(150,50) will make the object move<br/>by 150x and 50y pixels over the time in a 0..1 channel.<br/>The channel value is the percent multiplier of<br/>how-much of that distance is already done each frame.|
 |`x`,`y`|`set_move_target(xt,yt)`|Set the _absolute final position_ where this `Animation` shall end.<br/>The 0..1 range is again interpreted as percent value to reach this point.|
 |`image_xscale`<br/>`image_yscale`<br/>`image_scale`|`set_scale_relative(bool)`|By default, scaling is absolute, so if your curve<br/>reaches a value of 1.5 the scale will be 1.5.<br/>If you `set_scale_relative(true)`,<br/>the value in the curve will be a _multiplier_,<br/>which means, if the curve reaches the value of 1.5, then the scale<br/>will be _1.5 times the starting scale_ at this point.|
+|`image_angle`|`set_rotation_distance(degrees)`|Similar to `set_move_distance` for `x` and `y` this sets<br/>the number of degrees to rotate over time.|
+|`image_angle`|`set_rotation_target(degrees)`|Similar to `set_move_target` for `x` and `y` this sets<br/>the final rotation degrees to reach over time.|
+|`image_blend`|`set_blend_range(start, end)`|Color blending animation is done through the `merge_color` function of GameMaker.<br/>You supply the starting and end<br/>colors with this and the `image_blend` curve should<br/>_always_ be in 0..1 range.
