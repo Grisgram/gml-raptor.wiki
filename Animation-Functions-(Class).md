@@ -140,3 +140,7 @@ If you reuse the animation often, it may become handy, to clear out all triggers
 ///			NOTE: The animation direction (forward/backward) will NOT change 
 ///			with a reset!
 ```
+
+---
+
+Continue in [[Animation Functions (Global)]].
