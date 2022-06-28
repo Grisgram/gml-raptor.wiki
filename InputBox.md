@@ -14,11 +14,13 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 | Action | Description |
 |---|---|
 |`Home`, `End`|Jump to the start / end of the string |
+|`Backspace`, `Delete`|Work as you know it from windows|
 |`Cursor keys`|Move the cursor.<br/>`Ctrl+Cursor Keys` jumps word-wise<br/>`Shift+Cursor Keys` Selects Text<br/>`Ctrl+Shift+Cursor Keys` Selects Text word-wise|
 |`Mouse Click`|Position the Cursor|
 |`Click & Drag`|Select text with mouse|
 |`Ctrl-A`|Select all|
 |`Ctrl-X`<br/>`Ctrl-C`<br/>`Ctrl-V`|Standard cut/copy/paste functionality|
+|`Shift+Delete` (Cut)<br/>`Ctrl+Insert` (Copy)<br/>`Shift+Insert` (Paste)|Even the extended cut/copy/paste operations are supported|
 
 If text is pasted to the `InputBox`, it takes care about the length and cuts the text, if it contains more character as allowed according to `max_string_length_characters`.
 
