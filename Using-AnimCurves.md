@@ -37,7 +37,7 @@ animation_run(my_player_object, 0, 30, acLevelUp)
         my_player_object.shield.image_yscale = value;
     });
 ```
-And with that you run the "acLevelUp" `Animation` with a delay of zero frames (starts immediately), for 30 frames (0.5 seconds) and to interpret the custom channel "ShieldAndPlayer" you defined a function that scales both, the player and the shield.
+And with that you run an `Animation` using the "acLevelUp" `AnimCurve` with a delay of zero frames (starts immediately), for 30 frames (0.5 seconds) and to interpret the custom channel "ShieldAndPlayer" you defined a function that scales both, the player and the shield.
 
 ---
 
