@@ -1,6 +1,6 @@
-By setting the `name` of a channel in an `AnimCurve`, you define, which property to animate. Name it `x` and you  animate the x-position, name it `image_alpha` and you fade-in/-out the sprite,... etc. And if you create a `x`, `y` and `image_alpha` channel in the same asset, you  animate all three properties at the same time!
+By setting the `name` of a channel in an `AnimCurve`, you define, which property to animate. Name it `x` and you  animate the x-position, name it `image_alpha` and you fade-in/-out the sprite,... etc. And if you create a `x`, `y` and `image_alpha` channel in the same `AnimCurve` asset, you animate all three properties at the same time!
 
-### Supported built-in variables
+## Supported built-in variables
 If you name a channel like shown in the table below, the `Animation` will interpolate for this property of the object.
 | Built-in variable | Description |
 |---|---|
@@ -19,9 +19,23 @@ If you name a channel like shown in the table below, the `Animation` will interp
 |`image_index`	|Subimage of the sprite|
 |`image_speed`	|Animation speed|
 
-### Your own custom channel animations
+## Your own custom channel animations
 `Animation` can be extended very simple through the `set_function(channel, function)` method, which allows you to create a function for any custom channel name you want to use.
 
 Example: Say, you want to combine the scaling of some damage-shield sprite that is overlayed to your player sprite and want to do this in a single `Animation` with a single `AnimCurve`. When the player receives a level-up it shall scale up for a short time and return back to scale 1.0 (a simple bumping effect). To have two or more sprites animated, you would normally need two `Animations`, but you can combine that with a custom function.
 
 Your `AnimCurve` could look like this:
+![image](https://user-images.githubusercontent.com/19487451/176101898-989ebf97-b91f-4c50-9d5b-ce447c3442a5.png)
+
+And for the `Animation` that shall run this, you define something like
+```JS
+animation_run(my_player_object, 0, 30, acLevelUp)
+    .set_function("ShieldAndPlayer", function(value) {
+        my_player_object.image_xscale = value;
+        my_player_object.image_yscale = value;
+        my_player_object.shield.image_xscale = value;
+        my_player_object.shield.image_yscale = value;
+    });
+```
+And with that you run the "acLevelUp" `Animation` with a delay of zero frames (starts immediately), for 30 frames (0.5 seconds) and to interpret the custom channel "ShieldAndPlayer" you defined a function that scales both, the player and the shield.
+
