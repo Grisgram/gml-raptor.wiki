@@ -4,7 +4,7 @@ This is the list of available triggers in `Animation`:
 
 | Trigger | Function | Description |
 |---|---|---|
-|Started|`add_started_trigger(func)|Invoked on the first frame of an `Animation`.|
-|Finished|`add_finished_trigger(func)|Invoked on the last frame of an `Animation`.|
-|Frame|`add_frame_trigger(frame,func,interval)|Invoked on a specified _frame_ and if you set _interval_ to true, then _every x frames_.|
-|Loop|`add_loop_trigger(func)|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached)|
+|Started|`add_started_trigger(func)`|Invoked on the first frame of an `Animation`.|
+|Finished|`add_finished_trigger(func)`|Invoked on the last frame of an `Animation`.|
+|Frame|`add_frame_trigger(frame,func,interval)`|Invoked on a specified _frame_ and if you set _interval_ to true, then _every x frames_.|
+|Loop|`add_loop_trigger(func)`|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached)|
