@@ -39,3 +39,16 @@ animation_run(my_player_object, 0, 30, acLevelUp)
 ```
 And with that you run the "acLevelUp" `Animation` with a delay of zero frames (starts immediately), for 30 frames (0.5 seconds) and to interpret the custom channel "ShieldAndPlayer" you defined a function that scales both, the player and the shield.
 
+## Multiple Channels
+I want to show you some `AnimCurves` I used in the game [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) where you can see, how it can look, if you animate multiple values in a single `AnimCurve` asset.
+
+### Floating Text Animation
+This curve lets the damage/heal text float above the target's height upwards, fading softly in and out.
+![image](https://user-images.githubusercontent.com/19487451/176103372-cbbc97e2-50a1-4dd9-a84b-eb39900ae329.png)
+
+### Enter / Leave a Level
+Those curves let the player enter the level (it climbs up stairs and moves to the start field) and exit (leave through the portal door and scales down to minimum to simulating "walking away".
+![image](https://user-images.githubusercontent.com/19487451/176103431-f710df7b-f22e-495e-96fc-03461ff2e727.png)
+![image](https://user-images.githubusercontent.com/19487451/176103488-5573ba0e-ffbd-40dc-ad12-12f88e0e64c4.png)
+
+
