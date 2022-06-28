@@ -28,5 +28,36 @@ This is the `on_enter` of the "unfold" state of a map field in the game.
 		despawn_anim.reset();		             // .reset() the animation which will restart it.
 	}
 )
-
 ```
+
+### Example: Spawn of the "Bat" enemy (fade-in)
+When spawned, the Bat simply fades in from alpha 0 to 1 and switches into the "idle" state when spawning is complete.
+```JS
+.add_state("spawn",
+    function(data) {
+	sprite_index = sprVampireBat;
+	image_index = 0;
+	image_speed = 1;
+	image_alpha = 0;
+		
+	abort_anim(data, "idle_anim");
+	var spawn_anim = data[$ "spawn_anim"] ?? 
+	    new Animation(self, 0, 90, acLinearAlphaIn)
+		.add_finished_trigger(function() { 
+			states.set_state("idle"); 
+		});
+	    data.spawn_anim = spawn_anim;
+	    spawn_anim.reset();
+	}
+)
+```
+
+With these two example you can imagine the scheme that is going on for most game objects:
+* When _entering_ a state, the matching `Animation` for that state is played
+* Normally you'd want to add a _finished_ trigger (more on Triggers in [[Animation Triggers]]) to do, whatever is the next step after the animation
+
+## Call scoping
+As mentioned in then [[StateMachine]] and [[Animation]] main pages, both of these rely on the [[ListPool]] and are globally managed by the `RoomController`, so both behave identical.
+
+Call scoping means, that the [[ListPool]] controls, who is `self` when invoking a callback.<br/>
+In both cases, inside an `on_enter`, `step` and `on_leave` event of a `State` as well as in _any trigger_ of an `Animation`, the `self` pointer always points to the `owner` of the object, which is the game object (in the example above: _The Bat_) that holds these instances.
