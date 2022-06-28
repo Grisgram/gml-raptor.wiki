@@ -112,9 +112,9 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @returns {bool} true/false State exists?
 ```
 
-## allow_re_enter_state
+## set_allow_re_enter_state
 ```JS
-/// @function		allow_re_enter_state(allow)
+/// @function		set_allow_re_enter_state(allow)
 /// @description	Set whether re-entering the same state is allowed (Default = false).
 ///			If you set this to true, a set_state with the name of the current state
 ///			will cause the on_leave of the current state followed by on_enter of
