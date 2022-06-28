@@ -82,6 +82,17 @@ The **only exception** to this is the `image_blend` channel, you _must_ supply a
 |`image_angle`|`set_rotation_target(degrees)`|Similar to `set_move_target` for `x` and `y` this sets<br/>the final rotation degrees to reach over time.|
 |`image_blend`|`set_blend_range(start, end)`|Color blending animation is done through the `merge_color`<br/>function of GameMaker.<br/>You supply the starting and end colors with this function<br/>and the `image_blend` curve should _always_ be in 0..1 range.
 
+## Default AnimCurves in raptor
+`raptor` comes with a set of default `AnimCurves` which can be found in the `_generic_animcurves_` folder of the `_gml_raptor_` section in the project template.<br/>
+All of these curves follow the `0..1` scheme and can be used in both animation directions, `play_forward` and `play_backwards` (see the [[Animation Functions (Class)]] page for a definition of those functions).
+
+They all look similar and follow a linear path from `0` to `1`. But they deliver already the correct _channel name_ to animate a property. So, for standard alpha blending or scaling, you do not need to define your own linear `AnimCurve`. You can use the ones from `raptor`.
+
+![image](https://user-images.githubusercontent.com/19487451/176163335-c037c716-da2d-4cda-8c77-5ce909e0a724.png)
+![image](https://user-images.githubusercontent.com/19487451/176163386-ed257a96-54c9-4881-b1ce-30c1418c1081.png)
+![image](https://user-images.githubusercontent.com/19487451/176163427-1ef257a2-0818-4bc2-978e-0a52977270af.png)
+
+
 ---
 
 This was a lot of information, now let's look at some practical examples. Dive into [[Animation meets StateMachine]] to see, how this `Animation` class can bring your game objects to life directly in the `StateMachine` with only a minimal coding effort.
