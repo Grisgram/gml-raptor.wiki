@@ -34,7 +34,7 @@ There are several scenarios, where this is useful. One them could be, that you w
 
 ---
 
-** Important notice about `set_state`:** By default you can not enter/set the same state, that is currently active. So, if your object is in "Idle" state, a call to `set_state("Idle");` will be silently ignored.<br/>
+**Important notice about `set_state`:** By default you can not enter/set the same state, that is currently active. So, if your object is in "Idle" state, a call to `set_state("Idle");` will be silently ignored.<br/>
 This default behavior has been chosen to allow setting a state without consequences (by re-launching the `on_enter` method), if it is already active.
 
 However, you can change this default behavior by invoking
