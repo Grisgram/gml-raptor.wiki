@@ -32,6 +32,21 @@ To set a new state in an object, you invoke the `.set_state(...)` method.
 It allows you overriding the `on_enter` and `on_leave` events for this one particular state change.
 There are several scenarios, where this is useful. One them could be, that you want to _force_ the state change to the new state and therefore need to disable the rules you have defined in the `on_leave` of the current state. In this case, you would provide an empty `function() {}` as `leave_override`. Then the rules won't be executed. Another one would be, that you know, the new state will raise some `Animation` or particle effects when entered, but in this case, the state change shall be animated differently. So you provide another implementation as the `enter_override` and it all will get a new look.
 
+---
+
+** Important notice about `set_state`:** By default you can not enter/set the same state, that is currently active. So, if your object is in "Idle" state, a call to `set_state("Idle");` will be silently ignored.<br/>
+This default behavior has been chosen to allow setting a state without consequences (by re-launching the `on_enter` method), if it is already active.
+
+However, you can change this default behavior by invoking
+
+```JS
+states.set_allow_re_enter_state(true);
+```
+
+Like most other methods of the `StateMachine` this one is chainable too.
+
+---
+
 ## on_enter
 ```JS
 /// @function 		on_enter(state_data, previous_state, original_on_enter)
