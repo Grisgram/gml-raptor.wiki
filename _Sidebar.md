@@ -37,6 +37,7 @@
         * [[Shared States]]
     * [[Animation]]
         * [[Using AnimCurves]]
+        * [[Relative and Absolute Animations]]
         * [[Animation Functions]]
     * [[UI Basic Controls]]
         * [[Configuring Controls]]
