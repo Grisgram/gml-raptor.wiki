@@ -21,6 +21,7 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 |`Ctrl-A`|Select all|
 |`Ctrl-X`<br/>`Ctrl-C`<br/>`Ctrl-V`|Standard cut/copy/paste functionality|
 |`Shift+Delete` (Cut)<br/>`Ctrl+Insert` (Copy)<br/>`Shift+Insert` (Paste)|Even the extended cut/copy/paste operations are supported|
+|`Tab`<br/>`Shift+Tab`|Jump to the next/previous control|
 
 If text is pasted to the `InputBox`, it takes care about the length and cuts the text, if it contains more character as allowed according to `max_string_length_characters`.
 
