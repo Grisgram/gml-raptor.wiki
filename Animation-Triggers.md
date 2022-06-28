@@ -9,6 +9,20 @@ This is the list of available triggers in `Animation`:
 |Frame|`add_frame_trigger(frame,func,interval)`|Invoked on a specified _frame_ and if you set _interval_ to `true`, then _every x frames_ (The default for _interval_ is `false`).|
 |Loop|`add_loop_trigger(func)`|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached).|
 
+## ...and again: The allmighty data
+You know that each `Saveable` object and each `StateMachine` own a `data` member to store any data in the instance you like.<br/>
+The very same is true for the `Animation`. It also contains a `data` member and this member will be forwarded as first parameter to each `Trigger` callback. So you can easily share data between the triggers.
+
+### Scoping of Triggers
+Triggers are scoped to the `owner`, the game object holding the `Animation` in the same way as the state callbacks in a `StateMachine` are scoped to its owner. 
+
+Each `Animation` puts one member into the `data` struct it holds. A pointer to itself in the `data.anim` variable.
+This line runs in every `Animation` constructor:
+
+`data.anim = self;`
+
+So, you can easily access the running `Animation` from within any trigger by using `data.anim` in your trigger. 
+
 ---
 
 Next to read: [[Animation Functions (Class)]]
