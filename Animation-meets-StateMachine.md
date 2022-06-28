@@ -68,3 +68,4 @@ In both cases, inside an `on_enter`, `step` and `on_leave` event of a `State` as
 
 ---
 
+Next to read: [[Animation Triggers]]
