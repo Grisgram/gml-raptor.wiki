@@ -1,1 +1,127 @@
-.
+## Animation constructor
+```JS
+/// @function		Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
+/// @description	Creates an animation. set repeats to -1 to loop forever until you call abort().
+/// 			Infinite animations are often used for idle animations or critters running around.
+/// @param {instance}	_obj_owner  The object to be animated
+/// @param {int}	_delay      How many frames to wait until animation starts
+/// @param {int}	_duration   Running time of (one loop) of the animation
+/// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
+/// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
+```
+
+## add_started_trigger
+```JS
+/// @function		add_started_trigger(trigger)
+/// @description	Add a trigger to run when animation starts.
+///			The callback will receive 1 parameter: data
+/// @param {func}	trigger  The callback to invoke.
+```
+
+## add_frame_trigger
+```JS
+/// @function		add_frame_trigger(trigger)
+/// @description	Add a trigger to run on frame X.
+///			If you set is_interval to 'true', it will run EVERY x frames.
+///			The callback will receive 2 parameters: data,frame
+/// @param {int}	frame    The frame number, when to do the callback
+/// @param {func}	trigger  The callback to invoke.
+/// @param {bool}	trigger  If true, runs every x frames.
+```
+
+## add_loop_trigger
+```JS
+/// @function		add_loop_trigger(trigger)
+/// @description	Add a trigger to run when the animation finished one loop.
+///			A loop ends at the last frame of an animation.
+///			The callback will receive 1 parameter: data
+/// @param {func}	trigger  The callback to invoke.
+```
+
+## add_finished_trigger
+```JS
+/// @function		add_finished_trigger(trigger)
+/// @description	Add a trigger to run when animation finishes.
+///			The callback will receive 1 parameter: data
+/// @param {func}	trigger  The callback to invoke.
+```
+
+## reset_triggers
+If you reuse the animation often, it may become handy, to clear out all triggers from previous iterations. You can use the `reset_triggers()` function for that. It will delete _all_ registered triggers.
+```JS
+/// @function		reset_triggers()
+/// @description	Remove all registered triggers from this animation.
+```
+
+## set_move_distance
+```JS
+/// @function		set_move_distance(xdistance, ydistance)
+/// @description	Use this function if the animcurve holds a standard 0..1 value
+///			for x/y and the curve value shall be a multiplier for the total
+///			distance you supply here (a "move by" curve).
+///			Both default move functions for x and y respect this setting.
+/// @param {real}	xdistance  Horizontal distance
+/// @param {real}	ydistance  Vertical distance
+```
+
+## set_move_target
+```JS
+/// @function		set_move_target(xtarget, ytarget)
+/// @description	Use this function if the animcurve holds a standard 0..1 value
+///			for x/y and the curve value shall be a multiplier from the current
+///			to the target coordinates you supply here (a "move to" curve).
+///			Both default move functions for x and y respect this setting.
+/// @param {real}	xtarget  Horizontal target position
+/// @param {real}	ytarget  Vertical target position
+```
+
+## set_scale_relative
+```JS
+/// @function		set_scale_relative(relative)
+/// @description	tell the animation that image-scaling values are to be
+///			interpreted as relative multiplier to the current scale (default = false)
+/// @param {bool}	relative  If true, then the scale value is interpreted as multiplier
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
+```JS
+```
+
