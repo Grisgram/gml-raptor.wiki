@@ -1,3 +1,6 @@
+Here you can find a list of all end-user functions of the `Animation` class. These can be invoked, as soon as you have created a `new Animation(...)` instance.
+Aside of these functions, there are also helper functions outside of the `Animation` class available: [[Animation Functions (Global)]].
+
 ## Animation constructor
 ```JS
 /// @function		Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
@@ -124,30 +127,16 @@ If you reuse the animation often, it may become handy, to clear out all triggers
 /// @description 	Animation shall play backwards (Animcurve starts at 1 and goes back to 0)
 ```
 
+## abort
 ```JS
+/// @function		abort()
+/// @description	Stop immediately, but finished trigger WILL fire!
 ```
 
+## reset
 ```JS
+/// @function		reset()
+/// @description	All back to start. Animation will RUN now (but respect the delay)!
+///			NOTE: The animation direction (forward/backward) will NOT change 
+///			with a reset!
 ```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
-```JS
-```
-
