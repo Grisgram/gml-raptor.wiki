@@ -15,7 +15,7 @@ And this is, what the `Animation` class uses in a super-easy and intuitive way t
 
 ## Animation and AnimCurves
 When starting/creating an `Animation`, you must supply 
-* The _object_ to animate (who gets animated)
+* The _object_ to animate (who gets animated) - this is the _owner_ of the `Animation`
 * A _delay_ (when shall it start from now)
 * A _frame count_ (how long shall it last)
 * And finally an _AnimCurve_ (_what_ in the object is animated)
