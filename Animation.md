@@ -25,4 +25,4 @@ As I mentioned above, one single `AnimCurve` asset can have multiple channels in
 
 ---
 
-Read all about the combination of `AnimCurves` and `Animations` in [[Using Animcurves]].
+Read all about the combination of `AnimCurves` and `Animations` in [[Using AnimCurves]].
