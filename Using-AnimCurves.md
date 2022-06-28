@@ -74,4 +74,9 @@ The **only exception** to this is the `image_blend` channel, you _must_ supply a
 |`image_xscale`<br/>`image_yscale`<br/>`image_scale`|`set_scale_relative(bool)`|By default, scaling is absolute, so if your curve<br/>reaches a value of 1.5 the scale will be 1.5.<br/>If you `set_scale_relative(true)`,<br/>the value in the curve will be a _multiplier_,<br/>which means, if the curve reaches the value of 1.5, then the scale<br/>will be _1.5 times the starting scale_ at this point.|
 |`image_angle`|`set_rotation_distance(degrees)`|Similar to `set_move_distance` for `x` and `y` this sets<br/>the number of degrees to rotate over time.|
 |`image_angle`|`set_rotation_target(degrees)`|Similar to `set_move_target` for `x` and `y` this sets<br/>the final rotation degrees to reach over time.|
-|`image_blend`|`set_blend_range(start, end)`|Color blending animation is done through the `merge_color`<br/>function of GameMaker.<br/>You supply the starting and end colors with this<br/>and the `image_blend` curve should _always_ be in 0..1 range.
+|`image_blend`|`set_blend_range(start, end)`|Color blending animation is done through the `merge_color`<br/>function of GameMaker.<br/>You supply the starting and end colors with this function<br/>and the `image_blend` curve should _always_ be in 0..1 range.
+
+---
+
+This was a lot of information, now let's look at some practical examples. Dive into [[Animation meets StateMachine]] to see, how this `Animation` class can bring your game objects to life directly in the `StateMachine` with only a minimal coding effort.
+
