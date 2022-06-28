@@ -4,10 +4,10 @@ This is the list of available triggers in `Animation`:
 
 | Trigger | Function | Description |
 |---|---|---|
-|Started|`add_started_trigger(func)`|Invoked on the first frame of an `Animation`.<br/>The callback receives 1 parameter: `data`.|
-|Finished|`add_finished_trigger(func)`|Invoked on the last frame of an `Animation`.<br/>The callback receives 1 parameter: `data`.|
-|Frame|`add_frame_trigger(frame,func,interval)`|Invoked on a specified _frame_ and if you set _interval_ to `true`, then _every x frames_ (The default for _interval_ is `false`).<br/>The callback receives 2 parameters: `data, frame`.|
-|Loop|`add_loop_trigger(func)`|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached).<br/>The callback receives 1 parameter: `data`.|
+|Started|`add_started_trigger(func)`|Invoked on the first frame of an `Animation`.<br/>`func` receives 1 parameter: `data`.|
+|Finished|`add_finished_trigger(func)`|Invoked on the last frame of an `Animation`.<br/>`func` receives 1 parameter: `data`.|
+|Frame|`add_frame_trigger(frame,func,interval)`|Invoked on a specified _frame_ and if you set _interval_ to `true`, then _every x frames_ (The default for _interval_ is `false`).<br/>`func` receives 2 parameters: `data, frame`.|
+|Loop|`add_loop_trigger(func)`|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached).<br/>`func` receives 1 parameter: `data`.|
 
 ## ...and again: The allmighty data
 You know that each `Saveable` object and each `StateMachine` own a `data` member to store any data in the instance you like.<br/>
