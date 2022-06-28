@@ -22,7 +22,7 @@ When starting/creating an `Animation`, you must supply
 * The number of _repeats_. (Default = 1, setting this to -1 means "infinite")
 
 
-And this final point makes the power of the `Animation` class.<br/>
+And this _AnimCurve_ makes the power of the `Animation` class.<br/>
 As I mentioned above, one single `AnimCurve` asset can have multiple channels in it. And each channel has a `name`. So I thought, _"What if the NAME of the channel represents the property to animate?"_. And this was the solution to make this powerful class real.
 
 ---
