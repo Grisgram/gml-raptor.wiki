@@ -61,5 +61,5 @@ These values can be configured with one of the functions shown below to tell the
 
 | Channel | Function | Description |
 |---|---|---|
-|`x` and `y`|`set_move_distance(xd, yd)`|Set the _amount of pixels_ to move absolute.<br/>Example: set_move_distance(150,50) will make the object move<br/<by 150x and 50y pixels over the time in a 0..1 channel.<br/>The channel value is the percent multiplier of<br/>how-much of that distance is already done each frame.|
-|`x` and `y`|`set_move_target(xt, yt)`|Set the _absolute final position_ where this `Animation` shall end.<br/>The 0..1 range is again interpreted as percent value to reach this point.|
+|`x`,`y`|`set_move_distance(xd,yd)`|Set the _amount of pixels_ to move absolute.<br/>Example: set_move_distance(150,50) will make the object move<br/>by 150x and 50y pixels over the time in a 0..1 channel.<br/>The channel value is the percent multiplier of<br/>how-much of that distance is already done each frame.|
+|`x` and `y`|`set_move_target(xt,yt)`|Set the _absolute final position_ where this `Animation` shall end.<br/>The 0..1 range is again interpreted as percent value to reach this point.|
