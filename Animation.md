@@ -18,7 +18,9 @@ When starting/creating an `Animation`, you must supply
 * The _object_ to animate (who gets animated) - this is the _owner_ of the `Animation`.
 * A _delay_ (when shall it start from now).
 * A _frame count_ (how long shall it last).
-* And finally an _AnimCurve_ (_what_ in the object is animated).
+* An _AnimCurve_ (_what_ in the object is animated).
+* The number of _repeats_. (Default = 1, setting this to -1 means "infinite")
+
 
 And this final point makes the power of the `Animation` class.<br/>
 As I mentioned above, one single `AnimCurve` asset can have multiple channels in it. And each channel has a `name`. So I thought, _"What if the NAME of the channel represents the property to animate?"_. And this was the solution to make this powerful class real.
