@@ -21,12 +21,25 @@ When starting/creating an `Animation`, you must supply
 * And finally an _AnimCurve_ (_what_ in the object is animated)
 
 And this final point makes the power of the `Animation` class.<br/>
-As I mentioned above, one single `AnimCurve` asset can have multiple curves in it. And each curve has a `name`. So I thought, _"what if the NAME of the curve represents the property to animate?"_. And this was the solution to make this powerful class real.
+As I mentioned above, one single `AnimCurve` asset can have multiple curves in it. And each curve has a `name`. So I thought, _"What if the NAME of the curve represents the property to animate?"_. And this was the solution to make this powerful class real.
 
-By setting the `name` of a curve, you define, which property to animate! Name it `x` and you  animate the x-movement, name it `image_alpha` and you fade-in/-out the sprite,... etc.
+By setting the `name` of a curve, you define, which property to animate! Name it `x` and you  animate the x-position, name it `image_alpha` and you fade-in/-out the sprite,... etc. And if you create a `x`, `y` and `image_alpha` curve in the same asset, you  animate all three properties at the same time!
 
 ### Supported built-in variables
 If you name a curve like shown in the table below, the `Animation` will interpolate for this property of the object.
 | Built-in variable | Description |
 |---|---|
-| `x`, `y` | Position of the object |
+|`x`		|Horizontal position|
+|`y`		|Vertical position|
+|`hspeed`	|Horizontal speed|
+|`vspeed`	|Vertical speed|
+|`speed`	|Speed (together with `Direction`)|
+|`directon`	|Moving direction|
+|`image_alpha`	|Transparency|
+|`image_blend`	|Image coloring|
+|`image_xscale`	|Horizontal scale|
+|`image_yscale`	|Vertical scale|
+|`image_scale`	|Special combined value: modifies image_xscale and image_yscale together|
+|`image_angle`	|Rotation of the sprite|
+|`image_index`	|Subimage of the sprite|
+|`image_speed`	|Animation speed|
