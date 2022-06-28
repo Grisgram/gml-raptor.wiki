@@ -61,7 +61,7 @@ These values can be configured with one of the functions shown below to tell the
 
 ---
 
-**PLEASE NOTE:** You are _NOT FORCED_ to use these functions shown below! You may as well create your absolute values in the AnimCurve directly. Then you don't need any of them, but you will face the same limitations, that `Sequences` have. You create a static, not-configurable `AnimCurve` for only one purpose. Most likely, you won't be able to _reuse_ the curve in multiple places.
+**PLEASE NOTE:** You are _NOT FORCED_ to use these functions shown below! You may as well create your absolute values in the `AnimCurve` directly. Then you don't need any of them, but you will face the same limitations, that `Sequences` have. You create a static, not-configurable `AnimCurve` for only one purpose. Most likely, you won't be able to _reuse_ the curve in multiple places.
 
 ---
 
@@ -69,4 +69,4 @@ These values can be configured with one of the functions shown below to tell the
 |---|---|---|
 |`x`,`y`|`set_move_distance(xd,yd)`|Set the _amount of pixels_ to move absolute.<br/>Example: set_move_distance(150,50) will make the object move<br/>by 150x and 50y pixels over the time in a 0..1 channel.<br/>The channel value is the percent multiplier of<br/>how-much of that distance is already done each frame.|
 |`x`,`y`|`set_move_target(xt,yt)`|Set the _absolute final position_ where this `Animation` shall end.<br/>The 0..1 range is again interpreted as percent value to reach this point.|
-|`image_xscale`<br/>`image_yscale`<br/>`image_scale`|`set_scale_relative(bool)`|By default, scaling is absolute, so if your curve<br/>reaches a value of 1.5 the scale will be 1.5.<br/>|
+|`image_xscale`<br/>`image_yscale`<br/>`image_scale`|`set_scale_relative(bool)`|By default, scaling is absolute, so if your curve<br/>reaches a value of 1.5 the scale will be 1.5.<br/>If you `set_scale_relative(true)`, the value in the curve will be a _multiplier_,<br/>which means, if the curve reaches the value of 1.5, then the scale<br/>will be _1.5 times the starting scale_ at this point.|
