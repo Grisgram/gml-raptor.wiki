@@ -9,7 +9,7 @@ The biggest flaws in sequences:
 * Sequences are independent from the scene. But at the same time so static when it comes to move distance or any dynamic changing values. More or less you are forced to create multiple sequences for the same thing just because they shall move a bit further or faster or rotate a bit more or less. It's conceptual, an architectural problem, sequences have. Again, for static cutscenes ok, but the usability almost ends there.
 
 What sequences do, is, more or less, interpolating `AnimCurves` on objects over time. And when we look closer at the `AnimCurve` feature of GameMaker, we quickly find out, that they are a super powerful tool to interpolate (_animate..._) any value over time.<br/>
-And the best thing on `AnimCurves` is, that they can contain _multiple curves in a single AnimCurve asset_.
+And the best thing on `AnimCurves` is, that they can contain _multiple channels (curves) in a single AnimCurve asset_.
 
 And this is, what the `Animation` class uses in a super-easy and intuitive way that requires no further coding. You _may_ add code to `Animations`, you can register callbacks (they are called `Triggers` in the `Animation`), but you don't have to. But if you do, your code is at the same place, which makes any `Animation` easy to maintain.
 
@@ -21,25 +21,8 @@ When starting/creating an `Animation`, you must supply
 * And finally an _AnimCurve_ (_what_ in the object is animated)
 
 And this final point makes the power of the `Animation` class.<br/>
-As I mentioned above, one single `AnimCurve` asset can have multiple curves in it. And each curve has a `name`. So I thought, _"What if the NAME of the curve represents the property to animate?"_. And this was the solution to make this powerful class real.
+As I mentioned above, one single `AnimCurve` asset can have multiple channels in it. And each channel has a `name`. So I thought, _"What if the NAME of the channel represents the property to animate?"_. And this was the solution to make this powerful class real.
 
-By setting the `name` of a curve, you define, which property to animate! Name it `x` and you  animate the x-position, name it `image_alpha` and you fade-in/-out the sprite,... etc. And if you create a `x`, `y` and `image_alpha` curve in the same asset, you  animate all three properties at the same time!
+---
 
-### Supported built-in variables
-If you name a curve like shown in the table below, the `Animation` will interpolate for this property of the object.
-| Built-in variable | Description |
-|---|---|
-|`x`		|Horizontal position|
-|`y`		|Vertical position|
-|`hspeed`	|Horizontal speed|
-|`vspeed`	|Vertical speed|
-|`speed`	|Speed (together with `Direction`)|
-|`directon`	|Moving direction|
-|`image_alpha`	|Transparency|
-|`image_blend`	|Image coloring|
-|`image_xscale`	|Horizontal scale|
-|`image_yscale`	|Vertical scale|
-|`image_scale`	|Special combined value: modifies image_xscale and image_yscale together|
-|`image_angle`	|Rotation of the sprite|
-|`image_index`	|Subimage of the sprite|
-|`image_speed`	|Animation speed|
+Read all about the combination of `AnimCurves` and `Animations` in [[Using Animcurves]].
