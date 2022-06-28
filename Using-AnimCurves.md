@@ -39,6 +39,12 @@ animation_run(my_player_object, 0, 30, acLevelUp)
 ```
 And with that you run the "acLevelUp" `Animation` with a delay of zero frames (starts immediately), for 30 frames (0.5 seconds) and to interpret the custom channel "ShieldAndPlayer" you defined a function that scales both, the player and the shield.
 
+---
+
+**NOTE:** _Of course_ you could scale the shield together with the player in the object's code. This example here just shows a different approach. One, that does not require you to write code in the step/draw events with additional `if...` conditions, whether level-up is still animating and maintaining your animation states in the object. You can do this in one place. Without events, overrides and cluttered code over many code windows.
+
+---
+
 ## Multiple Channels
 I want to show you some `AnimCurves` I used in the game [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) where you can see, how it can look, if you animate multiple values in a single `AnimCurve` asset.
 
