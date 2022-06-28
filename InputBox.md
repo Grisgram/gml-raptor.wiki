@@ -1,5 +1,6 @@
 This is a text box control allowing the user to input data.<br/>
-It extends the `Clickable Controls` by these additional `Variable Definitions`:<br/>
+It extends the `Clickable Controls` by these additional `Variable Definitions`:
+
 ![image](https://user-images.githubusercontent.com/19487451/176224843-d4cc24fe-d9b4-4bff-a2e9-863adebe11d2.png)
 
 | | |
