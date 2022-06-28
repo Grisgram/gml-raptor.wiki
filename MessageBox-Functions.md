@@ -1,4 +1,4 @@
-## Window
+## Window & MessageBox
 The `Window` object (and its child, the `MessageBoxWindow`) add a group of variables to the mix that allow definition of the windows' behavior:
 
 ![image](https://user-images.githubusercontent.com/19487451/175802939-cb8c1750-d839-43a2-a2ae-c7df7bfa86cf.png)
@@ -13,11 +13,9 @@ The `Window` object (and its child, the `MessageBoxWindow`) add a group of varia
 
 You should see the `Window` object as a generic Object that will draw a window frame and react on mouse events for dragging, but if you use a `Window` just with the `text` and `title` properties set, it's more or less just a MessageBox. Instead you should create a child of the `Window` object and draw the UI of your window in the `Draw` or `DrawGUI` events. At least, that's the thought behind the `Window` object.
 
-## MessageBox
+For `MessageBoxes`, there is a helper class available that allows quick creation of messages to the user.
 
-For MessageBoxes, there is a helper class available that allows quick creation of messages to the user.
-
-There are two ways, to create a MessageBox:
+There are two ways, to create a `MessageBox`:
 * Using the `MessageBox` struct class with the constructor
 * Using any of the predefined `msg_show_*` functions
 
