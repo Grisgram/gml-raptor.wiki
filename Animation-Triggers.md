@@ -6,7 +6,7 @@ This is the list of available triggers in `Animation`:
 |---|---|---|
 |Started|`add_started_trigger(func)`|Invoked on the first frame of an `Animation`.<br/>`func` receives 1 parameter: `data`.|
 |Finished|`add_finished_trigger(func)`|Invoked on the last frame of an `Animation`.<br/>`func` receives 1 parameter: `data`.|
-|Frame|`add_frame_trigger(frame,func,interval)`|Invoked on a specified _frame_ and if you set _interval_ to `true`, then _every x frames_ (The default for _interval_ is `false`).<br/>`func` receives 2 parameters: `data, frame`.|
+|Frame|`add_frame_trigger(frame,func,interval)`|Invoked on a specified _frame_ and if you set _interval_ to `true`, then _every x frames_ (The default for _interval_ is `false`).<br/>**IMPORTANT:** A trigger set up as _interval_ will fire _every x frames_, independent of the animation length, if it is looping!<br/>Example: Your animation runs _20 frames, 3 repeats_ and you set an interval trigger every _8 frames_. Then the trigger will fire on frames 8, 16, 24, 32,... and so on. It does _not_ reset when a loop is finished!<br/>`func` receives 2 parameters: `data, frame`.|
 |Loop|`add_loop_trigger(func)`|If the `Animation` has more than 1 _repeats_ set, this gets invoked every time, one _loop_ of the `Animation` is finished (= the last frame has been reached).<br/>`func` receives 1 parameter: `data`.|
 
 ## ...and again: The allmighty data
