@@ -56,6 +56,15 @@ With these two examples you can imagine the scheme that is going on for most gam
 * When _entering_ a state, the matching `Animation` for that state is played
 * Normally you'd want to add a _finished_ trigger (more on Triggers in [[Animation Triggers]]) to do, whatever is the next step after the animation
 
+## Pausing and Resuming an Animation
+During the running game, many events can happen, and it may be necessary to pause some (or all) or your running `Animations`. Be it, because a full-screen overlay has been opened or simply the _Pause Key_ has been pressed in your game.
+
+To allow you to pause and later resume an `Animation` _at the exact frame where it got paused_, `Animation` holds a set of functions ready at hand, which should cover those scenarios:
+* `pause()`
+* `resume()`
+* `set_paused(paused)`
+* `is_paused()`
+
 ## Call scoping
 As mentioned in then [[StateMachine]] and [[Animation]] main pages, both of these rely on the [[ListPool]] and are globally managed by the `RoomController`, so both behave identical.
 
