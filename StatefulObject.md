@@ -29,6 +29,21 @@ See the example below, how this works out, and why this is a really cool time-sa
 ## The pre-declared events
 ![image](https://user-images.githubusercontent.com/19487451/175947707-9ca50aed-2acb-4d5f-9b8f-2a52a58007e4.png)
 
+## Wildcard events & data.last_key
+There are two special event groups that can create additional `Wildcard event states`: The `key_press` and `key_up` events.
+
+Whenever a key is pressed or released, this happens:
+* The `StatefulObjects` checks, whether a specific state for this key exists (like `ev:key_press_W` or `ev:key_up_W`)
+* If `Yes`, the `set_state(...)` function is invoked for exactly this key/button event
+* If `No`, the wildcard state `set_state("ev:key_press_?")` (Note the question mark - which means "Any") is invoked.
+* This is true for
+    * `ev:key_press_?`
+    * `ev:key_up_?`
+
+In addition, _all key events_ will set `data.last_key` to the string representation of the key pressed or released.<br/>
+For an alphanumeric key it will contain the key character (like `W`, `A`, `S`, `D`) and for named keys it contains the constance _as a string_, like `"vk_space"` or `"vb_escape"`.
+
+
 ## A real example
 So, now how can we use this?
 
