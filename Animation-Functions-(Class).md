@@ -127,6 +127,32 @@ If you reuse the animation often, it may become handy, to clear out all triggers
 /// @description 	Animation shall play backwards (Animcurve starts at 1 and goes back to 0)
 ```
 
+## pause
+```JS
+/// @function		pause()
+/// @description	Pause the animation at the current frame
+```
+
+## resume
+```JS
+/// @function		resume()
+/// @description	Resume the animation at the frame it has been paused
+```
+
+## set_paused
+```JS
+/// @function		set_paused(paused)
+/// @description	Set the pause state
+/// @param {bool}	paused  true to pause, false to resume
+```
+
+## is_paused
+```JS
+/// @function		is_paused()
+/// @description	Check whether this animation is currently paused
+/// @returns {bool} The current pause state
+```
+
 ## abort
 ```JS
 /// @function		abort()
