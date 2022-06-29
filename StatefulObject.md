@@ -6,7 +6,7 @@ All children of this object automatically own a `StateMachine`. The variables' n
 
 ---
 
-⚠️ **PRO-TIPP**: If you use predefined `State` instances, you can edit the defined variable in your child of `StatefulObject` to load the predefined states when the object gets created.
+⚠️ **PRO-TIPP**: If you use [[Shared States]], you can edit the defined variable in your child of `StatefulObject` to load the predefined states when the object gets created.
 Simply change the `new StateMachine(self)` to a constructor call that contains the predefined states, like `new StateMachine(self, standard_idle, standard_spawn, standard_die)` or something similar.
 
 Read more on the concept of predefined states in [[Shared States]].
