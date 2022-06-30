@@ -6,6 +6,13 @@ These functions shall help you in organizing your `Animations` and provide some 
 /// @description	Instantly removes ALL animations from the global ANIMATIONS pool.
 ```
 
+## animation_get_all
+```JS
+/// @function		animation_get_all(owner = self)
+/// @description	Get all registered animations for the specified owner from the global ANIMATIONS pool.
+/// @param {instance} owner  The owner whose animations you want to retrieve.
+```
+
 ## animation_remove_all
 ```JS
 /// @function		animation_remove_all(owner = self)
