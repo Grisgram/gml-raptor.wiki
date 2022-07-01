@@ -30,7 +30,9 @@ If you happen to get into their range, you die. To kill enemies, you need to tou
     * Death
 
 ## The Race Demo
-The `Race` demo is really held simple - what you should do here is, study the source code to see, _how this is done_. You will be surprised, how little code is necessary to create such a random board with `Race`. Don't forget, it's a weighted randomizer and you have full control with lots of flags for dropping items.
+The `Race` demo is really held simple - what you should do here is, study the source code to see, _how this is done_. You will be surprised, how little code is necessary to create such a random board with `Race`. Don't forget, it's a weighted randomizer and you have full control with lots of flags for dropping items. I encourage you again, to read the `Race` documentation in the wiki, there are some great examples, including a more complex `RaceTable` system with tables and sub-tables, references and more, that has been used in a game I made. `Race` can do _much much more_ than shown in this short example. This is just a starter for you.
+
+The main topics in this demo are:
 * Derived `raptor` controls (a simple Checkbox made from a button and a custom [[InputBox]]
 * [[RACE (The Random Content Engine)]]
 
