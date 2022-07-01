@@ -16,7 +16,7 @@ The main topics demonstrated in this project are:
 ## The StateMachine Game
 The game is a very simple thing that shows a spawner object in the middle of the screen and your character. You move with WASD keys. The spawner is an ever-rotating... thing... that spits out enemies now and then. They have a yellow scanner range shown, where they are looking for you.
 
-If you happen to get into their range, you die. To kill enemies, you need to touch them from the side behind, without entering their scanner range. Just try to survive as long as possible!
+If you happen to get into their range, you die. To kill enemies, you need to touch them from the side or behind, without entering their scanner range. Just try to survive as long as possible!
 
 **Starting tipp: DON'T MOVE!** Wait for the first three enemies to appear.
 
