@@ -1,5 +1,6 @@
 The repository contains a folder named `example_project`.<br/>
 It contains a very small demo application showing a main menu (hover over the items to see tooltips!) and you can even start a small game, that... to be honest... doesn't make any sense as a game itself, but demonstrates the use of the [[StateMachine]] and [[Animation]] systems quite well.
+
 Also included is a small demonstration of [[Race (The Random Content Engine)]] with a simple `RaceTable` and some settings where you can tweak chances and enable/disable items.
 The `Race` demo is really held simple - what you should do here is, study the source code to see, _how this is done_. You will be surprised, how little code is necessary to create such a random board with `Race`. Don't forget, it's a weighted randomizer and you have full control with lots of flags for dropping items.
 
