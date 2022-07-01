@@ -14,11 +14,11 @@ The main topics demonstrated in this project are:
 * [[MessageBox Functions]]
 
 ## The StateMachine Game
-The game is a very simple thing that shows a spawner object in the middle of the screen and your character. You move with WASD keys. The spawner is an ever-rotating... thing... that spits out enemies now an then. They have a yellow scanner range shown, where they are looking for you.
+The game is a very simple thing that shows a spawner object in the middle of the screen and your character. You move with WASD keys. The spawner is an ever-rotating... thing... that spits out enemies now and then. They have a yellow scanner range shown, where they are looking for you.
 
 If you happen to get into their range, you die. To kill enemies, you need to touch them from the side behind, without entering their scanner range. Just try to survive as long as possible!
 
-** Starting tipp: ** DON'T MOVE! Wait for the first three enemies to appear.
+**Starting tipp: DON'T MOVE!** Wait for the first three enemies to appear.
 
 * [[StateMachine]]
     * Definition of states (The `Spawner`, the `Enemy` and the `Player` object act purely based on [[StateMachine]] and [[Animation]]).
@@ -37,7 +37,9 @@ The `Race` demo is really held simple - what you should do here is, study the so
 The game is a very simple thing that shows a spawner object in the middle of the screen and your character.
 
 ### Study the source code!
-Open the project, start it and look at the source code. The most important parts of `raptor` are covered here in a few lines of code -- and exactly this is, what `raptor` is made for: Create astounding results by combining objects that work well together at a great speed, high comfort and with very little code to write!
+Open the project, start it and look at the source code. The most important parts of `raptor` are covered here in a few lines of code -- and exactly this is, what `raptor` is made for: Create astounding results by combining objects that work well together at a great speed, high comfort and with very little code to write!<br/>
+Don't forget to look at the `Variable Definitions` of the objects in the `Room Editor`!<br/>
+`raptor` uses many Variables which allows you to get half of the content done by simply setting some flags on the objects. This is especially true for the UI party, the controls.
 
 Enjoy - I hope, you like `raptor` as much as I do
 
