@@ -1,5 +1,5 @@
 Here you can find a list of all end-user functions of the `Animation` class. These can be invoked, as soon as you have created a `new Animation(...)` instance.
-Aside of these functions, there are also helper functions outside of the `Animation` class available: [[Animation Functions (Global)]].
+Aside from these functions, there are also helper functions outside of the `Animation` class available: [[Animation Functions (Global)]].
 
 ## Animation constructor
 ```JS
@@ -8,7 +8,7 @@ Aside of these functions, there are also helper functions outside of the `Animat
 /// 			Infinite animations are often used for idle animations or critters running around.
 /// @param {instance}	_obj_owner  The object to be animated
 /// @param {int}	_delay      How many frames to wait until animation starts
-/// @param {int}	_duration   Running time of (one loop) of the animation
+/// @param {int}	_duration   Running time of (one loop of) the animation
 /// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
 /// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
 ```
@@ -26,7 +26,7 @@ Aside of these functions, there are also helper functions outside of the `Animat
 /// @function		add_frame_trigger(trigger)
 /// @description	Add a trigger to run on frame X.
 ///			If you set is_interval to 'true', it will run EVERY x frames.
-///			The callback will receive 2 parameters: data,frame
+///			The callback will receive 2 parameters: data, frame
 /// @param {int}	frame    The frame number, when to do the callback
 /// @param {func}	trigger  The callback to invoke.
 /// @param {bool}	trigger  If true, runs every x frames.
@@ -50,7 +50,7 @@ Aside of these functions, there are also helper functions outside of the `Animat
 ```
 
 ## reset_triggers
-If you reuse the animation often, it may become handy, to clear out all triggers from previous iterations. You can use the `reset_triggers()` function for that. It will delete _all_ registered triggers.
+If you reuse the animation often, it may become handy to clear out all triggers from previous iterations. You can use the `reset_triggers()` function for that. It will delete _all_ registered triggers.
 ```JS
 /// @function		reset_triggers()
 /// @description	Remove all registered triggers from this animation.
@@ -117,7 +117,7 @@ If you reuse the animation often, it may become handy, to clear out all triggers
 ```JS
 /// @function 		play_forward()
 /// @description 	Animation shall play forward (this is default), but it may be useful
-///  			to set it back to forward if this animation got reused and ran backwards
+///  			to set it back to forward if this animation was reused and ran backwards
 ///			at any time in the past.
 ```
 

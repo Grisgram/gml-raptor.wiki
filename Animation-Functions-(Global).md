@@ -1,4 +1,4 @@
-These functions shall help you in organizing your `Animations` and provide some shortcut- and convenience functions for common tasks.
+These functions will help you organize your `Animations` and provide some shortcut- and convenience functions for common tasks.
 
 ## animation_clear_pool
 ```JS
@@ -17,7 +17,7 @@ These functions shall help you in organizing your `Animations` and provide some 
 ```JS
 /// @function		animation_remove_all(owner = self)
 /// @description	Remove all registered animations for the specified owner from the global ANIMATIONS pool.
-/// @param {instance} owner  The owner that shall have its animations removed.
+/// @param {instance} owner  The owner that will have its animations removed.
 ```
 
 ## is_in_animation
@@ -32,7 +32,7 @@ These functions shall help you in organizing your `Animations` and provide some 
 ## animation_run
 ```JS
 /// @function		animation_run(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
-/// @description	Convenience constructor wrapper if you don't need to keep your own pointer
+/// @description	Convenience constructor wrapper for when you don't need to keep your own pointer
 /// @param {instance}	_obj_owner  The object to be animated
 /// @param {int}	_delay      How many frames to wait until animation starts
 /// @param {int}	_duration   Running time of (one loop) of the animation

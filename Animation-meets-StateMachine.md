@@ -1,16 +1,16 @@
-When you organize the behavior of your game object in [[StateMachine]]s (what you _should_ do!), you will very soon recognize, that the `on_enter` function for a state is by far the most important one. This is, where the magic happens.
-* A monster entering the "hunting" state will likely draw its weapon (an `Animation`!), make some groaning sound and start running towards the player.
+When you organize the behavior of your game object in [[StateMachine]]s (which you _should_ do!), you will quickly notice that the `on_enter` function for a state is by far the most important one. This is where the magic happens.
+* A monster entering the "hunting" state will likely draw its weapon (an `Animation`!), make some groaning sound, and start running towards the player.
 * Any living object getting "hit" will also play a Hit-`Animation`.
-* Anything _spawning_ or _dying_ very likely also,
-* and a chest, that gets _opened_, will likely play its Open-`Animation`.
+* Anything _spawning_ or _dying_ might also,
+* and a chest that is _opened_ will likely play its Open-`Animation`.
 
-So, you have a very good reason to design many animations, which are sometimes simply other sprites, but sometimes, like the _spawn_ event, are simple modifications of the idle version of the game object and can be covered with an `Animation` and a good `AnimCurve` quite good.
+So, you have a very good reason to design many animations which are sometimes simply other sprites. Other times, like the _spawn_ event, these are simple modifications of the idle version of the game object and can be covered with an `Animation` and a good `AnimCurve` quite well.
 
 ## Some real examples
-I want to show you here again a bit of the source code from [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) with some of the states and how they utilize the `Animation` class in their `on_enter` event.
+I want to show you a bit more of the source code from [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) with some states and how they utilize the `Animation` class in their `on_enter` event.
 
 ### Example: Unfolding a map field
-In this game, when the player enters a field, the neighbor fields of the entered one get unfolded (the "fog" disappears).<br/>
+In this game, when the player enters a field, the neighboring fields become revealed (the "fog" disappears).<br/>
 This is the `on_enter` of the "unfold" state of a map field in the game.
 ```JS
 .add_state("unfold",
@@ -52,28 +52,28 @@ When spawned, the Bat simply fades in from alpha 0 to 1 and switches into the "i
 )
 ```
 
-With these two examples you can imagine the scheme that is going on for most game objects:
+With these two examples you can see the pattern for most game objects:
 * When _entering_ a state, the matching `Animation` for that state is played
-* Normally you'd want to add a _finished_ trigger (more on Triggers in [[Animation Triggers]]) to do, whatever is the next step after the animation
+* Normally you'd want to add a _finished_ trigger (more on Triggers in [[Animation Triggers]]) to start the next step after the animation
 
 ## Pausing and Resuming an Animation
-During the running game, many events can happen, and it may be necessary to pause some (or all) of your running `Animations`. Be it, because a full-screen overlay has been opened, or simply the _Pause Key_ has been pressed in your game.
+Many events can happen while the game runs, and it may be necessary to pause some (or all) of your running `Animations` whether it is because a full-screen overlay has been opened or simply the _Pause Key_ has been pressed in your game.
 
-To allow you to pause and later resume an `Animation` _at the exact frame where it got paused_, `Animation` holds a set of functions ready at hand, which should cover those scenarios:
+To allow you to pause and later resume an `Animation` _in the exact frame where it was paused_, `Animation` has functions available which cover this scenario:
 * `pause()`
 * `resume()`
 * `set_paused(paused)`
 * `is_paused()`
 
 ## Call scoping
-As mentioned in then [[StateMachine]] and [[Animation]] main pages, both of these rely on the [[ListPool]] and are globally managed by the `RoomController`, so both behave identical.
+As mentioned in then [[StateMachine]] and [[Animation]] main pages, both of these rely on the [[ListPool]] and are globally managed by the `RoomController`. Both behave identically.
 
-Call scoping means, that the [[ListPool]] controls, who is `self` when invoking a callback.<br/>
-In both cases, inside an `on_enter`, `step` and `on_leave` event of a `State` as well as in _any trigger_ of an `Animation`, the `self` pointer always points to the `owner` of the object, which is the game object (in the example above: _The Bat_) that holds these instances.
+Call scoping means that the [[ListPool]] controls who is `self` when invoking a callback.<br/>
+In both cases, inside an `on_enter`, `step` and `on_leave` event of a `State`, as well as in _any trigger_ of an `Animation`, the `self` pointer always points to the `owner` of the object. The 'owner' is the game object you supplied as the first parameter to the constructor - the object that _owns_ the `State` or `Animation` respectively. For example, in the code above, the owner is _The Bat_ object.
 
 ---
 
-**NOTE:** There is no limit on the count of parallel `Animations` running for one object. The `RoomController` manges _all active animations_, and if you have 2 independent `Animations` running on the same object (like one for fading in/out and parallel one that rotates the object or changes the _blend\_color_, than this is perfectly ok!
+**NOTE:** There is no limit on the amount of parallel `Animations` running for one object. The `RoomController` manages _all active animations_, and if you have 2 independent `Animations` running on the same object (like one for fading in/out and another that rotates the object or changes the _blend\_color_), this is perfectly ok!
 
 ---
 
