@@ -1,5 +1,5 @@
 ## Window & MessageBox
-The `Window` object (and its child, the `MessageBoxWindow`) add a group of variables to the mix that allow definition of the windows' behavior:
+The `Window` object (and its child, the `MessageBoxWindow`) include a group of variables that allow definition of the windows' behavior:
 
 ![image](https://user-images.githubusercontent.com/19487451/175802939-cb8c1750-d839-43a2-a2ae-c7df7bfa86cf.png)
 
@@ -9,9 +9,9 @@ The `Window` object (and its child, the `MessageBoxWindow`) add a group of varia
 |`title_color`|Text color of the title|
 |`scribble_title_align`|Same as `scribble_text_align`, but for the title text|
 |`window_is_movable`|Allow window dragging yes/no|
-|`title_xoffset`<br/>`title_yoffset`|Same as the `text_offsets`, but for the title text|
+|`title_xoffset`<br/>`title_yoffset`|Same as the `text_offsets` but for the title text|
 
-You should see the `Window` object as a generic Object that will draw a window frame and react on mouse events for dragging, but if you use a `Window` just with the `text` and `title` properties set, it's more or less just a MessageBox. Instead you should create a child of the `Window` object and draw the UI of your window in the `Draw` or `DrawGUI` events. At least, that's the thought behind the `Window` object.
+You should see the `Window` object as a generic Object that will draw a window frame and react on mouse events for dragging, but if you use a `Window` just with the `text` and `title` properties set, it's more or less just a MessageBox. Instead you should create a child of the `Window` object and draw the UI of your window in the `Draw` or `DrawGUI` events. At least that's the thought behind the `Window` object.
 
 For `MessageBoxes`, there is a helper class available that allows quick creation of messages to the user.
 
@@ -34,11 +34,11 @@ msgbox = new MessageBox(MessageBoxWindow, "popup_instances", "=warnings/title", 
    .show();
 ```
 
-From this example you see, that for the `title` and `text` parameters the same rules (starting with `=`) apply to have string automatically resolved through [[LG Localization]].
+In this example, you see that for the 'title' and 'text' parameters, the same rules apply. They must start with `=` to have the string automatically resolved through [[LG Localization]].
 
 ---
 
-**NOTE:** Below you will find the docs for the `add_*` functions, which create standard buttons like `Yes`, `No`, `OK`, `Cancel`,... etc.<br/>
+**NOTE:** Below you will find the docs for the `add_*` functions, which create standard buttons like `Yes`, `No`, `OK`, `Cancel`, etc.<br/>
 Of course, even standard buttons need to be localized, so these functions all use the strings that come with `raptor` in the project template.
 
 The template contains a default `locale_en.json` and a `locale_de.json` that hold all those standard button texts.<br/>
@@ -104,7 +104,7 @@ Available are:
 ```
 
 # The msg\_* functions
-The second way of using the MessageBox functions is to use the premade wrappers for standard MessageBoxes, which are easy to use and they do nothing else behind the scenes, than calling `new MessageBox(...)` and add all the buttons for you, to have that window showing up as a one-liner.
+The second way to use the MessageBox functions is through the premade wrappers for standard MessageBoxes. These are easy to use, and they do nothing else behind the scenes besides calling `new MessageBox(...)` and adding all the buttons for you. This allows you to get a MessageBox window to show up in one line of code.
 
 ## msg\_show\_ok
 ```JS

@@ -7,7 +7,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 # Working with raptor
 * [[Example Project]] → 
 *A short demo that shows most of raptor in a nutshell*<br/>
-*The example shall help you understand how your thinking pattern should work when doing things "the raptor way"*
+*The example will help you understand how your thinking pattern should work when doing things "the raptor way"*
 
 # Create a game
 | | |
@@ -26,7 +26,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 # All subsystems explained
 | | |
 |------------|-------------|
-|[[raptor's object model]]|*The most important objects and their hierarchy, raptor provides*|
+|[[raptor's object model]]|*The most important objects that raptor provides and their hierarchy*|
 |[[Savegame System]]|*All you need to know when saving/loading your game state*|
 |[[LG Localization]]|*Powerful and feature-rich engine to localize your game*|
 |[[RACE (The Random Content Engine)]]|*Endless ways to create random content*|

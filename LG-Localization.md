@@ -39,7 +39,7 @@ So, your english strings are in `locale_en.json`, your german ones in `locale_de
 The json structure is as simple as possible, it's just key/value pairs and `LG` will read the entire file recursively.<br/>
 You can organize the json objects in any way you like.
 
-Here is a part of default language_en.json file that comes with the project template:
+Here is a part of the default language_en.json file that comes with the project template:
 ```json
 {
 	"legal" : {
@@ -59,5 +59,5 @@ Here is a part of default language_en.json file that comes with the project temp
 You can create as many json objects (or groups, if you prefer that name) as you like.
 More complex games will likely have more group levels. Feel free to cascade as deep as you want, LG can handle it!
 
-Find all details about how to use, access and resolve the strings from the json files in [[The LG(...) Function]],<br/>
-or go to [[Other LG Functions]] for all other functions, `LG` has to offer.
+Find all details about how to use, access, and resolve the strings from the json files in [[The LG(...) Function]],<br/>
+or go to [[Other LG Functions]] for all other functions `LG` has to offer.

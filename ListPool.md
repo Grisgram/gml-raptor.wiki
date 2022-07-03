@@ -66,9 +66,9 @@ In most `Animations` and `StateMachines` there is no need for a specific `Step` 
 /// @description	Invokes the named function on each element in the pool
 ///			and forwards any additional parameters specified.
 ///			This is done via self[$ function_name]() and NOT through
-///			script_execute, which would be very slow.
+///			script_execute which would be very slow.
 ///			NOTE: The function is called SCOPED in a with(list[| i])
-///			statement, which means, "self" in the function is the owner
+///			statement which means "self" in the function is the owner
 ///			of the function.
 /// @param {string} function_name The function to invoke on each element
 /// @param {any...} up to 15 additional parameters that will be forwarded to the invoked function.

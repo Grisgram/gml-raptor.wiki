@@ -1,6 +1,6 @@
 # Introduction
 
-Race comes with a bunch of functions that shall make your life easier, when it comes to random content.<br/>
+Race comes with a bunch of functions that will make your life easier when it comes to random content.<br/>
 RACE will help you with your game development in all of these situations (and more!):
 
 * Generate Random Maps
@@ -15,11 +15,11 @@ But the most important thing about RACE is:
 
 In general, there are two types of functions: 
 
-* Functions that start with `race_` are end-user-functions and are here for you to be called.
+* Functions that start with `race_` are end-user-functions and are here for you to call.
 * Functions that start with two underscores `__race` are internal functions and should not be called directly.
 
 # How Race works
-Race is organized in tables (loot-tables). These are created in `.json` files.<br/>
+Race is organized into tables (loot-tables). These are created in `.json` files.<br/>
 An example table is contained in the project template in the file `race/demotable.json` in the `Included Files` folder. This demo file contains all the most important options you have with a `RaceTable`:
 
 * Different `item types` to drop
@@ -28,17 +28,17 @@ An example table is contained in the project template in the file `race/demotabl
 * Table `link` references
 * Table `copy` references
 
-Don't get confused about all these new terms, we go through them, one by one.
+Don't get confused about all these new terms. We will go through them one by one.
 
 # Race and Savegames
 As I said on the landing page of the wiki, the systems of `raptor` work closely together. This is especially true for `Race` and the [[Savegame System]].
-If you already read the pages about Savegames, you know, that every `Saveable` object contains a `data` member, that holds all values, that shall be part of the savegame file. 
+If you already read the pages about Savegames, you know that every `Saveable` object contains a `data` member that holds all values which will be part of the savegame file. 
 
-I also mentioned, that all `RaceObjects` _automatically_ save their data in the savegame. Well, we know, that software does nothing _automatically_ unless a developer tells it to do so. In this case, the _automatic saving_ is implemented as `data.race_data`.
+I also mentioned, that all `RaceObjects` _automatically_ save their data in the savegame. Well, we know that software does nothing _automatically_ unless a developer tells it to do so. In this case, the _automatic saving_ is implemented as `data.race_data`.
 Each `RaceObject` instance adds a `race_data` struct in the `data` struct of the `Saveable` object.
 The following pages will explain the contents of `race_data` in detail. Read on.
 
 # How to drop things
-It's as easy as invoking the `race_query(table, layer);` method or simply call `query` on a `RaceTable` object in your room (Spawner objects jump to mind... If they were `RaceTables`, they would create their instances on the fly when they spawn something. No further code required!)
+This is as easy as invoking the `race_query(table, layer);` method, or simply call `query` on a `RaceTable` object in your room (Spawner objects jump to mind... If they were `RaceTables`, they would create their instances on the fly when they spawn something. No further code required!).
 
-So, with the information, that dropping loot is a one-liner, and a big benefit for your randomization waits at the end of this road-to-race-knowledge, let's read on in [[Race Flags and the Chance]].
+With the knowledge that dropping loot is a one-liner, you'll have a powerful randomization tool at your disposal by the end of this section. Let's read on in [[Race Flags and the Chance]].
