@@ -39,13 +39,21 @@ This is the mirror function to saving the game. It will load a previously saved 
 
 `savegame_load_game(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
 
----
-
-You must provide the exact same crypt key that has been used when saving the game!
+You must provide the exact same crypt key that has been used when saving the game.
 
 ---
 
-Saving and loading the game has many aspects and may need your manual assistance for specific linked object instances.
+**IMPORTANT:** Loading a game does _not restart or reset the room!_<br/>
+Loading works like this:
+* All `Saveable` objects get destroyed
+* The file gets loaded and all objects contained in it get created
+* The _User Event 15_ (`onGameLoaded`) is invoked on each of the created objects
+* The `savegame_load_game` function returns and your code continues in the line after.
+
+---
+
+Saving and loading the game has many aspects, and it is simply impossible to get every imaginable situation into a single method.<br/>
+That's the reason why the _User Events_ have been implemented, so you always have a hook, where you can put your required extra code on a _per instance_ basis.
 
 I _highly recommend_ that you read the other parts of the `Savegame` documentation as well to avoid surprises!<br/>
 Continue with [[The Saveable Object]].
