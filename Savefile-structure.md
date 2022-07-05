@@ -49,4 +49,4 @@ You do not need to save `race_table_name` and other `RACE` variables manually.
 
 ---
 
-Continue reading in [[Workflow and User Events]].
+Continue reading in [[Planning your Savegame]].
