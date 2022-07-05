@@ -10,10 +10,9 @@ There are some simple but mandatory rules to follow:
     * Your _living objects/characters_ should store their "Buffs", "Equipment" and all values that describe them, in `data`.
 
 * This even includes _other object instances_ (their id's, to be more precise).
+    * **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.
 
-* **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.
-
-* `Savegame` _can handle this for you_. No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
+* `Savegame` _can handle object links for you_. No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
     * Example: If your main character has a "Shield" object that surrounds him, put a reference to the shield into `data` (like `data.shield = ....`)
     * Make sure, the "shield" is also `Saveable` and has `add_to_savegame` set to `true`
     * That's all! `Savegame` _will_ detect this reference, store the object and even recreate and relink them on load!
