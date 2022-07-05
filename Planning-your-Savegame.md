@@ -2,7 +2,7 @@
 
 There are some simple but mandatory rules to follow:
 * Does the object need to be saved/restored? 
-    * Make it a child of `Saveable` or any object dervied from `Saveable` (see [[raptor's object model]]).
+    * Make it a child of `Saveable` or any object derived from `Saveable` (see [[raptor's object model]]).
 
 * **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
     * For your `GameController` this means, store your "score", "lives", _all your running values_ your game has, in `data`.
