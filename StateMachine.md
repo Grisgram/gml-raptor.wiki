@@ -62,9 +62,10 @@ If you do not return a `string` from this method, the object will stay in this s
 
 ## step
 ```JS
-/// @function 		step(state_data)
+/// @function 		step(state_data, frame)
 /// @description	Invoked onve per frame.
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
+/// @param {int}    frame		The number of frames, this state is already active. First frame receives 0.
 ```
 Invoked every frame.<br/>
 In most cases, you will leave this function `undefined`, but there are states (like Monsters looking for a player or wandering around randomly) where a new decision might be available each frame.
