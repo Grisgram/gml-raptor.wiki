@@ -125,6 +125,7 @@ The most important thing here is the `.add_state` method, which takes 4 paramete
 
 _All method parameters are optional! You can see in the second added state in the example above, that only the `onEnter` function was specified._
 
+### Callbacks and Parameters
 Another thing, I'd like to mention at this point is, that this is one of the moments, where the design of `GML` really shines. You only have to declare as many parameters as you want to get. From the function docs above you know, that `on_enter` and `on_leave` _could_ receive three parameters. You are _not_ forced to declare all three, if they don't interest you!<br>
 Each of these declarations is ok and will compile fine:
 * `function() {}`
