@@ -1,18 +1,19 @@
 `Savegame` is a very powerful tool, that will take away most (almost all, to be honest) of the pain that awaits you, when it comes to persisting and loading your running contents. To allow `Savegame`, to do this for you, it is necessary, that you set up a plan for your data.
 
 There are some simple but mandatory rules to follow:
-* Does the object need to be saved/restored? 
+### Does the object need to be saved/restored? 
     * Make it a child of `Saveable` or any object derived from `Saveable` (see [[raptor's object model]]).
 
-* **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
+### **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
     * For your _Controllers_ this means, store your "score", "lives", _all your running values_ your game has, in `data`.
     * For your _Levels_, store their "Fields", "Chests" and all the contents in `data`.
     * Your _living objects/characters_ should store their "Buffs", "Equipment" and all values that describe them, in `data`.
 
-* This even includes _other object instances_ (their id's, to be more precise).
+### This even includes _other object instances_ (their id's, to be more precise).
     * **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.
 
-* `Savegame` _can handle object links for you_. No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
+### `Savegame` _can handle object links for you_. 
+* No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
     * Example: If your main character has a "Shield" object that surrounds him, put a reference to the shield into `data` (like `data.shield = ....`)
     * Make sure, the "shield" is also `Saveable` and has `add_to_savegame` set to `true`
     * That's all! `Savegame` _will_ detect this reference, store the object and even recreate and relink them on load!
