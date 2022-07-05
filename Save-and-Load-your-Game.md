@@ -54,8 +54,7 @@ Loading works like this:
 
 ---
 
-Saving and loading the game has many aspects, and it is simply impossible to get every imaginable situation into a single method.<br/>
-That's the reason why the _User Events_ have been implemented, so you always have a hook, where you can put your required extra code on a _per instance_ basis.
+Saving and loading the game has many aspects, and it is simply impossible to get every imaginable situation into a single method. That's the reason why the _User Events_ have been implemented, so you always have a hook, where you can put your required extra code on a _per instance_ basis.
 
 I _highly recommend_ that you read the other parts of the `Savegame` documentation as well to avoid surprises!<br/>
 Continue with [[The Saveable Object]].
