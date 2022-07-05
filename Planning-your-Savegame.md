@@ -5,9 +5,9 @@ There are some simple but mandatory rules to follow:
     * Make it a child of `Saveable` or any object derived from `Saveable` (see [[raptor's object model]]).
 
 * **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
-    * For your `GameController` this means, store your "score", "lives", _all your running values_ your game has, in `data`.
-    * For your `Levels`, store their "Fields", "Chests" and all the contents in `data`.
-    * Your living `objects` should store their "Buffs", "Equipment" and all values that describe them, in `data`.
+    * For your _Controllers_ this means, store your "score", "lives", _all your running values_ your game has, in `data`.
+    * For your _Levels_, store their "Fields", "Chests" and all the contents in `data`.
+    * Your _living objects/characters_ should store their "Buffs", "Equipment" and all values that describe them, in `data`.
 
 * This even includes _other object instances_ (their id's, to be more precise).
 
