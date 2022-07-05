@@ -46,10 +46,10 @@ You must provide the exact same crypt key that has been used when saving the gam
 ⚠️ **IMPORTANT:** Loading a game does _not restart or reset the room!_
 
 Loading works like this:
-* All `Saveable` objects get destroyed
-* The file gets loaded and all objects contained in it get created
-* All object references get restored
-* The _User Event 15_ (`onGameLoaded`) is invoked on each of the created objects
+* All `Saveable` objects get destroyed.
+* The file gets loaded and all objects contained in it get created.
+* All object references get restored.
+* The _User Event 15_ (`onGameLoaded`) is invoked on each of the created objects.
 * The `savegame_load_game` function returns and your code continues in the line after.
 
 ---
