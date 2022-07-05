@@ -1,12 +1,14 @@
 `Savegame` is a very powerful tool, that will take away most (almost all, to be honest) of the pain that awaits you, when it comes to persisting and loading your running contents. To allow `Savegame`, to do this for you, it is necessary, that you set up a plan for your data.
 
 There are some simple but mandatory rules to follow:
+* Does the object need to be saved/restored? 
+    * Make it a child of `Saveable` or any object dervied from `Saveable` (see [[raptor's object model]]).<br/>
 * **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
     * For your `GameController` this means, store your "score", "lives", _all your running values_ your game has, in `data`.
     * For your `Levels`, store their "Fields", "Chests" and all the contents in `data`.
-    * Your living `objects` should store their "Buffs", "Equipment" and all values that describe them, in `data`.
-* This even includes _other object instances_ (their id's, to be more precise).
-* **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.
+    * Your living `objects` should store their "Buffs", "Equipment" and all values that describe them, in `data`.<br/>
+* This even includes _other object instances_ (their id's, to be more precise).<br/>
+* **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.<br/>
 * `Savegame` _can handle this for you_. No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
     * Example: If your main character has a "Shield" object that surrounds him, put a reference to the shield into `data` (like `data.shield = ....`)
     * Make sure, the "shield" is also `Saveable` and has `add_to_savegame` set to `true`
