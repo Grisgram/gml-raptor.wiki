@@ -13,13 +13,11 @@ By default, all `Saveable` objects will be part of the savegame file.<br/>
 Use the declared instance variable `add_to_savegame` and set it to false if you want to skip specific instances from being saved.
 
 `raptor` defines these objects as children of `Saveable`:
-* LGTextObject
-* StatefulObject -> RaceObject
-* RaceTable
-* RaceController
-
-All `RaceTable` objects known at the time of saving the game will be part of the savegame.<br/>
-They are implemented to be saved and restored automatically with all required data.
+* `LGTextObject`
+* `StatefulObject`
+    * `RaceObject`
+    * `RaceTable`
+* `RaceController`
 
 ## Data in the file
 This information is saved for each object instance in addition to the `data` variable. You do not need to store position or movement information in data. It's taken directly from the object instance.
@@ -33,7 +31,7 @@ This information is saved for each object instance in addition to the `data` var
 |`id`|The instance id (as reference for restoring)|
 |`x` and `y`|The current position|
 |`direction` and `speed`|Movement information|
-|`layer` and `depth`|The name of the layer (if available) and/or depth where it exists|
+|`layer` and `depth`|The name of the layer (if available) and/or depth, where the object exists|
 | | |
 |OBJECT FIELDS| |
 |`visible`, `persistent`, and `solid`|Object flags|
