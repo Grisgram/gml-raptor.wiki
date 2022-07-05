@@ -19,7 +19,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 # Macros
 | | |
 |------------|-------------|
-|[[Global #macros]]|*Some platform objects fill global variables with `self` to have easy access to them*|
+|[[Global #macros]]|*Some platform objects fill global variables, you should know them*|
 |[[Self and View #macros]]|*Macros that help in positioning and calculating object positions*|
 |[[Utility and Helper #macros]]|*QoL macros that make some of the GML stuff a bit easier to read*|
 
