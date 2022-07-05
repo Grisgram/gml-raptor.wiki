@@ -20,7 +20,7 @@
         * [[Save and Load your Game]]
         * [[The Saveable Object]]
         * [[Savefile structure]]
-        * [[Planning your Savegame contents]]
+        * [[Planning your Savegame]]
         * [[Workflow and User Events]]
         * [[Savegame functions]]
     * [[LG Localization]]
