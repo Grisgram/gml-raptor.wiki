@@ -1,7 +1,7 @@
-I've tried to simplify the workflow for the complicated task of creating a savegame file as much as possible and ended up with only two user events that need attention while the game is saved or loaded.
+I've tried to simplify the workflow for the complicated task of creating a savegame file as much as possible and ended up with only two user events that might need attention while the game is saved or loaded.
 
 In addition to that, some objects might need to know, when they are created, whether it is a regular object spawn or if the instance just got created during the game load workflow.<br/>
-An example for this could be an object that creates additional child instances when it is created (like preparing some bullets so it can shoot or some animated objects surrounding it). If the object just gets restored from a save game, it does not need to create those childs, as they are probably part of the savegame anyway and will get created by the `Savegame` system.<br/>
+An example for this could be an object that creates additional child instances when it is created (like preparing some bullets so it can shoot or some animated objects surrounding it). If the object just gets restored from a save game, it does not need to create those childs, as they have to be part of the savegame anyway (like mentioned in [[Planning your Savegame]]) and will get created by the `Savegame` system.<br/>
 This is the moment, where you might want to query the [`SAVEGAME_LOAD_IN_PROGRESS`](https://github.com/Grisgram/gml-raptor/wiki/Global-%23macros#savegame_load_in_progress) or [`SAVEGAME_SAVE_IN_PROGRESS`](https://github.com/Grisgram/gml-raptor/wiki/Global-%23macros#savegame_save_in_progress) macros to skip that part in this case.
 
 The next logical thought is now "Ok, but when those child objects are also created for me, how can the `Savegame` know, that these 25 Bullets are **my** Bullets? What about the links between objects, restoring pointers to other instances?".<br/>
@@ -17,64 +17,20 @@ But before I go into detail on that, let's take a look on the timing in the work
 | `SAVEGAME_SAVE_IN_PROGRESS = false`	| onGameLoaded  (function)		|
 | onGameSaved  (function)		| onGameLoaded  (User Event 15)		|
 
-You can see, the present time `...ing` (Sav_ing, Load_ing) functions are invoked while the progress variables are `true` and the past tense `...ed` functions are invoked, after the flags returned to `false`. So, from a timing view, after the process has completed, but before the control is given back to the game. On a call stack view, we are still in the `save` or `load` function respectively.
+You can see, the present time `...ing` (Sav_ing, Load_ing) functions are invoked while the progress variables are `true` and the past tense `...ed` functions are invoked, after the flags returned to `false`. So, from a timing view, after the process has completed, but before the control is given back to the game. From the call stack perspective, we are still in the `save` or `load` function respectively.
 
 # Saving and restoring instance connections
-GameMaker assigns each object an unique `id` when it gets created. This will very likely _not_ be the same, when the game gets saved and loaded back into memory. So we need some kind of reference that allows us to "re-link" objects after they have been loaded.
+GameMaker assigns each object an unique `id` when it gets created. This will very likely _not_ be the same, when the game gets loaded back into memory and the objects get created. So we need some kind of reference that allows us to "re-link" objects after they have been loaded.
 
-`raptor` offers two helper functions for this task.<br/>You have to do this in one direction when the game gets saved (in `User Event 14` or in your implementation of `onGameSaving`) and restore it in `User Event 15` or your implementation of `onGameLoaded`.
+When saving, `Savegame` detects all _instance_ids_ in the structs to be saved.<br/>
+Insteand of blindly serializing object-in-object-in-object to the savegame, those instances are replaced by special markers in the file.<br/>
+The look like `"objref" : "##_savegame_ref_##.100006"`.<br/>
 
-This sounds more complicated than it actually is.
+When the game gets loaded, `Savegame` builds a reference table, containing the "old id" (the number 100006 in the example above) and the "new id", which is the instance id from the object after `instance_create_layer` or `instance_create_depth` has been invoked by `Savegame` and the new instance has been created.
 
-Let's play through this with a short example of an object that holds 25 `Bullet` private child instances and another instance of an `AnimatedShield` Object that surrounds this object as a kind of a visual damage shield.
-
-### Create
-```JS
-// Create event
-
-// Note: this is NOT held in .data! A normal instance variable!
-// The objects `Bullet` and `AnimatedShield` are assumed to be also a Saveable objects!
-
-my_bullets = array_create(25);
-my_orbiting_shield = undefined;
-
-// Take care, to create bullets only, if you are not currently restored from a savegame
-if (!SAVEGAME_LOAD_IN_PROGRESS) {
-    var i = 0; repeat(array_length(my_bullets)) {
-        my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
-        i++;
-    }
-
-    my_orbiting_shield = instance_create_layer(x, y, "Instances", AnimatedShield);
-}
-```
+This process is repeated, until _all objects are created_.<br/>
+It then loops over all created objects and replaces the marker with the instance of the new object to restore the link.
 
 ---
-
-### onGameSaving (User Event 14)
-The function `savegame_get_id_array_of` saves the instance ids of the `Bullet`s to an array.<br/>
-This array is stored in `data.my_bullet_ids` and will therefore be written to the savegame.
-
-```JS
-// User Event 14 (onGameSaving)
-data.my_bullet_ids = savegame_get_id_array_of(my_bullets);
-data.my_shield_id = my_orbiting_shield.id;
-```
-
----
-
-### onGameLoaded (User Event 15)
-The function `savegame_get_instance_array_of` takes the stored ids and restores the corresponding instances after all objects have been loaded.<br/>
-This mapping is possible, because Savegame saves the ids of _all_ existing objects in the savegame.<br/>
-So it can find out, which id the object had when it was saved and can find the exact object after loading.
-
-
-```JS
-// User Event 15 (onGameLoaded)
-my_bullets = savegame_get_instance_array_of(data.my_bullet_ids);
-my_orbiting_shield = savegame_get_instance_of(data.my_shield_id);
-```
-
-You can see, storing and restoring of linked objects is done in a single line of code!
 
 More details on the helper functions above and all other available supporting functions of the `Savegame` system can be found in [[Savegame functions]].
