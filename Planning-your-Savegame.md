@@ -1,7 +1,7 @@
 `Savegame` is a very powerful tool, that will take away most (almost all, to be honest) of the pain that awaits you, when it comes to persisting and loading your running contents. To allow `Savegame`, to do this for you, it is necessary, that you set up a plan for your data.
 
 There are some simple but mandatory rules to follow:
-* Keep in mind **always**, that everything, you put into `data`, will be part of the savegame file.
+* **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
     * For your `GameController` this means, store your "score", "lives", _all your running values_ your game has, in `data`.
     * For your `Levels`, store their "Fields", "Chests" and all the contents in `data`.
     * Your living `objects` should store their "Buffs", "Equipment" and all values that describe them, in `data`.
