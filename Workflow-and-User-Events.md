@@ -36,7 +36,7 @@ This code example shows, how you can avoid creating unnecessary objects, when th
 ```JS
 // Create event
 
-// Note: this is held in .data!
+// Note: this is held in data!
 // The objects `Bullet` and `AnimatedShield` are assumed to be also a Saveable objects!
 data.my_bullets = array_create(25);
 data.my_orbiting_shield = undefined;
