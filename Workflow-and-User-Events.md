@@ -36,20 +36,19 @@ This code example shows, how you can avoid creating unnecessary objects, when th
 ```JS
 // Create event
 
-// Note: this is NOT held in .data! A normal instance variable!
+// Note: this is held in .data!
 // The objects `Bullet` and `AnimatedShield` are assumed to be also a Saveable objects!
-
-my_bullets = array_create(25);
-my_orbiting_shield = undefined;
+data.my_bullets = array_create(25);
+data.my_orbiting_shield = undefined;
 
 // Take care, to create bullets only, if you are not currently restored from a savegame
 if (!SAVEGAME_LOAD_IN_PROGRESS) {
-    var i = 0; repeat(array_length(my_bullets)) {
-        my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
+    var i = 0; repeat(array_length(data.my_bullets)) {
+        data.my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
         i++;
     }
 
-    my_orbiting_shield = instance_create_layer(x, y, "Instances", AnimatedShield);
+    data.my_orbiting_shield = instance_create_layer(x, y, "Instances", AnimatedShield);
 }
 ```
 
