@@ -16,11 +16,11 @@ With that introduction, let's step ahead and take a look at how Savegame works.
 
 | | |
 |------------|-------------|
-|[[Save and Load your Game]]|So, what do I need to call to save or load?|
-|[[The Saveable Object]]|How to work with `Saveable`|
-|[[Savefile structure]]|What is saved, and how|
-|[[Planning your Savegame]]|Half of the solution is a good plan!|
-|[[Workflow and User Events]]|Why User Events are used and why they are needed|
-|[[Savegame functions]]|What else is available to support saving and loading data?|
+|[[Save and Load your Game]]|*So, what do I need to call to save or load?*|
+|[[The Saveable Object]]|*How to work with `Saveable`*|
+|[[Savefile structure]]|*What is saved, and how*|
+|[[Planning your Savegame]]|*Half of the solution is a good plan!*|
+|[[Workflow and User Events]]|*Why User Events are used and why they are needed*|
+|[[Savegame functions]]|*What else is available to support saving and loading data?*|
 
 
