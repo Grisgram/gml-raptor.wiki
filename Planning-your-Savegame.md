@@ -25,7 +25,7 @@ There are some simple but mandatory rules to follow:
 
 ---
 
-If your object holds pointers to other objects in the `data` member or puts them into the savegame somehow, those other objects **also must be `Saveable`** or it will be impossible to restore the pointers and links when loading the game!<br/>
+If your object holds pointers to other objects in the `data` member or puts them into the savegame somehow, those other objects **also must be `Saveable`** and part of the savegame file or it will be impossible to restore the pointers and links when loading the game!<br/>
 (In other words: Your savegame will not work if you do not follow this requirement).
 
 ---
