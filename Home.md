@@ -1,4 +1,4 @@
-<p align="center"><br/><img src="https://user-images.githubusercontent.com/19487451/174816442-47348841-a956-4f23-970b-38fc7ad73864.png" style="display:block; margin:auto; width:438px"></p>
+<p align="center"><br/><img src="https://user-images.githubusercontent.com/19487451/177428824-141d685a-2738-4682-8649-31f7c183fa69.png" style="display:block; margin:auto; width:438px"></p>
 
 ### Welcome to the `raptor` wiki!
 When you create a new game from the template, you will find a preset structure of folders and rooms in the project.
