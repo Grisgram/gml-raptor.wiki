@@ -31,6 +31,28 @@ When the game gets loaded, `Savegame` builds a reference table, containing the "
 This process is repeated, until _all objects are created_.<br/>
 It then loops over all created objects and replaces the marker with the instance of the new object to restore the link.
 
+## An example for the use of SAVEGAME_LOAD_IN_PROGRESS
+This code example shows, how you can avoid creating unnecessary objects, when the game just gets loaded and your child objects will be created by the `Savegame` engine.
+```JS
+// Create event
+
+// Note: this is NOT held in .data! A normal instance variable!
+// The objects `Bullet` and `AnimatedShield` are assumed to be also a Saveable objects!
+
+my_bullets = array_create(25);
+my_orbiting_shield = undefined;
+
+// Take care, to create bullets only, if you are not currently restored from a savegame
+if (!SAVEGAME_LOAD_IN_PROGRESS) {
+    var i = 0; repeat(array_length(my_bullets)) {
+        my_bullets[@ i] = instance_create_layer(x, y, "Instances", Bullet);
+        i++;
+    }
+
+    my_orbiting_shield = instance_create_layer(x, y, "Instances", AnimatedShield);
+}
+```
+
 ---
 
 More details on the helper functions above and all other available supporting functions of the `Savegame` system can be found in [[Savegame functions]].
