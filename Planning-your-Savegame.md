@@ -2,15 +2,17 @@
 
 There are some simple but mandatory rules to follow:
 ### Does the object need to be saved/restored? 
-    * Make it a child of `Saveable` or any object derived from `Saveable` (see [[raptor's object model]]).
+* Make it a child of `Saveable` or any object derived from `Saveable` (see [[raptor's object model]]).
 
-### **Always** keep in mind, that everything, you put into `data`, will be part of the savegame file.
-    * For your _Controllers_ this means, store your "score", "lives", _all your running values_ your game has, in `data`.
-    * For your _Levels_, store their "Fields", "Chests" and all the contents in `data`.
-    * Your _living objects/characters_ should store their "Buffs", "Equipment" and all values that describe them, in `data`.
+### Always keep in mind, that everything, you put into `data`, will be part of the savegame file
+* For your _Controllers_ this means, store your "score", "lives", _all your running values_ your game has, in `data`.
+* For your _Levels_, store their "Fields", "Chests" and all the contents in `data`.
+* Your _living objects/characters_ should store their "Buffs", "Equipment" and all values that describe them, in `data`.
 
-### This even includes _other object instances_ (their id's, to be more precise).
-    * **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.
+### This even includes _other object instances_
+* When saving, a marker is put in the savegame file on each object instance.
+* This marker is part of a _reference table_, `Savegame` uses when loading the file to be able to reconnect object instances.
+* **BUT** all those sub objects must _also be `Saveable`_ objects and _must_ be part of the savegame file.
 
 ### `Savegame` _can handle object links for you_. 
 * No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
