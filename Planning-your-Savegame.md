@@ -17,10 +17,11 @@ There are some simple but mandatory rules to follow:
 ### `Savegame` _can handle object links for you_. 
 * No matter, how deep your `data` structure goes, it will detect other object instances in there and _will be able_ to restore them on load, including their references.
     * Example: If your main character has a "Shield" object that surrounds him, put a reference to the shield into `data` (like `data.shield = ....`)
-    * Make sure, the "shield" is also `Saveable` and has `add_to_savegame` set to `true`
+    * Make sure, the "shield" is also `Saveable` and has `add_to_savegame` set to `true`.
     * That's all! `Savegame` _will_ detect this reference, store the object and even recreate and relink them on load!
 
-`Savegame` has no chance to restore an object link, that it does not know. Therefore, let me repeat this as golden rule:
+## The golden rule
+`Savegame` has no chance to restore an object link, that it does not know. Therefore, let me **repeat this as the golden rule**:
 
 ---
 
