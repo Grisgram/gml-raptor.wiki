@@ -26,10 +26,15 @@ There are some simple but mandatory rules to follow:
 ---
 
 If your object holds pointers to other objects in the `data` member or puts them into the savegame somehow, those other objects **also must be `Saveable`** and part of the savegame file or it will be impossible to restore the pointers and links when loading the game!<br/>
-(In other words: Your savegame will not work if you do not follow this requirement).
+(In other words: _Your savegame will not work if you do not follow this requirement_).
 
 ---
 
-## The Plan
-Plan your `data` for each object.<br/>
-Take care, that you always keep control over the contents of `data`<br/>
+### Final words
+* Plan your `data` for each object.
+* Take care, that you always keep control over the contents of `data`.
+* `Savegame` can not recreate your objects with [instance_create-structs](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Instances/instance_create_layer.htm). This new parameter from Version 2022.5 and onwards is currently not supported. When loading the game, your objects will be created without that struct parameter.
+
+---
+
+Continue reading in [[Workflow and User Events]].
