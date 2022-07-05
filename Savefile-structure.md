@@ -31,7 +31,7 @@ This information is saved for each object instance in addition to the `data` var
 |`id`|The instance id (as reference for restoring)|
 |`x` and `y`|The current position|
 |`direction` and `speed`|Movement information|
-|`layer` and `depth`|The name of the layer (if available) and/or depth, where the object exists|
+|`layer` and `depth`|The name of the layer (if available) and depth, where the object exists|
 | | |
 |OBJECT FIELDS| |
 |`visible`, `persistent`, and `solid`|Object flags|
