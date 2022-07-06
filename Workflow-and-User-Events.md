@@ -24,7 +24,7 @@ GameMaker assigns each object an unique `id` when it gets created. This will ver
 
 When saving, `Savegame` detects all _instance_ids_ in the structs to be saved.<br/>
 Insteand of blindly serializing object-in-object-in-object to the savegame, those instances are replaced by special markers in the file.<br/>
-The look like `"objref" : "##_savegame_ref_##.100006"`.<br/>
+They look like `"objref" : "##_savegame_ref_##.100006"`.<br/>
 
 When the game gets loaded, `Savegame` builds a reference table, containing the "old id" (the number 100006 in the example above) and the "new id", which is the instance id from the object after `instance_create_layer` or `instance_create_depth` has been invoked by `Savegame` and the new instance has been created.
 
