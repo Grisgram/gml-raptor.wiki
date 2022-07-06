@@ -13,10 +13,10 @@
 ```JS
 /// @function			savegame_load_game(filename, cryptkey = "")
 /// @description		Loads a previously saved game state (see savegame_save_game).
-/// @param {string} filename	Relative path inside the working_folder where to find the file
+/// @param {string} filename	Relative path inside the working_folder to find the file
 /// @param {string=""} cryptkey	Optional. The same key that has been used to encrypt the file.
 ///				If not provided, the file is expected to be plain text (NOT RECOMMENDED!).
-/// @returns {bool}		True, if the game loaded successfully or false, if not.
+/// @returns {bool}		True if the game loaded successfully or false if not.
 ```
 
 # Additional structs
@@ -44,7 +44,7 @@ These functions allow you to add any additional struct data to the savegame.<br/
 /// @function			savegame_struct_exists(name)
 /// @description		Checks whether a specified struct exists in the savegame.
 /// @param {string} name	The name of the struct to find.
-/// @returns {bool}		True, if the struct exists or false, if not.
+/// @returns {bool}		True if the struct exists or false if not.
 ```
 
 ## savegame_get_struct
@@ -52,7 +52,7 @@ These functions allow you to add any additional struct data to the savegame.<br/
 /// @function			savegame_get_struct(name)
 /// @description		Retrieves the specified struct from the savegame.
 /// @param {string} name	The name of the struct. If it does not exist, [undefined] is returned.
-/// @returns {struct}		The struct or [undefined], if it does not exist.
+/// @returns {struct}		The struct or [undefined] if it does not exist.
 ```
 
 # Instance references
@@ -70,7 +70,7 @@ See [[Workflow and User Events]] for an example when to use these.
 /// @function				savegame_get_instance_of(old_instance_id)
 /// @description			Retrieves the specified instance from the savegame.
 /// @param {int/str} old_instance_id	The original id (when the game was saved) of the object.
-/// @returns {struct}			The instance or [noone], if it does not exist.
+/// @returns {struct}			The instance or [noone] if it does not exist.
 ```
 
 ## savegame_get_instance_array_of

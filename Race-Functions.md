@@ -1,25 +1,25 @@
 # Macros
-Race offers some `#macro` definitions that shall help you create better readable code.<br/>
-They follow the same scheme as the functions: Some start with `RACE_` and are here for you to be used, some are internal and start with `__RACE`.
+Race offers some `#macro` definitions that will help you create more readable code.<br/>
+They follow the same scheme as the functions: Some start with `RACE_` and are here for you to be used and others are internal and start with `__RACE`.
 
 |Macro|Description|
 |---|---|
-|`RACE_TABLE_QUERIED`|Holds the struct of the topmost table, that started the current query.|
-|`RACE_TABLE_CURRENT`|Holds the struct of the table where the dropped item here is contained in.|
+|`RACE_TABLE_QUERIED`|Holds the struct of the topmost table that started the current query.|
+|`RACE_TABLE_CURRENT`|Holds the struct of the table where the dropped item is contained.|
 |`RACE_ITEM_DROPPED`|Holds the race struct (race_result_entry) that just dropped.|
 
-The `RACE_TABLE_*` macros _may_hold the same value, but in a recursive scenario, they might be different.
+The `RACE_TABLE_*` macros _may_ hold the same value, but in a recursive scenario, they might be different.
 
-One point in time, where these macros become handy, is the `Create` event of your `RaceObjects`. If `RACE_TABLE_CURRENT` is anything but `undefined` you know, that there is currently a query running, and if `RACE_ITEM_DROPPED == self` you know, that it was this currently running query that caused the `Create` event that is running. There might be situations where this can be of interest.
+One instance where these macros become handy is the `Create` event of your `RaceObjects`. If `RACE_TABLE_CURRENT` is anything but `undefined`, you know that there is currently a query running, and if `RACE_ITEM_DROPPED == self`, you know that it was this currently running query that caused the `Create` event that is running. There might be situations where this can be of interest.
 
 # Querying a table / dropping loot
 
 ## race_query
-This is the heart of race on function level. With this function you create loot, you _drop_ items (= object instances) into the world.
+This is the heart of race on function level. With this function you create loot and _drop_ items (= object instances) into the world.
 
 **NOTE:** This function returns an array of [[Race Result Entry]] structs.
 
-Alternatively to creating loot via a function call, take a look at the [[Race Objects]], which allow you to drop loot more or less automatically through controller and table objects. It depends on the situation and type of game, which way is to prefer. According to my experience it's a mixture of both.
+Alternatively to creating loot via a function call, you might consider [[Race Objects]] which allow you to drop loot more or less automatically through controller and table objects. Which method is preferable depends on the situation and type of game. According to my experience, it's a mixture of both.
 
 ```JS
 /// @function		race_query(table_name, drop_on_layer = "")
@@ -29,7 +29,7 @@ Alternatively to creating loot via a function call, take a look at the [[Race Ob
 ///					instance variable race_drop_on_layer will be used to determine
 ///					on which layer to drop the loot. This parameter can override
 ///					this instance variable (without changing it!) for this one query,
-///					in case, this time the items shall drop on another layer.
+///					in case this time the items shall drop on another layer.
 ///					If this is an empty string, no instances will be dropped.
 /// @returns {array}	Returns the "loot". This is a struct of type race_result_entry.
 ///			It contains:
@@ -52,9 +52,9 @@ These functions work on table and/or file level.
 /// @description	Loads race tables from the specified file into __RACE_GLOBAL. 
 ///			NOTE: If you (re)load a file that has already been loaded, all tables
 ///			in memory that match tables in that file will be replaced by a new instance of the struct!
-///			(in other words: reloading a file overwrites in-memory values and your pointers 
+///			(in other words: reloading a file overwrites in-memory values, and your pointers 
 ///			become invalid).
-///			If you do not want that (if you want to preserve in-memory values, set the second
+///			If you do not want that (if you want to preserve in-memory values), set the second
 ///			parameter of this function (overwrite_existing) to false.
 /// @param {string} filename_to_load	The file to load. RACE_ROOT_FOLDER will be used as prefix for the path
 ///					(default is "race/". See Race_Configuration script!). 
@@ -111,7 +111,7 @@ These functions work on table and/or file level.
 ## race_table_reset
 ```JS
 /// @function		race_table_reset(table_name, recursive = false)
-/// @description	Resets a table to the originl state when it was added or loaded from a file.
+/// @description	Resets a table to the original state when it was added or loaded from a file.
 ///			All temp-tables (clones from "+" types) are destroyed.
 ///			Referenced subtables ("=" types) are only reset if you set recursive to true.
 ///			If table_name is not found in the globals, undefined is returned.
@@ -128,7 +128,7 @@ These functions work on table and/or file level.
 ///			private copy of a table. Make sure, to remember the return value
 ///			of this function. The new name is your only access point to the clone.
 /// @param {string}	table_name	The name of the table to clone. If it does not exist, undefined is returned
-/// @returns {string}	The name of the clone or undefined, if table_name does not exist or is not loaded.
+/// @returns {string}	The name of the clone or undefined if table_name does not exist or is not loaded.
 ```
 
 ## race_table_dump
@@ -207,7 +207,7 @@ These functions retrieve or modify the table data.
 
 # Item level functions
 The functions listed here focus on items in a table.<br/>
-These are symmetrical pairs of functions, a `_get_` and `_set_` for each of the members. To avoid bloating up the documentation too much, only the `_get_` function header is listed here.
+These are symmetrical pairs of functions -- a `_get_` and `_set_` for each of the members. To avoid bloating up the documentation too much, only the `_get_` function header is listed here.
 
 For all `_set_` functions: They accept an additional parameter `new_value`.
 
@@ -280,7 +280,7 @@ For all `_set_` functions: They accept an additional parameter `new_value`.
 ```
 
 # Item Getter/Setter functions
-These functions work on item level too, but accept an item struct as parameter and not a table struct.<br/>
+These functions work on item level too, but they accept an item struct as a parameter and not a table struct.<br/>
 They are mostly used while iterating over the `items` of a table or when you retrieved an item struct via `race_table_get_item(...)`.
 
 ## race_item_get_type / race_item_set_type

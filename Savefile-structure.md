@@ -2,9 +2,9 @@
 
 -------------------------------------------------------------------------------------------------------------
 
-**NOTE:** The `Savegame` system can always iterate only over the *current room* and *persistent objects*!<br/>
-So, if you want to save some data from the main menu before the game starts, you should save the main menu
-state in a savegame file and during the level save the level data to another save game file.<br/>
+**NOTE:** The `Savegame` system can always only iterate over the *current room* and *persistent objects*!<br/>
+If you want to save some data from the main menu before the game starts, you should save the main menu
+state in a savegame file, and during the level, save the level data to another save game file.<br/>
 Think in room-scope!
 
 -------------------------------------------------------------------------------------------------------------

@@ -21,12 +21,12 @@ If no drop was generated, `instance` contains `undefined`.
 
 ---
 
-A note on `attributes`: If the race entry had not attributes, this member contains `{}` an _empty struct_ and is _never_ `undefined`.
+A note on `attributes`: If the race entry had no attributes, this member contains `{}` an _empty struct_ and is _never_ `undefined`.
 
 ---
 
 ### Example
-To avoid confusion about `item name` and `asset name`, I want to post a simple example here, that shows the link between one item line in the json file of a race table and the result struct when this item drops.
+To avoid confusion about `item name` and `asset name`, I want to post a simple example here demonstrating the link between one item line in the json file of a race table and the result struct when this item drops.
 
 If this item
 ```json
