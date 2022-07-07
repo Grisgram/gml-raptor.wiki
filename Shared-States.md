@@ -55,6 +55,7 @@ So, now that we have shared states being used in some arbitrary number of `State
 The answer is simple: if you use a _shared state_, you only have _one single instance_!
 So, just set 
 ```JS
+// assuming, your globally shared state is held in a variable named global_mouse_enter
 global_mouse_enter.name = "ev:key_press_B"
 ```
 and you have renamed it _everywhere_. That's the biggest benefit of shared states!
