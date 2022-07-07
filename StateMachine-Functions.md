@@ -84,14 +84,14 @@ Read all about [[Shared States]] to understand, when this is used.
 ```JS
 /// @function 		active_state_name()
 /// @description	Get the name of the active state
-/// @returns {string} 	The name of the active state or undefined, if there is none.
+/// @returns {string} 	The name of the active state or undefined if there is none.
 ```
 
 ## get_state
 ```JS
 /// @function get_state(name)
 /// @description	Get the state instance with the given name
-/// @returns {State} 	The requested state or undefined, if there is none.
+/// @returns {State} 	The requested state or undefined if there is none.
 ```
 
 ## rename_state
@@ -119,7 +119,7 @@ Read all about [[Shared States]] to understand, when this is used.
 ///			If you set this to true, a set_state with the name of the current state
 ///			will cause the on_leave of the current state followed by on_enter of
 ///			the same to be invoked.
-/// @param {bool}	allow  Set to true, if re-entering the current state is allowed (Default = false)
+/// @param {bool}	allow  Set to true if re-entering the current state is allowed (Default = false)
 ```
 
 ## set_on_destroy

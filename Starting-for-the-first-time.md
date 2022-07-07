@@ -1,9 +1,9 @@
 # The version.json file
 `raptor` tries to read a file named `version.json` at startup from the included files root folder.<br/>
-This file has a very simple structure, and a default of it is included in the project template.
-You enter the game version as a whole string and in parts (major/minor/build) in this file.
+This file has a very simple structure, and a default version of it is included in the project template.
+In this file, you provide the game version as a whole string and each part (major/minor/build) as integer values.
 
-In your running game, you have these macros available to access the values stored in the file:
+In the game, you have these macros available to access the values stored in the file:
 
 | Macro                 | Data type |
 |-----------------------|-----------|
@@ -25,10 +25,10 @@ The file looks like this:
 
 
 # Will this be a HTML game?
-This is the first question you have to ask yourself. If the answer is 'Yes' and this will (also) support the HTML5 runtime, then there are a few steps you have to do *only once* per project. You need to get the project ID assigned by GameMaker to your game.<br/>
-Don't worry, this is nothing complicated, here is a step-by-step todo list, how to get your project ready for the HTML5 runtime.
+This is the first question you have to ask yourself. If the answer is 'Yes', and if this will (also) support the HTML5 runtime, then there are a few steps you have to do *only once* per project. You need to get the project ID assigned by GameMaker to your game.<br/>
+Don't worry, this is not complicated. Here is a step-by-step guide for how to get your project ready for the HTML5 runtime.
 
-The information shown here can also be found directly in the IDE in the `!_NEW_GAME_README_!` file,<br/>which is in the root folder, visible at the bottom of your `Asset Browser`.
+The information shown here can also be found directly in the IDE in the `!_NEW_GAME_README_!` file<br/>which is in the root folder, visible at the bottom of your `Asset Browser`.
 
 ---
 

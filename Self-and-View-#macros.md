@@ -1,8 +1,8 @@
-There is a big list of macros defined in `raptor` that shall help when it comes to positioning, especially with camera movements, active viewports and different sprite offsets, scales, etc.
+There is a big list of macros defined in `raptor` that help when it comes to positioning (especially with camera movements), active viewports, and different sprite offsets, scales, etc.
 
 They are grouped in three major sections: **VIEW** macros, **SELF** macros and **CAM** macros (for the camera).
 
-Ok, lets go ahead and take a closer look at each of those groups.
+Let's take a closer look at each of those groups.
 
 ## CAMERA macros
 | Macro Name | Description | Code |
@@ -33,7 +33,7 @@ Those look at the scene from the active `Viewport`'s point of view.
 ||The macros here deliver world coordinates||
 |`VIEW_WIDTH`	|The width of the active viewport|`view_wport[VIEWPORT_INDEX]`|
 |`VIEW_HEIGHT`	|The height of the active viewport|`view_hport[VIEWPORT_INDEX]`|
-|`VIEW_TOP_EDGE`	|The upper edge of the actove viewport|`CAM_TOP_EDGE`|
+|`VIEW_TOP_EDGE`	|The upper edge of the active viewport|`CAM_TOP_EDGE`|
 |`VIEW_LEFT_EDGE`	|The left edge of the active viewport|`CAM_LEFT_EDGE`|
 |`VIEW_RIGHT_EDGE`|The right edge of the active viewport|`(VIEW_LEFT_EDGE + UI_VIEW_WIDTH)`|
 |`VIEW_BOTTOM_EDGE`|The bottom edge of the active viewport|`(VIEW_TOP_EDGE  + UI_VIEW_HEIGHT)`|
@@ -74,7 +74,7 @@ These can be used inside objects (`self` must be an object instance).<br/>
 
 ## SELF_UI macros
 These can be used inside objects (`self` must be an object instance).<br/>
-**NOTE:** These macros behave identical to the `SELF_*` macros above, but deliver their values from the GUI layer coordinates and also take UI_SCALE into account.
+**NOTE:** These macros behave identically to the `SELF_*` macros above, but they deliver their values from the GUI layer coordinates and also take UI_SCALE into account.
 
 | Macro Name | Description | Code |
 |------------|-------------|------|
@@ -88,10 +88,10 @@ These can be used inside objects (`self` must be an object instance).<br/>
 
 ## Advanced options for the CAM and VIEW macros
 If you looked closely at the code of the macros above, you might have recognized the `CAM_INDEX` and `VIEWPORT_INDEX` macros used in some of them, but those are never declared here.<br/>
-This is, because they are not macros, they are global variables, which you can modify.
+This is because they are not macros -- they are global variables which you can modify.
 
 There are two functions available that help, if you have more than one camera and/or viewport active.<br/>
-You do not need to remember the old values, when switching the camera or the viewport.
+You do not need to remember the old values when switching the camera or the viewport.
 
 ### macro_camera_viewport_index_switch_to(cam, viewport)
 This function activates another camera and/or viewport index. After calling this, all the macros above deliver the values of the now active camera/viewport.<br/>
