@@ -134,7 +134,7 @@ Each of these declarations is ok and will compile fine:
 * `function(sdata, prev_state) {}`
 * `function(sdata, prev_state, original) {}`
 
-### The allmighty data. Again!
+### The almighty data. Again!
 The first parameter, each of these callbacks receives, is a data struct. I normally name it `sdata` (means "state_data") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
 
 This `data` is owned by the `StateMachine`. It's by default an empty `struct` where you can store anything you need in your `StateMachine`.
