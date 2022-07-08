@@ -1,7 +1,7 @@
-Beside all the subsystems and objects in `raptor`, as in any other platform, there's also some functions, scripts and little helpers around, that can make your life easier.
+Beside all the subsystems and objects in `raptor`, as in any other platform, there are also some functions, scripts, and other helpers that can make your life easier.
 
-I want to encourage you, to take a look into the `Tools` folder of the project template inside the `_gml_raptor_` folder.
-Almost all of the utils have a quite comprehensive File Comment Header at the top, explaining what the class is used for.
+I want to encourage you to take a look into the `Tools` folder of the project template inside the `_gml_raptor_` folder.
+Almost all of the utils have a quite comprehensive File Comment Header at the top explaining what the class is used for.
 
 To name the most useful contents of the `Tools` folder, here is an almost-complete list:
 

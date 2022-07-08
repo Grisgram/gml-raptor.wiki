@@ -1,4 +1,4 @@
-The UI system of `raptor` is not targeted to be a full-fletched UI library, instead it provides some basic objects to cover some standard tasks. The main benefit of the objects provided here is, that they are all implemented to auto-resolve strings through the [[LG Localization]] subsystem and format text through [Scribble](https://github.com/JujuAdams/Scribble).
+The UI system of `raptor` is not targeted to be a full-fledged UI library. Instead it provides some basic objects to cover some standard tasks. The main benefit of the objects provided here is that they are all implemented to auto-resolve strings through the [[LG Localization]] subsystem and format text through [Scribble](https://github.com/JujuAdams/Scribble).
 
 Available base objects (that work without inheriting from them, but normally you want to derive from them and adapt to the needs of your game) are:
 * A `TextButton` 

@@ -1,4 +1,4 @@
-This is the core function, the heart of `LG`. It will resolve all your strings and has a huge load of powerful features.
+This core function is the heart of `LG`. It will resolve all of your strings and has many powerful features.
 
 To resolve a string, call `LG` with a `path` to the string to retrieve.<br/>
 The `path` can be in one of those formats:
@@ -20,13 +20,13 @@ Here is an example for string references:
 ```
 
 ### Random picks
-`LG` supports "random picks", if some character should say "one out of x" possible statements, like greetings, curses or cheers when something happens in game.
+`LG` supports "random picks" if some character should say "one out of x" possible statements, like greetings, curses or cheers when something happens in game.
 
-To have `LG` pick one string random, you must either create a sub-object in json or create a group of strings that all share the same prefix.<br/>
-Then put an asterisk `*` as wildcard marker at the end of your query string when you call `LG`.
+To have `LG` pick one string randomly, you must either create a sub-object in json or create a group of strings that all share the same prefix.<br/>
+Then put an asterisk `*` as a wildcard marker at the end of your query string when you call `LG`.
 
 
-Here is an example for random picks:
+Here is an example of random picks:
 ```json
 "greetings": {
 	"greet_1" : "Hi.",
