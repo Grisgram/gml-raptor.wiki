@@ -11,7 +11,7 @@ All controls share the same base set of `Variable Definitions`.
 |`min_widht`<br/>`min_height`|Minimum render dimensions|
 |`scribble_text_align`|What you enter here will be prefixed to the `text` before it gets rendered. This can reduce the amount of formatting commands in your LG files greatly and makes it easier for translators to convert to other languages|
 |`text_xoffset`<br/>`text_yoffset`|You can offset the text in addition to the nine-slicing of the underlying sprite|
-|`draw_on_gui`|The HTML5 runtime of GameMaker has many bugs. One of them is in the DrawGUI coordinate calculation. If you find your game is a victim of that bug, you can still consider drawing your controls outside of the UI layer by turning this off|
+|`draw_on_gui`|This flag is very important if you use `Effect Layers` in your game. Eveything drawn in the `draw_gui` event is _not_ affected by these layers. However, if you want your controls being affected by these effects, set this to `false`.|
 |`autosize`|By default, every control will resize itself based on the (formatted) text dimensions of the underlying scribble text object|
 |`adopt_object_properties`|This enum allows you _apply properties to the scribble text object_.<br/>Options available are:<br/>`none` - Nothing is applied (the default)<br/>`alpha` - The `image_alpha` of the sprite will be applied to the scribble text<br/>`full` - In addition to `image_alpha`, scribble receives _also_ `image_xscale/yscale` and the `image_angle` values|
 
