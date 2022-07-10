@@ -36,6 +36,9 @@ Contains a callback you can fill with code to print debug info on the screen.
 ### LG_Configuration
 Configuration switches for the localization system.
 
+### MessageBox_Configuration
+Configuration switches for the MessageBox system.
+
 ### Race_Configuration
 Configuration switches for the random content engine.
 
