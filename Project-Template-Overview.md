@@ -12,7 +12,7 @@ Let's go through the sections one-by-one so you understand how the template work
 ## \_GAME_SETUP\_
 This is the most important section and the one where you will make most of your initialization changes.
 
-![image](https://user-images.githubusercontent.com/19487451/174992610-b8e0853e-4457-4146-b0a1-39ad1692f48e.png)
+![image](https://user-images.githubusercontent.com/19487451/178148191-cf513b3f-7eef-466c-a04d-b5e2b3f8e352.png)
 
 ### browser_extensions
 This folder contains YAL's Browser Click extension. It should not be necessary to change anything in there, but you can play around with the colors of the loading bar in the `gmcallback_imgloadbar` script.
