@@ -44,6 +44,7 @@ events_enabled = function() {
 ///			This is a chainable convenience function, you can also assign a
 ///			new events_enabled function by simply overriding (redefining)
 ///			the .events_enabled member of this state machine directly.
+/// @param {func} func	The function to assign as events_enabled evaluator
 ```
 
 ## add_state
