@@ -2,7 +2,7 @@
 
 # Please Note
 The wiki documentation is already preparing for the 1.2 Release of `raptor`.
-In the entire wiki der are roughly 5-10 functions already documented that are not yet released. I expect `Release 1.2` within a week from now, so stand by!
+In the entire wiki there are roughly 5-10 functions already documented that are not yet released. I expect `Release 1.2` within a week from now, so stand by!
 
 ### Welcome to the `raptor` wiki!
 When you create a new game from the template, you will find a preset structure of folders and rooms in the project.
