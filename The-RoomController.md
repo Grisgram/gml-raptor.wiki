@@ -33,30 +33,69 @@ All these methods return a `camera_action_data` struct, which, while being an in
 |`anim_curve`|The `AnimCurve` to use for the effect. By default, this is a linear curve.|
 |`anim_curve_channel_x`<br/>`anim_curve_channel_y`|The channel names in the anim curve for the `x` and `y` position. By default, these are named `x` and `y`|
 
+---
+
+**NOTE:** It is planned to change these functions in `raptor Version 1.2`. They all will receive an additional (optional) parameter to allow to send an `AnimCurve` directly to the effect, without accessing the members of the internal struct.
+
+---
 
 ## screen_shake
 ```JS
-/// @function					screen_shake(frames, xinstensity, yintensity, camera_index = 0)
-/// @description				lets rumble!
-/// @param {int} frames 			
-/// @param {real} xintensity
-/// @param {real} yintensity
-/// @param {int=0} camera_index
-/// @returns {camera_action_data} struct
+/// @function		screen_shake(frames, xinstensity, yintensity, camera_index = 0)
+/// @description	Lets rumble! This function shakes the screen in a decreasing intensity over time.
+/// @param {int} frames 	Duration of the effect in frames.
+/// @param {real} xintensity	Horizontal intensity (in pixels).
+/// @param {real} yintensity	Vertical intensity (in pixels).
+/// @param {int=0} camera_index	Index of the camera to shake.
+/// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
 
+## camera_zoom_to
 ```JS
+/// @function		camera_zoom_to(frames, new_width, enqueue_if_running = true, camera_index = 0)
+/// @description	Zoom the camera animated to a new size, keeping the aspect ratio.
+/// @param {int} frames			Duration of the movement in frames.
+/// @param {real} new_width		The target width of the camera.
+/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
+///					will be queued to start afterwards.
+/// @param {int=0} camera_index		Index of the camera to zoom.
+/// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
 
+## camera_zoom_by
 ```JS
+/// @function		camera_zoom_by(frames, width_delta, enqueue_if_running = true, camera_index = 0)
+/// @description	Zoom the camera animated to a new size, keeping the aspect ratio.
+/// @param {int} frames			Duration of the movement in frames.
+/// @param {real} width_delta		The amount of pixels to modify the camera width.
+/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
+///					will be queued to start afterwards.
+/// @param {int=0} camera_index		Index of the camera to zoom.
+/// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
 
+## camera_move_to
 ```JS
+/// @function		camera_move_to(frames, target_x, target_y, enqueue_if_running = true, camera_index = 0)
+/// @description	Move the camera to a new position animated over time.
+/// @param {int} frames			Duration of the movement in frames.
+/// @param {real} target_x		The amount of pixels to move the camera.
+/// @param {real} target_y		The amount of pixels to move the camera.
+/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
+///					will be queued to start afterwards.
+/// @param {int=0} camera_index		Index of the camera to move.
+/// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
 
+## camera_move_by
 ```JS
+/// @function		camera_move_by(frames, distance_x, distance_y, enqueue_if_running = true, camera_index = 0)
+/// @description	Move the camera to a new position, relative to the current one, animated over time.
+/// @param {int} frames			Duration of the movement in frames.
+/// @param {real} distance_x		The amount of pixels to move the camera.
+/// @param {real} distance_y		The amount of pixels to move the camera.
+/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
+///					will be queued to start afterwards.
+/// @param {int=0} camera_index		Index of the camera to move.
+/// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
-
-```JS
-```
-
