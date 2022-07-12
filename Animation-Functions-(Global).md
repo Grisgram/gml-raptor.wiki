@@ -44,7 +44,8 @@ These functions will help you organize your `Animations` and provide some shortc
 ## animation_run_ex
 ```JS
 /// @function		animation_run_ex(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
-/// @description	Convenience constructor wrapper for when you don't need to keep your own pointer
+/// @description	Runs an animation EXCLUSIVE (i.e. calls "animation_abort_all()" for the owner first.
+///			Convenience constructor wrapper if you don't need to keep your own pointer
 /// @param {instance}	_obj_owner  The object to be animated
 /// @param {int}	_delay      How many frames to wait until animation starts
 /// @param {int}	_duration   Running time of (one loop) of the animation
