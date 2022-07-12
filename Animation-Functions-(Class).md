@@ -78,12 +78,26 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @param {real}	ytarget  Vertical target position
 ```
 
-## set_scale_relative
+## set_scale_distance
 ```JS
-/// @function		set_scale_relative(relative)
-/// @description	tell the animation that image-scaling values are to be
-///			interpreted as relative multiplier to the current scale (default = false)
-/// @param {bool}	relative  If true, then the scale value is interpreted as multiplier
+/// @function		set_scale_distance(xdistance, ydistance)
+/// @description	use this function if the animcurve holds a standard 0..1 value
+///			for x/y and the curve value shall be a multiplier for the total
+///			distance you supply here (a "scale by" curve).
+///			Both default scale functions for x and y respect this setting.
+/// @param {real}	xdistance  Horizontal scale delta
+/// @param {real}	ydistance  Vertical scale delta
+```
+
+## set_move_target
+```JS
+/// @function		set_scale_target(xtarget, ytarget)
+/// @description	use this function if the animcurve holds a standard 0..1 value
+///			for x/y and the curve value shall be a multiplier for the total
+///			distance you supply here (a "scale to" curve).
+///			Both default scale functions for x and y respect this setting.
+/// @param {real}	xdistance  Horizontal scale target
+/// @param {real}	ydistance  Vertical scale target
 ```
 
 ## set_rotation_distance
