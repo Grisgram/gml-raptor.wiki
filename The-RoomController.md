@@ -1,3 +1,3 @@
-In the project template, you can see, that there is one specific `RoomController` prepared for each room of the game. I _strongly_ recommend, to keep that strategy through your game!
+In the project template, you can see, that there is one specific `RoomController` prepared for each room of the game. I _strongly recommend_, to keep that strategy through your game!
 
 The reason is, that the `RoomController` has a lot of features and methods that work on the _current room's settings_, like _Camera_, _Viewport(s)_ and the room size. It's not a good idea to create one persistent `RoomController` object for your entire game.
