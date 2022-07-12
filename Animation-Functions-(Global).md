@@ -41,6 +41,18 @@ These functions will help you organize your `Animations` and provide some shortc
 /// @returns {Animation}
 ```
 
+## animation_run_ex
+```JS
+/// @function		animation_run_ex(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
+/// @description	Convenience constructor wrapper for when you don't need to keep your own pointer
+/// @param {instance}	_obj_owner  The object to be animated
+/// @param {int}	_delay      How many frames to wait until animation starts
+/// @param {int}	_duration   Running time of (one loop) of the animation
+/// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
+/// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
+/// @returns {Animation}
+```
+
 ## animation_empty
 ```JS
 /// @function			animation_empty(_obj_owner, _delay, _duration, _repeats = 1)
