@@ -89,7 +89,7 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @param {real}	ydistance  Vertical scale delta
 ```
 
-## set_move_target
+## set_scale_target
 ```JS
 /// @function		set_scale_target(xtarget, ytarget)
 /// @description	use this function if the animcurve holds a standard 0..1 value
