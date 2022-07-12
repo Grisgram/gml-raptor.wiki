@@ -37,6 +37,15 @@ events_enabled = function() {
 }
 ```
 
+## set_events_enabled_func
+```JS
+/// @function		set_events_enabled_func(func)
+/// @description	Assigns a new events_enabled function to this state machine.
+///			This is a chainable convenience function, you can also assign a
+///			new events_enabled function by simply overriding (redefining)
+///			the .events_enabled member of this state machine directly.
+```
+
 ## add_state
 ```JS
 /// @function		add_state(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined)
