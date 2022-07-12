@@ -47,6 +47,16 @@ events_enabled = function() {
 /// @param {func} func	The function to assign as events_enabled evaluator
 ```
 
+## clear_states
+```JS
+/// @function		clear_states()
+/// @description	Removes all known states, sets active_state = undefined and optionally 
+///			resets the data variable.
+///			NOTE: The on_leave callback of any active state will NOT be invoked!
+///			This reset is instant.
+/// @param {bool}	reset_data	Default true. The data variable will be reset also.
+```
+
 ## add_state
 ```JS
 /// @function		add_state(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined)
