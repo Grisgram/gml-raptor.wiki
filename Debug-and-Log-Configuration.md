@@ -7,7 +7,7 @@ These are the flags initialized by `Game_Configuration` and their meanings:
 |Macro|Default|Description|
 |---|---|---|
 |`DEBUG_SHOW_OBJECT_FRAMES`|`false`|If `true`, a green border will be drawn around every object instance when you press the `F12` key (see next macro).|
-|`DEBUG_MODE_ACTIVE`|`true`|If `true`, pressing the `F12` key will show the `debug_overlay` of `GMS` and will invoke `draw_debug_info` every frame. It also enabled the drawing of the object frames, if `DEBUG_SHOW_OBJECT_FRAMES` is `true`.|
+|`DEBUG_MODE_ACTIVE`|`true`|If `true`, pressing the `F12` key will show the `debug_overlay` of `GMS` and will invoke `draw_debug_info` every frame. It also enables the drawing of the object frames, if `DEBUG_SHOW_OBJECT_FRAMES` is `true`.|
 |`DEBUG_MODE_WINDOW_WIDTH`|`1280`|Overrule the window size of the game settings in debug mode with this flag.|
 |`DEBUG_MODE_WINDOW_HEIGHT`|`720`|Overrule the window size of the game settings in debug mode with this flag.|
 ||||
