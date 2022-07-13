@@ -49,7 +49,7 @@ And with that you run an `Animation` using the "acLevelUp" `AnimCurve` with a de
 I want to show you some `AnimCurves` I used in the game [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) where you can see how it looks to animate multiple values in a single `AnimCurve` asset.
 
 ### Floating Text Animation
-This curve lets the damage/heal text float above the target's height upwards, fading softly in and out.
+This curve lets the damage/heal text float above the target's head upwards, fading softly in and out.
 
 ![image](https://user-images.githubusercontent.com/19487451/176103372-cbbc97e2-50a1-4dd9-a84b-eb39900ae329.png)
 
