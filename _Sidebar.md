@@ -13,6 +13,7 @@
     * [[Global #macros]]
     * [[Self and View #macros]]
     * [[Utility and Helper #macros]]
+    * [[Debug Log Configuration]]
 
 * All subsystems explained
     * [[raptor's object model]]
