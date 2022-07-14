@@ -48,4 +48,11 @@ For instance, if you want something to flicker twice a second you could declare
 
 Which is easily readable and also makes you independent of the actual room_speed and the frames per second the game processes.
 
+### Visibility macros
+`raptor` uses two macros internally that might be useful in several situations, so I want to document them here, even though their names start with two underscores `__`.
+
+|Macro|Description|
+|---|---|
+|`__LAYER_OR_OBJECT_HIDDEN`|This resolves to `true` if:<br/>The object itself is not visible or the layer it is contained in is not visible.|
+|`__HIDDEN_BEHIND_POPUP`|If you have set up the `PopupManager` and the popup layer group in your room, this macro resolves to `true` if:<br/>The popup layers are currently visible and this object is _not_ rendered on one of the popup layers.|
 
