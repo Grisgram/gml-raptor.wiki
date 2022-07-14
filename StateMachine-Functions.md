@@ -33,7 +33,7 @@ This is not meant to be a simple "return true" or "return false" function. You s
 /// @returns {bool} true/false Shall the StateMachine react on input events?
 events_enabled = function() {
     with(owner)
-	return !HIDDEN_BEHIND_POPUP;
+	return !__LAYER_OR_OBJECT_HIDDEN && !__HIDDEN_BEHIND_POPUP;
 }
 ```
 
