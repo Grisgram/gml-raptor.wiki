@@ -20,7 +20,7 @@
 ## LG_get_fallback_stringmap
 ```JS
 /// @function		LG_get_fallback_stringmap()
-/// @description	Gets the fallback string map (the default language if a key is not found in the string map).
+/// @description	Gets the fallback string map (the default language if a key is not found in the string map)
 ///			This returns the entire string struct. Treat as read-only!
 ```
 
