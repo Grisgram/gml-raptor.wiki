@@ -27,11 +27,11 @@ These macros hold translated values from the world coordinates to the UI coordin
 # Camera control
 Use these methods of the `RoomController` to add some nice effects to your game.
 
-All these methods return a `camera_action_data` struct, which, while being an internal struct of `raptor` offers three very useful members:
+All these methods return a `camera_action_data` struct, which, while being an internal struct of `raptor`, offers three very useful members:
 |Variable|Description|
 |---|---|
 |`anim_curve`|The `AnimCurve` to use for the effect. By default, this is a linear curve.|
-|`anim_curve_channel_x`<br/>`anim_curve_channel_y`|The channel names in the anim curve for the `x` and `y` position. By default, these are named `x` and `y`|
+|`anim_curve_channel_x`<br/>`anim_curve_channel_y`|The channel names in the anim curve for the `x` and `y` position.<br/>By default, these are named `x` and `y`|
 
 ---
 
