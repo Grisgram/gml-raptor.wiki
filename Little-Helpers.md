@@ -35,7 +35,7 @@ Gets, how many % `value` is of `total`.<br/>
 
 ## is_child_of
 GameMaker's `object_is_ancestor` has a little flaw: It returns `false` if the object _is exactly the ancestor_. If you test `object_is_ancestor(myGameObject, myGameObject)` you receive `false` because it is not _derived_ from `myGameObject`.<br/>
-This function here will return true in this case (and also uses `object_is_anchestor`, so you get the same results, except that the case `child==parent` also returns `true`.
+This function here will return true in this case (and also uses `object_is_anchestor`, so you get the same results, except that the case `child==parent` also returns `true`).
 ```JS
 /// @function					is_child_of(child, parent)
 /// @description				True, if the child is exactly parent type or derived from it
@@ -44,12 +44,22 @@ This function here will return true in this case (and also uses `object_is_anche
 /// @returns {bool}
 ```
 
-```JS
-```
+## run_delayed<br/>run_delayed_ex
+Executes the specified `func` after a waiting time of `delay` frames.
+
+**NOTE:** The `Animation ListPool` is used to count the delay, as the functionality uses an internal `raptor` function to achieve the delay. Keep in mind, that calling `animation_abort_all` on the `owner` specified here will also stop this delayed execution.<br/>
+`run_delayed_ex` does exactly that. It runs the function _exclusively_, and invokes `animation_abort_all` before starting the waiter.
 
 ```JS
+/// @function		run_delayed[_ex](owner, delay, func, data = undefined)
+/// @description	Executes a specified function in <delay> frames from now.
+///			Behind the scenes this uses the __animation_empty function which
+///			is part of the ANIMATIONS ListPool, so if you clear all animations,
+///			or use animation_run_ex while this is waiting for launch, 
+///			you will also abort this one here.
+///			Keep that in mind.
+/// @param {instance} owner	The owner of the delayed runner
+/// @param {int} delay		Number of frames to wait
+/// @param {func} func		The function to execute
+/// @param {struct} data	An optional data struct to be forwarded to func. Defaults to undefined.
 ```
-
-```JS
-```
-
