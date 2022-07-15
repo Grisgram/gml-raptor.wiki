@@ -53,15 +53,3 @@ These functions will help you organize your `Animations` and provide some shortc
 /// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
 /// @returns {Animation}
 ```
-
-## animation_empty
-```JS
-/// @function			animation_empty(_obj_owner, _delay, _duration, _repeats = 1)
-/// @description		Convenience function to create a delay/duration/callback animation
-///				without an animcurve, but you have still ALL callbacks available
-///				(started, finished, frames, etc). It just has no animation.
-///				You can use this to easily delay or repeat actions without the need of
-///				actually design a real animation.
-///				Can be seen as a comfortable ALARM implementation with more options than the builtin alarms.
-/// @returns {Animation}
-```
