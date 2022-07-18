@@ -56,6 +56,16 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @description	Remove all registered triggers from this animation.
 ```
 
+## set_name
+```JS
+/// @function		set_name(_name)
+/// @description	Gives this animation a specific name. Usage of names is totally optional,
+///			but this allows you to set a unique marker to an animation, which can be
+///			used as criteria in the is_in_animation(...) function.
+///			You can access the name of an animation with .name
+/// @param {string}	_name  The name this animation shall use.
+```
+
 ## set_move_distance
 ```JS
 /// @function		set_move_distance(xdistance, ydistance)
@@ -125,6 +135,16 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @description	set the two colors that shall be modified during an image_blend curve
 /// @param {color}	start_color  Color on animcurve value = 0. Default = c_white
 /// @param {color}	end_color    Color on animcurve value = 1. Default = c_white
+```
+
+## set_function
+```JS
+/// @function		set_function(channel_name, _function)
+/// @description	Assign a custom function that takes 1 argument (the value) for a channel.
+///			You can override (replace) existing functions of Animation or you can add
+///			your own custome channel name processors while the animation runs.
+/// @param {string}	channel_name	The name of the channel this function processes
+/// @param {func}	function	The function that processes the channel
 ```
 
 ## play_forward
