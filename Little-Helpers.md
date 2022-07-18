@@ -48,7 +48,7 @@ This function here will return true in this case (and also uses `object_is_anche
 Executes the specified `func` after a waiting time of `delay` frames.
 
 **NOTE:** The `Animation ListPool` is used to count the frames, as the functionality uses an internal `raptor` function to achieve the delay. Keep in mind, that calling `animation_abort_all` on the `owner` specified here will also stop this delayed execution.<br/>
-`run_delayed_ex` does exactly that. It runs the function _exclusively_, and invokes `animation_abort_all` before starting the waiter.
+`run_delayed_ex` runs the function _exclusively_, and invokes `animation_abort_all` before starting the waiter.
 
 ```JS
 /// @function		run_delayed[_ex](owner, delay, func, data = undefined)
