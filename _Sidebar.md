@@ -29,6 +29,7 @@
         * [[The LG(...) Function]]
         * [[Other LG Functions]]
     * [[RACE (The Random Content Engine)]]
+        * [[Race Configuration]]
         * [[Race Flags and the Chance]]
         * [[Race File Specifications]]
         * [[Race Objects]]
