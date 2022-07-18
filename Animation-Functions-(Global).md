@@ -22,11 +22,15 @@ These functions will help you organize your `Animations` and provide some shortc
 
 ## is_in_animation
 ```JS
-/// @function		is_in_animation(owner = self)
+/// @function		is_in_animation(owner = self, name = undefined)
 /// @description	Returns true, if there's at least one animation for the specified owner 
-///			currently in the global ANIMATIONS pool
-/// @param {instance}	owner  The owner to check.
-/// @returns {bool}		true, if at least one animation for the specified owner is active
+///			currently in the global ANIMATIONS pool.
+///			If the name is also specified, true is only returned, if the names match.
+///			This is useful if you need to know, whether an object is currently running
+///			one specific animation.
+/// @param {instance}	owner   The owner to check.
+/// @param {string}	name	The name of the animation to check.
+/// @returns {bool}	true, if at least one animation for the specified owner is active
 ```
 
 ## animation_run
