@@ -76,13 +76,19 @@ All these methods return a `camera_action_data` struct, which, while being an in
 
 ## camera_move_to
 ```JS
-/// @function		camera_move_to(frames, target_x, target_y, enqueue_if_running = true, camera_index = 0)
-/// @description	Move the camera to a new position animated over time.
+/// @function		camera_move_to(frames, target_x, target_y, enqueue_if_running = true, camera_align = cam_align.top_left, camera_index = 0)
+/// @description	move the camera animated over time to a specified position with an optional
+///			alignment.
+///			The cam_align enum can be used to specify a different alignment than
+///			the default of top_left. For instance, if you specify align.middle_center here,
+///			this function works like a kind of "look at that point", as the CENTER of the view
+///			will be at target_x, target_y coordinates.
 /// @param {int} frames			Duration of the movement in frames.
 /// @param {real} target_x		The amount of pixels to move the camera.
 /// @param {real} target_y		The amount of pixels to move the camera.
 /// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
 ///					will be queued to start afterwards.
+/// @param {camera_align} 		Alignment of the target coordinates. Default is cam_align.top_left.
 /// @param {int=0} camera_index		Index of the camera to move.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
