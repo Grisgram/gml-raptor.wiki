@@ -30,7 +30,7 @@ Use these methods of the `RoomController` to add some nice effects to your game.
 All these methods return a `camera_action_data` struct, which, while being an internal struct of `raptor`, and therefore you should not tinker with it too much, offers one important end-user function.
 
 By default the movement follows a linear AnimCurve, moving (or zooming) at a constant rate to the target.
-To change this, you can use this function to replace the AnimCurve with a more spectacular effect, if needed, like bouncing or smoother start/end movement.
+To change this, you can use this function to replace the AnimCurve with a more spectacular effect if needed, like bouncing or smoother start/end movement.
 
 ## set_anim_curve
 ```JS
@@ -44,11 +44,6 @@ To change this, you can use this function to replace the AnimCurve with a more s
 /// @param {string} y_channel_name	Name of the channel for the y-coordinate
 /// @returns {camera_action_data} struct Self, to be chainable.
 ```
-
-|Variable|Description|
-|---|---|
-|`anim_curve`|The `AnimCurve` to use for the effect. By default, this is a linear curve.|
-|`anim_curve_channel_x`<br/>`anim_curve_channel_y`|The channel names in the anim curve for the `x` and `y` position.<br/>By default, these are named `x` and `y`.|
 
 ---
 
