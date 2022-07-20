@@ -47,9 +47,7 @@ To change this, you can use this function to replace the AnimCurve with a more s
 
 ---
 
-**NOTE:** It is planned to change these functions in `raptor Version 1.2`. They all will receive an additional (optional) parameter to allow to send an `AnimCurve` directly to the effect, without accessing the members of the internal struct.
-
----
+# Camera animation functions
 
 ## screen_shake
 ```JS
