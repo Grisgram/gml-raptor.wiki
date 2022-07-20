@@ -48,6 +48,25 @@ To change this, you can use this function to replace the AnimCurve with a more s
 
 ---
 
+A typical call to one of these functions could look like this:
+
+Example for having the camera "look at" a specific point on the map (like hinting the player to an object, he should pay attention to), and moving back to the player object after a short wait time:
+
+```JS
+#macro MOVE_TIME   30
+#macro WAIT_BEFORE_MOVE_BACK 180
+camera_move_to(MOVE_TIME, super_treasure.x, super_treasure.y, cam_align.middle_center)
+    .set_anim_curve(acSmoothInOut);
+
+run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
+    camera_move_to(MOVE_TIME, player.x, player.y, cam_align.middle_center)
+        .set_anim_curve(acSmoothInOut);
+});
+
+```
+
+---
+
 # Camera animation functions
 
 ## screen_shake
