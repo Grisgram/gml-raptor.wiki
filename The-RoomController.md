@@ -27,7 +27,24 @@ These macros hold translated values from the world coordinates to the UI coordin
 # Camera control
 Use these methods of the `RoomController` to add some nice effects to your game.
 
-All these methods return a `camera_action_data` struct, which, while being an internal struct of `raptor`, offers three very useful members:
+All these methods return a `camera_action_data` struct, which, while being an internal struct of `raptor`, and therefore you should not tinker with it too much, offers one important end-user function.
+
+By default the movement follows a linear AnimCurve, moving (or zooming) at a constant rate to the target.
+To change this, you can use this function to replace the AnimCurve with a more spectacular effect, if needed, like bouncing or smoother start/end movement.
+
+## set_anim_curve
+```JS
+/// @function		set_anim_curve(curve, x_channel_name = "x", y_channel_name = "y")
+/// @description	Assigns a different AnimCurve than the default LinearCurve to this camera action.
+///			The curve must provide the channels named in the x_ and y_channel_name parameters and
+///			the value range must be 0..1, where 0 meanse "0%" and 1 means "100%" of distance done.
+///			This function returns self to make it chainable.
+/// @param {AnimCurve} curve 	The AnimCurve to use.
+/// @param {string} x_channel_name	Name of the channel for the x-coordinate
+/// @param {string} y_channel_name	Name of the channel for the y-coordinate
+/// @returns {camera_action_data} struct Self, to be chainable.
+```
+
 |Variable|Description|
 |---|---|
 |`anim_curve`|The `AnimCurve` to use for the effect. By default, this is a linear curve.|
