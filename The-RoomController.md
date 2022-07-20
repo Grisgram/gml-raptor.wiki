@@ -55,11 +55,11 @@ Example for having the camera "look at" a specific point on the map (like hintin
 ```JS
 #macro MOVE_TIME   30
 #macro WAIT_BEFORE_MOVE_BACK 180
-camera_move_to(MOVE_TIME, super_treasure.x, super_treasure.y, cam_align.middle_center)
+camera_move_to(MOVE_TIME, super_treasure.x, super_treasure.y,, cam_align.middle_center)
     .set_anim_curve(acSmoothInOut);
 
 run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
-    camera_move_to(MOVE_TIME, player.x, player.y, cam_align.middle_center)
+    camera_move_to(MOVE_TIME, player.x, player.y,, cam_align.middle_center)
         .set_anim_curve(acSmoothInOut);
 });
 
