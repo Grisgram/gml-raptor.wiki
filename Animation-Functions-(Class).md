@@ -137,6 +137,21 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @param {color}	end_color    Color on animcurve value = 1. Default = c_white
 ```
 
+## set_animcurve
+```JS
+/// @function		set_animcurve(_animcurve)
+/// @description	Assign a new animcurve to this animation.
+///			ATTENTION: Changing a curve in the middle of an animation
+///			can be used for advanced effects but also be a source of
+///			really unexpected behavior!
+```
+
+## set_duration
+```JS
+/// @function		set_duration(_duration)
+/// @description	Change the duration of this animation.
+```
+
 ## set_function
 ```JS
 /// @function		set_function(channel_name, _function)
@@ -159,6 +174,12 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 ```JS
 /// @function 		play_backwards()
 /// @description 	Animation shall play backwards (Animcurve starts at 1 and goes back to 0)
+```
+
+## is_playing_forward
+```JS
+/// @function		is_playing_forward()
+/// @description 	Returns whether the animation is currently in play_forward mode or not
 ```
 
 ## pause
