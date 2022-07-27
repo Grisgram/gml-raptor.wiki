@@ -2,6 +2,18 @@ The `Game_Configuration` script contains the debug and log configuration macros 
 
 You may of course, modify these values depending on your needs and the current debug state of the project. When your `StateMachines` are set up and there are no open bugs targeting the states, it will help, to turn the logging of the `StateMachine` off to generate less output in the console, so you can find your currently most important values more easily.
 
+## Project Configurations "Default" and "release"
+`raptor` comes with an additional configuration set on project level: `release`.
+This is a child of the `Default` configuration and on an empty `raptor` project, it holds only one single (but important) difference:
+
+```JS
+#macro DEBUG_MODE_ACTIVE		true
+#macro release:DEBUG_MODE_ACTIVE	false
+```
+
+So, in the default configuration, raptor runs in debug-mode (more logging, the F12 key works for the debug overlay). 
+**Switch to the `release` configuration before you publish your game to itch.io or any AppStore!**
+
 These are the flags initialized by `Game_Configuration` and their meanings:
 
 |Macro|Default|Description|
