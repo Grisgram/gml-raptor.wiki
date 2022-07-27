@@ -13,7 +13,7 @@ This is a child of the `Default` configuration and in an empty `raptor` project,
 
 So, in the default configuration, raptor runs in debug-mode (more logging, the F12 key works for the debug overlay). 
 
-**Switch to the `release` configuration before you publish your game to itch.io or any AppStore!**
+⚠️ **Switch to the `release` configuration before you publish your game to itch.io or any AppStore!**
 
 ### Default settings
 These are the flags initialized by `Game_Configuration` and their meanings:
