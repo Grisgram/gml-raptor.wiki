@@ -4,7 +4,7 @@ You may of course, modify these values depending on your needs and the current d
 
 ## Project Configurations "Default" and "release"
 `raptor` comes with an additional configuration set on project level: `release`.
-This is a child of the `Default` configuration and on an empty `raptor` project, it holds only one single (but important) difference:
+This is a child of the `Default` configuration and in an empty `raptor` project, it holds only one single (but important) difference:
 
 ```JS
 #macro DEBUG_MODE_ACTIVE		true
@@ -14,6 +14,7 @@ This is a child of the `Default` configuration and on an empty `raptor` project,
 So, in the default configuration, raptor runs in debug-mode (more logging, the F12 key works for the debug overlay). 
 **Switch to the `release` configuration before you publish your game to itch.io or any AppStore!**
 
+### Default settings
 These are the flags initialized by `Game_Configuration` and their meanings:
 
 |Macro|Default|Description|
