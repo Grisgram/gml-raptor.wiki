@@ -109,4 +109,28 @@ While _animation locking_ in general is not always what you want in games, there
 _"Why is only the first state change request bufferd?"_<br>
 Because in the logical workflow of the game, there is normally only one correct follow-up state to the current state (from a workflow view).
 
+Locking on an `Animation` is simple:
+
+```JS
+states.lock_animation(animation_run(self, 0, 25, acLinearScale);
+```
+
+With the code above, the StateMachine will be locked in its current state until that animation is finished.
+
+...and now imagine, you already know, that you want the state after the animation to be "idle". To ensure, nothing can come in between, you can simply write this:
+
+```JS
+states.lock_animation(animation_run(self, 0, 25, acLinearScale);
+states.set_state("idle");
+```
+
+Due to the animation lock, nothing will happen by calling `set_state`, but this request will be the first request after the animation lock and it will be buffered. So, nothing can prevent this workflow from happening. The Animation will play, then the object will enter the "idle" state, no matter what other modules of your game might try to do with that object.
+
+
+---
+
+**ATTENTION:** Using `lock_animation` on a `LOOP_INFINITE` animation will freeze the `StateMachine` forever, until the animation is stopped using `.abort()`!
+
+---
+
 Next to read: [[Animation Triggers]]
