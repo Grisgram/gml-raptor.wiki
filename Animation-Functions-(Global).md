@@ -35,19 +35,24 @@ These functions will help you organize your `Animations` and provide some shortc
 
 ## animation_run
 ```JS
-/// @function		animation_run(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
+/// @function		animation_run(
+/// 			    _obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined)
 /// @description	Convenience constructor wrapper for when you don't need to keep your own pointer
 /// @param {instance}	_obj_owner  The object to be animated
 /// @param {int}	_delay      How many frames to wait until animation starts
 /// @param {int}	_duration   Running time of (one loop) of the animation
 /// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
 /// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
+/// @param {string}	_finished_state	If the owner is stateful (or owns a StateMachine named "states"),
+///					you can supply the name of a state here to set when this animation
+///					finishes (A finished_trigger will be added for you).
 /// @returns {Animation}
 ```
 
 ## animation_run_ex
 ```JS
-/// @function		animation_run_ex(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
+/// @function		animation_run_ex(
+/// 			    _obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined)
 /// @description	Runs an animation EXCLUSIVE (i.e. calls "animation_abort_all()" for the owner first.
 ///			Convenience constructor wrapper if you don't need to keep your own pointer
 /// @param {instance}	_obj_owner  The object to be animated
@@ -55,5 +60,8 @@ These functions will help you organize your `Animations` and provide some shortc
 /// @param {int}	_duration   Running time of (one loop) of the animation
 /// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
 /// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
+/// @param {string}	_finished_state	If the owner is stateful (or owns a StateMachine named "states"),
+///					you can supply the name of a state here to set when this animation
+///					finishes (A finished_trigger will be added for you).
 /// @returns {Animation}
 ```
