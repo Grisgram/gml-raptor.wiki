@@ -77,4 +77,36 @@ In both cases, inside an `on_enter`, `step` and `on_leave` event of a `State`, a
 
 ---
 
+## Basic Workflow shortcuts between Animation <-> StateMachine
+In `Version 1.3`, some shortcuts have been added to improve communication and control-sync between these two major elements of `raptor`.
+
+### Animation can set a follow-up state on finish
+First, the `Animation` class constructor (and the `animation_run_...` functions) have been extended by an optional `_finished_state` parameter.<br/>
+This one works for every `StatefulObject` and for all objects that own a `StateMachine` named `states` (which is the name of the StateMachine in a StatefulObject).
+
+If you supply this parameter, you can omit the ever recurring finished_trigger that just sets a new state when an `Animation` has finished.
+
+So, with the new parameter, an `Animation` like this
+
+```JS
+animation_run(self, 0, 30, acLinearMove)
+    .add_finished_trigger(function() {
+        states.set_state("idle");
+    });
+```
+can now be greatly simplified as
+```JS
+animation_run(self, 0, 30, acLinearMove,, "idle");
+```
+
+### StateMachine can lock its state while animating
+This (on first sight) very simple addition can simplify your code greatly and will ensure correct timing when transitioning from one state to another through an animation.
+
+The new method `lock_animation` in the `StateMachine` class will prevent state changes to _any other state_ while the specified `Animation` is running. In addition to that, while animation-locked, the StateMachine will _buffer_ the first request to a state change while it is locked. When the `Animation` finishes, the buffered state will be entered.
+
+While _animation locking_ in general is not always what you want in games, there are many situations where you _will_ want this sync. Spawning & Dying of objects are good examples here or a phase-change in a boss fight where the boss is invulnerable while it changes shape.
+
+_"Why is only the first state change request bufferd?"_<br>
+Because in the logical workflow of the game, there is normally only one correct follow-up state to the current state (from a workflow view).
+
 Next to read: [[Animation Triggers]]
