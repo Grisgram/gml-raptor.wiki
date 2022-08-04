@@ -112,7 +112,7 @@ Because in the logical workflow of the game, there is normally only one correct 
 Locking on an `Animation` is simple:
 
 ```JS
-states.lock_animation(animation_run(self, 0, 25, acLinearScale);
+states.lock_animation(animation_run(self, 0, 25, acLinearScale));
 ```
 
 With the code above, the StateMachine will be locked in its current state until that animation is finished.
@@ -120,7 +120,7 @@ With the code above, the StateMachine will be locked in its current state until 
 ...and now imagine, you already know, that you want the state after the animation to be "idle". To ensure, nothing can come in between, you can simply write this:
 
 ```JS
-states.lock_animation(animation_run(self, 0, 25, acLinearScale);
+states.lock_animation(animation_run(self, 0, 25, acLinearScale));
 states.set_state("idle");
 ```
 
@@ -132,5 +132,11 @@ Due to the animation lock, nothing will happen by calling `set_state`, but this 
 **ATTENTION:** Using `lock_animation` on a `LOOP_INFINITE` animation will freeze the `StateMachine` forever, until the animation is stopped using `.abort()`!
 
 ---
+
+Buffering the next state change request is optional (but enabled by default). To turn it off (_all_ state change requests will be ignored then while animating), you may supply `false` as the optional second parameter to `lock_animation`:
+```JS
+states.lock_animation(animation_run(self, 0, 25, acLinearScale), false);
+```
+
 
 Next to read: [[Animation Triggers]]
