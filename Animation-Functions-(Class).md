@@ -2,6 +2,8 @@ Here you can find a list of all end-user functions of the `Animation` class. The
 Aside from these functions, there are also helper functions outside of the `Animation` class available: [[Animation Functions (Global)]].
 
 ## Animation constructor
+**NOTE:** For better readable code, instead of specifying `-1` to have an `Animation` repeat forever, you may use the `LOOP_INFINITE` macro (which resolves to `-1`).
+
 ```JS
 /// @function		Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
 /// @description	Creates an animation. set repeats to -1 to loop forever until you call abort().
@@ -206,6 +208,34 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @function		is_paused()
 /// @description	Check whether this animation is currently paused
 /// @returns {bool} The current pause state
+```
+
+## is_active
+```JS
+/// @function		is_active()
+/// @description	Check if the animation has already started or still in delay countdown
+/// @returns {bool} True, if the animation is running, false if still waiting for initial delay
+```
+
+## get_frame_counter
+```JS
+/// @function		get_frame_counter()
+/// @description	Gets the current running frame count
+///			NOTE: This function returns 0 (zero) while waiting for the initial delay.
+/// @returns {int}	The current frame number
+```
+
+## get_remaining_frames
+```JS
+/// @function		get_remaining_frames()
+/// @description	Returns the amount of frames left for this animation iteration
+///			In a looping animation with more than one repeat, this returns
+///			the number of frames remaining in the current loop.
+///			NOTE: 
+///			On the LAST FRAME of an iteration, this returns 1 (this one frame remaining)
+///			Before the animations started (delay) 
+///			this returns duration + remaining_delay_frames
+/// @returns {int}	The remaining frames for this animation iteration
 ```
 
 ## abort
