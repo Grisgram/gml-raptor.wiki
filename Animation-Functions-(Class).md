@@ -5,14 +5,16 @@ Aside from these functions, there are also helper functions outside of the `Anim
 **NOTE:** For better readable code, instead of specifying `-1` to have an `Animation` repeat forever, you may use the `LOOP_INFINITE` macro (which resolves to `-1`).
 
 ```JS
-/// @function		Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1)
-/// @description	Creates an animation. set repeats to -1 to loop forever until you call abort().
-/// 			Infinite animations are often used for idle animations or critters running around.
+/// @function		Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined)
+/// @description	Holds an animation. set repeats to -1 to loop forever until you call abort()
 /// @param {instance}	_obj_owner  The object to be animated
 /// @param {int}	_delay      How many frames to wait until animation starts
-/// @param {int}	_duration   Running time of (one loop of) the animation
+/// @param {int}	_duration   Running time of (one loop) of the animation
 /// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
 /// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
+/// @param {string}	_finished_state	If the owner is stateful (or owns a StateMachine named "states"),
+///					you can supply the name of a state here to set when this animation
+///					finishes (A finished_trigger will be added for you).
 ```
 
 ## add_started_trigger
