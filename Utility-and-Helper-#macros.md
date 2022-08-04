@@ -10,6 +10,10 @@ So, instead of calling `game_end();`, just write `EXIT_GAME;` when you want to q
 Convenient replacement of the always-reappearing `(os_browser != browser_not_a_browser)`.
 
 
+### IS_MOBILE
+Convenient replacement of the always-reappearing `(os_type == os_android || os_type == os_ios)`.
+
+
 ### IS_SCRIBBLE_LOADED
 It may be that you need to know whether scribble is loaded (well, you _should_ know it in your own games...). However, `raptor` needs to detect whether you have removed scribble or not, so this macro is mostly used internally.. If you do generic stuff, it might become handy for you too.
 
