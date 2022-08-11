@@ -49,4 +49,48 @@ You do not need to save `race_table_name` and other `RACE` variables manually.
 
 ---
 
+## Example file
+This is an (almost empty) example file to help visualizing the structure. You can see the root nodes ("instances", "engine", "race_tables", "structs" and "global_data") here.
+There is only one single instance contained in the savegame, which makes it easy to track the fields of an object, that are saved.
+
+This savegame has been created through the `Save` Button of the `gml-raptor-demo` project, where you can enter your name and click `Save` to demonstrate the `Savegame` system.
+
+```json
+{
+    "instances" : {
+        "inst0" : {
+            "x" : 32,
+            "solid" : 0,
+            "image_xscale" : 1,
+            "image_angle" : 0,
+            "depth" : 300,
+            "image_blend" : 16777215,
+            "layer" : "Instances",
+            "direction" : 0,
+            "image_index" : 320,
+            "obj" : "ProfileData",
+            "y" : -32,
+            "visible" : 1,
+            "image_yscale" : 1,
+            "persistent" : 0,
+            "image_alpha" : 1,
+            "__raptor_savegame_ref_id" : 100041,
+            "image_speed" : 1,
+            "speed" : 0,
+            "sprite_index" : -1,
+            "data" : {
+                "player_name" : "Player"
+            }
+        }
+    },
+    "engine" : {
+        "seed" : 2616892371
+    },
+    "race_tables" : {},
+    "structs" : {},
+    "global_data" : {}
+} 
+```
+
+
 Continue reading in [[Planning your Savegame]].
