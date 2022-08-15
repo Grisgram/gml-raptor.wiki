@@ -31,7 +31,7 @@ In most `Animations` and `StateMachines` there is no need for a specific `Step` 
 ## add
 ```JS
 /// @function		add(obj)
-/// @description	Adds an object to the pool
+/// @description	Adds an object to the pool (if it is not already contained)
 /// @param {any} obj	The object to add
 ```
 
