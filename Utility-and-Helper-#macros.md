@@ -31,6 +31,14 @@ Printing out the instance id can help you find nasty bugs when something doesn't
 **NOTE:** Only works when object-scoped! In script scopes, no `object_index` exists.
 
 
+### GUI_EVENT
+This macro resolves to
+```JS
+if (__SKIP_CONTROL_EVENT) exit;
+```
+and can be used in your controls at the beginning of relevant ui events, like mouse_enter, mouse_leave, *_pressed to exit early if the control is currently not in a clickable/interactive state.
+
+
 ### log
 Just a plain, simple replacement for `show_debug_message`.<br/>
 Shorter to write and appears in red in the source code view to better distinguish it from other function calls (`show_debug_message` is shown in the same orange color as any other call so logs can't be found so easily).
