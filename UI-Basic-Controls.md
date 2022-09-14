@@ -5,6 +5,8 @@ Available base objects (that work without inheriting from them, but normally you
 * An `ImageButton`
 * A `Label`
 * An `InputBox` that supports text selection (with mouse and keyboard) and copy & paste
+* A `CheckBox`
+* A `RadioButton` which can be assigned to a `RadioGroup` to allow multiple Radio-Groups in one Layout
 * A highly configurable `Tooltip` object
 * A `Window` object with title bar and render area that supports dragging
 * A `MessageBox` implementation, including a helper class to create one-liner _Ok, OkCancel, YesNo_ questions.
