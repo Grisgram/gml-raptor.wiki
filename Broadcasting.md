@@ -55,10 +55,19 @@ var rcv = new Receiver("super-receiver", "*message*", myCallbackFunction);
 ```
 Every receiver must have a unique name for a Sender, so it can find specific receivers if needed.<br/>
 The second parameter is the `message_filter` which defines the messages that will be received by the third parameter:<br/>
-the `callback_function`. This gets invoked whenever a message is sent that matches the filter.<br/>
+The `callback_function`. This gets invoked whenever a message is sent that matches the filter.<br/>
 The callback receives 1 parameter: The `Broadcast` instance that has been sent.
 
-The last parameter, `one_shot` allows you to create special "receive only 1 message"-receivers. Sometimes it happens in games that you want to track only the _next occurrance_ of something. This is, where this parameter becomes handy, as you can create a one-shot receiver, which will be automatically removed after it received a message.
+The last parameter, `one_shot` allows you to create special "receive only 1 message"-receivers. Sometimes it happens in games that you want to track only the _next occurrence_ of something. This is, where this parameter becomes handy, as you can create a one-shot receiver, which will be automatically removed after it received a message.
+
+---
+⚠️ **PRO TIPP**<br/>
+If you callback function returns `true`, this receiver will be removed after processing the message. This is a comfortable shortcut to remove a receiver, after its work is done.
+As an example, if the achievement "Kill 100 Monsters" is reached, this receiver no longer must count dying monsters, so it can be removed.<br/>
+Instead of keeping the receiver in an instance variable and then referencing it from within the callback, simply return `true`, when the work is done.
+
+If the callback function doesn't return anything, the receiver stays in the queue (which is the default).
+---
 
 ### Broadcast
 `Broadcast(_from, _title, _data = undefined)`
