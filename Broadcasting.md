@@ -1,0 +1,43 @@
+The `Broadcasting` subsystem in raptor consists of three classes:
+
+| Class | Description |
+|---|---|
+|`Sender`| This is your main object.<br/>The Sender is kind of a radio-station, sending out broadcasts to all listening receivers.<br/>Just create a new Sender() and add receivers to it.<br/>NOTE: gml-raptor creates one Sender per Room in the ROOMCONTROLLER object. You can use it by adding receivers to `ROOMCONTROLLER.Sender`|
+| `Receiver`| Create a new Receiver(...) and add it to any sender so it can receive broadcast messages that match its message_filter (See below for details).|
+| `Broadcast`| This is the message object to be broadcasted.<br/>It contains three members:<br/>`from` - the sender of the broadcast<br/>`title` - the name of the broadcast (this one must pass the message_filter of a receiver)<br/>`data` - optional struct that holds any additional data for this broadcast.
+
+How to use the subsystem:
+If you want to send something, just create a new Broadcast(...) and call Sender.send(broadcast).
+
+Here is a small example:
+```js
+var snd = new Sender();
+var rcv = new Receiver("achievement_counter", "*_died", my_achievement_counter_function);
+snd.add_receiver(rcv);
+```
+
+... when a monster dies you could invoke
+```js
+	snd.send(new Broadcast(self, "dragon_died"));
+```
+
+HINT: To avoid creating "new Broadcast"s for every message, you can prepare them and store them
+in instance variables for a object or even globally and then you can reuse broadcasts.
+Just take care, that you adapt the data{} struct if necessary before sending.
+
+## The message_filter
+In larger games, there are many messages sent through the senders and a receiver normally does not need to catch all of them. 
+As an example, the achievement receiver in the code shown above shall only count, when a monster dies, so it receives only messages that end with `_died`.
+
+The title of a message is a string defined by you. So you should set up a naming system for your messages to make them filterable.
+
+### Supported filter types
+The `message_filter` uses the `string_match` function from the string utilities script, which is also part of `raptor`. This function supports four types of wildcards:
+
+|Wildcard|Syntax|Description|
+|---|---|---|
+|`*anything`|`*` at the beginning|Matches all string that _end with_ "anything"|
+|`anything*`|`*` at the end|Matches all string that _start with_ "anything"|
+|`*anything*`|`*` at the beginning _and_ the end|Matches all string that _contain_ "anything"|
+|`anything`|No `*` at all|Exakt match|
+
