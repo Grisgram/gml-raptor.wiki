@@ -21,8 +21,8 @@ snd.add_receiver(rcv);
 snd.send(new Broadcast(self, "dragon_died"));
 ```
 
-HINT: To avoid creating `new Broadcast`s for every message, you can prepare them and store them
-in instance variables for a object or even globally and then you can reuse broadcasts.
+**HINT:** To avoid creating `new Broadcast`s for every message, you can prepare them and store them
+in instance variables for an object or even globally and then you can reuse broadcasts.
 Just take care, that you adapt the data{} struct if necessary before sending.
 
 ## The message_filter
