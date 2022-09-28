@@ -2,7 +2,7 @@ The `Broadcasting` subsystem in raptor consists of three classes:
 
 | Class | Description |
 |---|---|
-|`Sender`| This is your main object.<br/>The Sender is kind of a radio-station, sending out broadcasts to all listening receivers.<br/>Just create a new Sender() and add receivers to it.<br/>NOTE: gml-raptor creates one Sender per Room in the `ROOMCONTROLLER` object. You can use it by adding receivers to `ROOMCONTROLLER.Sender`|
+|`Sender`| This is your main object.<br/>The Sender is kind of a radio-station, sending out broadcasts to all listening receivers.<br/>Just create a `new Sender()` and add receivers to it.<br/>NOTE: gml-raptor creates one Sender per Room in the `ROOMCONTROLLER` object. You can use it by adding receivers to `ROOMCONTROLLER.Sender`|
 | `Receiver`| Create a new Receiver(...) and add it to any sender so it can receive broadcast messages that match its message_filter (See below for details).|
 | `Broadcast`| This is the message object to be broadcasted.<br/>It contains three members:<br/>`from` - the sender of the broadcast<br/>`title` - the name of the broadcast (this one must pass the message_filter of a receiver)<br/>`data` - optional struct that holds any additional data for this broadcast.
 
