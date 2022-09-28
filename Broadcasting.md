@@ -7,7 +7,7 @@ The `Broadcasting` subsystem in raptor consists of three classes:
 | `Broadcast`| This is the message object to be broadcasted.<br/>It contains three members:<br/>`from` - the sender of the broadcast<br/>`title` - the name of the broadcast (this one must pass the message_filter of a receiver)<br/>`data` - optional struct that holds any additional data for this broadcast.
 
 How to use the subsystem:
-If you want to send something, just create a new Broadcast(...) and call Sender.send(broadcast).
+If you want to send something, just create a `new Broadcast(...)` and call `Sender.send(broadcast)`.
 
 Here is a small example:
 ```js
@@ -18,10 +18,10 @@ snd.add_receiver(rcv);
 
 ... when a monster dies you could invoke
 ```js
-	snd.send(new Broadcast(self, "dragon_died"));
+snd.send(new Broadcast(self, "dragon_died"));
 ```
 
-HINT: To avoid creating "new Broadcast"s for every message, you can prepare them and store them
+HINT: To avoid creating `new Broadcast`s for every message, you can prepare them and store them
 in instance variables for a object or even globally and then you can reuse broadcasts.
 Just take care, that you adapt the data{} struct if necessary before sending.
 
@@ -31,7 +31,7 @@ As an example, the achievement receiver in the code shown above shall only count
 
 The title of a message is a string defined by you. So you should set up a naming system for your messages to make them filterable.
 
-### Supported filter types
+## Supported filter types
 The `message_filter` uses the `string_match` function from the string utilities script, which is also part of `raptor`. This function supports four types of wildcards:
 
 |Wildcard|Syntax|Description|
@@ -41,3 +41,30 @@ The `message_filter` uses the `string_match` function from the string utilities 
 |`*anything*`|`*` at the beginning _and_ the end|Matches all string that _contain_ "anything"|
 |`anything`|No `*` at all|Exakt match|
 
+## The constructors
+### Sender
+```js
+var snd = new Sender();
+```
+The `Sender` has no constructor parameters. You can create as many as you like.
+
+### Receiver
+`Receiver(_name, _message_filter, _callback = undefined, _one_shot = false)`
+```js
+var rcv = new Receiver("super-receiver", "*message*", myCallbackFunction);
+```
+Every receiver must have a unique name for a Sender, so it can find specific receivers if needed.<br/>
+The second parameter is the `message_filter` which defines the messages that will be received by the third parameter:<br/>
+the `callback_function`. This gets invoked whenever a message is sent that matches the filter.<br/>
+The callback receives 1 parameter: The `Broadcast` instance that has been sent.
+
+The last parameter, `one_shot` allows you to create special "receive only 1 message"-receivers. Sometimes it happens in games that you want to track only the _next occurrance_ of something. This is, where this parameter becomes handy, as you can create a one-shot receiver, which will be automatically removed after it received a message.
+
+### Broadcast
+`Broadcast(_from, _title, _data = undefined)`
+```js
+var bc = new Broadcast(self, "my-cool-event", { eventData : someCoolArray });
+```
+You need to provide the sender (the object instance sending the event). This parameter may be set to `undefined` if no sender is available.<br/>
+The second parameter contains the `title` of the broadcast and will be matched against all `message_filters` of the receivers in the `Sender`.<br/>
+The third parameter is optional, but may provide here any struct to be delivered to the receivers.
