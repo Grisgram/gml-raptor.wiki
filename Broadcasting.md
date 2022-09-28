@@ -62,7 +62,7 @@ The last parameter, `one_shot` allows you to create special "receive only 1 mess
 
 ---
 ⚠️ **PRO TIPP**<br/>
-If you callback function returns `true`, this receiver will be removed after processing the message. This is a comfortable shortcut to remove a receiver, after its work is done.
+If your callback function returns `true`, this receiver will be removed after processing the message. This is a comfortable shortcut to remove a receiver, after its work is done.
 As an example, if the achievement "Kill 100 Monsters" is reached, this receiver no longer must count dying monsters, so it can be removed.<br/>
 Instead of keeping the receiver in an instance variable and then referencing it from within the callback, simply return `true`, when the work is done.
 
