@@ -67,6 +67,7 @@ As an example, if the achievement "Kill 100 Monsters" is reached, this receiver 
 Instead of keeping the receiver in an instance variable and then referencing it from within the callback, simply return `true`, when the work is done.
 
 If the callback function doesn't return anything, the receiver stays in the queue (which is the default).
+
 ---
 
 ### Broadcast
