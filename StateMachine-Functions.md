@@ -57,6 +57,20 @@ events_enabled = function() {
 /// @param {bool}	reset_data	Default true. The data variable will be reset also.
 ```
 
+## lock_animation
+```JS
+/// @description	Enter an animation lock state for a specified animation.
+///			Locking to an animation means, no state changes are allowed until
+///			this animation is finished.
+///			With the second parameter you can set whether state changes shall be
+///			buffered and executed when the animation ends.
+///			NOTE: Only the LAST state change will be set. All intermediate changes
+///			are ignored, as only the last makes sense (as it's the most recent one).
+/// @param {Animation} _animation		The animation to wait for to finish.
+/// @param {bool} _buffer_state_change  Optional. if true, the last set_state will be set 
+///						when the animation finishes.
+```
+
 ## add_state
 ```JS
 /// @function		add_state(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined)
