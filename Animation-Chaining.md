@@ -1,4 +1,4 @@
-From `raptor` Version 2.0 on, `Animation` support chaining and looping of animations, building sequences of animations.
+From `raptor` **Version 2.0** on, `Animation` supports chaining and looping of animations, building sequences of animations.
 
 For this, there are three methods available:
 
