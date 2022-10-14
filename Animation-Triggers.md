@@ -25,4 +25,4 @@ So, you can easily access the running `Animation` from within any trigger by usi
 
 ---
 
-Next to read: [[Animation Functions (Class)]]
+Next to read: [[Animation Chaining]]
