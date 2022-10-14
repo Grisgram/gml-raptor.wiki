@@ -23,3 +23,7 @@ At runtime, this looks like this:
 This is a very easy-to-understand concept of chaining animations together, building complex workflows with an object.
 
 With a creative usage of the `loop_to*` methods you can create amazing animated effects that are all handled for you in the engine.
+
+---
+
+Next to read: [[Animation Functions (Class)]]
