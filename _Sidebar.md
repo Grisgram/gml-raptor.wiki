@@ -42,6 +42,7 @@
         * [[Using AnimCurves]]
         * [[Animation meets StateMachine]]
         * [[Animation Triggers]]
+        * [[Animation Chaining]]
         * [[Animation Functions (Class)]]
         * [[Animation Functions (Global)]]
     * [[UI Basic Controls]]
