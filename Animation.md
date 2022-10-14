@@ -35,5 +35,6 @@ Read on in
 |[[Using AnimCurves]]|How to use curves for animations|
 |[[Animation meets StateMachine]]|How they work together|
 |[[Animation Triggers]]|What triggers exist and how do they work?|
+|[[Animation Chaining]]|Connect and loop animations to form sequences|
 |[[Animation Functions (Class)]]|A complete list of `Animation` functions|
 |[[Animation Functions (Global)]]|A complete list of `Animation` support functions|
