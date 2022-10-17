@@ -138,8 +138,10 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 
 ## camera_look_at
 ```JS
-/// @function				camera_look_at(frames, target_x, target_y, enqueue_if_running = true, camera_index = 0)
-/// @description			move the camera animated so that target_x and target_y are in the center of the screen when finished.
+/// @function				camera_look_at(frames, target_x, target_y, enqueue_if_running = true, 
+///                                                    camera_index = 0)
+/// @description			move the camera animated so that target_x and target_y are in the center
+///                                     of the screen when finished.
 /// @param {int} frames			Duration of the movement in frames.
 /// @param {real} target_x		The x-position to look at.
 /// @param {real} target_y		The y-position to look at.
