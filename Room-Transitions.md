@@ -62,6 +62,7 @@ You create an AnimCurve asset that has _either_ a cuve named `x` _or_ a curve na
 Set up your curve like this:
 
 **Linear slide from left to right**
+
 ![image](https://user-images.githubusercontent.com/19487451/196502552-e404e048-da21-44e3-9b26-ba7eb400fded.png)
 
 You see, a single curve, named `x`, and the value goes from `0` to `1`.
@@ -69,7 +70,16 @@ For a slide to the left, let the value go from `0` to `-1`.
 The same can be done vertically, just name your curve `y` instead of `x`.
 
 **Bouncing slide from the demo-video**
+
 ![image](https://user-images.githubusercontent.com/19487451/196502933-84fcefe7-13ce-445e-949a-40f4990046b2.png)
 
 By applying a Bezier or smooth effect, you can create amazing effects here.
+
+## AnimCurves contained in raptor
+`raptor` delivers some generic standard AnimCurves, and four of them are here to support you with the `SlideTransition`:
+![image](https://user-images.githubusercontent.com/19487451/196504410-0f13ffb3-0efe-445a-886a-fa0e08caaecf.png)
+
+The names make quite clear, what each of those does.
+
+To move the current room to the right, use `acLinearXPlus`, to move it to the left, use `acLinearXMinus` and do the same for vertical movement with the `YPlus`/`YMinus` curves.
 
