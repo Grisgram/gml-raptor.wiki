@@ -18,6 +18,7 @@
 * All subsystems explained
     * [[raptor's object model]]
     * [[The RoomController]]
+        * [[Room Transitions]]
     * [[Savegame System]]
         * [[Save and Load your Game]]
         * [[The Saveable Object]]
