@@ -12,16 +12,64 @@ ROOMCONTROLLER.transit(new FadeTransition(rmMain, 30, 30));
 Where the three parameters are: The room to go to, the frames (duration) of the fade-out and the frames for the fade-in of the new room. That's it!
 
 ## Transitions contained in raptor
-Out of the box, there are some transitions packaged with `raptor`.
-
+Out of the box, there are some transitions packaged with `raptor`.<br/>
 Watch this video - here you can see all transitions in action.
+
 ![transitions](https://user-images.githubusercontent.com/19487451/196501107-d60bc541-b049-4778-a061-bea61d125659.gif)
 
 
 ### FadeTransition
+```js
+new FadeTransition(rmMain, 30, 30)
+```
+**Parameters:**
+- new room
+- fade-out frames (duration)
+- fade-in frames (duration)
+
 
 ### PixelateTransition
+```js
+new PixelateTransition(rmMain, 45, 45, 32)
+```
+**Parameters:**
+- new room
+- fade-out frames (duration)
+- fade-in frames (duration)
+- max. pixelation (cell size - 32 is a good value)
+
 
 ### BlendTransition
+```js
+new BlendTransition(rmMain, 60)
+```
+**Parameters:**
+- new room
+- blend frames (duration)
 
 ### SlideTransition
+```js
+new SlideTransition(rmMain, 60, acBounceX)
+```
+**Parameters:**
+- new room
+- slide frames (duration)
+- anim curve for animation
+
+A few words to the `AnimCurve` in the `SlideTransition`:
+You create an AnimCurve asset that has _either_ a cuve named `x` _or_ a curve named `y`. This defined the direction of the slide.
+
+Set up your curve like this:
+
+**Linear slide from left to right**
+![image](https://user-images.githubusercontent.com/19487451/196502552-e404e048-da21-44e3-9b26-ba7eb400fded.png)
+
+You see, a single curve, named `x`, and the value goes from `0` to `1`.
+For a slide to the left, let the value go from `0` to `-1`.
+The same can be done vertically, just name your curve `y` instead of `x`.
+
+**Bouncing slide from the demo-video**
+![image](https://user-images.githubusercontent.com/19487451/196502933-84fcefe7-13ce-445e-949a-40f4990046b2.png)
+
+By applying a Bezier or smooth effect, you can create amazing effects here.
+
