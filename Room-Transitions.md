@@ -15,9 +15,7 @@ Where the three parameters are: The room to go to, the frames (duration) of the 
 Out of the box, there are some transitions packaged with `raptor`.
 
 Watch this video - here you can see all transitions in action.
-
-[![raptor-transitions](https://img.youtube.com/vi/prBbKmcVHoQ/0.jpg)](https://www.youtube.com/watch?v=prBbKmcVHoQ)
-
+![transitions](https://user-images.githubusercontent.com/19487451/196501107-d60bc541-b049-4778-a061-bea61d125659.gif)
 
 
 ### FadeTransition
