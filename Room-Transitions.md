@@ -77,9 +77,16 @@ By applying a Bezier or smooth effect, you can create amazing effects here.
 
 ## AnimCurves contained in raptor
 `raptor` delivers some generic standard AnimCurves, and four of them are here to support you with the `SlideTransition`:
+
 ![image](https://user-images.githubusercontent.com/19487451/196504410-0f13ffb3-0efe-445a-886a-fa0e08caaecf.png)
 
 The names make quite clear, what each of those does.
 
 To move the current room to the right, use `acLinearXPlus`, to move it to the left, use `acLinearXMinus` and do the same for vertical movement with the `YPlus`/`YMinus` curves.
 
+## Implementing your own transitions
+I suggest, you take a look at the `RoomTransitions` script, which can be found in the `_generic_objects_` folder of `raptor`.
+
+It contains the base class `__RoomTransition` which must be the parent, when you implement your own, as well as the shown transitions in the video above. It's just a few lines of (I hope, self-explanatory) code.
+
+Don't hesitate to ask me for assistance, if you get stuck, implementing your own transitions!
