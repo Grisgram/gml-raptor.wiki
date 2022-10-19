@@ -44,6 +44,7 @@ new PixelateTransition(rmMain, 45, 45, 32)
 ---
 
 ⚠️ Due to an upstream bug in the current html5-runtime (2022.9 Version) this transition does not work in the HTML5 target!
+
 ---
 
 ```js
@@ -58,6 +59,7 @@ new BlendTransition(rmMain, 60)
 ---
 
 ⚠️ Due to an upstream bug in the current html5-runtime (2022.9 Version) this transition does not work in the HTML5 target!
+
 ---
 
 ```js
