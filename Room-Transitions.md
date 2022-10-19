@@ -40,6 +40,11 @@ new PixelateTransition(rmMain, 45, 45, 32)
 
 
 ### BlendTransition
+---
+
+⚠️ Due to an upstream bug in the current html5-runtime (2022.9 Version) this transition does not work in the HTML5 target!
+---
+
 ```js
 new BlendTransition(rmMain, 60)
 ```
@@ -48,6 +53,11 @@ new BlendTransition(rmMain, 60)
 - blend frames (duration)
 
 ### SlideTransition
+---
+
+⚠️ Due to an upstream bug in the current html5-runtime (2022.9 Version) this transition does not work in the HTML5 target!
+---
+
 ```js
 new SlideTransition(rmMain, 60, acBounceX)
 ```
