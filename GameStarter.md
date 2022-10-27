@@ -57,22 +57,24 @@ function connectToApi() {
         GAMESTARTER.wait_for_async_tasks = true;
         GAMESTARTER.spinner_text = "Connecting to server...";
         API.connect(api_connected, api_failed);
-    } else
-        GAMESTARTER.async_min_wait_time = -1; // My Jam template CAN work offline, so no wait time if no api required
+    } else {
+        // My Jam template CAN work offline, so no wait time if no api required
+        GAMESTARTER.async_min_wait_time = -1;
+    }
 }
 
 function api_connected() {
     GAMESTARTER.spinner_text = "Loading Highscores...";
-	HIGHSCORES = API.get_highscores(highscores_loaded, api_failed); // just the next call to the api
+    HIGHSCORES = API.get_highscores(highscores_loaded, api_failed); // just the next call to the api
 }
 
 function api_failed() {
-    GAMESTARTER.wait_for_async_tasks = false;
+    GAMESTARTER.wait_for_async_tasks = false; // <-- proceed to next room
 	GAMESTARTER.spinner_text = "Server connect failed!";
     log("Api connection for highscores failed!");
 }
 
 function highscores_loaded() {
-    GAMESTARTER.wait_for_async_tasks = false;
+    GAMESTARTER.wait_for_async_tasks = false; // <-- proceed to next room
 }
 ```
