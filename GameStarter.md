@@ -45,10 +45,34 @@ Overview of available variables:
 ### Loading spinner animation control
 |Variable|Default|Description|
 |---|:-:|---|
-|`spinner_sprite`| `sprLoadingSpinner` |There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.<br/>It looks like this and rotates slowly clockwise, like a standard loading animation.<br/>
-![5677f50d-213b-4b44-82bd-d49b31961c6c](https://user-images.githubusercontent.com/19487451/198215603-8a90cad5-e7a8-444b-8210-cb58b92d9aaa.png)
-|
+|`spinner_sprite`| `sprLoadingSpinner` |There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.<br/>It looks like this and rotates slowly clockwise, like a standard loading animation.<br/>![5677f50d-213b-4b44-82bd-d49b31961c6c](https://user-images.githubusercontent.com/19487451/198215603-8a90cad5-e7a8-444b-8210-cb58b92d9aaa.png)|
 |`spinner_text`			| `"Connecting to server..."` | Assign any text here and it will be shown on screen. The default message is just an english generic connect message, you may want to change that with localized strings from the [[LG Localization]] during your async operations.|
 
-There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.
+### Example async startup implementation
+Here is a short example of the implementation I use for game jams when connecting to my api for cloud based high scores. It's reduced to the important parts that show the manipulation of the `GameStarter` variables through async startup.
 
+```js
+function connectToApi() {
+    if (USE_API) {
+        GAMESTARTER.wait_for_async_tasks = true;
+        GAMESTARTER.spinner_text = "Connecting to server...";
+        API.connect(api_connected, api_failed);
+    } else
+        GAMESTARTER.async_min_wait_time = -1; // My Jam template CAN work offline, so no wait time if no api required
+}
+
+function api_connected() {
+    GAMESTARTER.spinner_text = "Loading Highscores...";
+	HIGHSCORES = API.get_highscores(highscores_loaded, api_failed); // just the next call to the api
+}
+
+function api_failed() {
+    GAMESTARTER.wait_for_async_tasks = false;
+	GAMESTARTER.spinner_text = "Server connect failed!";
+    log("Api connection for highscores failed!");
+}
+
+function highscores_loaded() {
+    GAMESTARTER.wait_for_async_tasks = false;
+}
+```
