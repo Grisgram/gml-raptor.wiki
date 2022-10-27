@@ -46,6 +46,7 @@ Overview of available variables:
 |Variable|Default|Description|
 |---|:-:|---|
 |`spinner_sprite`| `sprLoadingSpinner` |There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.<br/>It looks like this and rotates slowly clockwise, like a standard loading animation.<br/>![5677f50d-213b-4b44-82bd-d49b31961c6c](https://user-images.githubusercontent.com/19487451/198215603-8a90cad5-e7a8-444b-8210-cb58b92d9aaa.png)|
+|`spinner_font`|`undefined`|You _must_ set a font to be used to render the text next to the spinner animation.<br/>If you don't set a font, no text will be drawn.|
 |`spinner_text`			| `"Connecting to server..."` | Assign any text here and it will be shown on screen. The default message is just an english generic connect message, you may want to change that with localized strings from the [[LG Localization]] during your async operations.|
 
 ### Example async startup implementation
