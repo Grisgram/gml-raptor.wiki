@@ -19,7 +19,7 @@
     * [[raptor's object model]]
     * [[Controllers]]
         * [[GameStarter]]
-        * [[GameController]
+        * [[GameController]]
             * [[BrowserGameController]]
         * [[RoomController]]
             * [[Room Transitions]]
