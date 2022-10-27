@@ -34,14 +34,21 @@ Most modern games communicate with a backend, be it Steam or Firebase or your ow
 Before we dive into the details it is worth noting, that _by default_ (if you don't change any of the variables mentioned here), `GameStarter` will behave purely synchronous. So, if you don't have a backend or other async things to do on startup, you don't need to do anything and it "will just work".
 
 Overview of available variables:
+
+### Async control variables
 |Variable|Default|Description|
 |---|:-:|---|
-|**async control**|||
-|`wait_for_async_tasks`	| false | This is the master switch. If you set this to `true`, `GameStarter` will not leave the room until either:<br/>- the value is `false` again,<br/>- OR the `async_wait_timeout` is greater than zero and has been reached|
-|`async_wait_timeout`	| -1 | By default, there's no timeout, so `GameStarter` will wait infinitely, which normally means "until the http timeout aborts the request".<br/>However, you may find, that 30 seconds is too long to wait and just set your timeout (in frames) here.|
-|`async_min_wait_time`	| 90 | It is psychological important, that visible text stays on the screen long enough for the user to recognize and understand it. It's a bad behavior if you show something like "Connecting..." only for 0.1 seconds. The user could get the impression that he "missed" something because the time was too short. So, even if your async connect may run way faster, this variable takes care, that the message stays on screen for (by default) at least 1.5 seconds.<br/>This is not a random time, it's composed by the average reaction time of humans (~0.5 seconds) plus one second to find and interpret a short connect message. This is enough time to avoid the "I have missed something" impression on your players.<br/>Feel free to adapt this minimum wait time as you like, but don't make it too short.|
-|**spinner animation**|||
-|`spinner_x`			| 0 | Will be aligned bottom right by default |
-|`spinner_y`			| 0 | Will be aligned bottom right by default |
-|`spinner_text`			| "Connecting to server..." |
+|`wait_for_async_tasks`	| `false` | This is the master switch. If you set this to `true`, `GameStarter` will not leave the room until either:<br/>- the value is `false` again,<br/>- OR the `async_wait_timeout` is greater than zero and has been reached|
+|`async_wait_timeout`	| `-1` | By default, there's no timeout, so `GameStarter` will wait infinitely, which normally means "until the http timeout aborts the request".<br/>However, you may find, that 30 seconds is too long to wait and just set your timeout (in frames) here.|
+|`async_min_wait_time`	| `90` | It is psychological important, that visible text stays on the screen long enough for the user to recognize and understand it. It's a bad behavior if you show something like "Connecting..." only for 0.1 seconds. The user could get the impression that he "missed" something because the time was too short. So, even if your async connect may run way faster, this variable takes care, that the message stays on screen for (by default) at least 1.5 seconds.<br/>This is not a random time, it's composed by the average reaction time of humans (~0.5 seconds) plus one second to find and interpret a short connect message. This is enough time to avoid the "I have missed something" impression on your players.<br/>Feel free to adapt this minimum wait time as you like, but don't make it too short.|
+
+### Loading spinner animation control
+|Variable|Default|Description|
+|---|:-:|---|
+|`spinner_sprite`| `sprLoadingSpinner` |There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.<br/>It looks like this and rotates slowly clockwise, like a standard loading animation.<br/>
+![5677f50d-213b-4b44-82bd-d49b31961c6c](https://user-images.githubusercontent.com/19487451/198215603-8a90cad5-e7a8-444b-8210-cb58b92d9aaa.png)
+|
+|`spinner_text`			| `"Connecting to server..."` | Assign any text here and it will be shown on screen. The default message is just an english generic connect message, you may want to change that with localized strings from the [[LG Localization]] during your async operations.|
+
+There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.
 
