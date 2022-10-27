@@ -9,7 +9,7 @@ They provide a macro pointing to `self`, so you can access them without knowing 
 The name of the macro is always the name of the object, but in upper case:
 
 |Controller|Persistent|Macro|What it does for you|
-|---|---|---|---|
+|---|:-:|---|---|
 |[[GameStarter]]|Yes|`GAMESTARTER`|Game Boot, settings load, call `onGameStart` and `onGameEnd`, async startup functionality|
 |[[GameController]] &<br/>[[BrowserGameController]]|Yes|`GAMECONTROLLER`|Global message [[Broadcasting]], reacts on `F12` for debug overlay (in `Default` config only).<br/>The [[BrowserGameController]] also controls the canvas size and reacts on browser window size change and controls the click event for links so you can open links in a new tab. [[BrowserGameController]] is a child of [[GameController]]|
 |[[RoomController]]|No|`ROOMCONTROLLER`|Run [[Animation]] and [[StateMachine]], debug frames, mouse coordinate translation to UI Layer, Camera actions like `Screenshake`, `Lookat`, controls UI focus for `InputBox`, clear pools on room change and perform [[Room Transitions]]|
