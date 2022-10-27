@@ -1,6 +1,6 @@
 Controller objects are an important part when developing with GameMaker. They are mostly invisible instances lurking around in the current room or are even persistent for the entire game and do things in the background or provide methods to do global things.
 
-`raptor` provides some of these controllers which can be used out-of-the-box can be modified to your needs.
+`raptor` provides some of these controllers which can be used out-of-the-box or can be modified to your needs.
 
 ## Macros of the controller objects
 There is one thing, all controllers of `raptor` have in common:<br/>
