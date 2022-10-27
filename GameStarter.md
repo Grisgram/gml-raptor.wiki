@@ -56,6 +56,7 @@ Here is a short example of the implementation I use for game jams when connectin
 function connectToApi() {
     if (USE_API) {
         GAMESTARTER.wait_for_async_tasks = true;
+        GAMESTARTER.spinner_font = fntTitle;
         GAMESTARTER.spinner_text = "Connecting to server...";
         API.connect(api_connected, api_failed);
     } else {
