@@ -12,4 +12,4 @@ The name of the macro is always the name of the object, but in upper case:
 |---|---|---|
 |[[GameStarter]]|`GAMESTARTER`|Game Boot, settings load, call `onGameStart` and `onGameEnd`, async startup functionality|
 |[[GameController]] &<br/>[[BrowserGameController]]|`GAMECONTROLLER`|Global message [[Broadcasting]], reacts on `F12` for debug overlay (in `Default` config only).<br/>The `BrowserGameController` also controls the canvas size and reacts on browser window size change and controls the click event for links so you can open links in a new tab|
-|[[RoomController]]|`ROOMCONTROLLER`|Run `Animations` and `StateMachines`, debug frames, mouse coordinate translation to UI Layer, Camera actions like `Screenshake`, `Lookat`, controls UI focus for `InputBox`, Clear pools on room change|
+|[[The RoomController]]|`ROOMCONTROLLER`|Run `Animations` and `StateMachines`, debug frames, mouse coordinate translation to UI Layer, Camera actions like `Screenshake`, `Lookat`, controls UI focus for `InputBox`, Clear pools on room change|
