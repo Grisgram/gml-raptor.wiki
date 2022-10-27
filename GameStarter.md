@@ -70,7 +70,7 @@ function api_connected() {
 
 function api_failed() {
     GAMESTARTER.wait_for_async_tasks = false; // <-- proceed to next room
-	GAMESTARTER.spinner_text = "Server connect failed!";
+    GAMESTARTER.spinner_text = "Server connect failed!";
     log("Api connection for highscores failed!");
 }
 
