@@ -54,7 +54,9 @@ You see a `_platform_documentation_` folder in there: It contains (in plain text
 In the `_gml_raptor_packages_` folder are my own libraries that I included in the template.<br/>Both of them are available as stand-alone repositories at github too: [outline_shader_drawer](https://github.com/Grisgram/gml-outline-shader-drawer) and [animated-flag](https://github.com/Grisgram/gml-animated-flag).<br/>If you do not plan to use any of them, you can safely delete them, **but remove the animated flag object from `rmMain` before you do so!**
 The default room contains one animated flag just to show, that everything is up and running.
 
-## \_juju\_
+## \_third_party_packages\_
+
+**NOTE:** Pre 2.0 of `raptor`, this folder was named "juju" because raptor only contained his libraries at that time. In the meantime, as raptor grew, there are other packages included as well.
 
 ![image](https://user-images.githubusercontent.com/19487451/174992858-c0a9b48d-3065-4081-9a99-4af11dbc2d6d.png)
 
