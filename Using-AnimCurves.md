@@ -20,7 +20,7 @@ If you name a channel as shown in the table below, the `Animation` will interpol
 |`image_speed`	|Animation speed|
 
 ## Your own custom channel animations
-`Animation` can be extended very simplly through the `set_function(channel, function)` method which allows you to create a function for any custom channel name you want to use.
+`Animation` can be extended very easily through the `set_function(channel, function)` method which allows you to create a function for any custom channel name you want to use.
 
 Example: Say, you want to combine the scaling of some damage-shield sprite that is overlayed to your player sprite and want to do this in a single `Animation` with a single `AnimCurve`. When the player receives a level-up, it will scale up for a short time and return back to scale 1.0 (a simple bumping effect). To have two or more sprites animated, you would normally need two `Animations`, but you can combine that with a custom function.
 
