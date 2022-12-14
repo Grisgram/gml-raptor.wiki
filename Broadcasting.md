@@ -12,13 +12,12 @@ If you want to send something, just create a `new Broadcast(...)` and call `Send
 Here is a small example:
 ```js
 var snd = new Sender();
-var rcv = new Receiver("achievement_counter", "*_died", my_achievement_counter_function);
-snd.add_receiver(rcv);
+snd.add_receiver("achievement_counter", "*_died", my_achievement_counter_function);
 ```
 
 ... when a monster dies you could invoke
 ```js
-snd.send(new Broadcast(self, "dragon_died"));
+snd.send(self, "dragon_died");
 ```
 
 ## The message_filter
