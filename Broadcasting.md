@@ -20,6 +20,23 @@ snd.add_receiver("achievement_counter", "*_died", my_achievement_counter_functio
 snd.send(self, "dragon_died");
 ```
 
+## Naming your messages and receivers
+It is very important to know, that the `name`s of your receivers must be **system-wide unique**!<br/>
+If you add a receiver with an already existing name, it will replace the former one.<br/>
+`raptor` also uses the broadcasting system internally, all its messages are prefixed with `__raptor_<message_name>` to avoid collisions with your own custom messages.
+
+However, it might be handy to listen to some of the `raptor`-internal messages, as some of them can be of interest for your running game.<br/>
+The most important internal messages are:
+
+|Name|Sent when|Data|
+|--|--|--|
+|`__raptor_msgbox_opened`|When a MessageBox instance gets shown in the screen (Whenever any of the `msg_show_*` functions is called or a `MessageBox` instance is created and the `show` function is called)|- no data attached -|
+|`__raptor_msgbox_closed`|When a MessageBox instance is closed|- no data attached -|
+|`__raptor_popup_shown`|When the `show_popup` function of `raptor` gets called|Holds the name of the layer group that has been made visible<br/>`{ layer_group_name: "layer_wildcard" }`|
+|`__raptor_popup_hidden`|When the `show_popup` function of `raptor` gets called|Holds the name of the layer group that has been made visible<br/>`{ layer_group_name: "layer_wildcard" }`|
+
+
+
 ## The message_filter
 In larger games, there are many messages sent through the senders and a receiver normally does not need to catch all of them. 
 As an example, the achievement receiver in the code shown above shall only count, when a monster dies, so it receives only messages that end with `_died`.
