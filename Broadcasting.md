@@ -39,7 +39,7 @@ The `message_filter` uses the `string_match` function from the string utilities 
 |`*anything`|`*` at the beginning|Matches all string that _end with_ "anything"|
 |`anything*`|`*` at the end|Matches all string that _start with_ "anything"|
 |`*anything*`|`*` at the beginning _and_ the end|Matches all string that _contain_ "anything"|
-|`anything`|No `*` at all|Exakt match|
+|`anything`|No `*` at all|Exact match|
 
 ## The constructors
 ### Sender
