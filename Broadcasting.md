@@ -7,7 +7,7 @@ The `Broadcasting` subsystem in raptor consists of three main components:
 | `Broadcast`| Use the `send` function on a sender to send out a broadcast message.<br/>It contains three members:<br/>`from` - the sender of the broadcast<br/>`title` - the name of the broadcast (this one must pass the message_filter of a receiver)<br/>`data` - optional struct that holds any additional data for this broadcast.|
 
 How to use the subsystem:
-If you want to send something, just call `BROADCASTER.send(your_sender|self, "your_message", [your_data_struct])`.
+If you want to send something, just call<br/>`BROADCASTER.send(your_sender|self, "your_message", [your_data_struct])`.
 
 Here is a small example:
 ```js
