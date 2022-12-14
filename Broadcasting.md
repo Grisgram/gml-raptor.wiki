@@ -44,17 +44,6 @@ var snd = new Sender();
 The `Sender` has no constructor parameters. You can create as many as you like.
 
 ### Receiver
-`Receiver(_name, _message_filter, _callback = undefined, _one_shot = false)`
-```js
-var rcv = new Receiver("super-receiver", "*message*", myCallbackFunction);
-```
-Every receiver must have a unique name for a Sender, so it can find specific receivers if needed.<br/>
-The second parameter is the `message_filter` which defines the messages that will be received by the third parameter:<br/>
-The `callback_function`. This gets invoked whenever a message is sent that matches the filter.<br/>
-The callback receives 1 parameter: The `Broadcast` instance that has been sent.
-
-The last parameter, `one_shot` allows you to create special "receive only 1 message"-receivers. Sometimes it happens in games that you want to track only the _next occurrence_ of something. This is, where this parameter becomes handy, as you can create a one-shot receiver, which will be automatically removed after it received a message.
-
 ---
 ⚠️ **PRO TIPP**<br/>
 If your callback function returns `true`, this receiver will be removed after processing the message. This is a comfortable shortcut to remove a receiver, after its work is done.
@@ -66,10 +55,18 @@ If the callback function doesn't return anything, the receiver stays in the queu
 ---
 
 ### Broadcast
-`Broadcast(_from, _title, _data = undefined)`
+`__broadcast(_from, _title, _data = undefined)`
 ```js
-var bc = new Broadcast(self, "my-cool-event", { eventData : someCoolArray });
+var bc = new __broadcast(self, "my-cool-event", { eventData : someCoolArray });
 ```
-You need to provide the sender (the object instance sending the event). This parameter may be set to `undefined` if no sender is available.<br/>
-The second parameter contains the `title` of the broadcast and will be matched against all `message_filters` of the receivers in the `Sender`.<br/>
-The third parameter is optional, but may provide here any struct to be delivered to the receivers.
+You do not have to create `__broadcast` instances for yourself, they are shown here, as the _callback_ of a receiver gets one of these as its only parameter. You can access the members of the broadcast in the callback:
+
+```js
+BROADCASTER.add_receiver("kill_monsters_achievement_counter", "*_died",
+    function(broadcast) {
+        // Here you can access all data in the broadcast like this:
+        // broadcast.from  --> contains the sender of the message
+        // broadcast.title --> the title of the message (like "dragon_died")
+        // broadcast.data  --> an optional data struct containing additional info or <undefined>
+    }
+```
