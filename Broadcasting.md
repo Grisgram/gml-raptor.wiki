@@ -21,10 +21,6 @@ snd.add_receiver(rcv);
 snd.send(new Broadcast(self, "dragon_died"));
 ```
 
-**HINT:** To avoid creating `new Broadcast`s for every message, you can prepare them and store them
-in instance variables for an object or even globally and then you can reuse broadcasts.
-Just take care, that you adapt the data{} struct if necessary before sending.
-
 ## The message_filter
 In larger games, there are many messages sent through the senders and a receiver normally does not need to catch all of them. 
 As an example, the achievement receiver in the code shown above shall only count, when a monster dies, so it receives only messages that end with `_died`.
