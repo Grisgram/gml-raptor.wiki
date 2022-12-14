@@ -26,7 +26,7 @@ If you add a receiver with an already existing name, it will replace the former 
 
 `raptor` also uses the broadcasting system internally, all its messages are prefixed with `__raptor_<message_name>` to avoid collisions with your own custom messages.<br/>
 However, it might be handy to listen to some of the `raptor`-internal messages, as some of them can be of interest for your running game.<br/>
-You can find the full list of internal messages at [[Raptor-internal broadcasts]]
+You can find the full list of internal messages at [[Raptor-internal broadcasts]].
 
 
 ## The message_filter
