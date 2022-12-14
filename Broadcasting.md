@@ -3,7 +3,7 @@ The `Broadcasting` subsystem in raptor consists of three main components:
 | Class | Description |
 |---|---|
 |`Sender`| This is your main object.<br/>The Sender is kind of a radio-station, sending out broadcasts to all listening receivers.<br/>Just create a `new Sender()` and add receivers to it.<br/>**NOTE:** gml-raptor creates one Sender in the `GAMECONTROLLER` object. It can be accessed through the `BROADCASTER` macro. This macro will always point to a valid `Sender`.|
-| `Receiver`| When using the `add_receiver` function of your `sender`, a receiver is built with the given name, message_filter and callback.<br/>Use `remove_receiver` with its name to stop receiving messages in its callback.|
+| `Receiver`| When using the `add_receiver` function of your `sender`, a receiver is built with the given name, message_filter and callback.<br/>The callback will receive one parameter, a `Broadcast` instance.<br/>It offers these three values:<br/>`from` - The sender of the broadcast<br/>`title` - The message title/name<br/>`data` - (optional) additional data struct<br/>Use `remove_receiver` with its name to stop receiving messages in its callback.|
 | `Broadcast`| Use the `send` function on a sender to send out a broadcast message.<br/>It contains three members:<br/>`from` - the sender of the broadcast<br/>`title` - the name of the broadcast (this one must pass the message_filter of a receiver)<br/>`data` - optional struct that holds any additional data for this broadcast.|
 
 How to use the subsystem:
