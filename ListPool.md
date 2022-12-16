@@ -75,7 +75,7 @@ In most `Animations` and `StateMachines` there is no need for a specific `Step` 
 ```
 ---
 ⚠️ **PRO TIPP**<br/>
-To optimize performance of the `process_all` method, there's a flag you can set on objects to skip them from being processed. This is especially useful, if you have a large amount of items in a list pool and if you only want to process a subset of them.
+To optimize performance of the `process_all` method, there's a flag you can set on objects/structs to skip them from being processed. This is especially useful, if you have a large amount of items in a list pool and if you only want to process a subset of them.
 
 Instead of doing a first-line-exit in the step-function (which is _still_ a function call that will cost some CPU cycles, you can set
 
