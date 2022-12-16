@@ -82,6 +82,7 @@ Instead of doing a first-line-exit in the step-function (which is _still_ a func
 ```js
     __listpool_processible = false;
 ```
+
 in any struct or object that is contained in the `ListPool`.<br/>
 `raptor` uses this flag internal on its `StateMachine`s. When they enter a state, that does not have a `step` function declared, this flag is set to false to increase processing speed of all existing `StateMachine`s.
 ---
