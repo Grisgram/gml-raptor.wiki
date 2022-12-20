@@ -29,6 +29,7 @@
         * [[Savefile structure]]
         * [[Planning your Savegame]]
         * [[Workflow and User Events]]
+        * [[Invoking Constructors]]
         * [[Savegame functions]]
     * [[LG Localization]]
         * [[The LG(...) Function]]
