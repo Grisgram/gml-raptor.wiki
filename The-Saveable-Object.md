@@ -44,10 +44,8 @@ More on the exact timing and what you should do when using the `User Events` or 
 ```JS
 /// @function		onGameSaving()
 /// @description	invoked per instance during game save
-/// @returns {struct}	data struct to be saved
 onGameSaving = function() {
 	log(MY_NAME + ": onGameSaving (auto-apply data variable)");
-	return data;
 };
 
 /// @function		onGameSaved()
@@ -58,10 +56,8 @@ onGameSaved = function() {
 
 /// @function		onGameLoading(loaded_data)
 /// @description	occurs when this object has been loaded
-/// @param {struct}	loaded_data - the data struct loaded
-onGameLoading = function(loaded_data) {
+onGameLoading = function() {
 	log(MY_NAME + ": onGameLoading (auto-apply data variable)");
-	data = loaded_data;
 }
 
 /// @function		onGameLoaded()
