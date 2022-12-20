@@ -54,4 +54,6 @@ if (!SAVEGAME_LOAD_IN_PROGRESS) {
 
 ---
 
-More details on the helper functions above and all other available supporting functions of the `Savegame` system can be found in [[Savegame functions]].
+Next, you should read, how the Savegame System invokes constructors of your script classes when loading the game. Find it out in [[Invoking Constructors]].
+
+
