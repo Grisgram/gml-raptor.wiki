@@ -58,8 +58,7 @@ To solve this, a little more effort is necessary, but if you read the following 
 // So all data, like current frame, delay, loop count, rotation IS THERE, 
 // it's just not a working "Animation" instance.
 
-// To solve this, we remember the loaded data in a temp variable
-// and we clean out all maybe existing dead pointers to functions 
+// To solve this, we need to clean up the loaded data from all relics of dead functions
 // by invoking ".reset_triggers()" on the restored object
 // So, the "setup_animation" function will look like this:
 
