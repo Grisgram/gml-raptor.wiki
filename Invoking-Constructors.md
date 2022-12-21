@@ -26,4 +26,4 @@ The constructor must be invoked without any arguments.
 The call to `savegame_construct` registers the class name (the parameter must be _exactly_ the class name you want to construct, and it is case-sensitive!) and a marker for every instance of this struct-class is set when saving the game.
 Upon load, the Savegame System finds those markers and invokes the constructor of the class before assigning all the loaded member values to it.
 
-More details on the helper functions above and all other available supporting functions of the `Savegame` system can be found in [[Savegame functions]].
+Invoking constructors and restoring classes from a savegame faces some limitations you must be aware of. Read about it in [[Unrecoverable classes]].
