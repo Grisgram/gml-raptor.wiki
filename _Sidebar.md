@@ -30,6 +30,7 @@
         * [[Planning your Savegame]]
         * [[Workflow and User Events]]
         * [[Invoking Constructors]]
+        * [[Unrecoverable classes]]
         * [[Savegame functions]]
     * [[LG Localization]]
         * [[The LG(...) Function]]
