@@ -24,11 +24,11 @@ Here is the documentation and signature of those two callbacks:
 
 ### onQueryHit
 ```JS
-/// @function		onQueryHit(first_query_table, current_query_table, item_dropped)
+/// @function		onQueryHit(item_dropped, first_query_table, current_query_table)
 /// @description	An item got dropped
+/// @param {race_item} 	item_dropped		The race struct (race_result_entry) that just dropped.
 /// @param {race_table} first_query_table	The struct of the topmost table that started the current query
 /// @param {race_table} current_query_table	The struct of the table where the dropped item here is contained in
-/// @param {race_item} 	item_dropped		The race struct (race_result_entry) that just dropped.
 ```
 
 # RaceController
