@@ -36,7 +36,7 @@ This is a controller item that will load a json-table when it gets created. The 
 
 ---
 
-** NOTE:** Usage of a RaceController in your game is totally optional!
+**NOTE:** Usage of a RaceController in your game is totally optional!
 
 ---
 
