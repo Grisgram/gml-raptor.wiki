@@ -1,3 +1,5 @@
+Please note: This feature is only available in gml-raptor v2.5 and later!
+
 There is one big thing, game developers often struggle with: 
 
 _"What if I update the game and it now requires data that is not available in old savegames?"_
