@@ -30,6 +30,8 @@ Imagine, you load a savegame version 1 and the current version is 4, then savega
 NOTE: The upgrade methods are called on the newly created object, just BEFORE onGameLoading,
 UserEvent15 and onGameLoaded are invoked.
 
+Make sure to place these methods in the `CREATE` event of your object, so the method is known when the object is created!
+
 ---
 
 This all sounds way more complicated than it is. Let's continue with the imaginary situation of loading a version 1 file in a version 4 game.<br/>
