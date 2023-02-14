@@ -1,4 +1,4 @@
-Please note: This feature is only available in gml-raptor v2.5 and later!
+Please note: This feature is only available in `gml-raptor v2.5` and later!
 
 There is one big thing, game developers often struggle with: 
 
