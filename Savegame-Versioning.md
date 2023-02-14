@@ -55,3 +55,7 @@ savegame_upgrade_version4 = function() {
 ```
 
 An example implementation can be found in the `ProfileData` object of the `gml-raptor-demo` project.
+
+---
+
+Continue reading in [[Workflow and User Events]].
