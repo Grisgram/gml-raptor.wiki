@@ -28,6 +28,7 @@
         * [[The Saveable Object]]
         * [[Savefile structure]]
         * [[Planning your Savegame]]
+        * [[Savegame versioning]]
         * [[Workflow and User Events]]
         * [[Invoking Constructors]]
         * [[Unrecoverable classes]]
