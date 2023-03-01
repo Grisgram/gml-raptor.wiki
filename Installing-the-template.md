@@ -2,7 +2,7 @@
 The installation instructions here do not work 100% with the current version of GameMaker!
 With the upcoming `2.5` release of `raptor`, this page will be updated. A fix has already been implemented but is not live (yet).
 
-In the meantime, please use the `.yyz` file and simply create a new project from this file. Shouldn't be long until the 2.5 releae.
+In the meantime, please use the `.yyz` file and simply create a new project from this file. Shouldn't be long until the 2.5 release.
 Cheers,
 Gris
 
