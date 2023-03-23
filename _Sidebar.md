@@ -60,5 +60,6 @@
     * [[Tools, other Objects and Helpers]]
         * [[ListPool]]
         * [[Little Helpers]]
+        * [[CanvasDrawer]]
         * [[Broadcasting]]
             * [[Raptor-internal broadcasts]]
