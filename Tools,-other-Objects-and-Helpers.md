@@ -20,5 +20,6 @@ To name the most useful contents of the `Tools` folder, here is an almost-comple
 |`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
 |`ParticleManager`|Helps in organizing particle systems, types and emitters|
 |`override`|A helper function that lets you override object methods by keeping a reference to the original as `base`|
+|[[CanvasDrawer]]|A wrapper object for the _Canvas_ library by @tabularelf which draws a Canvas as if it were a sprite|
 |[[Little Helpers]]|A group of functions that did not fit anywhere else, like `is_any_of(..)`, `is_between(..)` and similar micro functions|
 |`UnitTest`|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
