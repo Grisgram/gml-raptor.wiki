@@ -6,6 +6,7 @@ You can find it in Edit -> Preferences -> Paths
 
 Extract the `gml-raptor-template-x.y.zip` project template from this repository to the folder set here.
 
+# Running the install script
 You will find **two command scripts** (one for Windows, one for Linux) after extracting the zip.<br/>
 To have the template show up in your GameMaker Studio, run the script for your OS. It does nothing complicated, just adds a line into the `template_projects` file of the GameMaker settings.
 
