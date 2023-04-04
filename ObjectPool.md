@@ -78,6 +78,13 @@ onPoolDeactivate = function() {
 }
 ```
 
+---
+
+**REMEMBER:** Both of these methods should be placed in the `Create` event of your object!
+
+---
+
+
 # Object pool names
 In theory, you can put all your pooled objects into a single pool. In reality, you might not want that. I suggest, that you create one pool (i.e. use a unique pool name) for each _type_ of pooled object, like "Bullets", "Critters", "Sparks", ... etc.<br>
 The more different types of objects you put into a single pool, the longer it takes to find an object of the requested type. If all your pools only contain one single type of object, you run the pools at maximum performance, as every request can always take the _first_ available object out of the pool, it never has to search through the pool to find an object of the requested type.
