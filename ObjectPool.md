@@ -45,3 +45,35 @@ That's it for the most simple usage of object pooling.
 But of course, there's more. Because at the moment, we have taken one very important step out of sight with these pools: The _Code_ in the create event! What, if we need to set up things every time a bullet appears? If the create event does never run again, how can we do that?
 
 The answer is quite simple: The object pools of raptor utilize two callback functions: `onPoolActivate` and `onPoolDeactivate` which you implement in your create event of the object.
+
+## onPoolActivate
+This callback is invoked every time, an object is taken out of a pool. _Even if a new object is created, this callback will get invoked!_<br>
+So, for pooled object, you put your initialization code in this function, and all is good.
+The exact timing of this callback is "just after it has been activated or created", it is already in the scene when this runs.<br>
+
+These values are applied to the object by default, _before_ `onPoolActivate` gets invoked:<br>
+The `x` and `y` position of the object requesting this object from the pool. So, if you player object requests a new bullet from the pool it will by default be placed at the player object's position. That's why you may want to adjust that in your `onPoolActivate` callback.<br>
+If the requesting object can't be determined (`self` does not point to an object instance), no coordinates get applied.
+
+
+Here's an example:
+```js
+onPoolActivate = function() {
+    PLAYER_OBJ.ammo--;
+    x = PLAYER_OBJ.x - 30;
+    y = PLAYER_OBJ.y - 30;
+    image_alpha = 0.5;
+    image_blend = c_red;
+    // ...and a thousand other init things you may want to do
+}
+```
+
+## onPoolDeactivate
+This callback occurs, whenever an object is put back into a pool. The exact timing is "just before the object gets deactivated", so it is still in the scene when this callback runs.
+
+```js
+onPoolDeactivate = function() {
+    global.achievements.bullets_fired++;
+    image_alpha = 0;
+}
+```
