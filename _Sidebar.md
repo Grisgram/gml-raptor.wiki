@@ -58,6 +58,7 @@
         * [[InputBox]]
         * [[MessageBox Functions]]
     * [[Tools, other Objects and Helpers]]
+        * [[ObjectPool]]
         * [[ListPool]]
         * [[Little Helpers]]
         * [[CanvasDrawer]]
