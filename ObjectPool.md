@@ -44,7 +44,7 @@ That's it for the most simple usage of object pooling.
 # Object pool callbacks
 But of course, there's more. Because at the moment, we have taken one very important step out of sight with these pools: The _Code_ in the create event! What, if we need to set up things every time a bullet appears? If the create event does never run again, how can we do that?
 
-The answer is quite simple: The object pools of raptor utilize two callback functions: `onPoolActivate` and `onPoolDeactivate` which you implement in your create event of the object.
+The answer is quite simple: The object pools of `raptor` utilize two callback functions: `onPoolActivate` and `onPoolDeactivate` which you implement in your create event of the object.
 
 ## onPoolActivate
 This callback is invoked every time, an object is taken out of a pool. _Even if a new object is created, this callback will get invoked!_<br>
