@@ -62,5 +62,4 @@ Executes the specified `func` after a waiting time of `delay` frames.
 /// @param {int} delay		Number of frames to wait
 /// @param {func} func		The function to execute
 /// @param {struct} data	An optional data struct to be forwarded to func. Defaults to undefined.
-/// @param {int} repeats	An optional repeat counter. Default to 1. A value of -1 means "forever".
 ```
