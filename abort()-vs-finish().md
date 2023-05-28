@@ -6,6 +6,6 @@ In `Version 2.6` and later, the `Animation` class is extended by a new method, `
 
 These images here shall visualize, how the two methods work:
 
-![abort-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/ac53217a-b166-4eee-a2d4-a1596dafea3b)
+![abort-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/12326695-8dce-40ae-a478-10c9a3d672fc)
 
-![finish-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/43a08306-a7b8-4410-a9ea-0c7405e121ac)
+![finish-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/71de2d16-c31a-45aa-a564-a2164012e179)
