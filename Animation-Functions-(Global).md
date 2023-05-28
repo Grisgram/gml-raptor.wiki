@@ -20,6 +20,24 @@ These functions will help you organize your `Animations` and provide some shortc
 /// @param {instance} owner  The owner that will have its animations removed.
 ```
 
+## animation_pause_all
+```JS
+/// @function		animation_pause_all(owner = self)
+/// @description	Set all registered animations for the specified owner to paused state.
+///			NOTE: Set the owner to <undefined> to pause ALL existing animations!
+///			This bulk function is very handy if you have a "pause/resume" feature in your
+///			game and you want to "freeze" the scene.
+```
+
+## animation_resume_all
+```JS
+/// @function		animation_resume_all(owner = self)
+/// @description	Set all registered animations for the specified owner to running state.
+///			NOTE: Set the owner to <undefined> to resume ALL existing animations!
+///			This bulk function is very handy if you have a "pause/resume" feature in your
+///			game and you want to "unfreeze" the scene.
+```
+
 ## is_in_animation
 ```JS
 /// @function		is_in_animation(owner = self, name = undefined)
