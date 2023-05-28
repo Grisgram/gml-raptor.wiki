@@ -247,6 +247,21 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 /// @description	Stop immediately, but finished trigger WILL fire!
 ```
 
+## finish
+```JS
+/// @function		finish()
+/// @description	Fast forward until the end of the animation, invoking all triggers on the way.
+///			The function uses the current delta_time as time step until the end of the animation is reached.
+///			If the animation is paused, the paused state is lifted for the operation.
+///			Repeats will be set to 1, so only the current iteration will be finished.
+///			Both variables (paused and repeats) are set back to their original values when the end of the
+///			sequence is reached.
+///			ATTENTION! This function uses a "while" loop to process frame-by-frame as fast as possible
+///			Use with care in animation sequences (followed_by... etc) as this function will only
+///			fast-forward the _current_ animation, not the entire sequence, so with the next frame, a sequence
+///			will continue with the next animation in the sequence at normal speed.
+```
+
 ## reset
 ```JS
 /// @function		reset()
