@@ -53,6 +53,7 @@
         * [[Animation Chaining]]
         * [[Animation Functions (Class)]]
         * [[Animation Functions (Global)]]
+        * [[abort() vs finish()]]
     * [[UI Basic Controls]]
         * [[Configuring Controls]]
         * [[InputBox]]
