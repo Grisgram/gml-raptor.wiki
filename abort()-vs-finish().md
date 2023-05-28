@@ -6,6 +6,13 @@ In `Version 2.6` and later, the `Animation` class is extended by a new method, `
 
 These images here shall visualize, how the two methods work:
 
-![abort-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/12326695-8dce-40ae-a478-10c9a3d672fc)
+![abort](https://github.com/Grisgram/gml-raptor/assets/19487451/1e00be41-f5f8-4cea-981b-16de661a45e5)
 
-![finish-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/71de2d16-c31a-45aa-a564-a2164012e179)
+![finish](https://github.com/Grisgram/gml-raptor/assets/19487451/1be0c2d8-d628-4b10-aca1-2f1738653efd)
+
+## paused and finished states
+An `Animation` can be in a paused state (by invoking the `pause()` method) or it can be finished already. In the latter case, nothing happens, when you invoke `abort()` or `finish()`, but both methods will ignore the `paused` state and bring the animation to an end.
+
+It is important, that you are aware of this.
+
+However, both internal flags (_paused_ and _finished_) are set to the state they had before after `abort()` or `finish()` are complete.
