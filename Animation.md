@@ -38,3 +38,5 @@ Read on in
 |[[Animation Chaining]]|Connect and loop animations to form sequences|
 |[[Animation Functions (Class)]]|A complete list of `Animation` functions|
 |[[Animation Functions (Global)]]|A complete list of `Animation` support functions|
+|[[abort() vs finish()]]|How to end an `Animation` early|
+
