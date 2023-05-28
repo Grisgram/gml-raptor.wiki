@@ -65,3 +65,7 @@ These functions will help you organize your `Animations` and provide some shortc
 ///					finishes (A finished_trigger will be added for you).
 /// @returns {Animation}
 ```
+
+---
+
+Continue in [[abort() vs finish()]].
