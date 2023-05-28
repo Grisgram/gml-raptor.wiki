@@ -5,3 +5,7 @@ In `Version 2.6` and later, the `Animation` class is extended by a new method, `
 `.finish()` does more. It performs a _fast_forward_ of the entire animation, simulating all remaining frames and thus also invokes all the _frame_triggers_ on the way. This means, this method takes longer to return, but ensures, that all frames (based on the current `delta_time`) are processed. See it as a "do all remaining frames in the current frame". In reality, this is very fast, but it depends on the animation length. If there are 10 frames left to process, it will be done almost instantly, if this is a 2-minute-animation of 10,000 frames, expect some milliseconds to pass until this function returns.
 
 These images here shall visualize, how the two methods work:
+
+![abort-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/ac53217a-b166-4eee-a2d4-a1596dafea3b)
+
+![finish-vis](https://github.com/Grisgram/gml-raptor/assets/19487451/43a08306-a7b8-4410-a9ea-0c7405e121ac)
