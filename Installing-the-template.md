@@ -1,6 +1,6 @@
 # Template Folder Setup
 GameMaker has a folder setting for where the project templates are stored.
-You can find it in Edit -> Preferences -> Paths
+You can find it in File -> Preferences -> Paths
 
 ![image](https://user-images.githubusercontent.com/19487451/174782164-2640ded3-bc5f-4e55-8fa6-dbf386243a65.png)
 
