@@ -128,6 +128,13 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @returns {State} 	The requested state or undefined if there is none.
 ```
 
+## get_active_state
+```JS
+/// @function get_active_state()
+/// @description	Get the state instance of the currently active state
+/// @returns {State} 	The requested state or undefined if there is none.
+```
+
 ## rename_state
 ```JS
 /// @function rename_state(old_name, new_name)
