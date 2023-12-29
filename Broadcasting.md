@@ -12,7 +12,7 @@ If you want to send something, just call<br/>`BROADCASTER.send(your_sender|self,
 Here is a small example:
 ```js
 var snd = new Sender();
-snd.add_receiver("achievement_counter", "*_died", my_achievement_counter_function);
+snd.add_receiver(self, "achievement_counter", "*_died", my_achievement_counter_function);
 ```
 
 ... when a monster dies you could invoke
@@ -23,6 +23,10 @@ snd.send(self, "dragon_died");
 ## Naming your messages and receivers
 It is very important to know, that the `name`s of your receivers must be **system-wide unique**!<br/>
 If you add a receiver with an already existing name, it will replace the former one.
+
+> ⚠️ **Keep in mind:** Adding a receiver with the same name as an existing one, will replace the existing. So take care, how you name your receivers, as this can be a useful feature, or a trap, depending on how you use it.<br/>
+> As an example, naming a receiver `"active_weapon"` might be a good idea, as any weapon that gets activated could just add itself as a receiver under the same name and replacing the so-far active weapon with itself in one go.<br/>
+> On the other hand, naming a receiver in a monster `"active_weapon"` is a bad idea, when there are many monsters on the screen, they would permanently replace each other for the broadcast. To have a unique name for each instance, consider using the macro `MY_NAME` as part of the receiver name, like `MY_NAME + "active_weapon"`, as this resolves to the object name plus the instance id and it always delivers a unique string for one object instance.
 
 `raptor` also uses the broadcasting system internally, all its messages are prefixed with `__raptor_<message_name>` to avoid collisions with your own custom messages.<br/>
 However, it might be handy to listen to some of the `raptor`-internal messages, as some of them can be of interest for your running game.<br/>
