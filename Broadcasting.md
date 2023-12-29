@@ -75,7 +75,7 @@ var bc = new __broadcast(self, "my-cool-event", { eventData : someCoolArray });
 You do not have to create `__broadcast` instances for yourself, they are shown here, as the _callback_ of a receiver gets one of these as its only parameter. You can access the members of the broadcast in the callback:
 
 ```js
-BROADCASTER.add_receiver("kill_monsters_achievement_counter", "*_died",
+BROADCASTER.add_receiver(self, "kill_monsters_achievement_counter", "*_died",
     function(broadcast) {
         // Here you can access all data in the broadcast like this:
         // broadcast.from  --> contains the sender of the message
