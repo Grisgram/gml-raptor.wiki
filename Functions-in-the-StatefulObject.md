@@ -26,7 +26,7 @@ The most powerful of the convenience functions. Very often, you want to change t
 This function will do exactly this for you.
 
 ```js
-/// @function sprite_animate_once(_sprite_index, _finished_callback)
+/// @function 		sprite_animate_once(_sprite_index, _sprite_index_after = undefined, _finished_callback)
 /// @description	Switch to the given sprite and let the animation run once.
 ///			When finished, the sprite is set to _sprite_index_after or
 ///			frozen at the last frame (if no _after is set).
