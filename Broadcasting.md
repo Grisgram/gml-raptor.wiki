@@ -65,15 +65,6 @@ Instead of keeping the receiver in an instance variable and then referencing it 
 
 If the callback function doesn't return anything, the receiver stays in the queue (which is the default).
 
----
-
-### Broadcast
-`__broadcast(_from, _title, _data = undefined)`
-```js
-var bc = new __broadcast(self, "my-cool-event", { eventData : someCoolArray });
-```
-You do not have to create `__broadcast` instances for yourself, they are shown here, as the _callback_ of a receiver gets one of these as its only parameter. You can access the members of the broadcast in the callback:
-
 ```js
 BROADCASTER.add_receiver(self, "kill_monsters_achievement_counter", "*_died",
     function(broadcast) {
@@ -82,4 +73,37 @@ BROADCASTER.add_receiver(self, "kill_monsters_achievement_counter", "*_died",
         // broadcast.title --> the title of the message (like "dragon_died")
         // broadcast.data  --> an optional data struct containing additional info or <undefined>
     }
+```
+
+---
+
+### Broadcast
+The `Broadcast` is the object sent to your callback method, when you `Send` a broadcast.
+It contains these members:
+
+|Member|Datatype|Contains|
+|---|---|---|
+|`uniqueid`|integer|Every broadcast has a uniqueid. It's a numeric value, unique for each `send` call, counting up|
+|`handled`|bool|Initialized with `false`. Set it to true, to mark this broadcast as being `done`.<br/>The `send` loop will abort then and stop sending this broadcast to the remaining recipients|
+|`from`|object instance|The `sender` of this broadcast|
+|`title`|string|The string you set as `title` argument to the send method|
+|`data`|struct|Any custom data struct you supplied to the `send` method|
+
+When you `send` this broadcast...:
+
+```js
+BROADCASTER.send(self, "monster_died", { monster_id: 42 }));
+```
+
+...this will be received by all registered receivers, whose filter matches:
+```js
+{
+    sender = (whoever has been `self` in the send-call above)
+    title = "monster_died" (as string)
+    handled = false
+    uniqueid = integer number
+    data = {
+        monster_id: 42
+    }
+}
 ```
