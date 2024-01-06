@@ -16,7 +16,8 @@
     * [[Debug and Log Configuration]]
 
 * Shaders
-    * [[GrayScaleShader]]
+    * [[Shaders in raptor]]
+        * [[GrayScaleShader]]
 
 * All subsystems explained
     * [[raptor's object model]]
