@@ -17,7 +17,7 @@
 
 * Shaders
     * [[Shaders in raptor]]
-        * [[GrayScaleShader]]
+    * [[GrayScaleShader]]
 
 * All subsystems explained
     * [[raptor's object model]]
