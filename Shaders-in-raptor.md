@@ -6,5 +6,5 @@ Starting in this version, the first shader, the `GrayScaleShader` has been intro
 ## Shaders contained in `raptor`
 |Shader|Description
 |---|---|
-|[[GrayscaleShader]]|A simple shader, that renders any object as grayscale<br/>with the commonly used multipliers of `[0.299, 0.587, 0.114]`
+|`[[GrayscaleShader]]`|A simple shader, that renders any object as grayscale<br/>with the commonly used multipliers of `[0.299, 0.587, 0.114]`
 
