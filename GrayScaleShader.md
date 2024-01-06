@@ -1,10 +1,12 @@
-With version `2.7`, `raptor` will start to build up its own pool of useful simple shaders.<br/>
-Most of them will work on a per-object basis and not post-processing, but we will see, what the future holds.
+This is a very simple, straightforward shader, which does not need any parameters or configuration.<br/>
+It will render everything in grayscales using the multipliers `[0.299, 0.587, 0.114]` for RGB while activated.
 
-Starting in this version, the first shader, the `GrayScaleShader` is introduced to `raptor`.
+To render a single object with this shader, use code like this:
+```js
+	shader_set(GrayScaleShader);
+	draw_self();
+	shader_reset();
 
-## Shaders contained in `raptor`
-|Shader|Description
-|---|---|
-|`GrayscaleShader`|A simple shader, that renders any object as grayscale<br/>with the commonly used multipliers of `[0.299, 0.587, 0.114]`
+```
 
+That's it! Now your object will look grayscaled.
