@@ -15,6 +15,9 @@
     * [[Utility and Helper #macros]]
     * [[Debug and Log Configuration]]
 
+* Shaders
+    * [[GrayScaleShader]]
+
 * All subsystems explained
     * [[raptor's object model]]
     * [[Controllers]]
