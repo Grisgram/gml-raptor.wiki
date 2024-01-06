@@ -9,7 +9,7 @@ The flag `protect_ui_events` prevents all `mouse_*` events from being sent to yo
 * a popup layer group is open and your object is not in any of the popup layers
 * it is not enabled (`is_enabled` is set to false)
 
-This is true by default to avoid, that your buttons in the normal UI layer receive click events while a popup message (like a `MessageBox`) is shown to the user.
+This is `true` by default to avoid, that your buttons in the normal UI layer receive click events while a popup message (like a `MessageBox`) is shown to the user.
 
 ---
 
