@@ -46,6 +46,7 @@
         * [[StateMachine Functions]]
         * [[StatefulObject]]
         * [[Shared States]]
+        * [[Functions in the StatefulObject]]
     * [[Animation]]
         * [[Using AnimCurves]]
         * [[Animation meets StateMachine]]
