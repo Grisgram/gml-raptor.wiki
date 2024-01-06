@@ -40,12 +40,14 @@ sprite_animate_once = function(_sprite_index, _sprite_index_after = undefined, _
 ```
 
 Here are some example usages:
+By skipping the second argument (no "after" sprite), this function will freeze the animation (`image_speed = 0`) at the last frame of the supplied sprite in the first argument.
 ```js
 sprite_animate_once(sprPlayerDie,, function() {
     log("Player die animation finished.");
 });
 ```
 
+By supplying an "after" sprite, the function will set this sprite as the `sprite_index` at frame 0 when the first animation finished. Used clever, you can write entire animation chains with this one by stacking calls of `sprite_animate_once` in each finished_callback of the animation before.
 ```js
 sprite_animate_once(sprPlayerAttack, sprPlayerIdle, function() {
     log("Player finished attacking animation and now shows idle animation again");
