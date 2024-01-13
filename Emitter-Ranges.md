@@ -23,7 +23,8 @@ static emitter_set_range = function(name_or_emitter, xmin, xmax, ymin, ymax, sha
 ### emitter_move_range_by
 ```js
 /// @function		emitter_move_range_by(name_or_emitter, xdelta, ydelta)
-/// @description	Move the range of the emitter by the specified delta, keeping its size, shape and distribution.
+/// @description	Move the range of the emitter by the specified delta, keeping its size, 
+///			shape and distribution.
 ///			Use this, if an emitter shall follow another object on screen (like the mouse cursor)
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {real} xdelta		The horizontal distance to move
