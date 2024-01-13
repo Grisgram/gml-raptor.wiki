@@ -8,7 +8,7 @@ When you have your ParticleManager obtained through `PARTSYS` or `PARTSYS[i]`, y
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particles_per_frame The number of particles to emit each frame
 /// @param {string} particle_name	In the Particle Editor you set a default particle type for an emitter,
-///					however, you MAY override this here by specifying a different particle type.
+///					however, you MAY override this by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static stream = function(name_or_emitter, particles_per_frame = 1, particle_name = undefined) {
 ```
@@ -23,7 +23,7 @@ static stream = function(name_or_emitter, particles_per_frame = 1, particle_name
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particles_per_frame The number of particles to emit each frame
 /// @param {string} particle_name	In the Particle Editor you set a default particle type for your emitter,
-///					however, you MAY override this here by specifying a different particle type.
+///					however, you MAY override this by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static stream_at = function(xpos, ypos, name_or_emitter, particles_per_frame = 1, particle_name = undefined) {
 ```
@@ -43,7 +43,7 @@ static stream_stop = function(name_or_emitter) {
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particle_count	The number of particles to emit at once
 /// @param {string} particle_name	In the Particle Editor you set a default particle type for your emitter,
-///					however, you MAY override this here by specifying a different particle type.
+///					however, you MAY override this by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static burst = function(name_or_emitter, particle_count = 32, particle_name = undefined) {
 ```
@@ -58,7 +58,7 @@ static burst = function(name_or_emitter, particle_count = 32, particle_name = un
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particle_count	The number of particles to emit at once
 /// @param {string} particle_name	In the Particle Editor you set a default particle type for your emitter,
-///					however, you MAY override this here by specifying a different particle type.
+///					however, you MAY override this by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static burst_at = function(xpos, ypos, name_or_emitter, particle_count = 32, particle_name = undefined) {
 ```
