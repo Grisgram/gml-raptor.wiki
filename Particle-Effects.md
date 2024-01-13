@@ -31,7 +31,8 @@ On the `Export` tab, choose `GML Raptor` from the dropdown box, and you see thre
 |`PARTSYS Index`|int|This very important value needs a bit more explanation, read on below in the _RoomController Setup_|
 
 ## 3. Setup in the `RoomController`
-The `RoomController` offers an instance variable that you should set in the room, where you want to use the particles: `particle_layer_names`
+The `RoomController` offers an instance variable that you should set in the room, where you want to use the particles: `particle_layer_names`.
+
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/77da83c6-10fb-4a1b-a581-b22ee511a2e0)
 
 * If you do not have any particles in your room, leave the value as `undefined`.
