@@ -13,7 +13,7 @@ The ParticleManager offers many useful function to start, control, burst or stop
 
 ## What is a particle, what is an emitter?
 When you write with a pen on a sheet of paper, the tip of your pen is the _emitter_ and the ink that makes the words visible is the _particles_.<br/>
-In other words, an _emitter_ creates _particles_. While you will not get exclusive control over each single particle you create (normally you create hundreds of them and they have their rules set through the Particle Editor), you _do_ have control over the emitter.<br/>
+In other words, an _emitter_ creates _particles_. While you will not get exclusive control over each single particle you create (normally you create hundreds of them and they have their rules set through the _Particle Editor_), you _do_ have control over the emitter.<br/>
 
 An emitter can _stream_ or _burst_ particles.<br/>
 A _stream_ is a constant... well... stream of particles coming out of the emitter. Where exactly they appear is defined by the _emitter range_. How many appear, is defined by the _particles_per_frame_ argument.<br/> 
