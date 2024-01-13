@@ -52,3 +52,6 @@ function setup_particle_types() {
 When you hit the `Export` Button in the `Particle Editor`, it copies a lot of GML code to the clipboard. Just open this script and paste the code generated into this function.
 
 That's it! Now you can use your designed particles with `raptor`!
+
+Now, with the particle types and emitters set up in your room, it's time to look at their usage in the _Room Designer_ in GameMaker and in code during runtime of your game.
+Read on at [[Particle Effects Runtime]].
