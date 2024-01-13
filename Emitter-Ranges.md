@@ -3,3 +3,51 @@ Each emitter has a _range_. This is a geometric shape (a rectlange, a diamond, a
 However, at runtime there will be the need to set the range at specific coordinates (imagine a flame-effect for a torch, where you emit fire particles to make the flame come to life,... you will want to move the range near the center of the torch, where the flame starts).
 
 You control the range of an emitter with these functions:
+
+### emitter_set_range
+```js
+/// @function		emitter_set_range(name_or_emitter, xmin, xmax, ymin, ymax, shape, distribution)
+/// @description	Set the range of an emitter
+/// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
+/// @param {real} xmin		The left edge of the range
+/// @param {real} xmax		The right edge of the range
+/// @param {real} ymin		The top edge of the range
+/// @param {real} ymax		The bottom edge of the range
+/// @param {constant} shape	The shape of the range. Must be one of
+///				ps_shape_diamond, ps_shape_ellipse, ps_shape_line, ps_shape_rectangle
+/// @param {constant} distribution	The distribution algorithm. Must be one of
+///					ps_distr_gaussian, ps_distr_invgaussian, ps_distr_linear
+static emitter_set_range = function(name_or_emitter, xmin, xmax, ymin, ymax, shape, distribution) {
+```
+
+### emitter_move_range_by
+```js
+/// @function		emitter_move_range_by(name_or_emitter, xdelta, ydelta)
+/// @description	Move the range of the emitter by the specified delta, keeping its size, shape and distribution.
+///			Use this, if an emitter shall follow another object on screen (like the mouse cursor)
+/// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
+/// @param {real} xdelta		The horizontal distance to move
+/// @param {real} ydelta		The vertical distance to move
+static emitter_move_range_by = function(name_or_emitter, xdelta, ydelta) {
+```
+
+### emitter_move_range_to 
+```js
+/// @function		emitter_move_range_to(name_or_emitter, newx, newy)
+/// @description	Move the range of the emitter a new position, keeping its shape and distribution.
+///			Use this, if an emitter shall follow another object on screen (like the mouse cursor)
+/// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
+/// @param {real} newx		The new x-position of the range
+/// @param {real} newy		The new y-position of the range
+static emitter_move_range_to = function(name_or_emitter, newx, newy) {
+```
+
+### emitter_scale_to
+This one is a very handy convenience function. It scales the range of an emitter to match the dimensions (and position) of an object instance on screen.
+```js
+/// @function		emitter_scale_to(name_or_emitter, instance)
+/// @description	scales the emitter range to a specified object instance (size and position)
+/// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
+/// @param {instance} instance	The object instance to scale the emitter's range to
+static emitter_scale_to = function(name_or_emitter, instance) {
+```
