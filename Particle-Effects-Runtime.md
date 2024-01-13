@@ -1,5 +1,5 @@
 # `raptor` objects for particles
-When you define one or more layers for your particles in the `particle_layer_names` variable of your `RoomController` in a room, a `ParticleManager` instance is created for each layer named in the variable when the RoomController gets created.
+When you define one or more layers for your particles in the _particle_layer_names_ variable of your _RoomController_ in a room, a `ParticleManager` instance is created for each layer named in the variable when the _RoomController_ gets created.
 This manager offers all functions you need to control your particles at runtime (see chapter below).
 
 ## The `ParticleManager` class
@@ -7,7 +7,7 @@ This class always gets created through the RoomController, you don't have to cre
 
 To access a ParticleManager in a Room, you use the `PARTSYS` macro.
 * If you have only one single layer defined for your particles, you can simply use `PARTSYS.<function>` to invoke the ParticleManager.
-* If you have specified an array for your layers, you access the ParticleManager for a layer through `PARTSYS[i].<function>`, where `i` is the `PARTSYS Index` you specified in the `Particle Editor` when exporting your code to `raptor`. See, how this all fits together? Good, then let's continue...
+* If you have specified an array for your layers, you access the ParticleManager for a layer through `PARTSYS[i].<function>`, where `i` is the `PARTSYS Index` you specified in the _Particle Editor_ when exporting your code to `raptor`. See, how this all fits together? Good, then let's continue...
 
 The ParticleManager offers many useful function to start, control, burst or stop your particle effects. To understand the terminology, first a bit of theory.
 
