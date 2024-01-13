@@ -14,7 +14,7 @@ Therefore, `raptor` offers its own management of particles, a comfortable partic
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a7d29a9c-a34e-42e1-bcf2-2420151f7572)
 ![particle_anim](https://github.com/Grisgram/gml-raptor/assets/19487451/d10cc907-3a0b-46dd-a386-e7203e28a36b)
 
-First of all, I would like to introduce you to the [Particle Editor](https://gamemakercasts.itch.io/particle-editor) by _Mickey from GameMaker Casts_, a fellow community member at the [GameMaker Kitchen discord](https://discord.gg/8krYCqr). He created an explicit `GML Raptor` export interface in his editor to create GML source code, that you can copy directly to your game project.
+First of all, I would like to introduce you to the [Particle Editor](https://gamemakercasts.itch.io/particle-editor) by _Mickey from [GameMaker Casts](https://gamemakercasts.itch.io/)_, a fellow community member at the [GameMaker Kitchen discord](https://discord.gg/8krYCqr). He created an explicit `GML Raptor` export interface in his editor to create GML source code, that you can copy directly to your game project.
 
 When using the `raptor` particle engine, I strongly recommend, that you use this Particle Editor, as the export interface really saves you a ton of time.<br/>
 Experiment with the tool, get used to it, and when you have your particle set up, choose "Export" in the editor.
