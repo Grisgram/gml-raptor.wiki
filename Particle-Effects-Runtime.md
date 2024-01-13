@@ -28,7 +28,7 @@ When you have your ParticleManager obtained through `PARTSYS` or `PARTSYS[i]`, y
 /// @description	start streaming particles at a specified rate
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particles_per_frame The number of particles to emit each frame
-/// @param {string} particle_name	In the Particle Editor you have set a default particle type for an emitter,
+/// @param {string} particle_name	In the Particle Editor you set a default particle type for an emitter,
 ///					however, you MAY override this here by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static stream = function(name_or_emitter, particles_per_frame = 1, particle_name = undefined) {
@@ -43,7 +43,7 @@ static stream = function(name_or_emitter, particles_per_frame = 1, particle_name
 /// @param {real}   ypos		The new y-position of the emitter range
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particles_per_frame The number of particles to emit each frame
-/// @param {string} particle_name	In the Particle Editor you have set a default particle type for your emitter,
+/// @param {string} particle_name	In the Particle Editor you set a default particle type for your emitter,
 ///					however, you MAY override this here by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static stream_at = function(xpos, ypos, name_or_emitter, particles_per_frame = 1, particle_name = undefined) {
@@ -63,7 +63,7 @@ static stream_stop = function(name_or_emitter) {
 /// @description	One time particle explosion burst
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particle_count	The number of particles to emit at once
-/// @param {string} particle_name	In the Particle Editor you have set a default particle type for your emitter,
+/// @param {string} particle_name	In the Particle Editor you set a default particle type for your emitter,
 ///					however, you MAY override this here by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static burst = function(name_or_emitter, particle_count = 32, particle_name = undefined) {
@@ -78,15 +78,31 @@ static burst = function(name_or_emitter, particle_count = 32, particle_name = un
 /// @param {real}   ypos		The new y-position of the emitter range
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
 /// @param {int}    particle_count	The number of particles to emit at once
-/// @param {string} particle_name	In the Particle Editor you have set a default particle type for your emitter,
+/// @param {string} particle_name	In the Particle Editor you set a default particle type for your emitter,
 ///					however, you MAY override this here by specifying a different particle type.
 ///					Normally you will leave this argument at its default.
 static burst_at = function(xpos, ypos, name_or_emitter, particle_count = 32, particle_name = undefined) {
 ```
 
+### spawn_particles
+This function utilizes a special feature from GameMaker. It offers a way to create some particles at a specific location without an emitter. As you normally always have an Emitter at hand, if you created your particles through the Particle Editor, this function is rarely used. 
+You do not need an emitter to use it, but keep in mind, that the "virtual emitter range" for the particles spawned by this function has a range of zero. The will appear _exactly_ at the specified x/y coordinates, without any range or random distribution.
 ```js
-
+/// @function		spawn_particles(xpos, ypos, particle_count, particle_name)
+/// @description	spawn particles at a specified position without an emitter
+/// @param {real}   xpos		The x-position to spawn particles at
+/// @param {real}   ypos		The y-position to spawn particles at
+/// @param {int}    particle_count	The number of particles to emit
+/// @param {string} particle_name	The name of the particle type to spawn
+static spawn_particles = function(xpos, ypos, particle_count, particle_name) {
 ```
+
+## Emitter ranges
+Each emitter has a _range_. This is a geometric shape (a rectlange, a diamond, an ellipse or a line) with a specific width and height. When you stream or burst particles, the emitter distributes them randomly, based on an algorithm, inside its _range_. You define the shape, dimension and algorithm used for a range in the `Particle Editor`.<br/>
+However, at runtime there will be the need to set the range at specific coordinates (imagine a flame-effect for a torch, where you emit fire particles to make the flame come to life,... you will want to move the range near the center of the torch, where the flame starts).
+
+You control the range of an emitter with these functions:
+
 
 
 
