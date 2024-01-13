@@ -27,6 +27,7 @@
             * [[BrowserGameController]]
         * [[RoomController]]
             * [[Room Transitions]]
+            * [[Particle Effects]]
     * [[Savegame System]]
         * [[Save and Load your Game]]
         * [[The Saveable Object]]
