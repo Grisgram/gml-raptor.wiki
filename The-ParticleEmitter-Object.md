@@ -1,0 +1,2 @@
+There is also an object available in `raptor`, which you can put directly on a layer in your room, the `ParticleEmitter`. <br/>
+It can be found in the `_gml_raptor_/_generic_objects_` folder of the project templates.
