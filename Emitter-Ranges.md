@@ -52,3 +52,20 @@ This one is a very handy convenience function. It scales the range of an emitter
 /// @param {instance} instance	The object instance to scale the emitter's range to
 static emitter_scale_to = function(name_or_emitter, instance) {
 ```
+
+## Query emitter ranges
+These functions retrieve the min/max coordinates for an _Emitter range_. You receive a `Coord2` instance holding the values (see [[Coordinate Helpers]]).
+
+### emitter_get_range_min
+```js
+/// @function		emitter_get_range_min(name_or_emitter)
+/// @description	Gets the min coordinates of an emitter as Coord2 or Coord2(-1,-1) if not found
+static emitter_get_range_min = function(name_or_emitter) {
+```
+
+### emitter_get_range_max
+```js
+/// @function		emitter_get_range_max(name_or_emitter)
+/// @description	Gets the max coordinates of an emitter as Coord2 or Coord2(-1,-1) if not found
+static emitter_get_range_max = function(name_or_emitter) {
+```
