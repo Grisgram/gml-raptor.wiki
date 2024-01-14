@@ -74,13 +74,21 @@ Back to the _Particle Editor_, the object pools and the available methods in the
 Adding all this up, it is clear, that the first example above makes everything wrong.
 
 ## How to do it right
-
-### First, subclass (derive) your own emitter object
-Create a new object in your asset browser, set the parent to `ParticleEmitter`. Do nothing else for now.<br/>
-For the thrust beam of our space ship, name the new object `ThrustEmitter`.
-
 In the `Create` and `Clean Up` events of your spaceship, write this.<br/>The `set_emitter_object` and `reset_emitter_object` pair of calls is something you should be used to, as it is a common GameMaker concept, which can also be found as method pairs of `shader_set` and `shader_reset`, same for surfaces, fonts (`draw_set_font`) and so on.
 
+```js
+// Create
+beam_emitter = PARTSYS.emitter_attach_clone("emThrustBeam", self);
+beam_emitter.set_offset(SELF_LEFT_EDGE, SELF_CENTER_Y);
+
+// Clean Up
+pool_return_instance(beam_emitter);
+```
+
+## How to do it right with a subclassed (derived) Emitter object
+For this example, we assume, that your derived emitter object is named `ThrustEmitter`.<br/>
+The `set_emitter_object` and `reset_emitter_object` pair of calls is something you should be used to, as it is a common GameMaker concept, which can also be found as method pairs of `shader_set` and `shader_reset`, same for surfaces, fonts (`draw_set_font`) and so on.<br/>
+You only have to add such a pair of calls around the creation of your emitter, and you are done:
 ```js
 // Create
 PARTSYS.set_emitter_object(ThrustEmitter);
