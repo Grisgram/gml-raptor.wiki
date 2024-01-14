@@ -1,6 +1,6 @@
 # `raptor` objects for particles
 When you define one or more layers for your particles in the _particle_layer_names_ variable of your _RoomController_ in a room, a `ParticleManager` instance is created for each layer named in the variable when the _RoomController_ gets created.
-This manager offers all functions you need to control your particles at runtime (see chapter below).
+This manager offers all functions you need to control your particles at runtime.
 
 ## The `ParticleManager` class
 This class always gets created through the RoomController, you don't have to create one by yourself.
