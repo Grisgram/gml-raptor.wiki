@@ -29,7 +29,7 @@ On the `Export` tab, choose `GML Raptor` from the dropdown box, and you see thre
 |--|--|--|
 |`Emitter`|string|The name of the emitter in your GML code.<br/>I normally prefix them with `em`, something like `emExplosion_Big`|
 |`Particle`|string|The name of the particle type in your GML code.<br/>I normally name them equal to their emitter, but prefixed with `pt`. So, for the `emExplosion_Big`, I'd name the particles `ptExplosion_Big`|
-|`PARTSYS Index`|int|This very important value needs a bit more explanation, read on below in the _RoomController Setup_|
+|`PARTSYS Index`|int|This very important value needs a bit more explanation, read on below<br/>in the _RoomController Setup_|
 
 ## 3. Setup in the `RoomController`
 The `RoomController` offers an instance variable that you should set in the room, where you want to use the particles: `particle_layer_names`.
