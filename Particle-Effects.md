@@ -23,6 +23,7 @@ Experiment with the tool, get used to it, and when you have your particle set up
 I will not do a complete documentation of the editor here, but I will write a short guide, how to export to `raptor`.
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/dcec9f01-0959-4568-9382-62732eb28aa5)
+
 On the `Export` tab, choose `GML Raptor` from the dropdown box, and you see three options:
 |Option|Type|Description|
 |--|--|--|
