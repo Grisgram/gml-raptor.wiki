@@ -7,7 +7,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 # Working with raptor
 * [[Example Project]] → 
 *A short demo that shows most of raptor in a nutshell*<br/>
-*The example will help you understand how your thinking pattern should work when doing things "the raptor way"*
+*The example will help you understand how your thinking pattern should be when doing things "the raptor way"*
 
 # Create a game
 | | |
