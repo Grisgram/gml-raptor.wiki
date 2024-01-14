@@ -19,7 +19,7 @@ This is the replacement for `instance_create_layer` and `instance_create_depth`.
 pool_get_instance(pool_name, object, at_layer_if_new = undefined)
 ```
 
-You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third parameter. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.<br>
+You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third argument. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.<br>
 If you do not supply the third parameter at all, the `layer` of the current object (`self.layer`) will be used.
 
 Here's an example:
