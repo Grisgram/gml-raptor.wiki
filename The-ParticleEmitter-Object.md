@@ -73,7 +73,7 @@ Back to the _Particle Editor_, the object pools and the available methods in the
 
 ---
 
-> ⚠️ Adding all this up, it is clear, that the first example above makes everything wrong.
+> ⚠️ Adding all this up, it is clear, that the first example above does everything wrong!
 
 ---
 
