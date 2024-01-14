@@ -44,7 +44,7 @@ static emitter_move_range_to = function(name_or_emitter, newx, newy) {
 ```
 
 ### emitter_scale_to
-This one is a very handy convenience function. It scales the range of an emitter to match the dimensions (and position) of an object instance on screen.
+This one is a very handy convenience function. It scales the range of an emitter to match the dimensions (and position) of an object instance in the room.
 ```js
 /// @function		emitter_scale_to(name_or_emitter, instance)
 /// @description	scales the emitter range to a specified object instance (size and position)
