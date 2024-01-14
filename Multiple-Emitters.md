@@ -22,6 +22,12 @@ With this function you can set, with _object_ shall be instantiated, when you cl
 static set_emitter_object = function(_emitter_object) {
 ```
 
+```js
+/// @function		reset_emitter_object()
+/// @description	Reset the emitter object to the default ParticleEmitter
+static set_emitter_object = function(_emitter_object) {
+```
+
 ## emitter_clone
 This one creates a free floating clone, not bound to any object. If your game design is not interested in specific names of your emitters, you may omit the _new_name_ parameter. In this case, a unique string is created for you.
 ```js
