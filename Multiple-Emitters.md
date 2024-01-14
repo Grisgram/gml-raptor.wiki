@@ -34,14 +34,19 @@ static emitter_clone = function(name_or_emitter, new_name = undefined) {
 ## emitter_attach
 ```js
 /// @function		emitter_attach(
-///				name_or_emitter, instance, layer_name_or_depth = undefined, particle_type_name = undefined, 
+///				name_or_emitter, instance, layer_name_or_depth = undefined, 
+///				particle_type_name = undefined, 
 ///				follow_this_instance = true, use_object_pools = true)
 /// @description	Attach a new ParticleEmitter instance on the specified layer to an instance
 ///			with optional follow-setting.
-///			NOTE: If you need more than one emitter of this kind, look at attach_emitter_clone
-/// @returns {ParticleEmitter}	the created object instance on the layer for cleanup if you no longer need it
+///			NOTE: If you need more than one emitter of this kind,
+///			      look at attach_emitter_clone
+/// @returns {ParticleEmitter}	the created object instance on the layer
+///				for cleanup if you no longer need it
+///				(use pool_return_instance if you have use_object_pools = true!)
 static emitter_attach = function(
-				name_or_emitter, instance, layer_name_or_depth = undefined, particle_type_name = undefined,
+				name_or_emitter, instance, layer_name_or_depth = undefined, 
+				particle_type_name = undefined,
 				follow_this_instance = true, use_object_pools = true) {
 ```
 
