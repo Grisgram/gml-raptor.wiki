@@ -35,22 +35,62 @@ After attaching an emitter to an instance, just set the emitter position!<br/>
 Here's an example (The example uses the `raptor` macros for edges of instances, so you also see a good usage scenario for them here):
 
 ---
-**NOTE:** This example shows the very basic "all-manually" way of attaching an emitter. There are _much better ways_ to do this as you will see in the examples below this one!<br/>
-Also, this example does not use object pools. To be honest, this example shows kind of a way "how to **not** do it". Keep that in mind, as negative examples also help you understanding, how to do it right.
+> **NOTE:** This example shows the very basic "all-manually" way of attaching an emitter. There are _much better ways_ to do this as you will see in the examples below this one!<br/>
+> Also, this example does not use object pools. To be honest, this example shows kind of a way "how to **not** do it". Keep that in mind, as negative examples also help you understanding, how to do it right.
 ---
 
 ```js
-var ship = instance_create(VIEW_CENTER_X, VIEW_CENTER_Y, "ShipLayer", SpaceShip);
+var ship = instance_create_layer(VIEW_CENTER_X, VIEW_CENTER_Y, "ShipLayer", SpaceShip);
 var ship_left, ship_middle;
 with(ship) {
     ship_left = SELF_VIEW_LEFT_EDGE;
     ship_middle = SELF_VIEW_CENTER_Y;
 }
-var emitter = instance_create(VIEW_CENTER_X, VIEW_CENTER_Y, "BeamLayer", ParticleEmitter);
+var emitter = instance_create_layer(VIEW_CENTER_X, VIEW_CENTER_Y, "BeamLayer", ParticleEmitter);
 with(emitter) {
     follow_instance = ship;
     x = ship_left;
     y = ship_middle;
     scale_with_instance = true;
+    stream_particle_name = "ptThrustBeam";
+    stream_on_create = true;
+    stream_particle_count = 2;
+    stream_start_delay = 0;
 }
 ```
+
+Now, that's quite some code needed to make a beam follow the ship... This can't be a good way, right? If raptor only had this option, I'd not use it.
+
+Let's take a look at _how to do it right_:
+
+Back to the _Particle Editor_, the object pools and the available methods in the _ParticleManager_ class. What do we know?
+* We know, that we created a _particle emitter_ in the _Particle Editor_ when we exported our code
+* We also created a _particle type_ when we exported
+* We already set the _partsys_index_ at export time
+* We have a `ParticleManager` ready to use through the `PARTSYS` macro
+* Now we just _want to follow the predefined emitter our space ship_
+* **AND** we want to use the object pools for performance
+
+Adding all this up, it is clear, that the first example above makes everything wrong.
+
+## How to do it right
+
+### First, subclass (derive) your own emitter object
+Create a new object in your asset browser, set the parent to `ParticleEmitter`. Do nothing else for now.<br/>
+For the thrust beam of our space ship, name the new object `ThrustEmitter`.
+
+In the `Create` and `Clean Up` events of your spaceship, write this.<br/>The `set_emitter_object` and `reset_emitter_object` pair of calls is something you should be used to, as it is a common GameMaker concept, which can also be found as method pairs of `shader_set` and `shader_reset`, same for surfaces, fonts (`draw_set_font`) and so on.
+
+```js
+// Create
+PARTSYS.set_emitter_object(ThrustEmitter);
+beam_emitter = PARTSYS.emitter_attach_clone("emThrustBeam", self);
+beam_emitter.set_offset(SELF_LEFT_EDGE, SELF_CENTER_Y);
+PARTSYS.reset_emitter_object();
+
+// Clean Up
+pool_return_instance(beam_emitter);
+```
+
+Now, THAT looks way better, right?
+This is the way how to do it! The beam will follow the ship at a set offset and will stay there.
