@@ -63,8 +63,8 @@ In most cases you will use this function over `emitter_attach`, as it's a rare c
 ///				name_or_emitter, instance, layer_name_or_depth = undefined, 
 ///				particle_type_name = undefined, 
 ///				follow_this_instance = true, use_object_pools = true)
-/// @description	Attach a new ParticleEmitter instance on the specified layer to an instance
-///			with optional follow-setting.
+/// @description	Attach a close of an existing ParticleEmitter instance on the specified layer 
+///			to an instance with optional follow-setting.
 ///			NOTE: If you need more than one emitter of this kind,
 ///			      look at attach_emitter_clone
 /// @returns {ParticleEmitter}	the created object instance on the layer
