@@ -32,6 +32,7 @@ static emitter_clone = function(name_or_emitter, new_name = undefined) {
 ```
 
 ## emitter_attach
+Here you find the promised _automatic follow_ option! By _attaching_ an emitter to an existing _instance_ in your scene, you can make this emitter auto-follow the instance (i.e. the space ship that "owns" the thrust beam), but supplying `true` for the _follow_instance_ argument.
 ```js
 /// @function		emitter_attach(
 ///				name_or_emitter, instance, layer_name_or_depth = undefined, 
