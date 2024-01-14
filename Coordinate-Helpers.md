@@ -117,7 +117,7 @@ static length_xy = function() {
 static angle_xy = function() {
 ```
 
-## distance_to_coord2
+## distance_to_coord
 ```js
 /// @function				distance_to_coord2(other_Coord2)
 /// @description			distance between two vectors
