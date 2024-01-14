@@ -103,8 +103,12 @@ PARTSYS.reset_emitter_object();
 pool_return_instance(beam_emitter);
 ```
 
-Now, THAT looks way better, right?
-This is the way how to do it! The beam will follow the ship at a set offset for as long as it is in the scene.
+---
+
+> ⚠️ Now, THAT looks way better, right?<br/>
+> This is the way how to do it! The beam will follow the ship at a set offset for as long as it is in the scene.
+
+---
 
 # Other functions in the ParticleEmitter
 In the example above you have seen the very handy `set_offset` function of the `ParticleEmitter`.<br/>
