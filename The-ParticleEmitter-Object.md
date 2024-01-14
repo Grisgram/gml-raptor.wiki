@@ -74,8 +74,7 @@ Back to the _Particle Editor_, the object pools and the available methods in the
 Adding all this up, it is clear, that the first example above makes everything wrong.
 
 ## How to do it right
-In the `Create` and `Clean Up` events of your spaceship, write this.<br/>The `set_emitter_object` and `reset_emitter_object` pair of calls is something you should be used to, as it is a common GameMaker concept, which can also be found as method pairs of `shader_set` and `shader_reset`, same for surfaces, fonts (`draw_set_font`) and so on.
-
+In the `Create` and `Clean Up` events of your spaceship, write this:
 ```js
 // Create
 beam_emitter = PARTSYS.emitter_attach_clone("emThrustBeam", self);
