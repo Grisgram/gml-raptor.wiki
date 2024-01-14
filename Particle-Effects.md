@@ -4,7 +4,7 @@ GameMaker offers `ParticleSystems` for this, and you can create `ParticleTypes`,
 However, the particle system is quite complex because it offers an immense amount of options.
 
 While latest GameMaker versions even offer a particle editor in the IDE, and a new asset type has been created for them, I still miss a comfortable way to _attach_ such effects to sprites, specific frames or even make an emitter follow an object.
-While some of these features are possible with _Sequences_ and other IDE/runtime features, I personally am more on the coding-side, and not so much at the click-in-a-designer-side.
+While some of these features are possible with _Sequences_ and other IDE/runtime features, I am personally more on the coding-side, and not so much on the click-in-a-designer-side.
 
 Therefore, `raptor` offers its own management of particles, a comfortable particle editor, an export interface for those particles, and the `raptor` engine has full integrated runtime support for those particles you define in the editor.
 
