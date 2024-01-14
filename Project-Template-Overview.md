@@ -65,7 +65,11 @@ The same rules apply here: Do not change them, unless you know what you're doing
 
 ## The Rooms
 
-By default, I have set up two rooms, `rmMain` (meant to be the main menu, the _landing page_, if you want) and `rmPlay` meant to be the action room, where the game happens.
+By default, I have set up three rooms, `raptorTemplateRoom`, `rmMain` (meant to be the main menu, the _landing page_, if you want) and `rmPlay` meant to be the action room, where the game happens.
+
+### raptorTemplateRoom
+This is an empty room, containing the default layers used by `raptor`, a `Controllers` layer which holds a `TemplateRoomController` object derived from `RoomController` and a default `MouseCursor` instance.<br/>
+See this room as a template to copy new rooms for your game. Inheriting rooms still is extremely buggy in GameMaker, so I did not create a generic room to inherit. Instead I always copy a new room from an empty template by selecting the room _and_ the room controller from the template and `Ctrl-D`uplicate them.
 
 ### rmMain
 This room is the first visible room of the game. It contains a single animated flag to have something show up when the game starts. 
