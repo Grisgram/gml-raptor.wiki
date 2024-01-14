@@ -71,7 +71,11 @@ Back to the _Particle Editor_, the object pools and the available methods in the
 * Now we just _want to follow the predefined emitter our space ship_
 * **AND** we want to use the object pools for performance
 
-Adding all this up, it is clear, that the first example above makes everything wrong.
+---
+
+> ⚠️ Adding all this up, it is clear, that the first example above makes everything wrong.
+
+---
 
 ## How to do it right
 In the `Create` and `Clean Up` events of your spaceship, write this:
