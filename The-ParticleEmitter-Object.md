@@ -86,7 +86,7 @@ pool_return_instance(beam_emitter);
 
 ## How to do it right with a subclassed (derived) Emitter object
 For this example, we assume, that your derived emitter object is named `ThrustEmitter`.<br/>
-The `set_emitter_object` and `reset_emitter_object` pair of calls is something you should be used to, as it is a common GameMaker concept, which can also be found as method pairs of `shader_set` and `shader_reset`, same for surfaces, fonts (`draw_set_font`) and so on.<br/>
+The `set_emitter_object` and `reset_emitter_object` pair of calls is something you should be used to, as it is a common GameMaker pattern, which can also be found as method pairs of `shader_set` and `shader_reset`, same for surfaces, fonts (`draw_set_font`) and so on.<br/>
 You only have to add such a pair of calls around the creation of your emitter, and you are done:
 ```js
 // Create
@@ -100,4 +100,46 @@ pool_return_instance(beam_emitter);
 ```
 
 Now, THAT looks way better, right?
-This is the way how to do it! The beam will follow the ship at a set offset and will stay there.
+This is the way how to do it! The beam will follow the ship at a set offset for as long as it is in the scene.
+
+# Other functions in the ParticleEmitter
+In the example above you have seen the very handy `set_offset` function of the `ParticleEmitter`.<br/>
+It also offers functions for _streaming_, _bursting_ and _stop_ of streaming.<br/>
+Once you have an emitter, you always have two ways to start/stop an emitter. Both are equally valid and exist to support your personal taste of coding. Either do it all through the global `PARTSYS` or do it right on the instance of your emitter, whatever you prefer.
+
+Here are the functions offered by the `ParticleEmitter`
+
+## set_offset
+```js
+/// @function		set_offset(xoff, yoff)
+/// @description	sets a static offset distance to apply when following an instance
+set_offset = function(xoff, yoff) {
+```
+
+## stream
+```js
+/// @function		stream(particles_per_frame = undefined, particle_name = undefined)
+/// @description	Starts streaming particles as defined for the emitter.
+///			If you don't supply any parameters, the values from the variable definitions
+///			(which hold the defaults from Particle Editor) are used.
+stream = function(particles_per_frame = undefined, particle_name = undefined) {
+```
+
+## stop
+```js
+/// @function		stop()
+/// @description	Stops streaming
+stop = function() {
+```
+
+## burst
+```js
+/// @function		burst(particle_count = undefined, particle_name = undefined, stop_streaming = true)
+/// @description	Immediately bursts out n particles
+///			If you don't supply any parameters, the values from the variable definitions
+///			(which hold the defaults from Particle Editor) are used.
+///			If no burst_particle_name is set in the variable definitions, the
+///			stream_particle_name is used.
+burst = function(particle_count = undefined, particle_name = undefined, stop_streaming = true) {
+```
+
