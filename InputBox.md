@@ -9,7 +9,7 @@ It extends the `Clickable Controls` by these additional `Variable Definitions`:
 |`on_text_changed`|Callback to invoke, when the text changes|
 |`on_got_focus`|Callback to invoke, when it receives focus|
 |`on_lost_focus`|Callback to invoke, when it loses focus|
-|`max_length_characters`|Maximum number characters that can be entered|
+|`max_length`|Maximum number characters that can be entered|
 |`text_color_focus`|Text color to use while this `InputBox` has the focus|
 |`tab_index`|The `InputBox` reacts to the `Tab` key to jump forward to the _next_ control and also on `Shift-Tab` to jump backwards to the _previous_ control. The `tab_index` defines the order for these jumps.|
 |`password_char`|A character to replace entered characters for password input|
@@ -28,7 +28,7 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 |`Shift+Delete` (Cut)<br/>`Ctrl+Insert` (Copy)<br/>`Shift+Insert` (Paste)|Even the extended cut/copy/paste operations are supported|
 |`Tab`<br/>`Shift+Tab`|Jump to the next/previous control|
 
-If text is pasted to the `InputBox`, it checks the length and cuts the text if it contains more character than allowed according to `max_string_length_characters`.
+If text is pasted to the `InputBox`, it checks the length and cuts the text if it contains more character than allowed according to `max_length`.
 
 ---
 
