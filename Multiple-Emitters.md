@@ -22,6 +22,7 @@ With this function you can set, with _object_ shall be instantiated, when you cl
 static set_emitter_object = function(_emitter_object) {
 ```
 
+## reset_emitter_object
 ```js
 /// @function		reset_emitter_object()
 /// @description	Reset the emitter object to the default ParticleEmitter
