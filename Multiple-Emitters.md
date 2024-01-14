@@ -75,24 +75,3 @@ static emitter_attach = function(
 				particle_type_name = undefined,
 				follow_this_instance = true, use_object_pools = true) {
 ```
-
-## 
-```js
-
-```
-
-## 
-```js
-
-```
-
-## 
-```js
-
-```
-
-## 
-```js
-
-```
-
