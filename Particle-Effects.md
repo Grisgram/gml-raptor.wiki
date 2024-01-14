@@ -40,13 +40,13 @@ The `RoomController` offers an instance variable that you should set in the room
 * If you need only one layer to render your particles, just set it to a string value which holds the name of the layer, like `"Particles_Layer"`.
 * If you have several layers of particles (like background and foreground particles), you may also set the variable to a string array, like<br/> `["Particles_Back", "Particles_Fore"]`
 
+And this second, special case, when you have more than one layer for particles, is the moment, where the `PARTSYS Index` of the Particle Editor comes into play. To have the particles rendered through the first emitter of your array, set the index to 0, to render it through the second emitter, set it to 1. This value is the _array index_ of the `particle_layer_names`, where you want this effect to become visible.
+
 ---
 
 ⚠️ **NOTE:** The _layer type_ of all layers that shall render particles must be `Instance Layer`!
 
 ---
-
-And this second, special case, when you have more than one layer for particles, is the moment, where the `PARTSYS Index` of the Particle Editor comes into play. To have the particles rendered through the first emitter of your array, set the index to 0, to render it through the second emitter, set it to 1. This value is the _array index_ of the `particle_layer_names`, where you want this effect to become visible.
 
 ## 4. The `Game_ParticleTypes` script
 In the `_GAME_SETUP_` section of the project template you find a script named `Game_ParticleTypes`. It contains only one single function:
