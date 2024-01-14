@@ -32,7 +32,10 @@ static emitter_clone = function(name_or_emitter, new_name = undefined) {
 ```
 
 ## emitter_attach
-Here you find the promised _automatic follow_ option! By _attaching_ an emitter to an existing _instance_ in your scene, you can make this emitter auto-follow the instance (i.e. the space ship that "owns" the thrust beam), but supplying `true` for the _follow_instance_ argument.
+Here you find the promised _automatic follow_ option! By _attaching_ an emitter to an existing _instance_ in your scene, you can make this emitter auto-follow the instance (i.e. the space ship that "owns" the thrust beam), but supplying `true` for the _follow_instance_ argument.<br/>
+For more information on how to adapt the _offset_ between the emitter and its parent, it is following, see the details at [[The ParticleEmitter Object]].<br/>
+However keep in mind, that this attaches _the one existing emitter_ to the instance. If you have multiple ships rendering a thrust beam, you might want to use `emitter_attach_clone` (see below).
+
 ```js
 /// @function		emitter_attach(
 ///				name_or_emitter, instance, layer_name_or_depth = undefined, 
@@ -51,9 +54,26 @@ static emitter_attach = function(
 				follow_this_instance = true, use_object_pools = true) {
 ```
 
-## 
+## emitter_attach_clone
+This function does the same as `emitter_attach` above, with one important difference:<br/>
+It creates a _clone_ of the specified emitter first and attaches the clone to the instance!<br/>
+In most cases you will use this function over `emitter_attach`, as it's a rare case, that you only have one single emitter of any kind.
 ```js
-
+/// @function		emitter_attach_clone(
+///				name_or_emitter, instance, layer_name_or_depth = undefined, 
+///				particle_type_name = undefined, 
+///				follow_this_instance = true, use_object_pools = true)
+/// @description	Attach a new ParticleEmitter instance on the specified layer to an instance
+///			with optional follow-setting.
+///			NOTE: If you need more than one emitter of this kind,
+///			      look at attach_emitter_clone
+/// @returns {ParticleEmitter}	the created object instance on the layer
+///				for cleanup if you no longer need it
+///				(use pool_return_instance if you have use_object_pools = true!)
+static emitter_attach = function(
+				name_or_emitter, instance, layer_name_or_depth = undefined, 
+				particle_type_name = undefined,
+				follow_this_instance = true, use_object_pools = true) {
 ```
 
 ## 
