@@ -19,5 +19,6 @@ This (or its child, the `RaceObject`) will very likely be the base object for al
 Everything around random maps, random loot, random monster spawns and any dynamic content will utilize [[RACE (The Random Content Engine)]]. If this is your parent, you're ready to be spawned dynamically, right out of a `.json` loot table.
 
 ## Object Hierarchy
-![raptor-objects](https://user-images.githubusercontent.com/19487451/175823197-e02c53f1-2ca7-45ec-9d71-9dabadc6d02e.png)
+![raptor-objects](https://github.com/Grisgram/gml-raptor/assets/19487451/ada0b644-c067-4051-883f-996c2bae56d4)
+
 
