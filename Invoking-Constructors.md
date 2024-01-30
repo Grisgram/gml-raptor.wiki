@@ -3,11 +3,11 @@ From **Version 2.3** and later, `raptor` will support invoking your constructors
 To do this, you have to tell the Savegame System, which constructors to call.<br/>
 This is no complicated task, you only have to "register" your class with the savegame system, so it knows, that this is a constructor that needs to be invoked, when the game gets loaded:
 
-Just just have to call `savegame_construct(classname)` in the constructor of your class. That's all, this class is then registered.
+Just just have to call `construct(classname)` in the constructor of your class. That's all, this class is then registered.
 ```js
 function MyInventoryItem() constructor {
     
-    savegame_construct("MyInventoryItem");  // This registers the class with the Savegame System
+    construct("MyInventoryItem");  // This registers the class with the Savegame System
 
     // define your class, (static) methods, and everything as you did before.
     // just add that savegame_construct call at the beginning of your constructor and you're done.
