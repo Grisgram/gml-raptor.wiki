@@ -25,7 +25,11 @@ It will then look into each object loaded from the file, whether they provide me
 
 The `{0}` placeholder will be replaced by a version number.
 
-Imagine, you load a savegame version 1 and the current version is 4, then savegame will invoke savegame_upgrade_v2, savegame_upgrade_v3, savegame_upgrade_v4 in order, so you always need only to code the "delta to the previous version" in your method and supply defaults/new data there.
+Imagine, you load a savegame version 1 and the current version is 4, then savegame will invoke<br/>
+`savegame_upgrade_v2`, <br/>
+`savegame_upgrade_v3`, <br/>
+`savegame_upgrade_v4` <br/>
+in order, so you always need only to code the "delta to the previous version" in your method and supply defaults/new data there.
 
 ---
 
