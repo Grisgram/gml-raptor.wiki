@@ -2,6 +2,8 @@ Before we dive deeper into the details of the save and load process, I want to a
 
 *How can I save and load my game, and how can I encrypt it?*
 
+All functions of the `savegame` system are prefixed with `savegame_`. This leads to some funny names like `savegame_save_game`, but I still prefer a good and readable prefix, so intellisense can show me all functions for a specific topic. GameMaker does the same. Type `string` or `room` or `instance` to see all functions belonging to that.
+
 # savegame_save_game
 Let's start with saving your game.
 
