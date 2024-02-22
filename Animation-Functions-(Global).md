@@ -15,9 +15,34 @@ These functions will help you organize your `Animations` and provide some shortc
 
 ## animation_abort_all
 ```JS
-/// @function		animation_abort_all(owner = self)
+/// @function		animation_abort_all(owner = self, _run_finished_triggers = true)
 /// @description	Remove all registered animations for the specified owner from the global ANIMATIONS pool.
 /// @param {instance} owner  The owner that will have its animations removed.
+```
+
+## animation_abort
+```JS
+/// @function animation_abort(owner, name, _run_finished_triggers = true)
+/// @description 	 Aborts one specific named animation of a specified owner.
+///			 NOTE: If multiple animations with the same name exist, 
+///			 only the first one found will be aborted!
+/// @returns {bool} True, if an animation has been aborted, otherwise false.
+```
+
+## animation_finish_all
+```JS
+/// @function		animation_finish_all(owner = self)
+/// @description	Finish all registered animations for the specified owner.
+///					NOTE: Set the owner to <undefined> to finish ALL existing animations!
+```
+
+## animation_finish
+```JS
+/// @function animation_finish(owner, name)
+/// @description Finishes one specific named animation of a specified owner.
+///				 NOTE: If multiple animations with the same name exist, 
+///				 only the first one found will be finished!
+/// @returns {bool} True, if an animation has been finished, otherwise false.
 ```
 
 ## animation_pause_all
