@@ -243,8 +243,8 @@ If you reuse the animation often, it may become handy to clear out all triggers 
 
 ## abort
 ```JS
-/// @function		abort()
-/// @description	Stop immediately, but finished trigger WILL fire!
+/// @function		abort(_run_finished_triggers = true)
+/// @description	Stop immediately, but finished trigger WILL fire unless you set the argument to false!
 ```
 
 ## finish
