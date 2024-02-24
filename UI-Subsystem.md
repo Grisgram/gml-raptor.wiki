@@ -22,6 +22,8 @@ With that being said, let's take a look at what is contained in the `raptor UI s
   * _Future Feature:_ Use the UI Designer tool (working on it, not yet released)
 
 ## Available controls
+The controls are built object-oriented (as far as GML allows this) and follow this hierarchy:
+![raptor-objects-ui](https://github.com/Grisgram/gml-raptor/assets/19487451/99aacdc1-23f7-4a15-9da8-88fd91b2601f)
 
 |Control|Description|
 |---|---|
