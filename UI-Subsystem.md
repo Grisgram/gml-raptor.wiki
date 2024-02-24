@@ -1,6 +1,7 @@
 With `Release 3.0` of raptor, a complete rewrite of the UI took place.
 All controls, windows and MessageBoxes have been rewritten and now offer functionality that you know from Windows Development (if you ever did that...)
 
+## Control layers
 First thing to know is, that there are _two layers of controls_ available in raptor.<br/>
 There are the _base controls_, which reside in `UI\controls` folder of raptor and are all prefixed with "Raptor" in their name (like `RaptorLabel`, `RaptorTextButton`,...).<br/>**You should _not modify these controls_!**<br/>
 The second layer, are "your" controls, which are located in the `_gml_raptor_ui_` folder in the root of your project.<br/>**These controls are here, to be adapted to your own needs.**<br/>They are all "empty" child object of the `Raptor*` internal controls. 
@@ -9,15 +10,22 @@ Change variables, sprites, behavior, add code, do whatever you need to do with t
 Why are there two layers?<br/>
 With 3.0, raptor was split into several smaller packages. The `raptor core` contains everything raptor, as it always has been. _In addition to that_, there are now some smaller packages available, that are safe from being changed through a raptor update. So far, when you tinkered with the internal controls of raptor, you were always at risk, when updating, that I might have changed something in the controls and maybe your work gets overwritten.<br/>With the new system, you are safe. You can update raptor any time, but your controls will not be affected.
 
+## Ways to create your UI
 With that being said, let's take a look at what is contained in the `raptor UI subsystem`:
-* All controls can be `docked`, `aligned`, `anchored` or positioned freely in their _container_.
-* Available containers are `the desktop/game ui layer`, the `Window` control or the invisible `Panel` control.
+* All controls are implemented to auto-resolve strings through the [[LG Localization]] subsystem and format text through [Scribble](https://github.com/JujuAdams/Scribble)
+* All controls can be `docked`, `aligned`, `anchored` or `positioned freely` in their _container_
+* Available containers are `the desktop/game ui layer`, the `Window` control or the invisible `Panel` control
 * You add controls in one of these ways:
-** Create your hierarchy/layout through the [[ControlTree]] in code
-** Add them to the "desktop" of your game by adding controls to the `UI_ROOT` panel, which is available globally in every room (Each room has its own UI_ROOT), declared in the [[RoomController]]
-** Place them freely in the _Room Editor_, as you always did
+  * Create your hierarchy/layout through the [[ControlTree]] in code (this is the _new recommended way since 3.0_)
+  * Add them to the "desktop" of your game by adding controls to the `UI_ROOT` panel, which is available globally in every room (Each room has its own `UI_ROOT`), declared in the [[RoomController]]
+  * Place them freely in the _Room Editor_, as you always did
+  * _Future Feature:_ Use the UI Designer tool (working on it, not yet released)
 
-The UI system of `raptor` is not targeted to be a full-fledged UI library. Instead it provides some basic objects to cover some standard tasks. The main benefit of the objects provided here is that they are all implemented to auto-resolve strings through the [[LG Localization]] subsystem and format text through [Scribble](https://github.com/JujuAdams/Scribble).
+## Available controls
+
+|Control|Description|
+|---|---|
+|[[TextButton]]|A standard button, containing a scribble-string as caption|
 
 Available base objects (that work without inheriting from them, but normally you want to derive from them and adapt to the needs of your game) are:
 * A `TextButton` 
