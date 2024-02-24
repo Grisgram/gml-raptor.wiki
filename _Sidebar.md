@@ -65,7 +65,7 @@
         * [[Animation Functions (Class)]]
         * [[Animation Functions (Global)]]
         * [[abort() vs finish()]]
-    * [[UI Basic Controls]]
+    * [[UI Subsystem]]
         * [[Configuring Controls]]
         * [[InputBox]]
         * [[MessageBox Functions]]
