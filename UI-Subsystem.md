@@ -27,29 +27,30 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 
 |Control|Description|
 |---|---|
-|[[TextButton]]|A standard button, containing a scribble-string as caption|
+||**Standard Controls**|
+|[[Label]]|The most basic UI element, just a scribble string (`text`)|
+|[[TextButton]]|A standard button, containing a scribble-string as caption (`text`)|
+|[[ImageButton]]|A standard button, containing a scribble-string as caption (`text`) and an image as icon (`sprite_to_use`)|
+|[[Tooltip]]|Renders the contents of your tooltips. Used in all child controls of `_baseControlWithTooltip` in the class diagram above|
+|[[InputBox]]|A comfortable text input control with lots of features|
+|[[CheckBox]]|A standard checkbox|
+|[[RadioButton]]|A standard radiobutton. You can have multiple radio groups in one container|
+|[[Slider]]|A value highly configurable slider control|
+||**Containers**|
+|[[Panel]]|An invisible container that helps you aligning your layout|
+|[[Window]]|A very powerful, movable, sizable dynamic window which can be used for every dialog|
+|[[WindowXButton]]|A special [[ImageButton]], used by the [[Window]] object|
+||**Mouse Cursor**|
+|[[MouseCursor]]|A sprite-based mouse cursor replacement for the standard mouse cursor. Just drag one into your room in any layer. It works transparently and fully automated|
+|[[MouseCursorCompanion]]|An attachment-object for your [[MouseCursor]]|
 
-Available base objects (that work without inheriting from them, but normally you want to derive from them and adapt to the needs of your game) are:
-* A `TextButton` 
-* An `ImageButton`
-* A `Label`
-* An `InputBox` that supports text selection (with mouse and keyboard) and copy & paste
-* A `CheckBox`
-* A `RadioButton` which can be assigned to a `RadioGroup` to allow multiple Radio-Groups in one Layout
-* A highly configurable `Tooltip` object
-* A `Window` object with title bar and render area that supports dragging
-* A `MessageBox` implementation, including a helper class to create one-liner _Ok, OkCancel, YesNo_ questions.
+There's also one child object available, which is worth mentioning:
+|Control|Description|
+|---|---|
+|[[GameVersionLabel]]|Child of [[Label]] which reads the version information from the game's `version.json` file and sets this as its `text`. This is the most easy way to display your version/build at the main screen|
 
 When you start the [[Example Project]] Demo, you see these objects in action.
 
-You can create your UI directly in the room editor and set properties in the `Variable definitions` of your UI objects directly there. It works a bit like good old _Windows Forms_ development we did in C# 10 years ago.
-
-I found it very useful in the past to have that visual room editor available when placing my buttons and labels, and to be honest, besides the main menu and a settings dialogue, most games are not _that UI heavy_. Together with the _PopupManager_, which you can find in the [[Tools, other Objects and Helpers]] section you have the most common needed functionality at hand, that is:
-* Overlays, like a `Pause` screen
-* MessageBoxes for Error Messages or quick Yes/No questions to the user
-* The ability to enter a User/Profile name
-* Tooltips where you need them
-
 ---
 
-With that said, lets take a closer look. Read on in [[Configuring Controls]].
+Read on in [[Configuring Controls]].
