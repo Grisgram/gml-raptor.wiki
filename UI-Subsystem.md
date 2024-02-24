@@ -27,7 +27,7 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 
 |Control|Description|
 |---|---|
-||**Standard Controls**|
+|**Standard Controls**||
 |[[Label]]|The most basic UI element, just a scribble string (`text`)|
 |[[TextButton]]|A standard button, containing a scribble-string as caption (`text`)|
 |[[ImageButton]]|A standard button, containing a scribble-string as caption (`text`) and an image as icon (`sprite_to_use`)|
@@ -36,11 +36,13 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 |[[CheckBox]]|A standard checkbox|
 |[[RadioButton]]|A standard radiobutton. You can have multiple radio groups in one container|
 |[[Slider]]|A value highly configurable slider control|
-||**Containers**|
+|**Containers**||
 |[[Panel]]|An invisible container that helps you aligning your layout|
 |[[Window]]|A very powerful, movable, sizable dynamic window which can be used for every dialog|
 |[[WindowXButton]]|A special [[ImageButton]], used by the [[Window]] object|
-||**Mouse Cursor**|
+|[[MessageBoxWindow]]|A special [[Window]], used by the [[MessageBox Functions]]|
+|[[MessageBoxWindowXButton]]|A special [[WindowXButton]], used by the [[MessageBoxWindow]] object|
+|**Mouse Cursor**||
 |[[MouseCursor]]|A sprite-based mouse cursor replacement for the standard mouse cursor. Just drag one into your room in any layer. It works transparently and fully automated|
 |[[MouseCursorCompanion]]|An attachment-object for your [[MouseCursor]]|
 
