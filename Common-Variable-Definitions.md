@@ -1,6 +1,9 @@
-All controls share the same base set of `Variable Definitions`.
+All controls share the same base set of `Variable Definitions`.<br/>
+As you have seen in the image of the object hierarchy in [[UI Subsystem]], the control objects share many of their variable definitions, and each child is adding some variables to the common variables defined in the `_baseControl`.
 
-## Common Variable definitions
+## Variable definitions: _baseControl
+This object is the _base of all controls_. All the variable definitions you see here, are available in _every raptor control_.
+
 ![image](https://user-images.githubusercontent.com/19487451/175800009-b0922945-92be-4e50-9d54-5b8ad70ca990.png)
 
 | | |
