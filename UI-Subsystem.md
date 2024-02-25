@@ -26,6 +26,10 @@ With that being said, let's take a look at what is contained in the `raptor UI s
   * Place them freely in the _Room Editor_, as you always did
   * _Future Feature:_ Use the UI Designer tool (working on it, not yet released)
 
+## Theming
+Also, new with release 3.0, there's _app theming_ implemented in raptor. Basically, this is a set of predefined colors you want to use throughout your game's ui. All controls are set up to use the app theme through defined constants, which you set in the `Game_Configuration`.
+[[App Theming]] tells you everything, you need to know about this feature.
+
 ## Available controls
 The controls are built object-oriented (as far as GML allows this) and follow this hierarchy:
 ![raptor-objects-ui](https://github.com/Grisgram/gml-raptor/assets/19487451/99aacdc1-23f7-4a15-9da8-88fd91b2601f)
