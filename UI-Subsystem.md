@@ -37,7 +37,7 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 
 |Control|Description|
 |---|---|
-|**[[Standard Controls]]**||
+|**[[Base Controls]]**||
 |Label|The most basic UI element, just a scribble string (`text`)|
 |GameVersionLabel|Child of _Label_ which reads the version information from the game's `version.json` file and sets this as its `text`. This is the most easy way to display your version/build at the main screen|
 |TextButton|A standard button, containing a scribble-string as caption (`text`)|
