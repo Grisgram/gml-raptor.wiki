@@ -17,7 +17,7 @@ The object offers a `#macro MOUSE_CURSOR` which will always point to the active 
 ### set_cursor
 Set a different cursor to use. `raptor` comes with predefined sprites for pointing and sizing cursors. Of couse you can create your own.
 
-```
+```js
 /// @function	 set_cursor(_mouse_cursor_type, _mouse_cursor_sizing = 0)
 /// @param {enum}	_mouse_cursor_type	One of: mouse_cursor_type.pointer, mouse_cursor_type.sizing
 /// @param {enum}	_mouse_cursor_sizing	Optional. If type is sizing, use one of these enum values:
