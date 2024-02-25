@@ -54,3 +54,7 @@ ilog($"-- [BUFFER_DUMP_START] ({buffer_get_size(buffer)} bytes) --");
 ilog($"{outline} {string_repeat(" ", length)} {human}");
 ilog($"-- [BUFFER_DUMP_END] --");
 ```
+
+---
+
+Next, you should take a look at the [[Logger Configuration]].
