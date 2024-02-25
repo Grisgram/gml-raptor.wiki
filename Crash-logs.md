@@ -34,7 +34,7 @@ This example also takes care about the weird file handling in html, if your game
 I call this function in the `onGameStart` function of the `Game_Configuration` script, because at this moment, the loading indicator from the `GameStarter` startup room is still visible to the user, and I have some time, to do background action, like sending the report.
 
 > [!CAUTION]
-> Take care about data security, GDPR (DSGVO), especially when you run your game in the european union. Data protection is no fun topic, so you either be 100% sure, that under no circumstances, any personal data is contained in your logs (not even the IPAddress!), **or make sure, the user agreed to sending crash reports**, before you send anything without the user's knowledge!<br/>
+> Take care about data security, GDPR (DSGVO), especially when you run your game in the european union. Data protection is no fun topic, so you either be 100% sure, that under no circumstances, any personal data is contained in your logs (not even the IPAddress!), **or make sure, the user agreed to sending crash reports**, before you send anything (with or without the user's knowledge)!<br/>
 > You do not want to be a target of european commission!<br/>
 > **I will take no responsibility of what is in the log**, when you transfer it to a server! Not even for logs written by raptor, as even the GDPR changes at some points every year and I can not control, which raptor version you are using!
 
