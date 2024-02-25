@@ -7,7 +7,8 @@
 This is a text box control allowing the user to input data.<br/>
 It extends the `Clickable Controls` by these additional `Variable Definitions`:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/629e539b-6590-453b-8317-956140b6c96e)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/77233e64-27f3-4c9d-95d6-080f117f6161)
+
 
 | | |
 |---|---|
