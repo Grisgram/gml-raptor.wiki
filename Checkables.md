@@ -29,3 +29,15 @@ Here are examples, the default sprites that come with raptor:
 |---|---|
 |![sprCheckbox_strip4](https://github.com/Grisgram/gml-raptor/assets/19487451/4789a051-fa10-4306-aabc-84461045b8e2)|![sprRadiobutton_strip4](https://github.com/Grisgram/gml-raptor/assets/19487451/7491b567-ba18-4121-9de1-1c947c3a64a8)|
 
+## The RadioButton
+The `RadioButton` adds one additional variable definition to the mix:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/4295e83e-0a65-4bc3-b2f6-7653e97097bc)
+
+To support multiple groups of RadioButtons in a single window, we need some variable to indicate, to which group a button belongs.
+
+If you have only one radio group in your Window, you can leave this setting alone, as an empty string is also a unique string, like any other string, when there's only one.<br/>
+However, if you have two or more radio groups in the window, you need to assign each of them the group name, they belong to.<br/>
+Clicking a `RadioButton` will _uncheck_ all other buttons of the same group (and launch their `on_checked_changed` callback if necessary), and then check the clicked `RadioButton` and its callback.
+
+
