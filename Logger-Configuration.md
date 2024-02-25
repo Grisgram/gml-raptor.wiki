@@ -39,3 +39,33 @@ When you open the script, you can see the `LOG_LEVEL` macro has different values
 #macro release:LOG_LEVEL	3
 ```
 These values represent the ✔ and ❌ markers of the table you saw in the [[Logger]] page.
+
+## Enable/Disable logging of raptor sub systems
+`raptor` has become a huge framework over time, with many subsystems and each of them has something to say in the log. However, turning them all on at the same time might result in a quite overwhelming log output, where you could easily miss your important information.
+
+That's why, by default, the logging of _all subsystems is turned off_.
+
+If you are hunting a bug, or don't understand, why something is happening, the macros at the bottom of the `Logger_Configuration` script can help you identify the source of the problem, when you turn specific subsystems on:
+```js
+// Raptor module logs
+// In addition to the LOG_LEVEL, you can turn off some modules entirely from logging anything.
+// Some of them log lots of lines in verbose and debug mode and need to be turned on only if you hunt a bug
+// that _might_ be located in one of raptor's modules
+#macro DEBUG_LOG_BROADCASTS		false
+#macro DEBUG_LOG_OBJECT_POOLS		false
+#macro DEBUG_LOG_LIST_POOLS		false
+#macro DEBUG_LOG_STATEMACHINE		false
+#macro DEBUG_LOG_RACE			false
+#macro DEBUG_LOG_PARTICLES		false
+
+// To avoid, that you "forget" to turn a module off, by default there's a set of these macros, where every log
+// is disabled for release mode
+#macro release:DEBUG_LOG_BROADCASTS	false
+#macro release:DEBUG_LOG_OBJECT_POOLS	false
+#macro release:DEBUG_LOG_LIST_POOLS	false
+#macro release:DEBUG_LOG_STATEMACHINE	false
+#macro release:DEBUG_LOG_RACE		false
+#macro release:DEBUG_LOG_PARTICLES	false
+```
+
+The second set of macros for the `release` configuration is kind of a security backup for you, if you forget to turn a subsystem off in your `default` configuration, that is still will be turned off in beta and release.
