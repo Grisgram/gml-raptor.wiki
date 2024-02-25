@@ -14,7 +14,7 @@ This integer value is _the number of log lines_ to keep in an internal _RingBuff
 But of course, you can set this to any value you see need for.
 
 ## LOG_FORMATTER
-This is the formatter (appender) to be used when writing a log line. The default here is the `RaptorFrameFormatter`. See [[Log Formatters]] for a list of all available formatters and which output they produce.
+This is the formatter (appender) to be used when writing a log line. The default here is the `RaptorFrameFormatter`.<br/>See [[Log Formatters]] for a list of all available formatters and which output they produce.
 
 ## LOG_LEVEL
 **This value is very important!**
@@ -40,7 +40,7 @@ When you open the script, you can see the `LOG_LEVEL` macro has different values
 ```
 These values represent the ✔ and ❌ markers of the table you saw in the [[Logger]] page.
 
-## Enable/Disable logging of raptor sub systems
+## Enable/Disable logging of raptor modules
 `raptor` has become a huge framework over time, with many subsystems and each of them has something to say in the log. However, turning them all on at the same time might result in a quite overwhelming log output, where you could easily miss your important information.
 
 That's why, by default, the logging of _all subsystems is turned off_.
