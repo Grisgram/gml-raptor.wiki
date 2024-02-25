@@ -23,6 +23,7 @@ It extends the `Clickable Controls` by these additional `Variable Definitions`:
 |`input_filter`|Three possible values:<br/>`none`: unrestricted,<br/>`allowed`: only characters in `filtered_characters` will be accepted. This way, you can easily create numeric-only InputBoxes<br/>`forbidden`: The characters in `filtered_characters` will be ignored. Good for entering names or things, that might result in a filename, to disallow backslash, colon and other critical characters|
 |`filtered_characters`|A string containing all the allowed/forbidden characters. This setting is ignored, if `input_filter` is set to `none`|
 
+## Supported keys and shortcuts
 The UX of the `InputBox` is quite comfortable and comes with these features:
 
 | Action | Description |
