@@ -54,7 +54,8 @@ Im games, however, we can use this in drag & drop operations to signal with some
 ### clear_companion
 ```js
 /// @function 	clear_companion(reset_blend_color = true)
-/// @param {enum}	reset_blend_color 	True by default. If you had image_blend active, this resets to c_white.
+/// @param {enum}	reset_blend_color 	True by default. If you had image_blend active, 
+///						this resets to c_white.
 ```
 
 ### destroy
