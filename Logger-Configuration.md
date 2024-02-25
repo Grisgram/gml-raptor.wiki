@@ -9,7 +9,7 @@ However, in every development project, there are points in time, where "somethin
 But, let's start top-down with the configuration script:
 
 ## LOG_BUFFER_SIZE
-This integer value is _the number of log lines_ to keep in an internal [[RingBuffer]]. Those lines will be written to the crash log. For a normal usecase, the last `200 lines` (which is default) should be more than enough. This is less a question of memory usage or performance (RingBuffer doesn't get faster or slower when you increase or decrease the line count), but more a help for you as the receiver of the crash log, because you don't want to study thousands of lines in the log of a crash report. It's the last few seconds before the game died, that matter.
+This integer value is _the number of log lines_ to keep in an internal _RingBuffer_. Those lines will be written to the crash log. For a normal usecase, the last `200 lines` (which is default) should be more than enough. This is less a question of memory usage or performance (RingBuffer doesn't get faster or slower when you increase or decrease the line count), but more a help for you as the receiver of the crash log, because you don't want to study thousands of lines in the log of a crash report. It's the last few seconds before the game died, that matter.
 
 But of course, you can set this to any value you see need for.
 
