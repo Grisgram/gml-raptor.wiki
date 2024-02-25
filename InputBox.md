@@ -37,8 +37,5 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 |`Shift+Delete` (Cut)<br/>`Ctrl+Insert` (Copy)<br/>`Shift+Insert` (Paste)|Even the extended cut/copy/paste operations are supported|
 |`Tab`<br/>`Shift+Tab`|Jump to the next/previous control|
 
-If text is pasted to the `InputBox`, it checks the length and cuts the text if it contains more character than allowed according to `max_length`.
-
----
-
-Read next about Windows and MessageBoxes in [[MessageBox Functions]].
+> [!IMPORTANT]
+> If text is pasted to the `InputBox`, it checks the length and cuts the text if it contains more character than allowed according to `max_length`.
