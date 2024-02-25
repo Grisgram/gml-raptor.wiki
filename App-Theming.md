@@ -10,7 +10,7 @@ Instead of using RGB (or BGR) values in your scribble texts, just use named colo
 
 Use themes, create a [SPOT](https://en.wikipedia.org/wiki/Single_source_of_truth) (Single Point of Truth), also called `SSOT` (Single Source of Truth) for your coloring!
 
-> ⚠️ **PRO-TIPP:**<br/>
+> [!TIP]
 > At the bottom of this page you see an example of defining even additional colors for your theme.<br/>
 > By creating such functions for your game, you can even **switch themes at runtime** without any extra effort!<br/>
 > (Imagine a game, where you are in the underworld, or on the surface, or even in a heaven-like environment, your dialogs and coloring of the UI could easy adapt to the environment by simply activating different themes for each environment you are in!)
