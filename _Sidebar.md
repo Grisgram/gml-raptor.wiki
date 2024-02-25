@@ -2,8 +2,7 @@
 
 * [[Home]]
 * Working with raptor
-    * [[Example Project]]
-
+  * [[Example Project]]
 * Create a Game
     * [[Installing the Template]]
     * [[Project Template Overview]]
@@ -11,16 +10,13 @@
 
 ## Raptor Components
 * [[raptor's object model]]
-
 * [[Macros]]
     * [[Global #macros]]
     * [[Self and View #macros]]
     * [[Utility and Helper #macros]]
     * [[Debug and Log Configuration]]
-
 * [[Shaders]]
     * [[GrayScaleShader]]
-
 * [[Controllers]]
     * [[GameStarter]]
     * [[GameController]]
