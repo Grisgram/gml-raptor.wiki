@@ -18,6 +18,7 @@
 * [[Logger]]
     * [[Logger Configuration]]
     * [[Log Formatters]]
+    * [[Crash logs]]
 * [[Shaders]]
     * [[GrayScaleShader]]
 * [[Controllers]]
