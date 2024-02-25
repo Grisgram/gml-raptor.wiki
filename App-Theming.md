@@ -91,7 +91,7 @@ You should, but of course don't _have to_ follow the naming scheme, to minimize 
 ```
 // Raptor color
 #macro APP_THEME_MAIN		global.__ci_theme_main
-// You color
+// Your color
 #macro APP_THEME_BLOOD		global.__ci_theme_blood
 ```
 
