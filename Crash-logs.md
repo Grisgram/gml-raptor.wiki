@@ -55,6 +55,8 @@ function report_last_session_crash() {
 			ilog($"Found crash dump");
 			// ... here's the point where you do something with the crash data
 			// in my games, i do a http_post now and upload it to the backend of my server
+			// after string_replace'ing anything that looks like a path (C:... \\ chars)
+			// and any other thing that might even slightliest be called personal data.
 
 			// Hello HTML world at itch... it can't delete files,
 			// So, for html we just replace the crash with an empty string.
