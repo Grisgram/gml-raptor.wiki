@@ -73,6 +73,7 @@
     * [[Containers]]
         * [[MessageBox Functions]]
     * [[Mouse Cursor]]
+    * [[ControlTree]]
 * [[Tools, other Objects and Helpers]]
     * [[ObjectPool]]
     * [[ListPool]]
