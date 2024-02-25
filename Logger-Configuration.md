@@ -16,3 +16,26 @@ But of course, you can set this to any value you see need for.
 ## LOG_FORMATTER
 This is the formatter (appender) to be used when writing a log line. The default here is the `RaptorFrameFormatter`. See [[Log Formatters]] for a list of all available formatters and which output they produce.
 
+## LOG_LEVEL
+**This value is very important!**
+
+It hold the _minimum level_ a log line must have, to appear in the log.<br/>
+Internally, the log levels are kept in an array, that's why the level here is a number, and not a string.
+Level 0 is the most detailled (verbose), and Fatal the highest index (5) that can be set.
+
+|Number|Level|
+|---|---|
+|0|Verbose|
+|1|Debug|
+|2|Info|
+|3|Warning|
+|4|Error|
+|5|Fatal|
+
+When you open the script, you can see the `LOG_LEVEL` macro has different values for each configuration (Default, beta, release):
+```js
+#macro LOG_LEVEL		0
+#macro beta:LOG_LEVEL		2
+#macro release:LOG_LEVEL	3
+```
+These values represent the ✔ and ❌ markers of the table you saw in the [[Logger]] page.
