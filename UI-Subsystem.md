@@ -62,4 +62,4 @@ When you start the [[Example Project]] Demo, you see these objects in action.
 
 ---
 
-Read on in [[Configuring Controls]].
+Read on in [[Common Variable Definitions]].
