@@ -66,6 +66,7 @@
     * [[Animation Functions (Global)]]
     * [[abort() vs finish()]]
 * [[UI Subsystem]]
+    * [[App Theming]]
     * [[Common Variable Definitions]]
     * [[Standard Controls]]
     * [[Value Editing Controls]]
