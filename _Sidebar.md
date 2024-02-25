@@ -17,7 +17,7 @@
     * [[Configurations (Default, release, beta)]]
 * [[Logger]]
     * [[Logger Configuration]]
-    * [[Log Appenders]]
+    * [[Log Formatters]]
 * [[Shaders]]
     * [[GrayScaleShader]]
 * [[Controllers]]
