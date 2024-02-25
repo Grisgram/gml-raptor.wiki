@@ -38,4 +38,4 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 |`Tab`<br/>`Shift+Tab`|Jump to the next/previous control|
 
 > [!IMPORTANT]
-> If text is pasted to the `InputBox`, it checks the length and cuts the text if it contains more character than allowed according to `max_length`.
+> If text is pasted to the `InputBox` with `Ctrl-V` or `Shift-Insert`, it checks the length and cuts the text if it contains more character than allowed according to `max_length`.
