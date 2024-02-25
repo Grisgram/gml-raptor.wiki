@@ -6,7 +6,7 @@ If you set up a theme for your game, you have those colors available through pre
 ### Why should I use it?
 Because this is the most easy way to ensure a consistent set of colors through your entire game, for all dialogs.
 
-> ⚠️ **PRO-TIPP**
+> ⚠️ **PRO-TIPP:**
 > At the bottom of this page you see an example of defining even additional colors for your theme.
 > By creating such functions for your game, you can even **switch themes at runtime** without any extra effort!
 > (Imagine a game, where you are in the underworld, or on the surface, or even in a heaven-like environment, your dialogs and coloring of the UI could easy adapt to the environment by simply activating different themes for each environment you are in!)
