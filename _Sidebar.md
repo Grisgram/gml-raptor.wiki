@@ -66,7 +66,7 @@
     * [[Animation Functions (Global)]]
     * [[abort() vs finish()]]
 * [[UI Subsystem]]
-    * [[Configuring Controls]]
+    * [[Common Variable Definitions]]
     * [[Standard Controls]]
     * [[Value Editing Controls]]
         * [[InputBox]]
