@@ -1,5 +1,5 @@
 > [!NOTE]
-> You are here: ✔`Common Variable Definitions`-[[Containers]]-[[Tooltips]]-[[Clickables]]-[[Checkables]]-[[InputBox]]-[[Mouse Cursor]]
+> You are here: ✔`Common Variable Definitions` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[InputBox]]
 
 ---
 
