@@ -54,35 +54,71 @@ That's it. You can send any GameMaker color notation to this function, that you 
 ## How do I use the theme colors?
 There is a set of macros defined, which will resolve to the named color, you set in the theme.
 
-### In Code
-```
-#macro APP_THEME_MAIN	
-#macro APP_THEME_BRIGHT	
-#macro APP_THEME_DARK	
-#macro APP_THEME_SHADOW	
-#macro APP_THEME_ACCENT	
-#macro APP_THEME_WHITE	
-#macro APP_THEME_BLACK	
-```
+|In Code|With Scribble|
+|---|---|
+|#macro `APP_THEME_MAIN`   |`[ci_main]`|
+|#macro `APP_THEME_BRIGHT` |`[ci_bright]`|
+|#macro `APP_THEME_DARK`   |`[ci_dark]`|
+|#macro `APP_THEME_SHADOW` |`[ci_shadow]`|
+|#macro `APP_THEME_ACCENT` |`[ci_accent]`|
+|#macro `APP_THEME_WHITE`  |`[ci_white]`|
+|#macro `APP_THEME_BLACK`  |`[ci_black]`|
 
-### With Scribble
-```
-[ci_white]
-[ci_black]
-[ci_main]	
-[ci_bright]
-[ci_dark]	
-[ci_shadow]
-[ci_accent]
-```
-
-The prefix `ci_` has been chosen for three reasons: #1, it does not conflict with the commonly used `c_` for custom colors, and it is very similar to `_c` (#2), _and_ `ci` is the common used term for _Corporate Identity_, the identity of your software label or company.
+The prefix `ci_` for scribble has been chosen for three reasons: #1, it does not conflict with the commonly used `c_` for custom colors, and it is very similar to `_c` (#2), _and_ `ci` is the common used term for _Corporate Identity_, the identity of your software label or company.
 
 
 ## How do controls use the theme?
 Thanks to GameMaker being very flexible at some points, we are allowed to use macro names in the _variable definitions_ of objects.<br/>
 The controls make use of this feature, by simply setting their default color values to the macros shown above. Here's a screenshot demonstrating this:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/3be610c1-d519-4ff8-81f4-34d06287dce4)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/c91b4c10-4ed2-4e20-8c42-7847932616a0)
 
 Yes, this works fine! So, even in your derived controls, you can _name your colors_ in variable definitions!
+
+## Your theme does not offer enough colors, how can I extend it?
+You need more colors, more names?
+
+No problem!<br/>
+Well, kind of. Of course, `raptor` can not create _design time macros_ for you, you will have to declare new macros by yourself, but I will show you, how the naming scheme of raptor works and how you can create new scribble colors so your additional colors can be used seamlessly in the game.
+
+### 1. Define a macro for a global variable
+You should, but of course don't _have to_ follow the naming scheme, to minimize the risk of a naming collision.
+```
+// Raptor color
+#macro APP_THEME_MAIN		global.__ci_theme_main
+// You color
+#macro APP_THEME_BLOOD		global.__ci_theme_blood
+```
+
+### 2. Set your color
+```
+APP_THEME_BLOOD = #EE1111;
+```
+
+### 3. Define the scribble color
+```
+SCRIBBLE_COLORS.ci_blood = APP_THEME_BLOOD;
+```
+
+This is, how raptor does it. `SCRIBBLE_COLORS` is also a macro defined by `raptor`, that points to scribble's color table, so you can add any named color through it, any time.
+
+### Putting it all together
+As an example, instead of doing all colors manually in your `onGameStart` callback, I recommend, that you cover your custom theming in a single method, best in its own small script file, so you have your coloring at one single point (`SPOT`, remember?).
+
+```js
+#macro APP_THEME_BLOOD    global.__ci_theme_blood
+#macro APP_THEME_DAMAGE   global.__ci_theme_damage
+#macro APP_THEME_HEALING  global.__ci_theme_healing
+
+function setup_game_colors() {
+    set_app_theme_custom( ... your theme colors here ...);
+
+    APP_THEME_BLOOD    = #EE1111;
+    APP_THEME_DAMAGE   = #123456;
+    APP_THEME_HEALING  = #654321;
+
+    SCRIBBLE_COLORS.ci_blood   = APP_THEME_BLOOD;
+    SCRIBBLE_COLORS.ci_damage  = APP_THEME_DAMAGE;
+    SCRIBBLE_COLORS.ci_healing = APP_THEME_HEALING;
+}
+```
