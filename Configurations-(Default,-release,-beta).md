@@ -1,4 +1,4 @@
-A `raptor` project comes with four configurations, but for most cases, only three of them are relevant for you:
+A `raptor` project comes with four configurations, but for most usecases, only three of them are relevant for you:
 
 |Configuration|Used for|
 |---|---|
