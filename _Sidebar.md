@@ -14,7 +14,7 @@
     * [[Global #macros]]
     * [[Self and View #macros]]
     * [[Utility and Helper #macros]]
-    * [[Project Configurations (Default, release, beta)]]
+    * [[Configurations (Default, release, beta)]]
 * [[Shaders]]
     * [[GrayScaleShader]]
 * [[Controllers]]
