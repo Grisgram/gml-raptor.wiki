@@ -69,3 +69,7 @@ If you are hunting a bug, or don't understand, why something is happening, the m
 ```
 
 The second set of macros for the `release` configuration is kind of a security backup for you, if you forget to turn a subsystem off in your `default` configuration, that is still will be turned off in beta and release.
+
+---
+
+Next, you should take a look at the [[Log Formatters]] to choose the one, you like most.
