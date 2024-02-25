@@ -39,12 +39,44 @@ Similar to `MY_NAME` but only holds the instance id without the name.
 A global frame counter that holds the current frame number rendered since the game has started (across all rooms).
 
 
-### GUI_EVENT
-This macro resolves to
-```JS
-if (__SKIP_CONTROL_EVENT) exit;
+### GUI_EVENTs
+There are several moments, especially when a mouse- or keyboard-event arrives, where you would like to know, whether "this object can be a target of the event" or not.<br/>
+Examples for this are click-events that shall not fire, while a popup or messagebox is shown, mouse-enter/leave events when the containing layer is hidden and many similar situations. An object is not available for interaction every time.
+
+The GUI_EVENT macros help you detect those situations easily in raptor, as long as you use raptor's functions for popups, messageboxes and as long as your objects are child objects of `_raptorBase` (the topmost class of _everything, that is part of raptor_).
+
+First, there are some "private" macros, that build the base for event detection:
+
+|#macro|Description|
+|---|---|
+|`__LAYER_OR_OBJECT_HIDDEN`|The objects' `visible` is `false` or the containing layer is not visible|
+|`__HIDDEN_BEHIND_POPUP`|The `show_popup` function or any of the [[MessageBox Functions]] is active and this object is not part of it|
+|`__CONTROL_IS_ENABLED`|The object has an `is_enabled` property and this property is `true`|
+|`__CONTROL_IS_TARGET_MOUSE`|The object is the `top most` at the current mouse position (lowest depth, closest to the user)|
+|`__CONTROL_IS_TARGET_XY`|The object is the `top most` of its own position (`x,y`)|
+|`__INSTANCE_UNREACHABLE`|`__LAYER_OR_OBJECT_HIDDEN` or `__HIDDEN_BEHIND_POPUP` is true|
+
+These macros are used to form these terms:
+|#macro|Resolves to|
+|---|---|
+|Bool expressions||
+|`SKIP_EVENT_MOUSE`|`(__INSTANCE_UNREACHABLE \|\| !__CONTROL_IS_TARGET_MOUSE)`|
+|`SKIP_EVENT_NO_MOUSE`|`(__INSTANCE_UNREACHABLE \|\| !__CONTROL_IS_TARGET_XY)`|
+|`SKIP_EVENT_UNTARGETTED`|`(__INSTANCE_UNREACHABLE)` |
+|Event exit conditions||
+|`GUI_EVENT_MOUSE`|`if (SKIP_EVENT_MOUSE) exit;`|
+|`GUI_EVENT_NO_MOUSE`|`if (SKIP_EVENT_NO_MOUSE) exit;`|
+|`GUI_EVENT_UNTARGETTED`|`if (SKIP_EVENT_UNTARGETTED) exit;`|
+
+The summary of all these macros can be found in the _last three lines_ of the table above.<br/>
+These allow you to put a simple term as first line into your input events (mouse enter/leave/down/up/whatever), depending on what you want to check:
+
+As an example, the `left pressed` event can have this as its first line of code:
+```js
+GUI_EVENT_MOUSE;
 ```
-and can be used in your controls at the beginning of relevant ui events, like mouse_enter, mouse_leave, *_pressed to exit early if the control is currently not in a clickable/interactive state.
+This means, that the click event will only be processed, if the object is the top most at the mouse position, is currently visible and enabled, and no message box or popup is currently opened.<br/>
+That's quite a lot of conditions and those macros simplify this somewhat complicated analysis extremely! Use them!
 
 ### SECONDS_TO_FRAMES & FRAMES_TO_SECONDS
 These macros resolve to `* room_speed` or `/ room_speed` respectively, creating a neat declaration form for variables that depend on frames or seconds.
@@ -54,12 +86,3 @@ For instance, if you want something to flicker twice a second you could declare
 `var flicker_time = 0.5 SECONDS_TO_FRAMES;`
 
 Which is easily readable and also makes you independent of the actual room_speed and the frames per second the game processes.
-
-### Visibility macros
-`raptor` uses two macros internally that might be useful in several situations, so I want to document them here, even though their names start with two underscores `__`.
-
-|Macro|Description|
-|---|---|
-|`__LAYER_OR_OBJECT_HIDDEN`|This resolves to `true` if:<br/>The object itself is not visible or the layer it is contained in is not visible.|
-|`__HIDDEN_BEHIND_POPUP`|If you have set up the `PopupManager` and the popup layer group in your room, this macro resolves to `true` if:<br/>The popup layers are currently visible and this object is _not_ rendered on one of the popup layers.|
-
