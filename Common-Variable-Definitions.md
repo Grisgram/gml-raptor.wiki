@@ -1,3 +1,8 @@
+> [!NOTE]
+> You are here: ✔`_baseControl` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]]
+
+---
+
 All controls share the same base set of `Variable Definitions`.<br/>
 As you have seen in the image of the object hierarchy in [[UI Subsystem]], the control objects share many of their variable definitions, and each child is adding some variables to the common variables defined in the `_baseControl`.
 
