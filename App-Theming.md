@@ -8,7 +8,7 @@ Because this is the most easy way to ensure a consistent set of colors through y
 
 Instead of using RGB (or BGR) values in your scribble texts, just use named colors, so you can change a color in the entire game by simply adapting _one single rgb value in the theme_. I have so many developers struggle with text colors, where they had epic "search & replace" sessions in .json files, the source code, even in the serverside database of their game, just to get one single color exchanged.
 
-Use themes, create a `[SPOT](https://en.wikipedia.org/wiki/Single_source_of_truth)` (`S`ingle `P`oint `o`f `T`ruth), also called `SSOT` (Single Source of Truth) for your coloring!
+Use themes, create a [SPOT](https://en.wikipedia.org/wiki/Single_source_of_truth) (Single Point of Truth), also called `SSOT` (Single Source of Truth) for your coloring!
 
 ## Colors of a theme
 These colors define your theme:
