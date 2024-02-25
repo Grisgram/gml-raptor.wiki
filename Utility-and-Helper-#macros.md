@@ -46,19 +46,6 @@ if (__SKIP_CONTROL_EVENT) exit;
 ```
 and can be used in your controls at the beginning of relevant ui events, like mouse_enter, mouse_leave, *_pressed to exit early if the control is currently not in a clickable/interactive state.
 
-
-### log
-Just a plain, simple replacement for `show_debug_message`.<br/>
-Shorter to write and appears in red in the source code view to better distinguish it from other function calls (`show_debug_message` is shown in the same orange color as any other call so logs can't be found so easily).
-
-
-### logd
-A local function dump macro ("logd" means "logdump") which accepts any number of parameters (up to 16) and dumps them out.<br/>
-*Example:* `logd(x,y,direction,speed);` would produce a line like<br/>
-`***VALUE DUMP***|342|144|0|90`<br/>
-This is a very convenient way to dump out some variables quickly if you want to see whats going on.
-
-
 ### SECONDS_TO_FRAMES & FRAMES_TO_SECONDS
 These macros resolve to `* room_speed` or `/ room_speed` respectively, creating a neat declaration form for variables that depend on frames or seconds.
 
