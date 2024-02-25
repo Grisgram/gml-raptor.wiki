@@ -2,7 +2,7 @@ With `Release 3.0` of raptor, a complete rewrite of the UI took place.
 All controls, windows and MessageBoxes have been rewritten and now offer functionality that you know from Windows Development (if you ever did that...)
 
 ## Control layers
-First thing to know is, that there are _two layers of controls_ available in raptor.<br/>
+First thing to know is, that there are _two layers of controls_ available in `raptor`.<br/>
 There are the _base controls_, which reside in `UI\controls` folder of raptor and are all prefixed with "Raptor" in their name (like `RaptorLabel`, `RaptorTextButton`,...).<br/>**You should _not modify these controls_!**<br/>
 The second layer, are "your" controls, which are located in the `_gml_raptor_ui_` folder in the root of your project.<br/>**These controls are here, to be adapted to your own needs.**<br/>They are all "empty" child object of the `Raptor*` internal controls. 
 Change variables, sprites, behavior, add code, do whatever you need to do with these controls.
