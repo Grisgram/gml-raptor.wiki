@@ -4,7 +4,7 @@ A crash of your game is the worst thing, that can happen to you as a developer, 
 
 But _what `raptor` can do for you_, is to collect information about a crash and hold it in a _crash dump file_, which you can pick up at the very next start of your game. What you do with that file, is totally up to you.
 
-GameMaker offers a tool for us for this case, a so-called `Game_Exception_Handler`, this is a callback function that gets invoked _instead of the default crash window, GameMaker shows_. `raptor` makes use of this function and redirects unhandled exceptions to the 
+GameMaker offers a tool for us for this case, a so-called `Game_Exception_Handler`. This is a callback function that gets invoked _instead of the default crash window, GameMaker shows_. `raptor` makes use of this function and redirects unhandled exceptions to the 
 ```js
 function Game_Exception_Handler(_unhandled)
 ```
