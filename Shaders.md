@@ -12,7 +12,7 @@ Starting in this version, the first shader, the `GrayScaleShader` has been intro
 
 ![shader logo](https://user-images.githubusercontent.com/19487451/167883263-e96a9e7f-973c-4714-ad47-01253b2db670.png)
 
-I'd like to use this place also to guide you to another shade I've written/adapted from a base code from @JujuAdams.
+I'd like to use this place also to guide you to another shade I've written/adapted from a base code from [@JujuAdams](https://github.com/JujuAdams).
 
 This shader has its own repository and offers some very cool features and render objects, so he received its own downloadable package.
 
