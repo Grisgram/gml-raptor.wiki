@@ -27,7 +27,7 @@ Together with the `CRASH_DUMP_FILENAME`, you also find a macro that enables/disa
 ## How can I send my crash logs?
 This is totally up to you. Upload them to your server, copy them to some location on your player's computer and ask him to send you an email containing the dump, ... you have many options here.
 
-I would like to show you a piece of code I use in my games on startup, to detect, whether there is a crash dump file available (so, the last session has crashed) and to perform an action with it:
+I would like to show you a piece of code I use in my games on startup, to detect, whether there is a crash dump file available (so, the last session has crashed) and to perform an action with it.
 
 This example also takes care about the weird file handling in html, if your game is published on itch. The code below should work for html games on itch and anywhere else.
 
