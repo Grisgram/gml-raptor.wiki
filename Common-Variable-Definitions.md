@@ -1,5 +1,5 @@
 > [!NOTE]
-> You are here: ✔`_baseControl` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]]
+> You are here: ✔`Common Variable Definitions` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]]
 
 ---
 
