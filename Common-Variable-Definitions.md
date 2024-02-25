@@ -4,19 +4,24 @@ As you have seen in the image of the object hierarchy in [[UI Subsystem]], the c
 ## Variable definitions: _baseControl
 This object is the _base of all controls_. All the variable definitions you see here, are available in _every raptor control_.
 
-![image](https://user-images.githubusercontent.com/19487451/175800009-b0922945-92be-4e50-9d54-5b8ad70ca990.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/ddf06607-9404-41ea-90a3-8495bfc07f1f)
 
 | | |
 |---|---|
-|`text`|The most important variable. It contains the text to be displayed on the control.<br/>You see the value `=text/not/set` as default entered here. This shall show you, how to enter text values.<br/><br/>You can enter any string directly like "Start Game" or "Exit Game", but if the value starts with an equals sign (`=`), it will be resolved through [[LG Localization]]. The path-string is the path in the LG file, which string to resolve.<br/>Look at the [[Example Project]] to see how this works|
+|`text`|The most important variable. It contains the text to be displayed on the control.<br/>You see the value `=text/not/set` as default entered here. This shall show you, how to enter text values.<br/><br/>You can enter any string directly like "Start Game" or "Exit Game", but if the value starts with an equals sign (`=`), it will be resolved through [[LG Localization]]. The path-string is the path in the LG file.<br/>Look at the [[Example Project]] to see how this works|
 |`text_color`<br/>`text_color_mouse_over`<br/>`draw_color`<br/>`draw_color_mouse_over`|These are the color properties for how the control will draw itself.<br/>I consider them to be self-explanatory|
-|`font_to_use`|You can use any font and also any _dynamically baked scribble font_ in this property. It is a string, not an asset or expression|
-|`min_widht`<br/>`min_height`|Minimum render dimensions|
+|`text_color_anim_frames`<br/>`draw_color_anim_frames`|Set this to any frame count to activate a smooth color transition/animation over a specified time, instead of simply switching between colors|
+|`is_enabled`|A bool value which lets you disable a control, so it will not react on any event and in addition gets rendered through the [[GrayscaleShader]], so it looks like any disabled control you know from classic desktop development|
+|`on_enabled_changed`|A callback that gets invoked, when the enabled state of the control changes through the `set_enabled` function.|
+|`font_to_use`|You can use any font and also any _dynamically baked scribble font_ in this property. It is a `"string"`, not an asset or expression|
+|`startup_width`<br/>`startup_height`|If you set those to something different, than `-1`, the control will be rendered with these dimensions, when created. Leave it at `-1`, to make use of `autosize` and/or the drawn dimensions in the _Room Editor_|
+|`min_width`<br/>`min_height`|Minimum render dimensions|
 |`scribble_text_align`|What you enter here will be prefixed to the `text` before it gets rendered. This can reduce the amount of formatting commands in your LG files greatly and makes it easier for translators to convert to other languages|
 |`text_xoffset`<br/>`text_yoffset`|You can offset the text in addition to the nine-slicing of the underlying sprite|
+|`text_angle`|Independent from the `image_angle` of the underlying sprite, you can set any angle for the text|
 |`draw_on_gui`|This flag is very important if you use `Effect Layers` in your game. Eveything drawn in the `draw_gui` event is _not_ affected by these layers. However, if you want your controls being affected by these effects (like pixelated text), set this to `false`.|
-|`autosize`|By default, every control will resize itself based on the (formatted) text dimensions of the underlying scribble text object|
-|`adopt_object_properties`|This enum allows you _apply properties to the scribble text object_.<br/>Options available are:<br/>`none` - Nothing is applied (the default)<br/>`alpha` - The `image_alpha` of the sprite will be applied to the scribble text<br/>`full` - In addition to `image_alpha`, scribble receives _also_ `image_xscale/yscale` and the `image_angle` values|
+|`autosize`|By default, every control will resize itself based on the (formatted) text dimensions of the underlying scribble text object, except it is part of a [[ControlTree]], then the layouting of the tree will take over to calculate correct render size|
+|`adopt_object_properties`|This enum allows you _apply properties to the scribble text object_.<br/>Options available are:<br/>`none` - Nothing is applied (the default)<br/>`alpha` - The `image_alpha` and `image_blend` of the sprite will be applied to the scribble text<br/>`full` - In addition to alpha and blend, scribble receives _also_ `image_xscale/yscale` and the `image_angle` values|
 
 **All controls** share this basic set of variables. `Tooltip`, `Window` and `MessageBox` use exactly this set without any further additions.
 
