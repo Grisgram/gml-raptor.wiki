@@ -19,7 +19,6 @@
     * [[Debug and Log Configuration]]
 
 * [[Shaders]]
-    * [[Shaders in raptor]]
     * [[GrayScaleShader]]
 
 * [[Controllers]]
