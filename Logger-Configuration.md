@@ -45,7 +45,7 @@ These values represent the ✔ and ❌ markers of the table you saw in the [[Log
 
 That's why, by default, the logging of _all subsystems is turned off_.
 
-If you are hunting a bug, or don't understand, why something is happening, the macros at the bottom of the `Logger_Configuration` script can help you identify the source of the problem, when you turn specific subsystems on:
+If you are hunting a bug, or don't understand, why something is happening, the macros at the bottom of the `Logger_Configuration` script can help you identify the source of the problem, when you turn specific modules on:
 ```js
 // Raptor module logs
 // In addition to the LOG_LEVEL, you can turn off some modules entirely from logging anything.
