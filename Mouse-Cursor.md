@@ -1,3 +1,9 @@
+> [!NOTE]
+> You are here: [[Base Controls]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[InputBox]] - ✔`Mouse Cursor`
+
+---
+
+## MouseCursor
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/4e701272-b4bd-465d-9da1-92841c5b8121)
 
 The `MouseCursor` object is a small and simple object, that aligns itself with the mouse position each frame.
