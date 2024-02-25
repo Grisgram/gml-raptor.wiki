@@ -67,7 +67,7 @@
     * [[abort() vs finish()]]
 * [[UI Subsystem]]
     * [[App Theming]]
-    * [[Common Variable Definitions]]
+    * [[Base Controls]]
     * [[Containers]]
         * [[MessageBox Functions]]
     * [[Tooltips]]
