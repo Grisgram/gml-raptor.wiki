@@ -3,9 +3,11 @@ All controls, windows and MessageBoxes have been rewritten and now offer functio
 
 ## Control layers
 First thing to know is, that there are _two layers of controls_ available in `raptor`.<br/>
-There are the _base controls_, which reside in `UI\controls` folder of raptor and are all prefixed with "Raptor" in their name (like `RaptorLabel`, `RaptorTextButton`,...).<br/>**You should _not modify these controls_!**
+There are the _base controls_, which reside in `UI\controls` folder of raptor and are all prefixed with "Raptor" in their name (like `RaptorLabel`, `RaptorTextButton`,...).<br/>
+⛔ **You should _not modify these controls_!**
 
-The second layer, are "your" controls, which are located in the `_gml_raptor_ui_` folder in the root of your project.<br/>**These controls are here, to be adapted to your own needs.**
+The second layer, are "your" controls, which are located in the `_gml_raptor_ui_` folder in the root of your project.<br/>
+✅ **These controls are here, to be adapted to your own needs.**
 
 They are all "empty" child object of the `Raptor*` internal controls. 
 Change variables, sprites, behavior, add code, do whatever you need to do with these controls.
@@ -30,29 +32,26 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 
 |Control|Description|
 |---|---|
-|**Standard Controls**||
-|[[Label]]|The most basic UI element, just a scribble string (`text`)|
-|[[TextButton]]|A standard button, containing a scribble-string as caption (`text`)|
-|[[ImageButton]]|A standard button, containing a scribble-string as caption (`text`) and an image as icon (`sprite_to_use`)|
-|[[Tooltip]]|Renders the contents of your tooltips. Used in all child controls of `_baseControlWithTooltip` in the class diagram above|
-|[[InputBox]]|A comfortable text input control with lots of features|
-|[[CheckBox]]|A standard checkbox|
-|[[RadioButton]]|A standard radiobutton. You can have multiple radio groups in one container|
-|[[Slider]]|A value highly configurable slider control|
-|**Containers**||
-|[[Panel]]|An invisible container that helps you aligning your layout|
-|[[Window]]|A very powerful, movable, sizable dynamic window which can be used for every dialog|
-|[[WindowXButton]]|A special [[ImageButton]], used by the [[Window]] object|
-|[[MessageBoxWindow]]|A special [[Window]], used by the [[MessageBox Functions]]|
-|[[MessageBoxWindowXButton]]|A special [[WindowXButton]], used by the [[MessageBoxWindow]] object|
-|**Mouse Cursor**||
-|[[MouseCursor]]|A sprite-based mouse cursor replacement for the standard mouse cursor. Just drag one into your room in any layer. It works transparently and fully automated|
-|[[MouseCursorCompanion]]|An attachment-object for your [[MouseCursor]]|
-
-There's also one child object available, which is worth mentioning:
-|Control|Description|
-|---|---|
-|[[GameVersionLabel]]|Child of [[Label]] which reads the version information from the game's `version.json` file and sets this as its `text`. This is the most easy way to display your version/build at the main screen|
+|**[[Standard Controls]]**||
+|Label|The most basic UI element, just a scribble string (`text`)|
+|GameVersionLabel|Child of _Label_ which reads the version information from the game's `version.json` file and sets this as its `text`. This is the most easy way to display your version/build at the main screen|
+|TextButton|A standard button, containing a scribble-string as caption (`text`)|
+|ImageButton|A standard button, containing a scribble-string as caption (`text`) and an image as icon (`sprite_to_use`)|
+|Tooltip|Renders the contents of your tooltips. Used in all child controls of `_baseControlWithTooltip` in the class diagram above|
+|**[[Value Editing Controls]]**||
+|InputBox|A comfortable text input control with lots of features|
+|CheckBox|A standard checkbox|
+|RadioButton|A standard radiobutton. You can have multiple radio groups in one container|
+|Slider|A highly configurable value slider control|
+|**[[Containers]]**||
+|Panel|An invisible container that helps you aligning your layout|
+|Window|A very powerful, movable, sizable dynamic window which can be used for every dialog|
+|WindowXButton|A special `ImageButton`, used by the `Window` object|
+|MessageBoxWindow|A special `Window`, used by the `MessageBox` Functions|
+|MessageBoxWindowXButton|A special `WindowXButton`, used by the `MessageBoxWindow` object|
+|**[[Mouse Cursor]]**||
+|MouseCursor|A sprite-based mouse cursor replacement for the standard mouse cursor. Just drag one into your room in any layer. It works transparently and fully automated|
+|MouseCursorCompanion|An attachment-object for your `MouseCursor`|
 
 When you start the [[Example Project]] Demo, you see these objects in action.
 
