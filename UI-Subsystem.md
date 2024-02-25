@@ -39,7 +39,7 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 |ImageButton|A standard button, containing a scribble-string as caption (`text`) and an image as icon (`sprite_to_use`)|
 |Tooltip|Renders the contents of your tooltips. Used in all child controls of `_baseControlWithTooltip` in the class diagram above|
 |**[[Value Editing Controls]]**||
-|InputBox|A comfortable text input control with lots of features|
+|InputBox|A comfortable text input control with lots of features. This control offers so much functionality, that I spent it its own [[InputBox]] sub page|
 |CheckBox|A standard checkbox|
 |RadioButton|A standard radiobutton. You can have multiple radio groups in one container|
 |Slider|A highly configurable value slider control|
