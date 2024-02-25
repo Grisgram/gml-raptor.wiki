@@ -12,13 +12,13 @@
 ## Raptor Components
 * [[raptor's object model]]
 
-* Macros
+* [[Macros]]
     * [[Global #macros]]
     * [[Self and View #macros]]
     * [[Utility and Helper #macros]]
     * [[Debug and Log Configuration]]
 
-* Shaders
+* [[Shaders]]
     * [[Shaders in raptor]]
     * [[GrayScaleShader]]
 
