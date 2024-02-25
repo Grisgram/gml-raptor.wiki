@@ -135,6 +135,7 @@
 <summary>UI Subsystem</summary>
 
 * [[UI Subsystem]] overview
+* [[App Theming]]
 * [[Configuring Controls]]
 * [[Label]]
 * [[GameVersionLabel]]
