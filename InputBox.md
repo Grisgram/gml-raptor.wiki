@@ -1,3 +1,9 @@
+> [!NOTE]
+> You are here: [[Base Controls]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - ✔`InputBox
+
+---
+
+## InputBox
 This is a text box control allowing the user to input data.<br/>
 It extends the `Clickable Controls` by these additional `Variable Definitions`:
 
