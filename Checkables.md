@@ -1,0 +1,31 @@
+> [!NOTE]
+> You are here: [[Common Variable Definitions]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - ✔`Checkables`
+
+---
+
+## Checkable Controls
+The form the last group of controls, those with a `checked` state. `raptor` offers a `CheckBox` and a `RadioButton` in this category.
+
+This group adds these variables to the list:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/c6429ce5-6d5b-4f1d-8faf-2a745d893753)
+
+| | |
+|---|---|
+|`on_checked_changed`|A callback, like the ones from the other control groups. This one triggers, when the `checked` state has been changed through the `set_checked` function|
+|`checkmark_draw_color`|Another blend color, based on the [[App Theming]]|
+|`draw_checkbox_on_the_left`|You decide, whether the checkmark is rendered like `[x] Some text` or like `Some text [x]`|
+|`distance_to_text`|The amount of pixels between the checkmark and the text of the control|
+|`checked`|The state of the control|
+|`image_index_default`<br/>`image_index_mouse_over`<br/>`image_index_mouse_down`<br/>`image_index_checkmark`|Best way, to understand this, is to take a look at the underlying sprite of a checkable control (see examples below). Set the image_index values for each of the possible events here|
+
+### The Sprite layout of a checkable control
+It's quite easy, for checkables you should create a sprite with 4 frames, at `0 fps` animation speed.<br/>
+The frames are, from left to right, `default`, `mouse_over`, `mouse_down` and the `checkmark`.
+
+Here are examples, the default sprites that come with raptor:
+
+|CheckBox|RadioButton|
+|---|---|
+|![sprCheckbox_strip4](https://github.com/Grisgram/gml-raptor/assets/19487451/4789a051-fa10-4306-aabc-84461045b8e2)|![sprRadiobutton_strip4](https://github.com/Grisgram/gml-raptor/assets/19487451/7491b567-ba18-4121-9de1-1c947c3a64a8)|
+
