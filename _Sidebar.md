@@ -8,7 +8,7 @@
     * [[Project Template Overview]]
     * [[Starting for the first time]]
 
-## Raptor Components
+## Raptor Modules
 * [[raptor's object model]]
 * [[Macros]]
     * [[Global #macros]]
