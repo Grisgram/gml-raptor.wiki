@@ -4,6 +4,11 @@ The reason is, that the `RoomController` has a lot of features and methods that 
 
 It defines lots of macros and offers some very helpful methods to control the camera, like _zooming_ and _shaking_ and _moving_.
 
+# Game UI
+With `Release 3.0`, a new macro, `UI_ROOT` has been added to the `RoomController`.
+
+This is the root [[ControlTree]] for your game UI in the current room. It is recommended, that you add your UI elements for this room through the `UI_ROOT` tree. Please consult the [[UI Subsystem]] and [[ControlTree]] documentations for details about the new UI.
+
 # Tracking of GameWindow size changes
 The `RoomController` detects, if the size of the game window has changed. _This includes the HTML5 target, where changes of the browser window are also detected_.
 
