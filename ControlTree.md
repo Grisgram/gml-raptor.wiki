@@ -2,6 +2,9 @@
 > You are here: [[Base Controls]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - ✔`ControlTree`
 
 ---
+> [!IMPORTANT]
+> Before reading to deep into the theory of the control tree, I _strongly recommend_, that you watch this 2-minute video from the release preview, which will show you the effects of anchoring, docking, spreading, alignment and UI design. Those two minutes will answer many questions, that might arise, when reading through this page!
+> [![3.0 UI Preview](http://img.youtube.com/vi/yXcrEtzk1jM/0.jpg)](http://www.youtube.com/watch?v=yXcrEtzk1jM "3.0 UI preview")
 
 ## ControlTree
 This class has been added with `Release 3.0` and is the new recommended way to create your UI since then.
