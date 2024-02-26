@@ -2,7 +2,7 @@
 
 
 ### EXIT_GAME
-GameMaker developers know that every platform now supports a clean exit from the game, especially consoles (and iOS) react poorly if you call the `game_end()` function of GameMaker.<br/>
+GameMaker developers know that not every platform supports a clean exit from the game, especially consoles (and iOS) react not at all or even crash your game, if you call the `game_end()` function of GameMaker.<br/>
 So, instead of calling `game_end();`, just write `EXIT_GAME;` when you want to quit. The macro does nothing if running on a platform that does not support `game_end`, otherwise, it calls it and ends the game.
 
 
@@ -24,7 +24,7 @@ So, to avoid that, I declared `SCRIBBLE_COLORS` which is just a text replacement
 
 
 ### MY_NAME
-This macro is very handy when writing logs to the console from an object. It resolves to the object name plus the instance id, producimg a human readable name of the object and id in the log.<br/>
+This macro is very handy when writing logs to the console from an object. It resolves to the object name plus the instance id, producing a human readable name of the object and id in the log.<br/>
 _Example:_ `log(MY_NAME + " created.");`<br/>
 would produce a line like `PlayerObject(100036) created.`<br/>
 Printing out the instance id can help you find nasty bugs when something doesn't react as expected. You can always see which instance is active.<br/>
@@ -40,8 +40,7 @@ A global frame counter that holds the current frame number rendered since the ga
 
 
 ### GUI_EVENTs
-There are several moments, especially when a mouse- or keyboard-event arrives, where you would like to know, whether "this object can be a target of the event" or not.<br/>
-Examples for this are click-events that shall not fire, while a popup or messagebox is shown, mouse-enter/leave events when the containing layer is hidden and many similar situations. An object is not available for interaction every time.
+When an event such as a mouse click or a key press fires for an object in the GUI, you generally only want that code to run in the case it's the selected foreground element, and not on a hidden layer. The below macros provide information about, and reduce the boilerplate for checking such conditions.
 
 The GUI_EVENT macros help you detect those situations easily in raptor, as long as you use raptor's functions for popups, messageboxes and as long as your objects are child objects of `_raptorBase` (the topmost class of _everything, that is part of raptor_).
 
