@@ -15,6 +15,13 @@ All controls that can be clicked (the Buttons, the [[InputBox]] and all [[Checka
 |`hotkey_left_click`<br/>`hotkey_middle_click`<br/>`hotkey_right_click`|Enter the string representation of a hotkey here, that shall trigger the event.<br/>Examples: `vk_enter`, `vk_escape`, `A`, `F5`. See [GameMaker Keyboard Input](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/Keyboard_Input.htm)|
 |`hotkey_only_when_topmost`|If true, the hotkey only works, if this control is not hidden in any way. See `GUI_EVENTs` at [[Utility and Helper #macros]]|
 
+## TextButton and ImageButton
+The two button controls add these variable definitions:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/b93f0787-bf9a-4b08-a34f-379e66649427)
+
+
+
 ### How to enter a callback function correct
 Enter the name of a function _without braces_ here (it's an expression!) to have the callback invoked in the respective click event.
 
