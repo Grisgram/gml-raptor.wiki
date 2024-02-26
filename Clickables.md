@@ -18,11 +18,27 @@ All controls that can be clicked (the Buttons, the [[InputBox]] and all [[Checka
 ## TextButton and ImageButton
 The two button controls add these variable definitions:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/b93f0787-bf9a-4b08-a34f-379e66649427)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/bf9c2551-a878-4a34-a837-14af2216a5d0)
+
+Plus, the `ImageButton` adds one more:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/6045d7c5-48b1-40ec-bffd-f36bcd4a7e41)
+
+| | |
+|---|---|
+|`image_index_default`<br/>`image_index_mouse_over`<br/>`image_index_mouse_down`|The first image is the neutral image, the second is a bit brighter, when the mouse is over and the third one is a bit smaller, so it looks as if it were pressed down.<br/>See here the default button sprite with 3 frames:<br/>![sprDefaultButton_strip3](https://github.com/Grisgram/gml-raptor/assets/19487451/2ce97f82-7aa5-480f-b82a-c72f29b94c27)|
+|`sprite_to_use`| This is the sprite that will be rendered at the button's surface |
+
+## The Slider Control
+This control offers a user-friendly way to enter a value by dragging a _knob_ along a _rail_ to change a value between a set _min_ and _max_ value.<br/>
+<p align="center"><br/><img src="https://github.com/Grisgram/gml-raptor/assets/19487451/ba453031-a065-4069-855a-36a01af52418" style="display:block; margin:auto;"></p>
+
+It brings quite a lot new variable definitions on board:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/2ebf5bf2-fc90-4232-9a2e-2ec85334b9ed)
 
 
-
-### How to enter a callback function correct
+## How to enter a callback function correct
 Enter the name of a function _without braces_ here (it's an expression!) to have the callback invoked in the respective click event.
 
 |Right|Wrong|
