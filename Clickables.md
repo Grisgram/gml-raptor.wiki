@@ -22,5 +22,7 @@ Enter the name of a function _without braces_ here (it's an expression!) to have
 |---|---|
 |![image](https://user-images.githubusercontent.com/19487451/175800497-2582cf38-bfa7-4f45-a297-c42e19ff884b.png)|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/845926f5-d95b-4060-bbc4-b51931528ebc)|
 
+---
 
-
+> [!NOTE]
+> You are here: [[Base Controls]] - [[Containers]] - [[Tooltips]] - ✔`Clickables` - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
