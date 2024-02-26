@@ -46,5 +46,5 @@ These values and methods are available in `GUI_RUNTIME_CONFIG`:
 |`text_cursor_blink_speed`|Value|The interval of the text cursor in the [[InputBox]].<br/>Default: 30 Frames (0.5 seconds)|
 |`text_key_repeat_delay`|Value|Number of frames to wait when a key is held down until the [[InputBox]] starts repeating that key.<br/>Default: 30 Frames (0.5 seconds)|
 |`text_key_repeat_interval`|Value|Interval in frames for how fast keys shall be repeated.<br/>Default: 2 Frames (30 chars/second -- this is windows default)|
-|`gui_scale_set(xcscale,yscale)`|Method|Scale the UI layer. Default: 1 for both dimensions|
+|`gui_scale_set(xscale,yscale)`|Method|Scale the UI layer. Default: 1 for both dimensions|
 |`gui_scale_disable_maximize`|Method|Reset UI to default. This calls [display_set_gui_maximise](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Cameras_And_Display/display_set_gui_maximise.htm) with `(-1,-1)` parameters|
