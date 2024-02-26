@@ -70,3 +70,8 @@ Im games, however, we can use this in drag & drop operations to signal with some
 /// @description	Destroy the instance, set MOUSE_CURSOR to undefined and
 ///			set the window cursor back to cr_default
 ```
+
+---
+
+> [!NOTE]
+> You are here: [[Base Controls]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[InputBox]] - ✔`Mouse Cursor` - [[ControlTree]]
