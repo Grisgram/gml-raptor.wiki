@@ -40,3 +40,8 @@ The UX of the `InputBox` is quite comfortable and comes with these features:
 
 > [!IMPORTANT]
 > If text is pasted to the `InputBox` with `Ctrl-V` or `Shift-Insert`, it checks the length and cuts the text if it contains more characters than allowed according to `max_length`.
+
+---
+
+> [!NOTE]
+> You are here: [[Base Controls]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - ✔`InputBox` - [[Mouse Cursor]] - [[ControlTree]]
