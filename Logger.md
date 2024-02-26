@@ -1,4 +1,4 @@
-In `release 3.0`, a logger subsystem is released with `raptor`.
+`Raptor 3.0` adds a built-in Logger.
 
 It gives you a set of easy-to-use shortcut macros to write things to the console log and offers _formatters_ (they are also called _appenders_ in some professional logging systems) to ensure, that necessary informations are formatted correctly in the log.
 
