@@ -19,8 +19,8 @@ There's only a handful of settings, you can adapt, and for many games, the prede
 This struct class creates a `MESSAGEBOX_WINDOW` and adds text and buttons to it.<br/>
 
 There are two ways, how you can create a `MessageBox`:
-* [Option 1](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions/_edit#option-1---the-messagebox-constructor): Using the `MessageBox` struct class with the constructor
-* [Option 2](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions/_edit#option-2-the-msg_-functions): Using any of the predefined `msg_show_*` functions
+* [Option 1](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions#option-1---the-messagebox-constructor): Using the `MessageBox` struct class with the constructor
+* [Option 2](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions#option-2-the-msg_-functions): Using any of the predefined `msg_show_*` functions
 
 ### Option 1 - The MessageBox constructor
 ```JS
