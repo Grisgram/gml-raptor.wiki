@@ -22,3 +22,8 @@ Here are some examples, what you can achieve with this:
 |Default Tooltip|Taken from the [[Example Project]]<br/>![image](https://user-images.githubusercontent.com/19487451/175800720-1f0fd61c-2c0d-454a-9158-334fce85d02f.png)|
 |Simple Icon Tooltip|Taken from a website I made<br/>![image](https://user-images.githubusercontent.com/19487451/175800760-b0aba833-5b8e-483c-abea-8484a417c8f5.png)|
 |Multi-Color Stats Tooltip|Taken from one of my games currently in development<br/>![image](https://github.com/Grisgram/gml-raptor/assets/19487451/af658089-7a69-47d3-abd9-7da9125dc52e)|
+
+---
+
+> [!NOTE]
+> You are here: [[Base Controls]] - [[Containers]] - ✔`Tooltips` - [[Clickables]] - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
