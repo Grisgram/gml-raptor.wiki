@@ -30,4 +30,5 @@ This object is the _base of all controls_. All the variable definitions you see 
 
 ---
 
-Read on in [[Containers]].
+> [!NOTE]
+> You are here: ✔`Base Controls` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
