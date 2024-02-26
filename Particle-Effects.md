@@ -49,7 +49,7 @@ And this second, special case, when you have more than one layer for particles, 
 ---
 
 ## 4. The `Game_ParticleTypes` script
-In the `_GAME_SETUP_` section of the project template you find a script named `Game_ParticleTypes`. It contains only one single function:
+In the `_GAME_SETUP_` section of the project template you will find a script named `Game_ParticleTypes`. It contains only one single function:
 ```js
 function setup_particle_types() {
 	
