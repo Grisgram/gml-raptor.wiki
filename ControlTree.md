@@ -85,7 +85,7 @@ Sometimes you will need to remove controls from the tree, if the layout shall ch
 You will need to supply the _object instance_ to this function to remove it. So make sure, all dynamic controls, that are subject to be removed, have a `name` set, so you can access them later on.
 
 ## The set\_* functions
-These functions apply to the `Controls` and will define, where on the layout it will appear. Your options are _docking, aligning, anchoring, positioning or spreading_ (and almost any combination of them).
+These functions apply to the `Controls` and will define, where on the layout they will appear. Your options are _docking, aligning, anchoring, positioning or spreading_ (and almost any combination of them).
 
 ### Alignment
 ```js
@@ -142,8 +142,35 @@ You have two functions available to do a coordinate based positioning.
 ```
 Spreading is something in-between of anchoring and docking. You define the _spread_ of a control as a normalized percentage (ranging from 0..1), which tells the tree "how many percent of the width or height of the container" this control shall occupy.
 
-Leave an argument at its default of `-1` to tell the tree "no spreading in this dimension, please".
+Leave an argument at its default of `-1` to tell the tree "no spreading in this dimension, please".<br/>
+A value of `0.1` means `10%`, `0.5` means `50%` and `1.0` means `100%` of the width or height.
 
+### Docking
+```js
+/// @function set_dock(_dock)
+
+/// dock is also an enum value, but not a bit field
+enum dock {
+	none, right, top, left, bottom, fill
+}
+```
+This is the most powerful option you have. Docking means, that you attach a control to one edge of the container, where it will stay but it will always be the maximum size (height or width) of the other dimension. So, a `dock.top` will be like a menu bar, at the top edge of the container, and at maximum width.
+
+However, there's a bit of additional information necessary:
+
+If you have multiple docked controls in a container, the _order_ matters. The first `dock.top` control will be on the top edge, the second `dock.top` will also be attached up there, but _below the first dock_. Same is true for all other sides. So you can create multiple dockings and you control the ordering through the order in which you add the controls to the container.
+
+The right and bottom docks have a bit a different default behavior due to the way, we humans think. Take a look at the function below and its description. Keep this in mind, so you know, how you can change the stacking strategy of right and bottom docks, if you wish.
+
+### set_reorder_docks
+```js
+/// @function set_reorder_docks(_reorder)
+/// @description True by default. Reorder dock means a more "natural" feeling of
+///		 adding right- and bottom docked elements.
+///		 When you design a form, you think "left-to-right" and "top-to-bottom",
+///		 so you likely want to appear the first bottom added ABOVE the second bottom!
+///		 If you do not want that, just turn reorder off.
+```
 
 ### UI_ROOT
 There is also one "root" tree available in each room, created by the [[RoomController]]. You can access it through the `UI_ROOT` macro. It is recommended to setup your ingame-UI through this tree, for instance in the `Room Start` event of the [[RoomController]].
