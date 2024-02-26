@@ -62,4 +62,4 @@ When you start the [[Example Project]] Demo, you see these objects in action.
 
 ---
 
-Read on in [[Common Variable Definitions]].
+Read on in [[App Theming]] or head directly to [[Base Controls]].
