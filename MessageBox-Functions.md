@@ -1,109 +1,86 @@
-## Window & MessageBox
-The `Window` object (and its child, the `MessageBoxWindow`) include a group of variables that allow definition of the windows' behavior:
+## MessageBox_Configuration
+Like many other modules of `raptor`, the MessageBox also has a configuration script, where you set the desired values for your game.
+It is named `MessageBox_Configuration` and can be found in the `_GAME_SETUP_` folder of the project template, like all the other configuration scripts.
 
-![image](https://user-images.githubusercontent.com/19487451/175802939-cb8c1750-d839-43a2-a2ae-c7df7bfa86cf.png)
+There's only a handful of settings, you can adapt, and for many games, the predefined values will work just fine.
 
-| | |
-|---|---|
-|`title`|The text in the title bar of the window. The same [[LG Localization]] options apply as for `text` and `tooltip_text`|
-|`title_color`|Text color of the title|
-|`scribble_title_align`|Same as `scribble_text_align`, but for the title text|
-|`window_is_movable`|Allow window dragging yes/no|
-|`title_xoffset`<br/>`title_yoffset`|Same as the `text_offsets` but for the title text|
+|Setting|Default|Description|
+|---|---|---|
+|`MESSAGEBOX_LAYER`|"MessageBox"|The layer, where the MessageBox shall appear|
+|`MESSAGEBOX_WINDOW`|MessageBoxWindow|The Window object to use|
+|`MESSAGEBOX_BUTTON`|TextButton|Object type to use for buttons|
+|`MESSAGEBOX_TEXT_LABEL`|Label|Object type to use for text|
+|`MESSAGEBOX_INNER_MARGIN`|32|The inner space from the window border to the text at all four sides|
+|`MESSAGEBOX_BUTTON_SPACE`|12|The space between two buttons of the MessageBox|
+|`MESSAGEBOX_BUTTON_MIN_WIDTH`<br/>`MESSAGEBOX_BUTTON_MIN_HEIGHT`|128<br/>40|Set the minimum size of buttons in the MessageBox|
+|`MESSAGEBOX_FONT`|undefined|If left undefined, the `scribble_default_font` will be used, which should have been set in the `onGameStart` function. You may enter any font name here as a string, even dynamically baked fonts at runtime. It is also ok, to name a Font Asset here|
 
-You should see the `Window` object as a generic Object that will draw a window frame and react on mouse events for dragging, but if you use a `Window` just with the `text` and `title` properties set, it's more or less just a MessageBox. Instead you should create a child of the `Window` object and draw the UI of your window in the `Draw` or `DrawGUI` events. At least that's the thought behind the `Window` object.
+## The MessageBox Class
+This struct class creates a `MESSAGEBOX_WINDOW` and adds text and buttons to it.<br/>
 
-For `MessageBoxes`, there is a helper class available that allows quick creation of messages to the user.
+There are two ways, how you can create a `MessageBox`:
+* [Option 1](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions/_edit#option-1---the-messagebox-constructor): Using the `MessageBox` struct class with the constructor
+* [Option 2](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions/_edit#option-2-the-msg_-functions): Using any of the predefined `msg_show_*` functions
 
-There are two ways, to create a `MessageBox`:
-* Using the `MessageBox` struct class with the constructor
-* Using any of the predefined `msg_show_*` functions
-
-# The MessageBox class
-This struct class creates a `MessageBoxWindow` and adds text and buttons to it.<br/>
-All the `add_*` methods are chainable, so you can define your MessageBox in one go.
-
+### Option 1 - The MessageBox constructor
 ```JS
-msgbox = new MessageBox(MessageBoxWindow, "popup_instances", "=warnings/title", "=warnings/server_error_retry_yn")
+// Create a MessageBox of type MESSAGEBOX_WINDOW on the layer "popup_instances", with the specified title and text
+msgbox = new MessageBox(MESSAGEBOX_WINDOW, MESSAGEBOX_LAYER, "=warnings/title", "=warnings/server_error_retry_yn")
     .add_yes(function() {
         network_connect_to_server();
-     })
+     }, "vk_enter")
     .add_no(function() {
         global._server_avail = false;
-     })
+     }, "vk_escape")
    .show();
 ```
 
-In this example, you see that for the 'title' and 'text' parameters, the same rules apply. They must start with `=` to have the string automatically resolved through [[LG Localization]].
+In this example, you see, that for the 'title' and 'text' parameters, the same rules apply as for all other `raptor` text properties. They must start with `=` to have the string automatically resolved through [[LG Localization]].
 
----
+You can also see, that there are `add_yes` and `add_no` functions invoked. Here is a list of all `add_*` functions available for standard buttons:
 
-**NOTE:** Below you will find the docs for the `add_*` functions, which create standard buttons like `Yes`, `No`, `OK`, `Cancel`, etc.<br/>
-Of course, even standard buttons need to be localized, so these functions all use the strings that come with `raptor` in the project template.
+* `add_yes`
+* `add_no`
+* `add_ok`
+* `add_cancel`
+* `add_continue`
+* `add_retry`
+* `add_ignore`
+* `add_save`
 
-The template contains a default `locale_en.json` and a `locale_de.json` that hold all those standard button texts.<br/>
-**You should not delete or remove those standard button strings from these files if you plan to use the MessageBox functions of `raptor`!**
+All these functions take two arguments: The `callback` to invoke, when this button gets pressed, and an optional `hotkey`, to also support keyboard input. You can specify any key-string in GameMaker-syntax. See GameMaker documentation for [Keyboard Input](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/Keyboard_Input.htm).
 
-You find the button strings in the json at `"=global_words/buttons/*"`
+### The add_button function
+You are not restricted to use standard buttons only in a MessageBox. There is one function available, that allows you to add _any_ button. You may even use a `ButtonObject` different from the `MESSAGEBOX_BUTTON` set in the configuration.
 
----
-
-## MessageBox (constructor)
-```JS
-/// @function		MessageBox(window_object, layer_name, message_title, message_text)
-/// @description	Create a new messagebox window with a specified window object
-/// @param {object} window_object	the object to create 			
-/// @param {string} layer_name		the layer where the object shall be created
-/// @param {string} message_title	title bar text
-/// @param {string} message_text	text to show
-/// @returns {struct}			the messagebox struct
+```js
+/// @function		add_button(button_object, button_text, on_click_callback, hotkey = "")
+/// @description	add any custom button to the window
 ```
+It works like the other `add_*` functions, but you must also specify a button object and a text string.
 
-## show
+> [!TIP]
+> The template contains default `locale_en.json` and a `locale_de.json` files, that hold all those standard button texts in english and german.<br/>
+> **You should not delete or remove those standard button strings from these files if you plan to use the MessageBox functions of `raptor`!**
+>
+> You find the button strings in the json at `"=global_words/buttons/*"`
+
+## Other MessageBox functions
+### show
+You have seen this one in the code example above.
 ```JS
 /// @function		show()
 /// @description	Displays the MessageBox on the specified layer in the constructor
 /// @returns {struct}	'self' for command chaining
 ```
 
-## close
+### close
 ```JS
 /// @function		close()
 /// @description	Closes the MessageBox
 ```
 
-## add\_button
-```JS
-/// @function		add_button(button_object, button_text, on_click_callback)
-/// @description	add any custom button to the window
-/// @param {object}	button_object
-/// @param {string}	button_text (LG resolvable)
-/// @param {function	on_click_callback
-/// @param {enum=msgbox_key.none} hotkey
-/// @returns {struct}	'self' for command chaining
-```
-
-## add\_*
-This is a group of identical shortcut functions that add a standard button with localized text.<br/>
-As they are all the same, only the description of the `add_yes` function is shown here.
-
-Available are:
-* `add_yes`
-* `add_no`
-* `add_ok`
-* `add_cancel`
-* `add_continue`
-
-```JS
-/// @function		add_yes(yes_button_object, on_yes_callback)
-/// @description	add a yes-button to the window
-/// @param {object}	yes_button_object 			
-/// @param {function}	on_yes_callback
-/// @param {enum=msgbox_key.none} hotkey
-/// @returns {struct}	'self' for command chaining
-```
-
-# The msg\_* functions
+## Option 2: The msg\_* functions
 The second way to use the MessageBox functions is through the premade wrappers for standard MessageBoxes. These are easy to use, and they do nothing else behind the scenes besides calling `new MessageBox(...)` and adding all the buttons for you. This allows you to get a MessageBox window to show up in one line of code.
 
 ## msg\_show\_ok
