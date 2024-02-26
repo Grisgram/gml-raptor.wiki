@@ -1,4 +1,4 @@
-`raptor` defines some controller objects including the `GameController` and the `RoomController` objects. All of these are pointed to by macros. The macros are named the same as their respective object except uppercase, and they always point to the active instance of their object.
+`raptor` defines some controller objects including the `GameController` and the `RoomController` objects. For each of them, a `#macro` exists for easier access. The macros are named the same as their respective object except uppercase, and they always point to the active instance of their object.
 
 ### GAMECONTROLLER
 You can access this from anywhere in your game. It holds the active `GameController` object which was persistently created in `rmStartup`.
