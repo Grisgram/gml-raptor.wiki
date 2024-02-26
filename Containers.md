@@ -24,7 +24,7 @@ To configure the look & feel of the window, it offers these variable definitions
 
 |||
 |---|---|
-|`center_on_open`|If `true`, the window will center itself, depending on the value of `draw_on_gui`, either in the center of the UI layer (draw_on_gui = true), or in the center of the room (draw_on_gui = false)|
+|`center_on_open`|If `true`, the window will center itself, depending on the value of `draw_on_gui`,<br/>either in the center of the UI layer (draw_on_gui = true),<br/>or in the center of the room (draw_on_gui = false)|
 |`title`|The title text. Supports [[LG Localization]] like all other caption properties|
 |`title_color`|Render color of the title text|
 |`title_color_mouse_over`|Render color of the title text when the mouse hovers over the title bar of the window|
