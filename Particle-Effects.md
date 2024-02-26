@@ -24,7 +24,7 @@ I will not do a complete documentation of the editor here, but I will write a sh
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/dcec9f01-0959-4568-9382-62732eb28aa5)
 
-On the `Export` tab, choose `GML Raptor` from the dropdown box, and you see three options:
+On the `Export` tab, choose `GML Raptor` from the dropdown box, where you see three options:
 |Option|Type|Description|
 |--|--|--|
 |`Emitter`|string|The name of the emitter in your GML code.<br/>I normally prefix them with `em`, something like `emExplosion_Big`|
