@@ -42,7 +42,7 @@ Let us analyze, what you see here:
 * There are Panels added, and in the Panels there is a Label and other things, so this structure is _recursive_ and can be nested freely.
 * To tell the control_tree, at which level something is added, you need also a `.step_out()` function. This works like closing brackets `}` in code, telling the tree, that the next command is one level outdent.
 * A closer look at the first added panel lets you see, that there are no Buttons added at the moment, but the inner panel has a `name` ("panButtons")
-  * You can refer at any time at runtime controls in the tree by getting them through their name.
+  * You can refer a control at any time at runtime in the tree by getting it through its name.
   * For the MessageBox, the Buttons get added, when the `.show()` method is invoked, as this is the moment, where the MessageBox knows, that there won't be any more buttons added, so it can do its final calculations and add the buttons.
 * The readability of the code you create for these trees, depends on your discipline in doing exact intendation. Without proper formatting I can imagine, that you might lose control, of what's going on. Keep that in mind. Safety first ;-)
 
@@ -85,7 +85,7 @@ Sometimes you will need to remove controls from the tree, if the layout shall ch
 You will need to supply the _object instance_ to this function to remove it. So make sure, all dynamic controls, that are subject to be removed, have a `name` set, so you can access them later on.
 
 ## The set\_* functions
-These functions apply to the `Controls` and will define, where on the layout it will appear. Your options are _docking, aligning, anchoring, placing or spreading_ (and almost any combination of them).
+These functions apply to the `Controls` and will define, where on the layout it will appear. Your options are _docking, aligning, anchoring, positioning or spreading_ (and almost any combination of them).
 
 ### Alignment
 ```js
@@ -95,8 +95,11 @@ These functions apply to the `Controls` and will define, where on the layout it 
 You align a control vertically and horizontally, by using the constants, GameMaker offers:
 * fa_top, fa_middle, fa_bottom for vertical alignment and
 * fa_left, fa_center, fa_right for horizontal alignment
-They work the same as the `halign/valign` functions you know from GameMaker.<br/>
+* They work the same as the `halign/valign` functions you know from GameMaker
+
 In addition, you may apply an offset in both dimensions, if the control shall not be _exact_ at the aligned position, but a little off. This can make sense for instance, if you want to negotiate a padding set on the container, when this one control shall be touching the border, shall be a bit outside. There are several scenarios imaginable, where this makes sense.
+> [!NOTE]
+> Aligning means, that the control will keep its distance to the containers border and will move (but not resize!), when the container changes size, to fulfill this rule.
 
 ### Anchoring
 ```js
@@ -112,11 +115,35 @@ enum anchor {
 	all_sides	= 15
 }
 ```
-As you can see, the `anchor` enum is a bit-field, so you can combine multiple anchors to a control.<br/>
+As you can see, the `anchor` enum is a bit-field, so you may apply multiple anchors on a control.<br/>
 As an example, if you want to anchor a control to the left and to the right, you would use a logical `or` (`|`) operator:
 ```js
 .set_anchor(anchor.left | anchor.right);
 ```
+> [!NOTE]
+> Anchoring means, _the distance of the control's border to the container's border stays constant_ and the control will be resized, when the container changes size, to fulfill this rule.
+
+### Positioning
+```js
+/// @function set_position(_xpos, _ypos, _relative = false)
+/// @description Sets an absolute position in the client area of the parent control,
+///              unless you set _relative to true, then the values are just added to the
+///		 currently set xpos and ypos
+
+/// @function set_position_from_align(_valign, _halign, _xoffset = 0, _yoffset = 0)
+```
+You have two functions available to do a coordinate based positioning.
+* `set_position` will simply render the control at the specified coordinates. It will not move or resize or react in any way, when the container changes size. The `_relative` argument allows you to just "increase/decrease" the current position by the specified values. This is handy, if you combine positioning with other functions, like alignment or anchoring and can be seen as another way to supply an _offset_.
+* `set_position_from_align` is kind of a cheat-function. It will _simulate_ the supplied alignment, but will not activate it on the control, instead it just measures the final position and sets it as xpos/ypos on the control. This is useful, when you have a static (non-sizeable) window and, for instance, want a control, like the minimap or a quest tracker, to be "in the top right corner of the screen", no matter, what resolution the game currently has.
+
+### Spreading
+```js
+/// @function set_spread(_spreadx = -1, _spready = -1)
+```
+Spreading is something in-between of anchoring and docking. You define the _spread_ of a control as a normalized percentage (ranging from 0..1), which tells the tree "how many percent of the width or height of the container" this control shall occupy.
+
+Leave an argument at its default of `-1` to tell the tree "no spreading in this dimension, please".
+
 
 ### UI_ROOT
 There is also one "root" tree available in each room, created by the [[RoomController]]. You can access it through the `UI_ROOT` macro. It is recommended to setup your ingame-UI through this tree, for instance in the `Room Start` event of the [[RoomController]].
