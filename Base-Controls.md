@@ -28,47 +28,6 @@ This object is the _base of all controls_. All the variable definitions you see 
 |`autosize`|By default, every control will resize itself based on the (formatted) text dimensions of the underlying scribble text object, except it is part of a [[ControlTree]], then the layouting of the tree will take over to calculate correct render size|
 |`adopt_object_properties`|This enum allows you _apply properties to the scribble text object_.<br/>Options available are:<br/>`none` - Nothing is applied (the default)<br/>`alpha` - The `image_alpha` and `image_blend` of the sprite will be applied to the scribble text<br/>`full` - In addition to alpha and blend, scribble receives _also_ `image_xscale/yscale` and the `image_angle` values|
 
-## Container Controls
-This is a new control type since `version 3.0` and is the base control for `Window` and `Panel`, where each of them has additional children, like `MessageBoxWindow` and the `UiRootPanel`.
-
-They only add one additional variable definition to the _baseControl from above:
-
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9a4d61aa-c83b-47d4-9f95-698bb8b7fe22)
-
-This expression defines the [[ControlTree]] for the new [[UI Subsystem]] from `release 3.0`.
-
-## Controls With Tooltip
-This is another major child object, directly derived from _baseControl, and all controls are also a child of this.
-The `Label`, `TextButton`, `ImageButton` and the `InputBox` can show a tooltip when the mouse hovers over them.<br/>
-They extend the variables by these entries:
-
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/d178829f-09d2-4f91-bfa2-2bce969b10b1)
-
-| | |
-|---|---|
-|`tooltip_text`|The text to display as tooltip.<br/>This value follows the same rules as the `text` property!<br/>If it starts with `=`, it will be resolved through [[LG Localization]]|
-|`tooltip_object`|The object to use to display the tooltip. `Tooltip` is the default Tooltip object of `raptor` but you can derive your own tooltip (it _must_ be a child of `Tooltip`) to have more feature-rich tooltips displayed|
-
-Here are some examples, what you can achieve with this:
-
-| | |
-|---|---|
-|Default Tooltip|Taken from the [[Example Project]]<br/>![image](https://user-images.githubusercontent.com/19487451/175800720-1f0fd61c-2c0d-454a-9158-334fce85d02f.png)|
-|Simple Icon Tooltip|Taken from a website I made<br/>![image](https://user-images.githubusercontent.com/19487451/175800760-b0aba833-5b8e-483c-abea-8484a417c8f5.png)|
-|Multi-Color Stats Tooltip|Taken from one of my games currently in development<br/>![image](https://github.com/Grisgram/gml-raptor/assets/19487451/af658089-7a69-47d3-abd9-7da9125dc52e)|
-
-
-
-## Clickable Controls
-All controls that can be clicked (the `TextButton`, `ImageButton` and the `InputBox`) add three more variables to the pool:
-![image](https://user-images.githubusercontent.com/19487451/175800442-85425ec0-d96c-41ab-9968-e43ec554ece7.png)
-
-Enter the name of a function _without braces_ here (it's an expression!) to have the callback invoked in the respective click event.
-
-|Right|Wrong|
-|---|---|
-|![image](https://user-images.githubusercontent.com/19487451/175800497-2582cf38-bfa7-4f45-a297-c42e19ff884b.png)|![image](https://user-images.githubusercontent.com/19487451/175800489-f5d95130-26bc-4b2b-bccf-0aeabf2252dc.png)|
-
 ---
 
-Now take a look at how you can receive text input from your user and continue reading in [[InputBox]].
+Read on in [[Containers]].
