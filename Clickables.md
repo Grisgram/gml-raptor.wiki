@@ -31,12 +31,21 @@ Plus, the `ImageButton` adds one more:
 
 ## The Slider Control
 This control offers a user-friendly way to enter a value by dragging a _knob_ along a _rail_ to change a value between a set _min_ and _max_ value.<br/>
-<p align="center"><br/><img src="https://github.com/Grisgram/gml-raptor/assets/19487451/ba453031-a065-4069-855a-36a01af52418" style="display:block; margin:auto;"></p>
+<p align="center"><img src="https://github.com/Grisgram/gml-raptor/assets/19487451/ba453031-a065-4069-855a-36a01af52418" style="display:block; margin:auto;"></p>
 
 It brings quite a lot new variable definitions on board:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/2ebf5bf2-fc90-4232-9a2e-2ec85334b9ed)
 
+| | |
+|---|---|
+|`value`<br/>`min_value`<br/>`max_value`|The actual value, and the min-max range of values (both including)|
+|`on_value_changed`<br/>`on_mouse_enter_knob`<br/>`on_mouse_leave_knob`|Callbacks, when the value changes or the mouse touches the knob|
+|`rail_sprite`<br/>`knob_sprite`|Sprites to use for the graphical elements of the `Slider`|
+|`knob_xscale`<br/>`knob_yscale`|`image_scale` of the knob sprite in x and y|
+|`auto_text`|What text shall be auto-generated on the Slider. Values are `text_is_value`, `text_is_percent` or `none`|
+|`auto_text_position`|Depending on `orientation_horizontal`, you choose whether the text shall be rendered _above_ or _below_ (horizontal) or to the _left_ or _right_ (vertical) of the slider rail|
+|`orientation_horizontal`|Choose, whether you want a horizontal or vertical slider orientation.<br/>`Horizontal` means, value goes up from left-to-right and<br/>`Vertical` means, value goes up from bottom-to-top|
 
 ## How to enter a callback function correct
 Enter the name of a function _without braces_ here (it's an expression!) to have the callback invoked in the respective click event.
