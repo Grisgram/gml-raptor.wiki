@@ -1,9 +1,13 @@
 
 # Project Structure
-When you create a new game from the template, it contains several folders and three rooms (one of them hidden in the `_GAME_SETUP_` section.
+When you create a new game from the template, it contains several folders and three rooms:
+* The `rmStartup` (hidden in the `_GAME_SETUP_` section in the picture below)
+* The "_raptorTemplateRoom` (more on that later)
+* The `rmMain`, which is the room, you will see when you hit `F5`
+
 It looks like this:
 
-![image](https://user-images.githubusercontent.com/19487451/174982136-ac52ec0c-a269-44f0-b7e0-e6c21d34e0e3.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/4258cfa9-fa90-420f-95db-3a1e77d70a26)
 
 Unfortunately, GameMaker does not save the colors of folders in the template file, so on your side those folders will very likely not be colored like that. I got used to these colors over time, but that's just a personal taste.
 
