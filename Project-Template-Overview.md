@@ -30,21 +30,17 @@ The scripts contained here initialize your game. Each of these files has a compr
 
 |File|Description|
 |---|---|
-|Browser_Click_Handler|Open Links in new tabs. Ignore (but don't delete!) if you are not doing a `HTML5` game.|
+|Browser_Click_Handler|Open Links in new tabs. Ignore (but don't delete!) if you are not doing a `HTML5` game|
 |Draw_Debug_Info|Contains a callback you can fill with code to print debug info on the screen.<br/>A detailled documentation can be found at the [[DEBUG_MODE\|Configurations-(Default,-release,-beta)#debug_mode]] page|
-
-### Game_Configuration
-**The most important of all files!** You set up the theme, create scribble fonts, load initialization files, etc. Look inside!
-
-### LG_Configuration
-Configuration switches for the localization system.
-
-### MessageBox_Configuration
-Configuration switches for the MessageBox system.
-
-### Race_Configuration
-Configuration switches for the random content engine.
-
+|Game_Configuration|**The most important of all files!**<br/>You set up the [[App Theme\|App-Theming]], create scribble fonts, load initialization files, etc. Look inside!|
+|Game_Exception_Handler|Creates encrypted [[Crash logs]] on disk, which you can pick up later|
+|Game_Particle_Types|Holds the generated code of the _Particle Editor_ for the [[Particle Effects]] module|
+|Game_Settings|Save your settings (sounds, volume, all other settings from the running game) through this script to have an automated save/load process of your settings on game start and game end. Look inside!|
+|LG_Configuration|Configuration switches for the localization system|
+|Logger_Configuration|The settings for the [[Logger]] module|
+|MessageBox_Configuration|Configuration switches for the [[MessageBox Functions]]|
+|Race_Configuration|The settings for [[RACE (The Random Content Engine)]]|
+|Savegame_Configuration|The settings for the [[Savegame System]]|
 
 ## \_gml_raptor\_ and \_gml_raptor_packages\_
 
