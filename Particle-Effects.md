@@ -34,7 +34,7 @@ On the `Export` tab, choose `GML Raptor` from the dropdown box, where you will s
 ## 3. Setup in the `RoomController`
 The `RoomController` offers an instance variable that you should set in the room, where you want to use the particles: `particle_layer_names`.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/ce438d56-3a8b-409c-8c4b-1bcc64c8d870)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/0668663e-39aa-4160-8e34-59d731680391)
 
 * If you do not have any particles in your room, leave the value as `undefined`.
 * If you need only one layer to render your particles, just set it to a string value which holds the name of the layer, like `"Particles_Layer"`.
