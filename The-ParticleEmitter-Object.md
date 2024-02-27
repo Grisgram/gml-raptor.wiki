@@ -73,7 +73,8 @@ Back to the _Particle Editor_, the object pools and the available methods in the
 
 ---
 
-> ⚠️ Adding all this up, it is clear, that the first example above does everything wrong!
+> [!NOTE]
+> Adding all this up, it is clear, that the first example above does everything wrong!
 
 ---
 
@@ -105,7 +106,8 @@ pool_return_instance(beam_emitter);
 
 ---
 
-> ⚠️ Now, THAT looks way better, right?<br/>
+> [!NOTE]
+> Now, THAT looks way better, right?<br/>
 > This is the way how to do it! The beam will follow the ship at a set offset for as long as it is in the scene.
 
 ---
