@@ -52,7 +52,7 @@ Do these steps before you do ANYTHING ELSE
 - In line ~82/83 you find something like that:<br/>
 `  <script type="text/javascript" src="game/gml-raptor.js?CMQAC=2015636066"></script>`
 		  
-- This `src` part contains the name of your game project and the correct javascript filename
+- This `src` part contains the name of your game project and the correct javascript filename<br/>
 `  src="game/gml-raptor.js?CMQAC=2015636066"`
 		  
 - Copy this part at the corresponding position in `index.html` in the included files
