@@ -2,7 +2,7 @@
 # Project Structure
 When you create a new game from the template, it contains several folders and three rooms:
 * The `rmStartup` (hidden in the `_GAME_SETUP_` section in the picture below)
-* The "_raptorTemplateRoom` (more on that later)
+* The `_raptorTemplateRoom` (more on that later)
 * The `rmMain`, which is the room, you will see when you hit `F5`
 
 It looks like this:
@@ -16,23 +16,22 @@ Let's go through the sections one-by-one so you understand how the template work
 ## \_GAME_SETUP\_
 This is the most important section and the one where you will make most of your initialization changes.
 
-![image](https://user-images.githubusercontent.com/19487451/178148191-cf513b3f-7eef-466c-a04d-b5e2b3f8e352.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/cfbc9ae7-de2c-45da-b5bf-d5431021e2c3)
 
 ### browser_extensions
-This folder contains YAL's Browser Click extension. It should not be necessary to change anything in there, but you can play around with the colors of the loading bar in the `gmcallback_imgloadbar` script.
+This folder contains YAL's Browser Click extension, which I have adapted a bit to fit into the startup cycle of `raptor`. It should not be necessary to change anything in there, but you can play around with the colors of the loading bar in the `gmcallback_imgloadbar` script.
 
 ### startup
-Here you find the first room of the game, `rmStartup`. It is set as first room in the game settings and will do nothing besides initialize the `GameStarter` object. This object calls initialization scripts (we'll cover those in a moment) and then jumps forward to `rmMain` which is the first room in the game you can work with.<br/>
-You should not make changes in here<br/>except for the room's size if necessary. This is the only reason why those two files are located in `_GAME_SETUP_`.
+Here you find the first room of the game, `rmStartup`. It is set as first room in the game settings and will do nothing, except initializing the `PersistentGameController` and `GameStarter` objects. The GameStarter invokes the initialization scripts (we'll cover those in a moment) and then jumps forward to `rmMain` which is the first room in the game you can work with.<br/>
+You should not make changes in here<br/>except for the _room's size_, if necessary. This is the only reason why those two files are located in `_GAME_SETUP_`.
 
 ### Script files
-The five scripts contained here initialize your game. Each of these files has a comprehensive file header and a comment block that explains what is set in each of them.
+The scripts contained here initialize your game. Each of these files has a comprehensive file header and a comment block that explains what is set in each of them.
 
-### Browser_Click_Handler
-Open Links in new tabs. Ignore (but don't delete!) if you are not doing a HTML5 game.
-
-### Draw_Debug_Info
-Contains a callback you can fill with code to print debug info on the screen.
+|File|Description|
+|---|---|
+|Browser_Click_Handler|Open Links in new tabs. Ignore (but don't delete!) if you are not doing a `HTML5` game.|
+|Draw_Debug_Info|Contains a callback you can fill with code to print debug info on the screen.<br/>A detailled documentation can be found at the [[DEBUG_MODE\|Configurations-(Default,-release,-beta)#debug_mode]] page|
 
 ### Game_Configuration
 **The most important of all files!** You set up the theme, create scribble fonts, load initialization files, etc. Look inside!
