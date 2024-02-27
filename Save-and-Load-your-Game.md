@@ -45,7 +45,8 @@ You must provide the exact same crypt key that was used when saving the game.
 
 ---
 
-⚠️ **IMPORTANT:** Loading a game does _not restart or reset the room!_ But it will perform a `room_goto`, if the current room is not the same as the room stored in the savegame!
+> [!IMPORTANT]
+> Loading a game does _not restart or reset the room!_ But it will perform a `room_goto`, if the current room is not the same as the room stored in the savegame!
 
 Loading works like this:
 * All `Saveable` objects are destroyed.
