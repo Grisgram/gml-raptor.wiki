@@ -177,9 +177,11 @@ The right and bottom docks have a bit a different default behavior due to the wa
 ## Other Functions
 
 ### bind_to
-Binds this tree to its [[Containers]] object instance. Normally, you do never invoke this function, it is done by the container container control, when it creates its own tree.
 ```js
 /// @function bind_to(_control)
+/// @description Binds this tree to its Container's object instance. 
+///              Normally, you do never invoke this function, 
+///              it is done by the container container control, when it creates its own tree.
 ```
 
 ### get_root_control
