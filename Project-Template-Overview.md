@@ -30,13 +30,13 @@ The scripts contained here initialize your game. Each of these files has a compr
 
 |File|Description|
 |---|---|
-|Browser_Click_Handler|Open Links in new tabs. Ignore (but don't delete!) if you are not doing a `HTML5` game|
+|Browser_Click_Handler|Open Links in new tabs. Ignore (but don't delete!), if you are not doing a `HTML5` game|
 |Draw_Debug_Info|Contains a callback you can fill with code to print debug info on the screen.<br/>A detailled documentation can be found at the [[DEBUG_MODE\|Configurations-(Default,-release,-beta)#debug_mode]] page|
 |Game_Configuration|**The most important of all files!**<br/>You set up the [[App Theme\|App-Theming]], create scribble fonts, load initialization files, etc. Look inside!|
 |Game_Exception_Handler|Creates encrypted [[Crash logs]] on disk, which you can pick up later|
 |Game_Particle_Types|Holds the generated code of the _Particle Editor_ for the [[Particle Effects]] module|
 |Game_Settings|Save your settings (sounds, volume, all other settings from the running game) through this script to have an automated save/load process of your settings on game start and game end. Look inside!|
-|LG_Configuration|Configuration switches for the localization system|
+|LG_Configuration|Configuration switches for the [[LG Localization]] system|
 |Logger_Configuration|The settings for the [[Logger]] module|
 |MessageBox_Configuration|Configuration switches for the [[MessageBox Functions]]|
 |Race_Configuration|The settings for [[RACE (The Random Content Engine)]]|
@@ -44,23 +44,29 @@ The scripts contained here initialize your game. Each of these files has a compr
 
 ## \_gml_raptor\_ and \_gml_raptor_packages\_
 
-![image](https://user-images.githubusercontent.com/19487451/174990249-a64986b6-85d4-482c-b686-0007166d2b98.png)
+The `_gml_raptor_` folder contains all the core classes of `raptor`. You should not make changes here, but if you do, keep in mind that they get overwritten with every new release of `raptor`.
 
-The `_gml_raptor_` folder contains all the platform classes. You should not make changes here, but if you do, keep in mind that they get overwritten with every new release of the platform.
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/42f5297b-cc3d-4684-8b9d-a343d9c21df4)
 
-You see a `_platform_documentation_` folder in there: It contains (in plain text format) most of the information that can be found here in the wiki but accessible directly in the IDE if you want to look something up. If you don't want that, delete the folder. It's ok.
+In the `_gml_raptor_packages_` folder are some of my own libraries that I included in the template.<br/>
+All of them are available as stand-alone repositories at github too:
+* [outline_shader_drawer](https://github.com/Grisgram/gml-outline-shader-drawer)
+* [animated-flag](https://github.com/Grisgram/gml-animated-flag)
+* [highscorer](https://github.com/Grisgram/gml-highscorer)
 
-In the `_gml_raptor_packages_` folder are my own libraries that I included in the template.<br/>Both of them are available as stand-alone repositories at github too: [outline_shader_drawer](https://github.com/Grisgram/gml-outline-shader-drawer) and [animated-flag](https://github.com/Grisgram/gml-animated-flag).<br/>If you do not plan to use any of them, you can safely delete them, **but remove the animated flag object from `rmMain` before you do so!**
+If you do not plan to use any of them, you can safely delete them, **but remove the animated flag object from `rmMain` before you do so!**
 The default room contains one animated flag just to show, that everything is up and running.
 
 ## \_third_party_packages\_
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/fad88fd5-c0d1-4036-9db0-bbce08a5e0c9)
 
-**NOTE:** Pre 2.0 of `raptor`, this folder was named "juju" because raptor only contained his libraries at that time. In the meantime, as raptor grew, there are other packages included as well.
+This section contains the required libraries, `raptor` uses.
+While I am quite confident, that you have heard about _Scribble_, the others might be new for you, so here are all github links to the libraries:
+* [Scribble](https://github.com/JujuAdams/scribble)
+* [SNAP](https://github.com/JujuAdams/SNAP)
+* [Canvas](https://github.com/tabularelf/Canvas)
 
-![image](https://user-images.githubusercontent.com/19487451/174992858-c0a9b48d-3065-4081-9a99-4af11dbc2d6d.png)
-
-Finally, this section contains the two required libraries from [@JujuAdams](https://github.com/JujuAdams): [Scribble](https://github.com/JujuAdams/scribble) and [SNAP](https://github.com/JujuAdams/SNAP).<br/>
-The same rules apply here: Do not change them, unless you know what you're doing and keep in mind, that they might very well get overwritten with the next release of the platform!
+Do not delete these, they are used in raptor core code!
 
 ## The Rooms
 
