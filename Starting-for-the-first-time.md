@@ -25,14 +25,15 @@ The file looks like this:
 
 
 # Will this be a HTML game?
-This is the first question you have to ask yourself. If the answer is 'Yes', and if this will (also) support the HTML5 runtime, then there are a few steps you have to do *only once* per project. You need to get the project ID assigned by GameMaker to your game.<br/>
+This is the first question you have to ask yourself. If the answer is 'Yes', and if this will (also) support the HTML5 runtime, then there are a few steps you have to do *only once* per project. You need to get the correct javascript file name of your game.<br/>
 Don't worry, this is not complicated. Here is a step-by-step guide for how to get your project ready for the HTML5 runtime.
 
 The information shown here can also be found directly in the IDE in the `!_NEW_GAME_README_!` file<br/>which is in the root folder, visible at the bottom of your `Asset Browser`.
 
 ---
 
-**You have to do this only once in a project!**
+> [!IMPORTANT]
+> **You have to do this only once in a project and only if you do HTML!**
 
 ---
 
@@ -40,19 +41,19 @@ The information shown here can also be found directly in the IDE in the `!_NEW_G
 
 Do these steps before you do ANYTHING ELSE
 
-- Set `rmMain`, `rmPlay` and `rmStartup` (green \_GAME_SETUP\_ folder) to `1920x940` resolution (room, camera, viewport)!<br/>
+- Set `rmMain`, `raptorTemplateRoom` and `rmStartup` (green \_GAME_SETUP\_ folder) to `1920x940` resolution (room, camera, viewport)!<br/>
 
-- Game Options → HTML → General → index.html back to DEFAULT!<br/>
+- Set `Game Options → HTML → General → index.html` back to DEFAULT!<br/>
 
-- Set target to HTML5 and start the game<br/>
+- Set the build target (at the top right corner of GameMaker) to `HTML5` and start the game<br/>
 
-- In the Browser press Shift-Ctrl-I (inspect) and look at the Source of `index.html`
+- In the Browser press `Shift-Ctrl-I` (inspect) and look at the Source of `index.html`
 		
 - In line ~82/83 you find something like that:<br/>
-`  <script type="text/javascript" src="game/default-game.js?AWDAC=1242070312"></script>`
+`  <script type="text/javascript" src="game/gml-raptor.js?CMQAC=2015636066"></script>`
 		  
-- This `src` part contains the name of your game project and its ID
-`  src="game/default-game.js?AWDAC=1242070312"`
+- This `src` part contains the name of your game project and the correct javascript filename
+`  src="game/gml-raptor.js?CMQAC=2015636066"`
 		  
 - Copy this part at the corresponding position in `index.html` in the included files
 
