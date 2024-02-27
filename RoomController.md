@@ -1,8 +1,19 @@
 In the project template, you can see, that there is one specific `RoomController` prepared for each room of the game. I _strongly recommend_, to keep that strategy through your game!
 
-The reason is, that the `RoomController` has a lot of features and methods that work on the _current room's settings_, like _Camera_, _Viewport(s)_ and the _room size_. It's not a good idea to create one persistent `RoomController` object for your entire game.
+The reason is, that the `RoomController` has a lot of features and methods that work on the _current room's settings_, like _Camera_, _Viewport(s)_ and the _room size_. It's not a good idea to create one persistent `RoomController` object for your entire game. That's, what a [[GameController]] is for.
 
 It defines lots of macros and offers some very helpful methods to control the camera, like _zooming_ and _shaking_ and _moving_.
+
+# Variable definitions
+The `RoomController` only needs a few informations about a room, to get to work:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/0668663e-39aa-4160-8e34-59d731680391)
+
+The `particle_layer_names` are explained in detail in [[Particle Effects]] and not needed in every room,<br/>
+but the `ui_root_layer_name` is one, you should set.<br/>
+By default, the rooms of `raptor` have a layer called `ui_instances`, and this is the default for this variable. However, if you want your game-ui to be rendered on a different layer, enter it in this variable, so the `UI_ROOT` tree can adapt.
+
+Read more about the new UI concepts of `Raptor 3.0` in [[UI Subsystem]] and the [[ControlTree]].
 
 # Game UI
 With `Release 3.0`, a new macro, `UI_ROOT` has been added to the `RoomController`.
