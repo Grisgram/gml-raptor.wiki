@@ -15,9 +15,9 @@ If you want the file to be encrypted, provide any (long, complicated, random cha
 
 ---
 
-⚠️ **PRO TIPP**<br/>
-If you are not familiar with *Configurations* in GameMaker, take a look at the manual here: [GameMaker Configurations](https://manual.yoyogames.com/Settings/Configurations.htm).<br/>
-It's a powerful tool that can provide dynamically set `#macro` values based on the active configuration.
+> [!TIP]
+> If you are not familiar with *Configurations* in GameMaker, take a look at the manual here: [GameMaker Configurations](https://manual.yoyogames.com/Settings/Configurations.htm).<br/>
+> It's a powerful tool that can provide dynamically set `#macro` values based on the active configuration.
 
 So, if you want your savegame to be encrypted in a release compile but always be plain text while you develop and debug it, you could do a setup like this:
 
