@@ -69,14 +69,25 @@ Set the padding for each side, or all at once with the `_all` function.
 /// @function set_padding_all(_padding)
 ```
 
-## The add_control function
-This is the only function you will need (and the only one, that exists) to add controls to your UI layout.
+## The add_control / add_sprite functions
+
 ```js
 /// @function add_control(_objtype, _init_struct = undefined)
 ```
 You simply tell the tree the object type and an optional initialization struct, and the control will be added.
+
+```js
+/// @function add_sprite(_sprite_asset, _init_struct = undefined)
+/// @description Adds a sprite to the tree. Internally this is wrappend
+///		 in a ControlTreeSprite object, which is a _baseControl,
+///		 so you can use the _init_struct freely to assign all
+///		 variables, you'd like to change, from image_angle, scale,
+///		 blend_color, plus everything a _baseControl has in stock!
+///		 In addition, you can align, anchor, dock it as you would 
+///		 with any other control.
+```
 > [!NOTE]
-> This function also _immediately_ invokes `create_instance` and the object will exist from the moment, you call `add_control`!
+> This function also _immediately_ invokes `create_instance` and the object will exist from the moment, you call `add_control` or `add_sprite`!
 
 After adding a control, you tell the tree, what it shall do with it, how it shall be placed in the client area of the container, by invoking the `set_*` functions.
 
