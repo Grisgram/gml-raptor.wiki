@@ -45,6 +45,19 @@ The main topics in this demo are:
 
 The game is a very simple thing that shows a spawner object in the middle of the screen and your character.
 
+## UI System 3.0
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/0c053995-779c-45fe-b329-69395b7210fa)
+
+This is a quite complex demo of the new [[UI Subsystem]], that has been released with `version 3.0` of `raptor`.
+
+The demo covers these topics of the UI system:
+* Aligning, Docking, Anchoring, Positioning of Controls through the new [[ControlTree]]
+* Showing full custom dialogs designed with the [[ControlTree]]
+  * (This does also include a demonstration of read-back from entered data in a dialog)
+* Showing simple [[MessageBoxes|MessageBox-Functions]]
+
+The new UI system is an almost full rewrite of the UI capabilities of `raptor`. I strongly recommend, that you read the entire section of the [[UI Subsystem]] and especially the [[ControlTree]] documentation in the wiki!
+
 ### Study the source code!
 Open the project, start it, and look at the source code. The most important parts of `raptor` are covered here in a few lines of code -- and this is exactly, what `raptor` is made for: Creating astounding results by combining objects that work well together quickly, easily, and with very little code!<br/>
 Don't forget to look at the `Variable Definitions` of the objects in the `Room Editor`!<br/>
