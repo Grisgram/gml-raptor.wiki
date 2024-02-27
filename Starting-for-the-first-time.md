@@ -43,7 +43,7 @@ Do these steps before you do ANYTHING ELSE
 
 - Delete the `raptorTemplateRoom` folder, instead import the `raptor-Html-Template-Room` package
 
-- Set `rmMain`, `raptorTemplateRoom` and `rmStartup` (green \_GAME_SETUP\_ folder) to `1920x940` resolution (room, camera, viewport)!<br/>
+- Set `rmMain` and `rmStartup` (in the \_GAME_SETUP\_ folder) to `1920x940` resolution (room, camera, viewport)!<br/>
 
 - Set `Game Options → HTML → General → index.html` back to DEFAULT!<br/>
 
