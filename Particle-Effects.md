@@ -44,7 +44,8 @@ And this second, special case, when you have more than one layer for particles, 
 
 ---
 
-⚠️ **NOTE:** The _layer type_ of all layers that shall render particles must be `Instance Layer`!
+> [!NOTE] 
+> The _layer type_ of all layers that shall render particles must be `Instance Layer`!
 
 ---
 
