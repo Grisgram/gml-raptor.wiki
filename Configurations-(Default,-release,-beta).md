@@ -13,6 +13,9 @@ As mentioned above, `raptor` has a global `#macro DEBUG_MODE`, which changes the
 First of all, `DEBUG_MODE` is set to `true` _only in the default configuration_, where you will do most of your development work.<br/>
 In the `release` and `beta` configuration, this macro resolves to `false`.
 
+> [!IMPORTANT]
+> In contrast to GameMaker's debug view, this feature _also works in HTML!_
+
 ### What is affected by the DEBUG_MODE?
 * The [[Logger Configuration]]. In DEBUG_MODE, more data is written to the log than in the other configurations
 * The Hotkey `F12` will open the `debug_overlay` from GameMaker and the functions contained in the `Draw_Debug_Info` script, which you can find in the `_GAME_SETUP_` section of the project template will be invoked when the debug overlay is shown.
