@@ -70,12 +70,10 @@ There are helper functions available to modify or multiply all chances by a give
 
 ---
 
-⚠️ **PRO TIPP**<br/>
-Let's combine the example of spawning monsters or dropping items based on the area_level I showed in the `enabled` documentation above with the knowledge of the `chance` property.
-
-Nobody said that the chance is constant or may not vary between queries. You could create an `AnimCurve` that ranges from min_level to max_level (or 0..1 and you calculate the running value of the current area) and the curve value represents the chance!
-
-With that you could easily create an "increasing chance" for something to happen the closer the player comes to the max_level of the area. This could be random mini bosses, elite monsters, special epic equipment, etc. You can create high dynamics in the chance value with designed `AnimCurves` for your race tables.
+> [!TIP]
+> Let's combine the example of spawning monsters or dropping items based on the area_level, I showed in the `enabled` documentation above, with the knowledge of the `chance` property.
+> <br/>Nobody said, that the chance is constant or may not vary between queries. You could create an `AnimCurve`, that ranges from min_level to max_level (or 0..1 and you calculate the running value of the current area), and the curve value represents the chance!
+> <br/>With that, you could easily create an "increasing chance" for something to happen, the closer the player comes to the max_level of the area. This could be random mini bosses, elite monsters, special epic equipment, etc. You can create high dynamics in the chance value with designed `AnimCurves` for your race tables.
 
 ---
 
