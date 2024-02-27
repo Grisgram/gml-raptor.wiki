@@ -82,6 +82,9 @@ With `release 3.0`, this room is also available as local package, to be imported
 See this template room as your "first imported package", because it is very likely, that you will have more than one room in the game. For every additional room, I strongly recommend, that you do a `Tools -> Import Local Package` of the template room package, as it will always show you exactly, what you see here in the template: An empty room, with all required layers, a RoomController and everything set up and running.<br/>
 Rename the room, rename the controller, and go!
 
+> [!NOTE]
+> If you are doing a HTML game, there is also a `raptor-html-template-room` package available!
+
 ### rmMain
 This room is the first visible room of the game. It contains a single animated flag to have something to show when the game starts.<br/>
 Of course, you are not required to have this as the starting room, but `rmMain` is a quite common and generic name, so even if you just want to use it for your intro, it should be ok.
