@@ -87,7 +87,7 @@ You simply tell the tree the object type and an optional initialization struct, 
 ///		 with any other control.
 ```
 > [!NOTE]
-> This function also _immediately_ invokes `create_instance` and the object will exist from the moment, you call `add_control` or `add_sprite`!
+> These functions also _immediately_ invoke `create_instance` and the object will exist from the moment, you call `add_control` or `add_sprite`!
 
 After adding a control, you tell the tree, what it shall do with it, how it shall be placed in the client area of the container, by invoking the `set_*` functions.
 
