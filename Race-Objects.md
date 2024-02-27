@@ -87,7 +87,7 @@ Race is a recursive System, so a table can be contained in another table, limite
 ---
 
 > [!TIP]
-> A great possibility of use for this object are _spawners_. Create a child of a `RaceTable`, set the variables, and let it act as a normal living game item in your game that reacts on events, has its states (see [[StateMachine]]), and spawns new items/enemies by simply invoking `query()`.
+> A great possibility of use for this object are _spawners_. Create a child of a `RaceTable`, set the variables, and let it act as a normal living game item in your game that reacts on events, has its states (see [[StateMachine]]), and spawns new items/enemies by simply invoking `query()`.<br/>
 > You can even _drop_ `RaceTable` instances (or children of them) from a query in another table to have random spawners being dropped in your scene.
 
 ---
