@@ -99,7 +99,7 @@ Sometimes you will need to remove controls from the tree, if the layout shall ch
 You will need to supply the _object instance_ to this function, or its name set through `set_name`, to remove it. So make sure, all dynamic controls, that are subject to be removed, have a `name` set, so you can access them later on.
 
 ## The set\_* functions
-These functions apply to the `Controls` and will define, where on the layout they will appear. Your options are _docking, aligning, anchoring, positioning or spreading_ (and almost any combination of them).
+These functions apply to the `Controls` and will define, where on the layout they will appear. Your options are _docking, aligning, anchoring, positioning and spreading_ (and almost any combination of them).
 
 ### Alignment
 ```js
