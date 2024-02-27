@@ -83,9 +83,9 @@ After adding a control, you tell the tree, what it shall do with it, how it shal
 ## The remove_control function
 Sometimes you will need to remove controls from the tree, if the layout shall change dynamically.
 ```js
-/// @function remove_control(_control)
+/// @function remove_control(_control_or_name)
 ```
-You will need to supply the _object instance_ to this function to remove it. So make sure, all dynamic controls, that are subject to be removed, have a `name` set, so you can access them later on.
+You will need to supply the _object instance_ to this function, or its name set through `set_name`, to remove it. So make sure, all dynamic controls, that are subject to be removed, have a `name` set, so you can access them later on.
 
 ## The set\_* functions
 These functions apply to the `Controls` and will define, where on the layout they will appear. Your options are _docking, aligning, anchoring, positioning or spreading_ (and almost any combination of them).
@@ -210,7 +210,7 @@ The right and bottom docks have a bit a different default behavior due to the wa
 
 ### select_element
 ```js
-/// @function select_element(_control)
+/// @function select_element(_control_or_name)
 /// @description Searches through the tree for the specified control
 ///		 and sets it as the active element, if found.
 ///		 "Active element" means, all ".set_*" function will apply to it
