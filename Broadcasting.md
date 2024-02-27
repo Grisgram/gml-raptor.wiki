@@ -24,7 +24,8 @@ snd.send(self, "dragon_died");
 It is very important to know, that the `name`s of your receivers must be **system-wide unique**!<br/>
 If you add a receiver with an already existing name, it will replace the former one.
 
-> ⚠️ **Keep in mind:** Adding a receiver with the same name as an existing one, will replace the existing. So take care, how you name your receivers, as this can be a useful feature, or a trap, depending on how you use it.<br/>
+> [!IMPORTANT]
+> **Keep in mind:** Adding a receiver with the same name as an existing one, will replace the existing. So take care, how you name your receivers, as this can be a useful feature, or a trap, depending on how you use it.<br/>
 > As an example, naming a receiver `"active_weapon"` might be a good idea, as any weapon that gets activated could just add itself as a receiver under the same name and replacing the so-far active weapon with itself in one go.<br/>
 > On the other hand, naming a receiver in a monster `"active_weapon"` is a bad idea, when there are many monsters on the screen, they would permanently replace each other for the broadcast. To have a unique name for each instance, consider using the macro `MY_NAME` as part of the receiver name, like `MY_NAME + "active_weapon"`, as this resolves to the object name plus the instance id and it always delivers a unique string for one object instance.
 
@@ -58,12 +59,11 @@ The `Sender` has no constructor parameters. You can create as many as you like.
 
 ### Receiver
 ---
-⚠️ **PRO TIPP**<br/>
-If your callback function returns `true`, this receiver will be removed after processing the message. This is a comfortable shortcut to remove a receiver, after its work is done.
-As an example, if the achievement "Kill 100 Monsters" is reached, this receiver no longer must count dying monsters, so it can be removed.<br/>
-Instead of keeping the receiver in an instance variable and then referencing it from within the callback, simply return `true`, when the work is done.
-
-If the callback function doesn't return anything, the receiver stays in the queue (which is the default).
+> [!TIP]
+> If your callback function returns `true`, this receiver will be removed after processing the message. This is a comfortable shortcut to remove a receiver, after its work is done.
+> As an example, if the achievement "Kill 100 Monsters" is reached, this receiver no longer must count dying monsters, so it can be removed.
+> Instead of keeping the receiver in an instance variable and then referencing it from within the callback, simply return `true`, when the work is done.
+> If the callback function doesn't return anything, the receiver stays in the queue (which is the default).
 
 ```js
 BROADCASTER.add_receiver(self, "kill_monsters_achievement_counter", "*_died",
