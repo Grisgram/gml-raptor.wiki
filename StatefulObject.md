@@ -13,8 +13,9 @@ This is `true` by default to avoid, that your buttons in the normal UI layer rec
 
 ---
 
-⚠️ **PRO-TIPP**: If you use [[Shared States]], you can edit the defined variable in your child of `StatefulObject` to load the predefined states when the object is created.
-Simply change the `new StateMachine(self)` to a constructor call that contains the predefined states, like `new StateMachine(self, standard_idle, standard_spawn, standard_die)` or something similar.
+> [!TIP]
+> If you use [[Shared States]], you can edit the defined variable in your child of `StatefulObject` to load the predefined states when the object is created.<br/>
+> Simply change the `new StateMachine(self)` to a constructor call that contains the predefined states, like `new StateMachine(self, standard_idle, standard_spawn, standard_die)` or something similar.
 
 Read more on the concept of [[Shared States]].
 
