@@ -8,7 +8,7 @@ The main topics demonstrated in this project are:
 ## Main Menu
 ![image](https://user-images.githubusercontent.com/19487451/176939997-2774896d-ddfa-496c-bd1a-68da973ffa66.png)
 
-* Using the [[UI Basic Controls]] (Buttons, ImageButtons, InputBox, Label, Tooltip)
+* Using the [[UI Subsystem]] (Buttons, ImageButtons, InputBox, Label, Tooltip)
 * Using the data from the [`version.json`](https://github.com/Grisgram/gml-raptor/wiki/Starting-for-the-first-time#the-versionjson-file) file
 * [[LG Localization]]
 * Locale hotswapping in the running game (The flag buttons in the top right corner)
