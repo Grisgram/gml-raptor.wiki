@@ -70,28 +70,31 @@ Do not delete these, they are used in raptor core code!
 
 ## The Rooms
 
-By default, I have set up three rooms, `raptorTemplateRoom`, `rmMain` (meant to be the main menu, the _landing page_, if you want) and `rmPlay` meant to be the action room, where the game happens.
+By default, I have set up two rooms, `_raptorTemplateRoom` and `main` (meant to be the main menu, the _landing page_, if you want).
+
+In each of the folders you find two objects: The room itself and the [[RoomController]] for this room. This is the minimum structure, I strongly recommend, when you do a `raptor` game.
+
+`RoomController` is designed to control not only the `ROOT_UI`, a [[ControlTree]] of the [[UI Subsystem]], it also offers lots of features and functions, specific for the room. If you have things to do, that shall be there only once in the entire game, adapt the `PersistentGameController`.
 
 ### raptorTemplateRoom
 This is an empty room, containing the default layers used by `raptor`, a `Controllers` layer which holds a `TemplateRoomController` object derived from `RoomController` and a default `MouseCursor` instance.<br/>
-See this room as a template to copy new rooms for your game. Inheriting rooms still is extremely buggy in GameMaker, so I did not create a generic room to inherit. Instead I always copy a new room from an empty template by selecting the room _and_ the room controller from the template and `Ctrl-D`uplicate them.
+With `release 3.0`, this room is also available as local package, to be imported multiple times in your project.<br/>
+See this template room as your "first imported package", because it is very likely, that you will have more than one room in the game. For every additional room, I strongly recommend, that you do a `Tools -> Import Local Package` of the template room package, as it will always show you exactly, what you see here in the template: An empty room, with all required layers, a RoomController and everything set up and running.<br/>
+Rename the room, rename the controller, and go!
 
 ### rmMain
-This room is the first visible room of the game. It contains a single animated flag to have something show up when the game starts. 
+This room is the first visible room of the game. It contains a single animated flag to have something to show when the game starts.<br/>
 Of course, you are not required to have this as the starting room, but `rmMain` is a quite common and generic name, so even if you just want to use it for your intro, it should be ok.
 
-### rmPlay
-`rmPlay` is meant to be the "action room" where the game happens.
-This room is empty, but also contains the default layers I use for my games. You can delete it without any consequences if you don't want it.
-
 ### How to get rid of rmMain
-In case, you really can't accept `rmMain` as the room's name, you must change one setting in the `rmStartup` room within the green `_GAME_SETUP_` section.
-Open the room editor for `rmStartup` and find the `GameStarter` object. 
+In case, you really can't accept `rmMain` as the room's name, you must change one line in the `Game_Configuration` script:
 
-![image](https://user-images.githubusercontent.com/19487451/174997182-cdc73ef6-eb5c-4033-ac42-73bf14bf5bc0.png)
-
-Double-click it and open the `Variables` window.
-You should see a variable there that points to `rmMain`. This is the target that the GameStarter will move to after initialization.
-Set this to the room that you would like to launch after init.
+```js
+// Startup Room - The value of this constant is taken by the GameStarter object
+// Set the constant to undefined to use the instance variable of GameStarter in rmStartup
+#macro ROOM_AFTER_STARTER	rmMain
+```
+At the time of writing this documentation, this was `line#56` of the script.
+Enter the room name here, that shall be opened, when the initialization room has finished.
 
 That's it for the project structure! Head on now to [[Starting for the first time]].
