@@ -35,7 +35,8 @@ After attaching an emitter to an instance, just set the emitter position!<br/>
 Here's an example (The example uses the `raptor` macros for edges of instances, so you also see a good usage scenario for them here):
 
 ---
-> **NOTE:** This example shows the very basic "all-manually" way of attaching an emitter. There are _much better ways_ to do this as you will see in the examples below this one!<br/>
+> [!NOTE]
+> This example shows the very basic "all-manually" way of attaching an emitter. There are _much better ways_ to do this as you will see in the examples below this one!<br/>
 > Also, this example does not use object pools. To be honest, this example shows kind of a way "how to **not** do it". Keep that in mind, as negative examples also help you understanding, how to do it right.
 ---
 
@@ -68,7 +69,7 @@ Back to the _Particle Editor_, the object pools and the available methods in the
 * We also created a _particle type_ when we exported
 * We already set the _partsys_index_ at export time
 * We have a `ParticleManager` ready to use through the `PARTSYS` macro
-* Now we just _want to follow the predefined emitter our space ship_
+* Now we just _want the predefined emitter to follow our space ship_
 * **AND** we want to use the object pools for performance
 
 ---
