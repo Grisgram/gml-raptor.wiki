@@ -11,7 +11,7 @@ The usage of `x,y,z,w` is quite common for coordinate members and you will find 
 
 ---
 > [!TIP]
-> While on a first glance, a `Coord4` doesn't make much sense, I mean... how often do your deal with 4-dimensional space, right? ... Keep in mind, that nobody forces you, to put only geometric coordinates in there. You could as well use a `Coord4` to store the `RGBA` values of any color! In fact, in shader programming, the `Vec4` is normally used for exactly this purpose: Store a color. An as it is a simple struct class, it can easily be stored in your _Savegame_!
+> While on a first glance, a `Coord4` doesn't make much sense, I mean... how often do you deal with 4-dimensional space, right? ... Keep in mind, that nobody forces you, to put only geometric coordinates in there. You could as well use a `Coord4` to store the `RGBA` values of any color! In fact, in shader programming, the `Vec4` is normally used for exactly this purpose: Store a color. An as it is a simple struct class, it can easily be stored in your _Savegame_!
 ---
 
 But these classes do not only hold members to store coordinates, they also let you perform some calculations on them, as you would expect from any _vector_ object.
