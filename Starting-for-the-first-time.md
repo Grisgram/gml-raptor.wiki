@@ -41,7 +41,7 @@ The information shown here can also be found directly in the IDE in the `!_NEW_G
 
 Do these steps before you do ANYTHING ELSE
 
-- Delete the `raptorTemplateRoom` folder, instead import the `raptorHtmlTemplateRoom` package
+- Delete the `raptorTemplateRoom` folder, instead import the `raptor-Html-Template-Room` package
 
 - Set `rmMain`, `raptorTemplateRoom` and `rmStartup` (green \_GAME_SETUP\_ folder) to `1920x940` resolution (room, camera, viewport)!<br/>
 
