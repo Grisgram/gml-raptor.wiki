@@ -6,7 +6,8 @@ In fact, it is a very rare case, that you have only _one_ emitter of a specific 
 Not only can you _clone_ emitters with the `ParticleManager`, you can even _attach_ them to specific object instances in your scene and make them follow the instance automatically! The thrust beam of a ship will follow the ship without any coding needed.
 
 ---
-> ⚠️ **PRO TIPP:** All _emitter objects_ are poolable objects as they often exist only for a time spawn and then vanish. But creating and destroying instances comes with a performance cost. That's why `raptor` supports pooling of objects through its [[ObjectPool]]. If you didn't know this class so far, take a look before reading on here.
+> [!TIP]
+> All _emitter objects_ are poolable objects as they often exist only for a time spawn and then vanish. But creating and destroying instances comes with a performance cost. That's why `raptor` supports pooling of objects through its [[ObjectPool]]. If you didn't know this class so far, take a look before reading on here.
 ---
 
 Let's take a closer look:
