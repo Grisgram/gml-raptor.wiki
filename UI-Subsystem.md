@@ -49,14 +49,25 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 |RadioButton|A standard radiobutton. You can have multiple radio groups in one container|
 |Slider|A highly configurable value slider control|
 |**[[Containers]]**||
-|Panel|An invisible container that helps you aligning your layout|
-|Window|A very powerful, movable, sizable dynamic window which can be used for every dialog|
+|[[Panel\|Containers#the-panel-object]]|An invisible container that helps you aligning your layout|
+|[[Window\|Containers#the-window-object]]|A very powerful, movable, sizable dynamic window which can be used for every dialog|
 |WindowXButton|A special `ImageButton`, used by the `Window` object|
 |MessageBoxWindow|A special `Window`, used by the `MessageBox` Functions|
 |MessageBoxWindowXButton|A special `WindowXButton`, used by the `MessageBoxWindow` object|
 |**[[Mouse Cursor]]**||
 |MouseCursor|A sprite-based mouse cursor replacement for the standard mouse cursor. Just drag one into your room in any layer. It works transparently and fully automated|
 |MouseCursorCompanion|An attachment-object for your `MouseCursor`|
+
+## Little Helpers
+I have created some lightweight controls, which help a bit with common tasks. Nothing too special, but still things, you do over and over again, especially when you do game jams and create new games frequently.
+
+They can be found in the `_gml_raptor_ui_\helpers` folder of the project template and are ready-to-use, without any configuration needed.
+|Control|Description|
+|---|---|
+|GameVersionLabel|Child of `Label` which reads the version information from the game's `version.json` file and sets this as its `text`. This is the most easy way to display your version/build at the main screen|
+|CopyrightLabel|Also a child of `Label`, with `text` set to `=legal/copyright`, so it will display copyright information from the localization file|
+|FPSTracker|A simple control that measures the render time of frames and displays a text like `60 FPS`. Drag it anywhere into the room|
+
 
 When you start the [[Example Project]] Demo, you see these objects in action.
 
