@@ -171,8 +171,72 @@ The right and bottom docks have a bit a different default behavior due to the wa
 /// @description True by default. Reorder dock means a more "natural" feeling of
 ///		 adding right- and bottom docked elements.
 ///		 When you design a form, you think "left-to-right" and "top-to-bottom",
-///		 so you likely want to appear the first bottom added ABOVE the second bottom!
+///		 so you likely want to have the second bottom added to appear BENEATH the first bottom!
 ///		 If you do not want that, just turn reorder off.
+```
+## Other Functions
+
+### bind_to
+Binds this tree to its [[Containers]] object instance. Normally, you do never invoke this function, it is done by the container container control, when it creates its own tree.
+```js
+/// @function bind_to(_control)
+```
+
+### get_root_control
+```js
+/// @function get_root_control()
+/// @description Gets the container control of the root tree of this hierarchy
+```
+
+### get_root_tree
+```js
+/// @function get_root_tree()
+/// @description Gets the root ControlTree of this hierarchy
+```
+
+### is_root_tree
+```js
+/// @function is_root_tree()
+/// @description True, if this instance of ControlTree is the root tree, otherwise false
+```
+
+### set_name
+```js
+/// @function set_name(_name)
+/// @description Give a child control a name to retrieve it later through get_element(_name)
+```
+
+### select_element
+```js
+/// @function select_element(_control)
+/// @description Searches through the tree for the specified control
+///		 and sets it as the active element, if found.
+///		 "Active element" means, all ".set_*" function will apply to it
+///		 NOTE: This function throws an exception if the control is not in the tree!
+```
+
+### get_element
+```js
+/// @function get_element(_name)
+/// @description Retrieve a child control by its name. Returns the instance or undefined
+```
+
+### step_out
+```js
+/// @function step_out()
+/// @description Think of this like a closing bracket in code. Outdents current flow by 1 level
+```
+
+### on_window_opened
+```js
+/// @function on_window_opened(_callback)
+/// @description Callback to invoke when the root container gets rendered the first time
+```
+
+### on_window_closed
+```js
+/// @function on_window_closed(_callback)
+/// @description Callback to invoke when the root container gets destroyed
 ```
 
 ### UI_ROOT
