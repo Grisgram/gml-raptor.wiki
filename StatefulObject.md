@@ -1,7 +1,7 @@
 `StatefulObjects` are `Saveable` as they are normally your living objects and items in the game and should be part of your savegames.<br/>
-They add two more variable definitions:
+They add three more variable definitions:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8265ca12-c655-471f-a2bf-3eb19e2a043c)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/f78b4071-f178-45a6-afb4-9b2355bcda1f)
 
 All children of this object automatically own a `StateMachine`. The variable's name for this StateMachine is `states`, and it already exists when your `Create` event runs since it is declared in the `Variable Definitions`.
 
@@ -9,6 +9,9 @@ The flag `protect_ui_events` prevents all `mouse_*` events from being sent to yo
 * it is not visible
 * a popup layer group is open and your object is not in any of the popup layers
 * it is not enabled (`is_enabled` is set to false)
+
+The flag `mouse_events_are_unique` ensures, that the object won't receive a mouse event, when it is already in the state, the event would set.
+The event only arrives, if the object is currently in a _different_ state than the one that would be set by the event.
 
 This is `true` by default to avoid, that your buttons in the normal UI layer receive click events while a popup message (like a `MessageBox`) is shown to the user.
 
