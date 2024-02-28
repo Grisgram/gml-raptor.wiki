@@ -42,4 +42,4 @@ By invoking `is_topmost(x,y)`, you can check any position, whether the object is
 
 I hope, I could give you good reasons, to use this object as the base object for your game.
 
-Now either head back to [[raptor's object model]], if you didn't finish it yet, or read on in the section about [[Macros]]
+Now either head back to [[raptor's object model]], if you didn't finish it yet, or read on in the section about [[Macros]].
