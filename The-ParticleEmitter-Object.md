@@ -7,7 +7,7 @@ This object is also used by the `ParticleManager` when you _create_ or _clone_ a
 The object offers a range of variables to set at design time in the room editor or at runtime.<br/>
 When you _create_ or _clone_ an emitter, the methods of the `ParticleManager` take care about the details here.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/3f586990-28fa-45a8-8fb0-36366a48052e)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/81bfb566-c1e5-481a-9fea-7d92f8f8a256)
 
 |Variable|Type|Description|
 |---|---|---|
