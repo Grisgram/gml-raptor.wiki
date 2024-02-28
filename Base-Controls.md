@@ -9,7 +9,7 @@ As you have seen in the image of the object hierarchy in [[UI Subsystem]], the c
 ## Variable definitions: _baseControl
 This object is the _base of all controls_. All the variable definitions you see here, are available in _every raptor control_.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/ddf06607-9404-41ea-90a3-8495bfc07f1f)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/7e82e6d3-4f8b-4b4a-bb16-999760fbd98d)
 
 | | |
 |---|---|
