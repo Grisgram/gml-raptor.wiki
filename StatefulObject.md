@@ -3,7 +3,7 @@ They add two more variable definitions:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8265ca12-c655-471f-a2bf-3eb19e2a043c)
 
-All children of this object automatically own a `StateMachine`. The variable's name is `states`, and it already exists when your `Create` event runs since it is declared in the `Variable Definitions`.
+All children of this object automatically own a `StateMachine`. The variable's name for this StateMachine is `states`, and it already exists when your `Create` event runs since it is declared in the `Variable Definitions`.
 
 The flag `protect_ui_events` prevents all `mouse_*` events from being sent to your object, if one of these conditions is true:
 * it is not visible
