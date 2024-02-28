@@ -22,8 +22,8 @@ Read more about those macros in [[Utility-and-Helper-#macros]].
 
 The [[UI Subsystem]] builds upon this feature and enriches it with a [[GrayScaleShader]] for disabled controls.
 
-## on_enabled_changes
+## on_enabled_changed
 Set this to any function to receive a callback, when the `is_enabled` state of an object changes.
 > [!NOTE]
-> To ensure, the callback is launched, when you change the is_enabled value, **do NOT simply change the bool value in code**, instead invoke the method `set_enabled(...)` on the object!
+> To ensure, the callback is launched, when you change the `is_enabled` value, **do NOT simply change the bool value in code**, instead invoke the method `set_enabled(...)` on the object!
 > This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
