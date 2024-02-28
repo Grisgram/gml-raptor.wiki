@@ -4,7 +4,7 @@ The only thing, Canvas does not have, is a companion object to draw the canvas t
 You just drag it to the scene, set the variables and draw to it from anywhere.
 
 ## Variable definitions
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8287252b-c733-4f5c-818f-844ed820f166)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/2d293fb4-e1d1-418e-b2cf-36417e32a431)
 
 The variables are self-explanatory, maybe with the exception of the `canvas_origin` setting.<br/>
 To make it easy, I simply took the numeric keypad of your keyboard as a template. Just look at the keys and you know, which number means which origin:
