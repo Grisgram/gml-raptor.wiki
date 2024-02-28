@@ -29,7 +29,7 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 > This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
 
 # The function `is_topmost(...)` in _raptorBase
-This function in the object is another good reason, to use it as base for your objects.
+This function in `_raptorBase` is another good reason, to use it as base for your objects.
 
 By invoking `is_topmost(x,y)`, you can check any position, whether the object is _closest to the user_ (has the smallest `depth`), but it does not simply use any of the `*_meeting` functions alone, it _also checks the `is_enabled` state_ of all objects at that position and it checks, whether there's a popup open, the layer is visible at all and other things.
 
