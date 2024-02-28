@@ -1,7 +1,7 @@
 `StatefulObjects` are `Saveable` as they are normally your living objects and items in the game and should be part of your savegames.<br/>
 They add three more variable definitions:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/f78b4071-f178-45a6-afb4-9b2355bcda1f)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8513aea3-63fe-4262-a136-f99c6373859f)
 
 ### states
 All children of this object automatically own a `StateMachine`. The variable's name for this StateMachine is `states`, and it already exists when your `Create` event runs since it is declared in the `Variable Definitions`.
