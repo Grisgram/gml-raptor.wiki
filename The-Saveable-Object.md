@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/19487451/175268689-debfdd8c-8748-4827-a36b-5469d6c374b2.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/64f28223-d470-43ad-bb12-b0eced9bd9e6)
 
 The object itself has a very simple structure. The most important part is the `Variable definitions`.
 The `Saveable` object is a base object containing function prototypes you may override (redefine).
