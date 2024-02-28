@@ -20,7 +20,7 @@ There is a group of `#macros` available in raptor, which let you react on this (
 
 Read more about those macros in [[Utility-and-Helper-#macros]].
 
-The [[UI Subsystem]] builds upon this feature and enriches it with a [[Grayscale Shader]] for disabled controls.
+The [[UI Subsystem]] builds upon this feature and enriches it with a [[GrayScaleShader]] for disabled controls.
 
 ## on_enabled_changes
 Set this to any function to receive a callback, when the `is_enabled` state of an object changes.
