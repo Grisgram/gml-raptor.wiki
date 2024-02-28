@@ -1,4 +1,5 @@
-`StatefulObjects` are `Saveable` as they are normally your living objects and items in the game and should be part of your savegames, and they add two more variable definitions.
+`StatefulObjects` are `Saveable` as they are normally your living objects and items in the game and should be part of your savegames.<br/>
+They add two more variable definitions:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8265ca12-c655-471f-a2bf-3eb19e2a043c)
 
