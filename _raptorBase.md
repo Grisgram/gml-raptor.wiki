@@ -1,0 +1,29 @@
+This is the "mother of all objects" in the `raptor` platform.
+
+As mentioned in [[raptor's object model]], it covers a very powerful feature, I call _click-through_.
+
+Let's find out, what this means.<br/>
+`_raptorBase` delivers three variable definitions:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/0a61726e-1396-4c7f-878d-ba934ae29a54)
+
+## log_create_destroy
+This boolean is by default disabled and I created it, to allow log output for specific object types, mostly in highly-active and dynamic scenarios, so you can write create- and destroy- events to the log, to track, whether all created objects are correctly destroyed.
+
+It is not meant to log _everything_. Just turn it on for specific object types, that you want to watch closer, and turn it off again, when you are confident, that's there's no leak going on.
+
+## is_enabled (click-through)
+You may be familiar with the concept of _enabled/disabled controls_ from web- or desktop-development. Those controls are normally greyed out, when disabled, and don't react on clicks.
+
+`raptor` takes this concept one step further, you can enable/disable _any object_, that is a child of `_raptorBase`!
+There is a group of `#macros` available in raptor, which let you react on this (and many other) flags, to decide, whether a mouse-event or any other event shall be processed or not.
+
+Read more about those macros in [[Utility-and-Helper-#macros]].
+
+The [[UI Subsystem]] builds upon this feature and enriches it with a [[Grayscale Shader]] for disabled controls.
+
+## on_enabled_changes
+Set this to any function to receive a callback, when the `is_enabled` state of an object changes.
+> [!NOTE]
+> To ensure, the callback is launched, when you change the is_enabled value, **do NOT simply change the bool value in code**, instead invoke the method `set_enabled(...)` on the object!
+> This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
