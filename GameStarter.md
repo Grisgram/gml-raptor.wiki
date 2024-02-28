@@ -10,7 +10,7 @@ These functions are defined in the `Game_Configuration` script of the `_GAME_SET
 But the `GameStarter` does much more for your game. Let's start with some variables.
 
 ## Variable Definitions of the GameStarter
-![image](https://user-images.githubusercontent.com/19487451/198209287-3b323b4d-4f19-41f6-9937-e6211c8942f8.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a983ca0b-e543-419a-b73d-157fe1848e84)
 
 |Variable|Description|
 |---|---|
