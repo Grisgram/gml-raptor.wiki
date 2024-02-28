@@ -10,7 +10,7 @@
 
 ## Raptor Modules
 * [[raptor's object model]]
-    [[_raptorBase]]
+    * [[_raptorBase]]
 * [[Macros]]
     * [[Global #macros]]
     * [[Self and View #macros]]
