@@ -74,3 +74,39 @@ Do these steps before you do ANYTHING ELSE
 - TEST NOW!!
 		
 - If you see the flag in the browser, all is good. Go ahead, start developing!
+
+# Will this be published to itch.io?
+If you love game jams like I do, you will answer this with "Yes" more often than not. Unfortunately, itch.io has a strange behavior, when it comes to files. For some reason, if you do a "file_exists" in your game, if it runs on itch, it will always return `true`, even if it does not exist. 
+
+Even more confusing is, that you can even _read_ bytes from the non-existing file. You get some random bytes, where I do not have any idea, where they come from.
+
+After many sleepless nights, hunting this one, I finally came up with the only reliable solution, I have found:<br/>
+You have to make sure, that files DO exist. You have to deliver them (even with zero byte length) with your package. You have to create them in the `Included Files`, so they are part of the .zip file you upload to itch.
+
+Now, for you as `raptor` user, this means, you also have to make sure, that the two files, raptor needs, are available in the package. They can be zero bytes long, but _they must exist_.
+
+## Your settings-filename in Game_Configuration
+You set a `GAME_FILE_PREFIX` constant in the Game_Configuration script, which can be found in the `_GAME_SETUP_` folder of the project template:
+
+```js
+#macro GAME_FILE_PREFIX		"YourGameName"
+```
+
+Then click the Hamburger-menu in the top-right corner of the _Asset Browser_ in GameMaker and choose `Included Files`.
+
+You should see something very similar to this:<br/>
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/7f0d42b0-fd9f-46f2-ae82-70c82c71e16a)
+
+There you see two files:
+```
+gml_raptor_game_settings.gsx
+gml_raptor_game_settings.json
+```
+
+Click on `Open In Explorer` and _rename these files_ to:
+```
+YourGameName_game_settings.gsx
+YourGameName_game_settings.json
+```
+
+They must match the name of the `GAME_FILE_PREFIX` constant. Then all is good and you can publish even on itch.io.
