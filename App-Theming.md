@@ -111,9 +111,9 @@ This is, how raptor does it.
 `SCRIBBLE_COLORS` is a macro defined by `raptor`, that points to scribble's color table, so you can add any named color through it, any time.
 > [!NOTE]
 > In Juju's documentation you will find, that `scribble_set_color` is the recommended way to add a color to scribble.
-> Looking into the function, it does the same as the macro, _but it also calls_ `scribble_refresh_everything()` to update all stored text elements with the new colors.
-> When you add like 20 or more colors, this would mean, `scribble_refresh_everything()` runs 20 or more times.
-> That's why I set my colors directly in the table, and at the end, I invoke `SCRIBBLE_REFRESH` (which is an alias for `scribble_refresh_everything()` only once.
+> Looking into the function, it does the same as the macro, _but it also calls_ `scribble_refresh_everything()` to update all stored text elements with the new colors.<br/>
+> When you add like 20 or more colors, this would mean, `scribble_refresh_everything()` runs 20 or more times.<br/>
+> That's why I set my colors directly in the table, and at the end, I invoke `SCRIBBLE_REFRESH` (which is an alias for `scribble_refresh_everything()`) only once.
 
 ### Putting it all together
 As an example, instead of doing all colors manually in your `onGameStart` callback, I recommend, that you cover your custom theming in a single method, best in its own small script file, so you have your coloring at one single point (`SPOT`, remember?).
@@ -133,5 +133,7 @@ function setup_game_colors() {
     SCRIBBLE_COLORS.ci_blood   = APP_THEME_BLOOD;
     SCRIBBLE_COLORS.ci_damage  = APP_THEME_DAMAGE;
     SCRIBBLE_COLORS.ci_healing = APP_THEME_HEALING;
+
+    SCRIBBLE_REFRESH;
 }
 ```
