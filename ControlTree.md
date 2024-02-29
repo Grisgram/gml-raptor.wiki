@@ -51,7 +51,7 @@ Let us analyze, what you see here:
 * The readability of the code you create for these trees, depends on your discipline in doing exact intendation. Without proper formatting I can imagine, that you might lose control, of what's going on. Keep that in mind. Safety first ;-)
 
 ## Margin and Padding
-Those two properties always affect the `ControlTree` or a `Container`, never a `Control`.
+Those two properties always affect the `Container`, never a `Control`.
 |||
 |---|---|
 |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/96baa305-80d3-4784-bfda-aca8f97c205f)|The white rectangle represents the `Container`.<br/>The `Margin` is the outer space, the distance to neighbor controls this container shall keep,<br/>and the `Padding` is the inner space, how much distance to the border of the container a control shall keep|
