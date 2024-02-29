@@ -110,8 +110,8 @@ This is, how raptor does it.
 ### SCRIBBLE_COLORS and SCRIBBLE_REFRESH
 `SCRIBBLE_COLORS` is a macro defined by `raptor`, that points to scribble's color table, so you can add any named color through it, any time.
 > [!NOTE]
-> In Juju's documentation you will find, that `scribble_set_color` is the recommended way to add a color to scribble.
-> Looking into the function, it does the same as the macro, _but it also calls_ `scribble_refresh_everything()` to update all stored text elements with the new colors.<br/>
+> In Juju's documentation you will find, that `scribble_set_color(name, color)` is the recommended way to add a color to scribble.
+> Looking into that function, you can see that it does the same as the macro, _but it also calls_ `scribble_refresh_everything()` to update all stored text elements with the new color values.<br/>
 > When you add like 20 or more colors, this would mean, `scribble_refresh_everything()` runs 20 or more times.<br/>
 > That's why I set my colors directly in the table, and at the end, I invoke `SCRIBBLE_REFRESH` (which is an alias for `scribble_refresh_everything()`) only once.
 
