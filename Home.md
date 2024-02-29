@@ -14,7 +14,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 |------------|-------------|
 |[[Installing the Template]]|*Step-by-Step how to get the template working in your GameMaker installation*|
 |[[Project Template Overview]]|*All details about the contents of the template and how to start developing your game*|
-|[[Starting for the first time]]|*Please read [[Project Template Overview]] first!*|
+|[[Starting a new game]]|*Please read [[Project Template Overview]] first!*|
 
 # Macros
 | | |
