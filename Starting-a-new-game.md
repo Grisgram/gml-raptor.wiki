@@ -75,10 +75,10 @@ Do these steps before you do ANYTHING ELSE
 		
 - If you see the flag in the browser, all is good. Go ahead, start developing!
 
-# Will this be published to itch.io?
-If you love game jams like I do, you will answer this with "Yes" more often than not. Unfortunately, itch.io has a strange behavior, when it comes to files. For some reason, if you do a "file_exists" in your game, if it runs on itch, it will always return `true`, even if it does not exist. 
+# Will this game be published to itch.io?
+If you love game jams like I do, you will answer this with "Yes" more often than not. Unfortunately, itch.io has a strange behavior, when it comes to files. For some reason, if you do a "file_exists" in your game, if it runs on itch, it will always return `true`, even if it does not exist!
 
-Even more confusing is, that you can even _read_ bytes from the non-existing file. You get some random bytes, where I do not have any idea, where they come from.
+Even more confusing is, that you can even _read_ bytes from the non-existing file! You get some random bytes, and I do not have any idea, where they come from.
 
 After many sleepless nights, hunting this one, I finally came up with the only reliable solution, I have found:<br/>
 You have to make sure, that files DO exist. You have to deliver them (even with zero byte length) with your package. You have to create them in the `Included Files`, so they are part of the .zip file you upload to itch.
@@ -92,6 +92,7 @@ You set a `GAME_FILE_PREFIX` constant in the Game_Configuration script, which ca
 #macro GAME_FILE_PREFIX		"YourGameName"
 ```
 
+## The Included Files
 Then click the Hamburger-menu in the top-right corner of the _Asset Browser_ in GameMaker and choose `Included Files`.
 
 You should see something very similar to this:<br/>
