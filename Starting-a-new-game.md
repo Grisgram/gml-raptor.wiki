@@ -1,3 +1,13 @@
+Starting a new game is as simple as creating a new project from the template, _but_:
+
+* If you plan a desktop or console game (everything, except `HTML5` and `itch.io`), you're ready to go
+
+* If you plan a `HTML5` game, read the chapter about HTML a bit down this page closely
+
+* If you plan to release it on `itch.io`, after reading the HTML chapter, make sure, you also read the itch.io chapter, as this site has an additional challenger for us developers in stock
+
+---
+
 # The version.json file
 `raptor` tries to read a file named `version.json` at startup from the included files root folder.<br/>
 This file has a very simple structure, and a default version of it is included in the project template.
