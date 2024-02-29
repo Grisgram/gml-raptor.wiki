@@ -6,7 +6,7 @@
 * Create a Game
     * [[Installing the Template]]
     * [[Project Template Overview]]
-    * [[Starting for the first time]]
+    * [[Starting a new game]]
 
 ## Raptor Modules
 * [[raptor's object model]]
