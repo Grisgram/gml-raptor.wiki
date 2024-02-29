@@ -1,6 +1,6 @@
 <p align="center"><img src="https://github.com/Grisgram/gml-raptor/assets/19487451/cdb2ceb4-c13e-4f6f-bfe9-cba63fc6cff4.png" style="display:block; margin:auto; width:438px"></p>
 
-### Welcome to the `raptor` wiki!
+### Welcome to the `raptor3` wiki!
 When you create a new game from the template, you will find a preset structure of folders and rooms in the project.
 Of course, you are not forced to work in this structure, but the way it is set up currently allows you to press F5 immediately after creating the project and you have your initialization, all libraries, external files, snap, scribble and the required controller objects at hand, initialized and working.
 
