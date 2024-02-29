@@ -110,4 +110,4 @@ YourGameName_game_settings.gsx
 YourGameName_game_settings.json
 ```
 
-They must match the name of the `GAME_FILE_PREFIX` constant. Then all is good and you can publish even on itch.io.
+They must match the name of the `GAME_FILE_PREFIX`_game_settings.* . Then all is good and you can publish even on itch.io.
