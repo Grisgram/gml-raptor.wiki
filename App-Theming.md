@@ -69,13 +69,28 @@ It is used to manage all known themes and offers methods to switch, add, remove 
 ```
 
 ### Access the currently active theme
+As an alternative to direct access to a single color through the `APP_THEME_*` macros, there is also a macro available, which gives you access to the currently active UiTheme instance.<br/>
 Through the global macro `UI_ACTIVE_THEME` you get direct access to the theme instance, that is currently active.
 
-As an example, to get the color value of the currently active _main_ color, you can simply write `UI_ACTIVE_THEME.main`.
+As an example, to get the color value of the currently active _main_ color, you can write `UI_ACTIVE_THEME.main` instead of `APP_THEME_MAIN`.
 
 
 ## The UiTheme class
-As you can see in the `UiDefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds some color values.
+As you can see in the `UiDefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds some color values:
+```js
+function UiDefaultTheme() : UiTheme("default") constructor {
+
+	main	= CI_GLOBAL_MAIN;
+	bright	= CI_GLOBAL_BRIGHT;
+	dark	= CI_GLOBAL_DARK;
+	accent	= CI_GLOBAL_ACCENT;
+
+	white	= CI_GLOBAL_WHITE;
+	black	= CI_GLOBAL_BLACK;
+	shadow	= CI_GLOBAL_SHADOW;
+
+}
+```
 
 However, if you prefer to set your colors through method calls instead of assigning variables, it also offers two methods:
 ```js
