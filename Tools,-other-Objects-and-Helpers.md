@@ -23,4 +23,5 @@ To name the most useful contents of the `Tools` folder, here is an almost-comple
 |`override`|A helper function that lets you override object methods by keeping a reference to the original as `base`|
 |[[CanvasDrawer]]|A wrapper object for the _Canvas_ library by @tabularelf which draws a Canvas as if it were a sprite|
 |[[Little Helpers]]|A group of functions that did not fit anywhere else, like `is_any_of(..)`, `is_between(..)` and similar micro functions|
+|`SpriteDim`|`var dims = new SpriteDim(sprite_index);`<br/>A small utility class, that reads the dimensions and nine-slice information from a sprite index. You often need the "unscaled" original values of a sprite or its nine-slice information. With this class, all information is at hand without having to invoke `sprite_get_this` and `sprite_get_that` and `if (sprite_this_or_that != -1)` all the time. Look into the class, its small and handy|
 |`UnitTest`|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
