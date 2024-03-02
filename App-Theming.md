@@ -51,7 +51,7 @@ These colors are taken from design guidelines I have encountered in my professio
 This is as-easy-as-can-be, by invoking one single function, you define your color theme for all controls of the [[UI Subsystem]] and this also defines the colors with the same names for `scribble`.
 
 ```
-set_app_theme_custom(_white, _black, _main, _bright, _dark, _shadow, _accent)
+set_app_theme(_white, _black, _main, _bright, _dark, _shadow, _accent)
 ```
 
 That's it. You can send any GameMaker color notation to this function, that you like, be it `make_color_rgb`, the RGB notation `#RRGGBB` or the BGR notation `$BBGGRR`.
@@ -124,7 +124,7 @@ As an example, instead of doing all colors manually in your `onGameStart` callba
 #macro APP_THEME_HEALING  global.__ci_theme_healing
 
 function setup_game_colors() {
-    set_app_theme_custom( ... your theme colors here ...);
+    set_app_theme( ... your theme colors here ...);
 
     APP_THEME_BLOOD    = #EE1111;
     APP_THEME_DAMAGE   = #123456;
