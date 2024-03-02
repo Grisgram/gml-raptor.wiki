@@ -94,3 +94,6 @@ As mentioned above, one theme is delivered to you with the project template as t
 > It used by raptor core on game start to initialize the first theme, as there must always be an active theme in the game!<br/>
 > You may adapt all the values, or create your own theme, but do not delete the default theme!
 
+# Extending themes with new colors
+As the `UiTheme` class is a simple code class, you are free to create any additional color values in a theme.<br/>
+However, keep in mind, that for each color, there's also a global variable defined (the `APP_THEME_*` colors mentioned at the top of this page), so to fully integrate additional colors, you should _also_ defined those variables for your new colors, to have them integrated seamlessly into your game's code.
