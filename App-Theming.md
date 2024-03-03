@@ -69,10 +69,8 @@ It is used to manage all known themes and offers methods to switch, add, remove 
 ```
 
 ### Access the currently active theme
-As an alternative to direct access to a single color through the `APP_THEME_*` macros, there is also a macro available, which gives you access to the currently active UiTheme instance.<br/>
-Through the global macro `UI_ACTIVE_THEME` you get direct access to the theme instance, that is currently active.
-
-As an example, to get the color value of the currently active _main_ color, you can write `UI_ACTIVE_THEME.main` instead of `APP_THEME_MAIN`.
+You have seen the `APP_THEME_*` macros above, which let you access the predefined colors directly.<br/>
+In addition to them, there is also a `APP_THEME` macro available, which points to the _instance_ of the active theme. So you can also access any custom added colors of the active theme through `APP_THEME.your_color`. This also works in variable definitions of your objects (see the last chapter at the bottom of this page).
 
 
 ## The UiTheme class
@@ -121,12 +119,12 @@ Here is a small example:<br/>
 
 This means, GameMaker is capable of interpret at least macro definitions in variables of type "Colour". This means, we can use our extended colors in these variable definitions, too.
 
-Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `UI_ACTIVE_THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
+Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `APP_THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
 So, even if we don't want to create a global macro + variable for each extended color, it is still usable here!
 
 This image is taken from a control I used in a training game for assessment centers, a logic game, where candidates need to solve some riddles:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/3b78118f-fe72-432e-a6fc-1bbb86d5d02c)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/15c00c06-5ef6-400c-9a44-149498e7a2a0)
 
 The theme (at least a part of it, to keep the text smaller here), looks like this:
 ```js
