@@ -116,7 +116,7 @@ However, keep in mind, that for each color, there's also a global variable defin
 ## Using extended colors for object variable definitions
 When you look at the default values of the variable definitions of a control, you can see, that the `APP_THEME_*` macros are used a lot here to settle default colors on controls.
 
-Here is a small example:
+Here is a small example:<br/>
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/24ced421-8649-46c1-b317-557aa8c55811)
 
 This means, GameMaker is capable of interpret at least macro definitions in variables of type "Colour". This means, we can use our extended colors in these variable definitions, too.
@@ -139,7 +139,7 @@ function DigiTheme() : UiDefaultTheme() constructor {
 }
 ```
 
-I simply derived from the `UiDefaultTheme()` (which keeps the name "default" and overwrites the raptor-default, which is ok in this game, as it uses only one single UiTheme, and there I just add a new color, `btn_dark` and I also overwrite the `accent` color of the default theme with some yellow-ish value.
+I simply derived from the `UiDefaultTheme()` (which keeps the name "default" and overwrites the raptor-default, which is ok in this game, as it uses only one single UiTheme), and there I just add a new color, `btn_dark` and I also overwrite the `accent` color of the default theme with some yellow-ish value.
 
 And this `btn_dark` can be used now to change variable definitions!
 
