@@ -69,6 +69,7 @@ They can be found in the `_gml_raptor_ui_\helpers` folder of the project templat
 |GameVersionLabel|Child of `Label` which reads the version information from the game's `version.json` file and sets this as its `text`. This is the most easy way to display your version/build at the main screen|
 |CopyrightLabel|Also a child of `Label`, with `text` set to `=legal/copyright`, so it will display copyright information from the localization file|
 |FPSTracker|A simple control that measures the render time of frames and displays a text like `60 FPS`|
+|StoryTeller|A child of `Label` which utilizes scribble's [Typist](https://www.jujuadams.com/Scribble/#/latest/typist-methods), to slowly write text as if some character would talking|
 
 
 When you start the [[Example Project]] Demo, you see these objects in action.
