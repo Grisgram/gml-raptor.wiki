@@ -112,3 +112,35 @@ As mentioned above, one theme is delivered to you with the project template as t
 # Extending themes with new colors
 As the `UiTheme` class is a simple code class, you are free to create any additional color values in a theme.<br/>
 However, keep in mind, that for each color, there's also a global variable defined (the `APP_THEME_*` colors mentioned at the top of this page), so to fully integrate additional colors, you should _also_ defined those variables for your new colors, to have them integrated seamlessly into your game's code.
+
+## Using extended colors for object variable definitions
+When you look at the default values of the variable definitions of a control, you can see, that the `APP_THEME_*` macros are used a lot here to settle default colors on controls.
+
+Here is a small example:
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/24ced421-8649-46c1-b317-557aa8c55811)
+
+This means, GameMaker is capable of interpret at least macro definitions in variables of type "Colour". This means, we can use our extended colors in these variable definitions, too.
+
+Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `UI_ACTIVE_THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
+So, even if we don't want to create a global macro + variable for each extended color, it is still usable here!
+
+This image is taken from a control I used in a training game for assessment centers, a logic game, where candidates need to solve some riddles:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/3b78118f-fe72-432e-a6fc-1bbb86d5d02c)
+
+The theme (at least a part of it, to keep the text smaller here), looks like this:
+```js
+function DigiTheme() : UiDefaultTheme() constructor {
+
+	btn_dark = #CCCCCC; // button, when no mouse is over (for color anim)
+	
+	accent = #FFD800;
+
+}
+```
+
+I simply derived from the `UiDefaultTheme()` (which keeps the name "default" and overwrites the raptor-default, which is ok in this game, as it uses only one single UiTheme, and there I just add a new color, `btn_dark` and I also overwrite the `accent` color of the default theme with some yellow-ish value.
+
+And this `btn_dark` can be used now to change variable definitions!
+
+I hope, this little trick helped you even more to see, how powerful, but still on the _SPOT_, themes are!
