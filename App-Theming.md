@@ -34,10 +34,10 @@ The default theme has these values:
 
 |Color name|RGB|Description|
 |---|---|---|
-|`APP_THEME_MAIN`  |#004FC5|A blue color tone|
-|`APP_THEME_BRIGHT`|#96C3FF|A bright (light-blue) color|
-|`APP_THEME_DARK`  |#001699|A dark (dark-blue) color|
-|`APP_THEME_ACCENT`|#4992FF|A lighter blue accent color|
+|`APP_THEME_MAIN`  |#4080FF|A blue color tone|
+|`APP_THEME_BRIGHT`|#60AAFF|A bright (light-blue) color|
+|`APP_THEME_DARK`  |#3060DD|A dark (dark-blue) color|
+|`APP_THEME_ACCENT`|#8080FF|An accent color with a light purple tone|
 |||
 |`APP_THEME_WHITE` |#FAFAFA|The color to use for white|
 |`APP_THEME_BLACK` |#070707|The color to use for black|
@@ -70,7 +70,7 @@ It is used to manage all known themes and offers methods to switch, add, remove 
 
 ### Access the currently active theme
 You have seen the `APP_THEME_*` macros above, which let you access the predefined colors directly.<br/>
-In addition to them, there is also a `APP_THEME` macro available, which points to the _instance_ of the active theme. So you can also access any custom added colors of the active theme through `APP_THEME.your_color`. This also works in variable definitions of your objects (see the last chapter at the bottom of this page).
+In addition to them, there is also an `APP_THEME` macro available, which points to the _instance_ of the active theme. So you can access any custom added colors of the active theme through `APP_THEME.your_color`. This also _works in variable definitions_ of your objects (see the last chapter at the bottom of this page).
 
 
 ## The UiTheme class
@@ -117,7 +117,7 @@ When you look at the default values of the variable definitions of a control, yo
 Here is a small example:<br/>
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/24ced421-8649-46c1-b317-557aa8c55811)
 
-This means, GameMaker is capable of interpret at least macro definitions in variables of type "Colour". This means, we can use our extended colors in these variable definitions, too.
+This means, GameMaker is capable of interpreting at least macro definitions in variables of type "Colour". This means, we can use our extended colors in these variable definitions, too.
 
 Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `APP_THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
 So, even if we don't want to create a global macro + variable for each extended color, it is still usable here!
