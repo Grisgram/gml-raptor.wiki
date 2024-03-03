@@ -60,7 +60,7 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 |MouseCursor|A sprite-based mouse cursor replacement for the standard mouse cursor. Just drag one into your room in any layer. It works transparently and fully automated|
 |MouseCursorCompanion|An attachment-object for your `MouseCursor`|
 
-## Little Helpers
+## Additional controls delivered with raptor
 I have created some lightweight controls, which help a bit with common tasks. Nothing too special, but still things, you do over and over again, especially when you do game jams and create new games frequently.
 
 They can be found in the `_gml_raptor_ui_\helpers` folder of the project template and are ready-to-use, without any configuration needed.
