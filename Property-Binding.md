@@ -2,8 +2,44 @@ You may know the concept of data-binding, or property-binding, from other enviro
 
 `raptor3` offers `Property Binding` too.
 
+# What is it used for?
+There are many situations, where property binding reduces boilerplate code and keeps things nice and tidy.
+
+### Example: Bind an object's position
+One example could be, let's say in a Jump'n Run game, where your character has a temporary shield, preventing damage, where this shield shall follow the player.
+
+You _could_ create an object for the shield, set the player object as parent, define a step-event, where you make the x-position of the shield equal the x of the player, and so on. This needs functions, events, lots of code.
+
+Instead, you could simply write:
+```js
+binder.bind("x", player_instance, "x");
+binder.bind("y", player_instance, "y");
+```
+...and you're done!
+This object's x/y coordinates will be bound to the player_instances' x/y and the object will follow the player!
+
+### Example: Bind the sell-value of an item at a merchant in an RPG
+Assuming you do an RPG, the player visits a merchant to sell some of the collected items.
+You could create that shop-item, get a parent, copy all the values, ... again... code, code, code.
+
+**Or**, you could do (in the shop item):
+```js
+// I assume here, that your shop-item is made of several objects, 
+// like the icon of the item and the sell value
+// and "icon" and "value" (TextBox) are the instances of these sub-items
+icon.binder.bind("sprite_index", inventory_item, "sprite_index");
+value.binder.bind("text", inventory_item, "sell_value");
+```
+This is just two of many thinkable scenarios, where you can keep your code simple and clean, without boilerplate copy-blocks of values. As a "binding" is a "live" value, you even have the guarantee, that everything on screen gets updated correctly, if something changes!<br/>
+
+
 > [!TIP]
-> You can bind **any** property of your current object to **any** property of a source instance or struct. There's no restriction!
+> You can bind **any** property of your current object to **any** property of a source instance or struct. There's no restriction!<br/>
+> In the example above, a "text" property of a TextBox is bound to a sell_value of an item, or the position of one item is mirrored to another one.
+> You can even bind struct-members (or entire structs!) freely.
+
+## What about performance of these things?
+Of course, everything comes with a performance penalty. If you create thousands of bindings, you might run into performance issues, but I don't think, that's a standard case. There's no problem in binding a couple of objects to each other, or to bind a value like the _Score_ or _Game Time_ to some UI Element. It just reduces code.
 
 # The "binder" variable
 Each child of `_raptorBase` holds a variable called `binder`.<br/>
