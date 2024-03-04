@@ -35,7 +35,7 @@ This is just two of many thinkable scenarios, where you can keep your code simpl
 
 > [!TIP]
 > You can bind **any** property of your current object to **any** property of a source instance or struct. There's no restriction!<br/>
-> In the example above, a "text" property of a TextBox is bound to a sell_value of an item, or the position of one item is mirrored to another one.
+> In the example above, a "text" property of a TextBox is bound to a sell_value of an item, and above that the position of one item is mirrored to another one.
 > You can even bind struct-members (or entire structs!) freely.
 
 ## What about performance of these things?
