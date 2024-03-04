@@ -20,7 +20,12 @@ This `binder` is of type `PropertyBinder` and offers these functions:
 /// @param {string}	     _source_property	The name of the property, you want to receive
 /// @param {function}	     _converter		A function receiving 1 argument: the value from the source.
 ///						Must return a converted value, that the object can use.
+/// @param {function}	     _on_value_changed	A callback function receiving 2 arguments: (new_val, old_val)
+///						This callback is only invoked, if the bound value changed.
 ```
+
+The `converter` function (if set), is invoked every time, the value shall be compared to the previous value.
+The `on_value_changed` callback only runs, if a difference between the old and the new value is found.
 
 ### unbind
 ```js
