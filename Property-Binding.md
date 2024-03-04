@@ -69,6 +69,18 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 /// @description Deletes the binding of the specified property.
 ```
 
+### unbind_source
+```js
+/// @function unbind = function()
+/// @description Deletes ALL bindings where the current object instance is registered
+///              as the SOURCE of a binding.
+///		 NOTE: This is called for you in the "CleanUp" event of _raptorBase!
+///		 It ensures, that your game doesn't crash, when an object gets destroyed.
+///		 Due to the nature of Step, it is impossible to say, whether the binding
+///		 engine or the instance, that receives a binding will processed first.
+///		 So see this as a security belt in case of an unlucky processing order.
+```
+
 ### unbind_all
 ```js
 /// @function unbind_all = function()
