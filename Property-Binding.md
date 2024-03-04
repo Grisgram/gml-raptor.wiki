@@ -8,9 +8,9 @@ There are many situations, where property binding reduces boilerplate code and k
 ### Example: Bind an object's position
 One example could be, let's say in a Jump'n Run game, where your character has a temporary shield, preventing damage, where this shield shall follow the player.
 
-You _could_ create an object for the shield, set the player object as parent, define a step-event, where you make the x-position of the shield equal the x of the player, and so on. This needs functions, events, lots of code.
+You _could_ create an object for the shield, set the player object as parent, define a step-event, where you make the x-position of the shield equal the x of the player, and so on. This needs functions, events, code.
 
-Instead, you could simply write:
+Instead, in the `Create` event of your _Shield_ object, you could simply write:
 ```js
 binder.bind("x", player_instance, "x");
 binder.bind("y", player_instance, "y");
