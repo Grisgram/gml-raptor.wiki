@@ -71,7 +71,7 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 
 ### unbind_source
 ```js
-/// @function unbind = function()
+/// @function unbind_source = function()
 /// @description Deletes ALL bindings where the current object instance is registered
 ///              as the SOURCE of a binding.
 ///		 NOTE: This is called for you in the "CleanUp" event of _raptorBase!
