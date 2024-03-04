@@ -66,10 +66,25 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 ### unbind
 ```js
 /// @function unbind = function(_my_property)
+/// @description Deletes the binding of the specified property.
 ```
 
 ### unbind_all
 ```js
 /// @function unbind_all = function()
+/// @description Deletes ALL bindings of the current object.
+///		 NOTE: This is called for you in the "CleanUp" event of _raptorBase!
+///		 Normally, you do not need to deal with this method.
+```
+
+## Converter Functions
+These are small functions, that take one input value (the new value from the _source_ of the binding), and convert it to a target value/format, the receiving object can use or assign.
+
+Here are two examples of "standard" converters, which are delivered with `raptor`:
+```js
+#macro STRING_TO_NUMBER_CONVERTER	function(_value) { return real(_value); }
+```
+```js
+#macro NUMBER_TO_STRING_CONVERTER	function(_value) { return string(_value); }
 ```
 
