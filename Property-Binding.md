@@ -24,7 +24,7 @@ This `binder` is of type `PropertyBinder` and offers these functions:
 ///						This callback is only invoked, if the bound value changed.
 ```
 
-The `converter` function (if set), is invoked every time, the value shall be compared to the previous value.
+The `converter` function (if set), is invoked every time, the value shall be compared to the previous value.<br/>
 The `on_value_changed` callback only runs, if a difference between the old and the new value is found.
 
 ### unbind
