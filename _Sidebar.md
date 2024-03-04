@@ -11,6 +11,7 @@
 ## Raptor Modules
 * [[raptor's object model]]
     * [[_raptorBase]]
+    * [[Property Binding]]
 * [[Macros]]
     * [[Global #macros]]
     * [[Self and View #macros]]
