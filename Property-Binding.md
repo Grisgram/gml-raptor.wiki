@@ -28,7 +28,7 @@ You could create that shop-item, get a parent, copy all the values, ... again...
 // like the icon of the item and the sell value
 // and "icon" and "value" (TextBox) are the instances of these sub-items
 icon.binder.bind("sprite_index", inventory_item, "sprite_index");
-value.binder.bind("text", inventory_item, "sell_value");
+value.binder.bind("text", inventory_item, "sell_value", NUMBER_TO_STRING_CONVERTER);
 ```
 This is just two of many thinkable scenarios, where you can keep your code simple and clean, without boilerplate copy-blocks of values. As a "binding" is a "live" value, you even have the guarantee, that everything on screen gets updated correctly, if something changes!<br/>
 
