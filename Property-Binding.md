@@ -18,7 +18,8 @@ This `binder` is of type `PropertyBinder` and offers these functions:
 /// @param {string} _my_property	The name of your local property to bind
 /// @param {instance/struct} _source_instance	The object or struct, that holds the value, you want to receive
 /// @param {string}	     _source_property	The name of the property, you want to receive
-/// @param {function}	     _converter		A function receiving 1 argument: the value. Must return converted value.
+/// @param {function}	     _converter		A function receiving 1 argument: the value from the source.
+///						Must return a converted value, that the object can use.
 ```
 
 ### unbind
