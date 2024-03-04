@@ -19,7 +19,7 @@ binder.bind("y", player_instance, "y");
 This object's x/y coordinates will be bound to the player_instances' x/y and the object will follow the player! No step-event, no draw, nothing special to do, just 2 lines of code.
 
 ### Example: Bind the sell-value of an item at a merchant in an RPG
-Assuming you do an RPG, the player visits a merchant to sell some of the collected items.
+Assuming you do an RPG, and the player visits a merchant to sell some of the collected items.
 You could create that shop-item, get a parent, copy all the values, ... again... code, code, code.
 
 **Or**, you could do (in the shop item):
