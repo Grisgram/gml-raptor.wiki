@@ -3,11 +3,10 @@ It contains a very small demo application showing a main menu (hover over the it
 
 Also included is a small demonstration of [[Race (The Random Content Engine)]] with a simple `RaceTable` and some settings where you can tweak chances and enable/disable items.
 
-The main topics demonstrated in this project are:
-
 ## Main Menu
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/e5d8e45b-852b-4452-9cfd-de3d4e35505f)
 
+The main topics demonstrated in this project are:
 * Using the [[UI Subsystem]] (Buttons, ImageButtons, InputBox, Label, Tooltip)
 * Using the data from the [`version.json`](https://github.com/Grisgram/gml-raptor/wiki/Starting-for-the-first-time#the-versionjson-file) file
 * [[LG Localization]]
