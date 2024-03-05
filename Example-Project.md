@@ -6,7 +6,7 @@ Also included is a small demonstration of [[Race (The Random Content Engine)]] w
 The main topics demonstrated in this project are:
 
 ## Main Menu
-![image](https://user-images.githubusercontent.com/19487451/176939997-2774896d-ddfa-496c-bd1a-68da973ffa66.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/e5d8e45b-852b-4452-9cfd-de3d4e35505f)
 
 * Using the [[UI Subsystem]] (Buttons, ImageButtons, InputBox, Label, Tooltip)
 * Using the data from the [`version.json`](https://github.com/Grisgram/gml-raptor/wiki/Starting-for-the-first-time#the-versionjson-file) file
