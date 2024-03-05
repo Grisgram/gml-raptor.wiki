@@ -61,13 +61,24 @@ function DefaultSkin() : UiSkin("default") constructor {
 ```
 
 
-### The DefaultSkin
+## The DefaultSkin
 As mentioned above, one theme is delivered to you with the project template as the default skin of raptor.
 > [!CAUTION]
 > DO NOT DELETE THIS SKIN.<br/>
 > It is set/added to the UiSkinManager in the raptor core when the game starts.
 > You may adapt the sprite values in here at will, or simply derive your own skin and just use
 > this file as a template. Whatever you do, just do not delete this one!
+
+## Default Sprites
+To make designing your own theme easier, you can either look up the predefined default sprites in raptor, or in the repository in the `_assets_/controls/flat_ui` folder.
+
+They are there in `.png` and `.pdn` formats.
+In case, you don't know, what `.pdn` files are, these are done with [paint.net](https://www.getpaint.net/), a great free graphics program.
+
+As an overview, here are the sprites contained in the default skin:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/41dc81f4-c778-413e-b64e-5e9926b9d92c)
+
 
 ## Extending skins with new objects
 It's as easy as adding the object's name as key and the sprite to use to the ds_map of the skin.<br/>
