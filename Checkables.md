@@ -13,7 +13,7 @@ This group adds these variables to the list:
 | | |
 |---|---|
 |`on_checked_changed`|A callback, like the ones from the other control groups. This one triggers, when the `checked` state has been changed through the `set_checked` function|
-|`checkmark_draw_color`|Another blend color, based on the [[App Theming]]|
+|`checkmark_draw_color`|Another blend color, based on the [[UI Themes]]|
 |`draw_checkbox_on_the_left`|You decide, whether the checkmark is rendered like `[x] Some text` or like `Some text [x]`|
 |`distance_to_text`|The amount of pixels between the checkmark and the text of the control|
 |`checked`|The state of the control|
