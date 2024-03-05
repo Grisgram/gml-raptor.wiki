@@ -46,7 +46,7 @@ The main topics in this demo are:
 The game is a very simple thing that shows a spawner object in the middle of the screen and your character.
 
 ## UI System 3.0
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/0c053995-779c-45fe-b329-69395b7210fa)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/ca0eb6dd-9dde-4cbf-90f4-b01d4c6fd988)
 
 This is a quite complex demo of the new [[UI Subsystem]], that has been released with `version 3.0` of `raptor`.
 
