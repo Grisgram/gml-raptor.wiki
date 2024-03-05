@@ -29,7 +29,7 @@ With that being said, let's take a look at what is contained in the `raptor UI s
 ## Theming
 Also, new with release 3.0, there's _app theming_ implemented in raptor. Basically, this is a set of predefined colors you want to use throughout your game's ui. All controls are set up to use the app theme through defined constants, which you set in the `Game_Configuration`.
 
-[[App Theming]] tells you everything, you need to know about this feature.
+[[UI Themes]] and [[UI Skins]] tell you everything, you need to know about this feature.
 
 ## Available controls
 The controls are built object-oriented (as far as GML allows this) and follow this hierarchy:
