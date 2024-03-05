@@ -10,7 +10,7 @@ The main topics demonstrated in this project are:
 * Using the [[UI Subsystem]] (Buttons, ImageButtons, InputBox, Label, Tooltip)
 * Using the data from the [`version.json`](https://github.com/Grisgram/gml-raptor/wiki/Starting-for-the-first-time#the-versionjson-file) file
 * [[LG Localization]]
-* [[App Theming]]
+* [[UI Themes]] and [[UI Skins]]
 * Locale hotswapping in the running game (The flag buttons in the top right corner)
 * Usage of the [[Savegame System]] to load/save your profile name as you enter it in the InputBox - plain text and encryption are shown
 
