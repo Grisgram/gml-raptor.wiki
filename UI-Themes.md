@@ -74,9 +74,9 @@ In addition to them, there is also an `APP_THEME` macro available, which points 
 
 
 ## The UiTheme class
-As you can see in the `UiDefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds some color values:
+As you can see in the `DefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds some color values:
 ```js
-function UiDefaultTheme() : UiTheme("default") constructor {
+function DefaultTheme() : UiTheme("default") constructor {
 
 	main	= CI_GLOBAL_MAIN;
 	bright	= CI_GLOBAL_BRIGHT;
@@ -100,7 +100,7 @@ However, if you prefer to set your colors through method calls instead of assign
 /// @description Set the three "grayscale" values of a theme in one go.
 ```
 
-### The UiDefaultTheme
+### The DefaultTheme
 As mentioned above, one theme is delivered to you with the project template as the default theme of raptor.
 > [!CAUTION]
 > DO NOT DELETE THIS THEME.<br/>
@@ -128,7 +128,7 @@ This image is taken from a control I used in a training game for assessment cent
 
 The theme (at least a part of it, to keep the text smaller here), looks like this:
 ```js
-function DigiTheme() : UiDefaultTheme() constructor {
+function DigiTheme() : DefaultTheme() constructor {
 
 	btn_dark = #CCCCCC; // button, when no mouse is over (for color anim)
 	
@@ -137,7 +137,7 @@ function DigiTheme() : UiDefaultTheme() constructor {
 }
 ```
 
-I simply derived from the `UiDefaultTheme()` (which keeps the name "default" and overwrites the raptor-default, which is ok in this game, as it uses only one single UiTheme), and there I just add a new color, `btn_dark` and I also overwrite the `accent` color of the default theme with some yellow-ish value.
+I simply derived from the `DefaultTheme()` (which keeps the name "default" and overwrites the raptor-default, which is ok in this game, as it uses only one single UiTheme), and there I just add a new color, `btn_dark` and I also overwrite the `accent` color of the default theme with some yellow-ish value.
 
 And this `btn_dark` can be used now to change variable definitions!
 
