@@ -13,7 +13,6 @@ The main topics demonstrated in this project are:
 * [[App Theming]]
 * Locale hotswapping in the running game (The flag buttons in the top right corner)
 * Usage of the [[Savegame System]] to load/save your profile name as you enter it in the InputBox - plain text and encryption are shown
-* The [[UI Subsystem]]
 
 ## The StateMachine Game
 ![image](https://user-images.githubusercontent.com/19487451/176940549-d1a16496-2d99-4bc5-954c-843b076cf619.png)
