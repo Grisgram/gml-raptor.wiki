@@ -3,11 +3,6 @@ A set of colors with standard names that you can use throughout your game to hav
 
 If you set up a theme for your game, you have those colors available through predefined named `macros` _and_ as `scribble colors` with the same name.
 
-## What is a UI-Skin?
-A set of sprites that define the look of all UI Elements throughout your game. You define the buttons, checkboxes, radiobuttons, window frames, etc...
-
-If you set up multiple skins for your game, you switch between them at will. As an example, imagine your game plays partially in the "underworld" and on the "surface" of the world. While in the underworld, the UI could look darker, demonic, with fire elements and on the surface it could have a friendly, clean look. Just switch the skin when you switch room between surface and underworld, and an effect like this is only an effort of a single line of code!
-
 ### Why should I use it?
 Because this is the most easy way to ensure a consistent set of colors through your entire game, for all dialogs.
 
