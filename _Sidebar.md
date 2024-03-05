@@ -68,7 +68,7 @@
     * [[Animation Functions (Global)]]
     * [[abort() vs finish()]]
 * [[UI Subsystem]]
-    * [[App Theming]]
+    * [[Themes and Skins]]
     * [[Base Controls]]
     * [[Containers]]
         * [[MessageBox Functions]]
