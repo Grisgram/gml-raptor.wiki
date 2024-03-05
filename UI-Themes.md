@@ -47,7 +47,7 @@ These colors are taken from design guidelines I have encountered in my professio
 
 # The UiThemeManager
 One instance of this class is created at game startup for you. You can reach it through the global `UI_THEMES` macro.<br/>
-It is used to manage all known themes and offers methods to switch, add, remove or get a theme.
+It is used to manage all known themes and offers methods to switch, add, remove or get a theme reference.
 
 ### UiThemeManager functions
 ```js
