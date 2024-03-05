@@ -12,7 +12,7 @@ It extends the `Clickable Controls` by these additional `Variable Definitions`:
 
 | | |
 |---|---|
-|`text_color_focus`|Text color to use while this `InputBox` has the focus, defaulted through [[App Theming]]|
+|`text_color_focus`|Text color to use while this `InputBox` has the focus, defaulted through [[UI Themes]]|
 |`select_all_on_focus`|If true, all text will be selected, when the InputBox receives focus|
 |`on_text_changed`|Callback to invoke, when the text changes|
 |`on_got_focus`|Callback to invoke, when it receives focus|
