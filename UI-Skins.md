@@ -1,9 +1,9 @@
 ## What is a UI-Skin?
 A set of sprites that define the look of all UI Elements throughout your game. You define the buttons, checkboxes, radiobuttons, window frames, etc...
 
-## _Everything_ is skinable!
+## _Everything_ is skinnable!
 > [!IMPORTANT]
-> In `raptor`, _everything_ is skinable! As long as you have [[_raptorBase]] somewhere in the inheritance chain of your object, you can skin it.<br/>
+> In `raptor`, _everything_ is skinnable! As long as you have [[_raptorBase]] somewhere in the inheritance chain of your object, you can skin it.<br/>
 > Even though this chapter is named _UI Skins_ and down this page I will refer to controls mostly, keep in mind, that you can skin _anything_, that is a [[_raptorBase]].<br/>
 > This includes your player object, enemies, weapons, furniture... it's up to you.<br/>
 > The skins are one of the most powerful features, `raptor` has to offer!
@@ -11,7 +11,7 @@ A set of sprites that define the look of all UI Elements throughout your game. Y
 > When `raptor` applies a skin to an object, it takes care of different sprite sizes and scalings and will scale the new sprite to the exact same size, the former sprite had. It also takes the `sprite_xoffset/yoffset` into account, so even if they differ, the object will appear at the exact same position, after the skin is applied!<br/>
 > You literally throw "anything" on "any object"... `raptor` will do its best, to make it look good.<br/>
 >
-> To exclude an object from being skinable, [[_raptorBase]] has a bool variable definition `skinable`, where you can turn off skinning for specific instances or entire object types. By default, `skinable` is true for all objects.
+> To exclude an object from being skinnable, [[_raptorBase]] has a bool variable definition `skinnable`, where you can turn off skinning for specific instances or entire object types. By default, `skinnable` is true for all objects.
 
 ### Why should I use it?
 Because this is the most easy way to create a flavored look for the elements of your game.
@@ -69,15 +69,15 @@ The most easy thinkable way of a skin is, to only change the sprite_index of an 
 It would look like this:
 ```js
 function MyBasicSkin() : UiSkin("basic") constructor {
-	control_skins[? "CheckBox"]	= { sprite_index: sprMyCoolCheckBox }
-	control_skins[? "InputBox"]	= { sprite_index: sprMyEvenCoolerInputBox }
-	control_skins[? "Label"]	= { sprite_index: sprBestOfAllLabels }
-	control_skins[? "MouseCursor"]	= { 
+	asset_skin[? "CheckBox"]	= { sprite_index: sprMyCoolCheckBox }
+	asset_skin[? "InputBox"]	= { sprite_index: sprMyEvenCoolerInputBox }
+	asset_skin[? "Label"]	= { sprite_index: sprBestOfAllLabels }
+	asset_skin[? "MouseCursor"]	= { 
  						sprite_index: sprDefaultMouseCursor,
 						mouse_cursor_sprite: sprDefaultMouseCursor,
  						mouse_cursor_sprite_sizing: sprDefaultMouseCursorSizing
  					  }
-	control_skins[? "Window"]	= { sprite_index: sprFancyWindowFrame }
+	asset_skin[? "Window"]	= { sprite_index: sprFancyWindowFrame }
 }
 ```
 
@@ -85,27 +85,40 @@ function MyBasicSkin() : UiSkin("basic") constructor {
 ## Define a skin - Advanced
 As mentioned above, you assign a `struct` to a map entry, when you create a skin.
 
-Here are some parts of the `DefaultSkin` class, that show you, how can create skins with little effort, by defining template structs or even small methods, that return a detail struct for the skinned elements:
+Here are some parts of the `DefaultSkin` and `WoodSkin` classes, that show you, how can create skins with little effort, by defining template structs or even small methods, that return a detail struct for the skinned elements:
 ```js
 function DefaultSkin() : UiSkin("default") constructor {
 
-	control_skins[$ "CheckBox"]		= sprDefaultCheckbox;
-	control_skins[$ "ImageButton"]		= sprDefaultButton;
-	control_skins[$ "InputBox"]		= sprDefaultInputBox;
-	control_skins[$ "Label"]		= sprDefaultLabel;
-	control_skins[$ "MouseCursor"]		= sprDefaultMouseCursor;
-	control_skins[$ "MouseCursor_Sizing"]	= sprDefaultMouseCursorSizing;
-	control_skins[$ "MouseCursorCompanion"]	= spr1pxTrans;
-	control_skins[$ "Panel"]		= spr1pxTrans;
-	control_skins[$ "RadioButton"]		= sprDefaultRadioButton;
-	control_skins[$ "Slider_Rail"]		= sprDefaultSliderRail;
-	control_skins[$ "Slider_Knob"]		= sprDefaultSliderKnob;
-	control_skins[$ "TextButton"]		= sprDefaultButton;
-	control_skins[$ "Tooltip"]		= sprDefaultTooltip;
-	control_skins[$ "Window"]		= sprDefaultWindow;
-	control_skins[$ "WindowXButton"]	= sprDefaultXButton;
-	control_skins[$ "MessageBoxWindow"]	= sprDefaultWindow;
-	control_skins[$ "MessageBoxXButton"]	= sprDefaultXButton;
+	// First, define a template, you can use multiple times
+	var text_control = function(spr) {
+		return {
+			sprite_index: spr,
+			text_color: APP_THEME_MAIN,
+			text_color_mouse_over: APP_THEME_MAIN,
+			draw_color: APP_THEME_WHITE,
+			draw_color_mouse_over: APP_THEME_WHITE,
+		};
+	}
+
+	// ...you can use this then to apply the same structure to multiple elements
+	asset_skin[? "CheckBox"]		= text_control(sprDefaultCheckbox);
+	asset_skin[? "InputBox"]		= text_control(sprDefaultInputBox);
+	asset_skin[? "Label"]			= text_control(sprDefaultLabel);
+
+	// You don't have to create a function, you may as well create a template struct
+	// (this is taken from the "wood" skin from the template project)
+	var window_def = { 
+		sprite_index: sprWoodWindow,
+		draw_color: APP_THEME_WHITE,
+		draw_color_mouse_over: APP_THEME_WHITE,
+		focus_border_color: APP_THEME_WHITE,
+		titlebar_height: 38
+	}
+
+	asset_skin[? "Window"]			= window_def;
+	asset_skin[? "MessageBoxWindow"]	= window_def;
+	asset_skin[? "DemoLoginWindow"]		= window_def;
+
 }
 ```
 
@@ -130,7 +143,7 @@ As an overview, here are the sprites contained in the default skin:
 
 
 ## Extending skins with new objects
-It's as easy as adding the object's name as key and the sprite to use to the ds_map of the skin.<br/>
+It's as easy as adding the object's name as key and the struct to use to the ds_map of the skin.<br/>
 Just add it.<br/>
-When you activate a skin, raptor loops through the keys and uses `object_set_sprite(...)` on each of them!
+When you activate a skin, raptor loops through the keys and applies all struct elements on them!
 
