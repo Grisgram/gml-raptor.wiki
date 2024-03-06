@@ -1,6 +1,16 @@
 ## What is a UI-Skin?
 A set of sprites that define the look of all UI Elements throughout your game. You define the buttons, checkboxes, radiobuttons, window frames, etc...
 
+> [!IMPORTANT]
+> In `raptor`, _everything_ is skinable! As long as you have [[_raptorBase]] somewhere in the inheritance chain of your object, you can skin it.<br/>
+> Even though this chapter is named _UI Skins_ and down this page I will refer to controls mostly, keep in mind, that you can skin _anything_, that is a [[_raptorBase]].<br/>
+> This includes your player object, enemies, weapons, furniture... it's up to you.<br/>
+> The skins are one of the most powerful features, `raptor` has to offer!
+>
+> When `raptor` applies a skin to an object, it takes care of different sprite sizes and scalings and will scale the new sprite to the exact same size, the former sprite had. It also takes the `sprite_xoffset/yoffset` into account, so even if they differ, the object will appear at the exact same position, after the skin is applied!<br/>
+> You literally throw "anything" on "any object"... `raptor` will do its best, to make it look good.<br/>
+>
+> To exclude an object from being skinable, [[_raptorBase]] has a bool variable definition `skinable`, where you can turn off skinning for specific instances or entire object types. By default, `skinable` is true for all objects.
 
 ### Why should I use it?
 Because this is the most easy way to create a flavored look for the elements of your game.
@@ -36,7 +46,14 @@ It is used to manage all known skins and offers methods to switch, add, remove o
 Similar to the `APP_THEME` macro, there is an `APP_SKIN` macro available, which points to the _instance_ of the active skin. 
 
 ## The UiSkin class
-As you can see in the `DefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds a ds_map, that assigns a sprite to each control type:
+As you can see in the `DefaultSkin` class, you received with the project template in the `_gml_raptor_ui_/skins` folder, this is a simple, straightforward class, which just holds a ds_map, that assigns a `struct` to each control type.
+
+> [!TIP]
+> Read it again: You assign a `struct`, not just a sprite asset! This means, you can change _anything_ in an object when you skin it!
+> You can even add/override methods in the object, raptor handles this and binds them through `method(...)` to the object.
+> Change defaults, colors, animation times, methods, ... change _anything_ in a skin!
+
+Here is a part of this class:
 ```js
 function DefaultSkin() : UiSkin("default") constructor {
 
