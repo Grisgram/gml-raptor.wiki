@@ -18,11 +18,11 @@ If you do not set any theme, there's always the `default` theme (or _global_ the
 These colors define your theme, the default RGB values shown are raptor's default theme colors:
 
 |Color name|Default RGB|Description|
-|---|----|---|
+|---|---|---|
 |`APP_THEME_MAIN`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/832bf9fb-8b5e-47a1-83b2-40d9cd628674) #4080FF|The main color of your theme, the main CI (corporate identity) color|
 |`APP_THEME_BRIGHT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/e48fc3b9-4066-4974-b60d-9cd448bd5f41) #60AAFF|A brighter version of the `main` color|
 |`APP_THEME_DARK`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/373b79c5-d6a4-4e78-b458-eaf8522f4335) #3060DD|A darker version of the `main` color|
-|`APP_THEME_ACCENT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/85dda462-34be-4513-8ca3-340c91ae1e89) #8080FF|An accent color (mostly a bit brighter than `main` if you want to highlight something in your text)|
+|`APP_THEME_ACCENT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/85dda462-34be-4513-8ca3-340c91ae1e89) #8080FF|An accent color (mostly a bit brighter than `main`,<br/>if you want to highlight something in your text)|
 |||
 |`APP_THEME_WHITE` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9c034c66-2512-4945-a121-f448b6451d52) #FAFAFA|The color to use for white|
 |`APP_THEME_BLACK` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/61eb19d1-9e74-43bb-bd92-1a06b03e770e) #070707|The color to use for black|
