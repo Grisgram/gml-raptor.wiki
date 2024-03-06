@@ -85,7 +85,7 @@ function MyBasicSkin() : UiSkin("basic") constructor {
 ## Define a skin - Advanced
 As mentioned above, you assign a `struct` to a map entry, when you create a skin.
 
-Here are some parts of the `DefaultSkin` class, that show you, how can create skins with little effort:
+Here are some parts of the `DefaultSkin` class, that show you, how can create skins with little effort, by defining template structs or even small methods, that return a detail struct for the skinned elements:
 ```js
 function DefaultSkin() : UiSkin("default") constructor {
 
