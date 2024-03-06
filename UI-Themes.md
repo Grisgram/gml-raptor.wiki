@@ -105,7 +105,7 @@ This means, GameMaker is capable of interpreting at least macro definitions in v
 Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `APP_THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
 So, even if we don't want to create a global macro + variable for each extended color, it is still usable here!
 
-This image is taken from a control I used in a training game for assessment centers, a logic game, where candidates need to solve some riddles:
+This image is taken from a game of mine:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/15c00c06-5ef6-400c-9a44-149498e7a2a0)
 
