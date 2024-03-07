@@ -30,7 +30,7 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 
 ## skinnable
 This is the base setting for one of the most powerful features, `raptor` has to offer!<br/>
-You can skin _everything_ in `raptor`, as long as it is a child object of `_raptorBase`. Read all about the power of [[UI Skins]] the get most out of `raptor`!
+You can skin _everything_ in `raptor`, as long as it is a child object of `_raptorBase`. Read all about the power of [[UI Skins]], to get most out of `raptor`!
 
 # The function `is_topmost(...)` in _raptorBase
 This function in `_raptorBase` is another good reason, to use it as base for your objects.
