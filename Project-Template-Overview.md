@@ -71,16 +71,27 @@ Do not delete these, they are used in raptor core code!
 
 ## The Rooms
 
-By default, I have set up two rooms, `_raptorTemplateRoom` and `main` (meant to be the main menu, the _landing page_, if you want).
+By default, I have set up a `main` room (meant to be the main menu, the _landing page_, if you want).
 
-In each of the folders you find two objects: The room itself and the [[RoomController]] for this room. This is the minimum structure, I strongly recommend, when you do a `raptor` game.
+Rooms for raptor are organized as one folder for each room.<br/>
+This folder contains at least:
+* The room itself
+* The [[RoomController]] for this room
 
-`RoomController` is designed to control not only the `ROOT_UI`, a [[ControlTree]] of the [[UI Subsystem]], it also offers lots of features and functions, specific for the room. If you have things to do, that shall be there only once in the entire game, adapt the `PersistentGameController`.
+This is the minimum structure, I strongly recommend, when you do a `raptor` game.
 
-### raptorTemplateRoom
-This is an empty room, containing the default layers used by `raptor`, a `Controllers` layer which holds a `TemplateRoomController` object derived from `RoomController` and a default `MouseCursor` instance.<br/>
-With `release 3.0`, this room is also available as local package, to be imported multiple times in your project.<br/>
-See this template room as your "first imported package", because it is very likely, that you will have more than one room in the game. For every additional room, I strongly recommend, that you do a `Tools -> Import Local Package` of the template room package, as it will always show you exactly, what you see here in the template: An empty room, with all required layers, a RoomController and everything set up and running.<br/>
+`RoomController` is designed to control not only the `ROOT_UI`, a [[ControlTree]] of the [[UI Subsystem]], it also offers lots of features and functions, specific for the room. 
+
+### PersistentGameController
+In the root of the `Rooms` folder, you find one of very few persistent objects of `raptor`: The `PersistentGameController`.
+
+This object is here _for you_, to adapt it to your needs. It shall hold and manage all the "once-in-the-game" things. The `PersistentGameController` is part of the [[Savegame]], so make sure, that you put all things, that shall be saved in the `data` member of the object.
+
+Alternatively, you can use the `GLOBALDATA` macro to store your global values, that shall be part of the [[Savegame]]. See there, to get more information.
+
+## Add more rooms
+I recommand, that you use the `RoomTemplates`, that are available at the [Releases Page](https://github.com/Grisgram/gml-raptor/releases/#latest) and will be updated with every `raptor` release.<br/>
+Those templates contain an empty room, together with a [[RoomController]] and all layers for raptor set up, so you can start designing immediately.<br/>
 Rename the room, rename the controller, and go!
 
 > [!NOTE]
