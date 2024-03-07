@@ -29,7 +29,7 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 > This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
 
 ## skinnable
-This is the base setting for one of the most powerful controls, `raptor` has to offer!<br/>
+This is the base setting for one of the most powerful features, `raptor` has to offer!<br/>
 You can skin _everything_ in `raptor`, as long as it is a child object of `_raptorBase`. Read all about the power of [[UI Skins]] the get most out of `raptor`!
 
 # The function `is_topmost(...)` in _raptorBase
