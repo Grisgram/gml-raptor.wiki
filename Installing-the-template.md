@@ -14,7 +14,7 @@ To have the template show up in your GameMaker Studio, run the script for your O
 > **NOTE: Please close your GameMaker Studio before running the script!**
 
 ## Create a game project from the template
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/54d1aa36-f1c4-4ef6-979d-3282d3118b46)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/39e89022-55b4-4c53-a1fd-8b3c92df9b7b)
 
 Having the template in place, you simply click on `New` at the start screen of GameMaker,<br/>
 switch the template view to `User Templates`, and the raptor logo of the template should appear.
