@@ -85,9 +85,9 @@ This is the minimum structure, I strongly recommend, when you do a `raptor` game
 ### PersistentGameController
 In the root of the `Rooms` folder, you find one of very few persistent objects of `raptor`: The `PersistentGameController`.
 
-This object is here _for you_, to adapt it to your needs. It shall hold and manage all the "once-in-the-game" things. The `PersistentGameController` is part of the [[Savegame]], so make sure, that you put all things, that shall be saved in the `data` member of the object.
+This object is here _for you_, to adapt it to your needs. It shall hold and manage all the "once-in-the-game" things. The `PersistentGameController` is part of the [[Savegame System]], so make sure, that you put all things, that shall be saved in the `data` member of the object.
 
-Alternatively, you can use the `GLOBALDATA` macro to store your global values, that shall be part of the [[Savegame]]. See there, to get more information.
+Alternatively, you can use the `GLOBALDATA` macro to store your global values, that shall be part of the Savegame. See there, to get more information.
 
 ## Add more rooms
 I recommand, that you use the `RoomTemplates`, that are available at the [Releases Page](https://github.com/Grisgram/gml-raptor/releases/#latest) and will be updated with every `raptor` release.<br/>
