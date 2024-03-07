@@ -46,10 +46,11 @@ The scripts contained here initialize your game. Each of these files has a compr
 
 The `_gml_raptor_` folder contains all the core classes of `raptor`. You should not make changes here, but if you do, keep in mind that they get overwritten with every new release of `raptor`.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/42f5297b-cc3d-4684-8b9d-a343d9c21df4)
-
 In the `_gml_raptor_packages_` folder are some of my own libraries that I included in the template.<br/>
 All of them are available as stand-alone repositories at github too:
+
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/42f5297b-cc3d-4684-8b9d-a343d9c21df4)
+
 * [outline_shader_drawer](https://github.com/Grisgram/gml-outline-shader-drawer)
 * [animated-flag](https://github.com/Grisgram/gml-animated-flag)
 * [highscorer](https://github.com/Grisgram/gml-highscorer)
