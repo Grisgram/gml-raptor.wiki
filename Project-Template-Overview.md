@@ -32,7 +32,7 @@ The scripts contained here initialize your game. Each of these files has a compr
 |---|---|
 |Browser_Click_Handler|Open Links in new tabs. Ignore (but don't delete!), if you are not doing a `HTML5` game|
 |Draw_Debug_Info|Contains a callback you can fill with code to print debug info on the screen.<br/>A detailled documentation can be found at the [[DEBUG_MODE\|Configurations-(Default,-release,-beta)#debug_mode]] page|
-|Game_Configuration|**The most important of all files!**<br/>You set up the [[App Theme\|App-Theming]], create scribble fonts, load initialization files, etc. Look inside!|
+|Game_Configuration|**The most important of all files!**<br/>You set up the scribble fonts, load initialization files, etc. Look inside!|
 |Game_Exception_Handler|Creates encrypted [[Crash logs]] on disk, which you can pick up later|
 |Game_Particle_Types|Holds the generated code of the _Particle Editor_ for the [[Particle Effects]] module|
 |Game_Settings|Save your settings (sounds, volume, all other settings from the running game) through this script to have an automated save/load process of your settings on game start and game end. Look inside!|
