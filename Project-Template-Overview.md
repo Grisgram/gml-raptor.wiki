@@ -23,7 +23,7 @@ This folder contains YAL's Browser Click extension, which I have adapted a bit t
 
 ### startup
 Here you find the first room of the game, `rmStartup`. It is set as first room in the game settings and will do nothing, except initializing the `PersistentGameController` and `GameStarter` objects. The GameStarter invokes the initialization scripts (we'll cover those in a moment) and then jumps forward to `rmMain` which is the first room in the game you can work with.<br/>
-You should not make changes in here, except for the _room's size_, if necessary.<br/>This is the only reason why those two files are located in `_GAME_SETUP_`.
+You should not make changes in here, except for the _room's size_, if necessary.<br/>This is the only reason, why those two files are located in `_GAME_SETUP_`.
 
 ### Script files
 The scripts contained here initialize your game. Each of these files has a comprehensive file header and a comment block that explains what is set in each of them.
