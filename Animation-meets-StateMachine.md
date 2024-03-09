@@ -16,17 +16,12 @@ This is the `on_enter` of the "unfold" state of a map field in the game.
 .add_state("unfold",
     function(sdata) {
 	GAME.player_data.gain_xp(1);
-	var despawn_anim = sdata[$ "despawn_anim"] ??        // get the stored animation or create a new one
-	    new Animation(self, 0, 30, acFogDisappear)       // "self" is always the owner (=the object) - the callbacks are scoped!
-		.add_finished_trigger(function() {           // .add_finished_trigger gets invoked when animation finishes
-			image_alpha = 0;
-			states.set_state("open");            // set another state when the unfold-anim finishes
-			if (contents != undefined)
-			    with(contents) event_user(game_event.field_unfolded); // game-internal -- ignore for this example
-		});
-		sdata.despawn_anim = despawn_anim;           // save the animation in the sdata of the StateMachine
-		despawn_anim.reset();		             // .reset() the animation which will restart it.
-	}
+	animation_run(self, 0, 30, acFogDisappear,, "open")  // enter the "open" state, when animation is finished
+	    .add_finished_trigger(function() {               // .add_finished_trigger gets invoked when animation finishes
+		image_alpha = 0;
+		if (contents != undefined)
+		    with(contents) event_user(game_event.field_unfolded); // game-internal -- ignore for this example
+	    });
 )
 ```
 
@@ -40,15 +35,13 @@ When spawned, the Bat simply fades in from alpha 0 to 1 and switches into the "i
 	image_speed = 1;
 	image_alpha = 0;
 		
-	abort_anim(data, "idle_anim");
-	var spawn_anim = data[$ "spawn_anim"] ?? 
-	    new Animation(self, 0, 90, acLinearAlphaIn)
-		.add_finished_trigger(function() { 
-			states.set_state("idle"); 
-		});
-	    data.spawn_anim = spawn_anim;
-	    spawn_anim.reset();
-	}
+        animation_run_ex(self, 0, 90, acLinearAlpha,, "idle");
+	// Yes, you have seen right! It is only ONE SINGLE LINE of code!
+	// What happens here:
+	// * animation_run_ex is used ("run EXclusive"), which stops ALL other animations on this object
+	//   before starting the alpha animation
+	// * It runs a custom Alpha curve
+	// * It will enter "idle" state, when spawning is finished
 )
 ```
 
@@ -129,7 +122,8 @@ Due to the animation lock, nothing will happen by calling `set_state`, but this 
 
 ---
 
-**ATTENTION:** Using `lock_animation` on a `LOOP_INFINITE` animation will freeze the `StateMachine` forever, until the animation is stopped using `.abort()`!
+> [!CAUTION]
+> Using `lock_animation` on a `LOOP_INFINITE` animation will freeze the `StateMachine` forever, until the animation is stopped using `.abort()`!
 
 ---
 
