@@ -40,7 +40,7 @@ When spawned, the Bat simply fades in from alpha 0 to 1 and switches into the "i
 	// What happens here:
 	// * animation_run_ex is used ("run EXclusive"), which stops ALL other animations on this object
 	//   before starting the alpha animation
-	// * It runs a custom Alpha curve
+	// * It runs raptor's default Alpha curve
 	// * It will enter "idle" state, when spawning is finished
 )
 ```
