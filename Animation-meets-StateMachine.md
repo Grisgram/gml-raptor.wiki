@@ -29,7 +29,7 @@ This is the `on_enter` of the "unfold" state of a map field in the game.
 When spawned, the Bat simply fades in from alpha 0 to 1 and switches into the "idle" state when spawning is complete.
 ```JS
 .add_state("spawn",
-    function(data) {
+    function(sdata) {
 	sprite_index = sprVampireBat;
 	image_index = 0;
 	image_speed = 1;
