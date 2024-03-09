@@ -16,13 +16,6 @@ The same is true for the `Animation`. It also contains a `data` member, and this
 ### Scoping of Triggers
 Triggers are scoped to the `owner`, the game object holding the `Animation` in the same way as the state callbacks in a `StateMachine` are scoped to its owner. 
 
-Each `Animation` puts one member into the `data` struct it holds - a pointer to itself in the `data.animation` variable.
-This line runs in every `Animation` constructor:
-
-`data.animation = self;`
-
-So, you can easily access the running `Animation` from within any trigger by using `data.animation` in your trigger. 
-
 ---
 
 Next to read: [[Animation Chaining]]
