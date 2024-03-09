@@ -109,6 +109,26 @@ These functions will help you organize your `Animations` and provide some shortc
 /// @returns {Animation}
 ```
 
+```js
+/// @function		animate_sprite(
+///				_sprite, _layer_name_or_depth, _x, _y, _delay, _duration, _animcurve, _repeats = 1,
+///				_finished_state = undefined, _data = {})
+/// @description	Animate a sprite directly, without an object.
+///			Similar to animation run, it even returns an animation, but you don't need an object to animate,
+///			instead, a sprite_index is enough and a pooled instance of __sprite_anim_runner will be used to
+///			run the animation. It returns to the pool, when the animation is finished.
+///			Works even for ANIMATION CHAINS! That's why this function returns the created animation and not
+///			the pooled runner object. You can obtain the pooled runner object from the .owner property of the
+///			animation returned.
+/// @param {instance}	_sprite	    The sprite_index to be animated
+/// @param {int}	_delay      How many frames to wait until animation starts
+/// @param {int}	_duration   Running time of (one loop) of the animation
+/// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
+/// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
+/// @returns {Animation}
+
+```
+
 ---
 
 Continue in [[abort() vs finish()]].
