@@ -38,8 +38,9 @@ This function will do exactly this for you.
 ///						NOTE: If this is not set, the _sprite_index will freeze
 ///						with image_speed = 0 at the last frame!
 /// @param {string} _state_after		The state to set on this object when the animation finished
-///						NOTE: The state is set AFTER the finished_callback has been invoked to avoid
-///						code in the "enter" event of the state interferring with the callback
+///						NOTE: The state is set AFTER the finished_callback has been 
+///						invoked to avoid code in the "enter" event of the state 
+///						interfering with the callback
 /// @param {func}	_finished_callback	A function to call, when the animation is finished
 ```
 
