@@ -124,7 +124,8 @@ The most important thing here is the `.add_state` method, which takes 4 paramete
 * The `step` method
 * The `on_leave` method
 
-_All method parameters are optional! You can see in the second added state in the example above that only the `onEnter` function was specified, and even the on_enter function only looks at the first argument, "sdata" and doesn't even declare the prev_state second argument!_
+> [!TIP]
+> _All method parameters are optional! You can see in the second added state in the example above that only the `onEnter` function was specified, and even the on_enter function only looks at the first argument, "sdata" and doesn't even declare the prev_state second argument!_
 
 ### Callbacks and Parameters
 Another thing I'd like to mention is that this is one of the moments where the design of `GML` really shines. You only have to declare as many parameters as you want to get. From the function docs above, you know that `on_enter` and `on_leave` _could_ receive three parameters. You are _not_ forced to declare all three if they're not useful to you!<br>
@@ -142,10 +143,10 @@ _The `sdata` struct is shared over all states and all function in the entire `St
 
 ---
 
-**NOTE:** If the `StateMachine` is declared in a [[StatefulObject]] and the instance variable `add_to_savegame` is true _when the object is created_, this data structure is also added to the savegame `data` with the name `state_data`.<br/>
-That's the same scheme [[RACE (The Random Content Engine)]] uses to store its `race_data`.
-
-You do not need to care about saving your `StateMachine` data as long as you don't set a new struct in the `data` member of the `StateMachine`. Just use the struct provided and you're good to go. If you change it to any other custom struct, you have to make sure to save that custom struct in the savegame.
+> [!TIP]
+> You do not need to care about saving your `StateMachine` data. Just use the struct provided and you're good to go.<br/>
+> In the same way, the data of [[RACE (The Random Content Engine)]] is automatically saved with the [[Savegame System]], your state data will be saved also.<br/>
+> `raptor` handles this for you.
 
 ---
 
