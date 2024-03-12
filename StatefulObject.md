@@ -44,7 +44,7 @@ This is the great interactivity feature of the `StateMachine`. You can receive i
 See how this works and why this is a really cool time-saver when you develop your game in the example below!
 
 ## The pre-declared events
-![image](https://user-images.githubusercontent.com/19487451/175947707-9ca50aed-2acb-4d5f-9b8f-2a52a58007e4.png)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/35958538-843d-4085-9789-649a81905423)
 
 ## A real example
 So, how can we use this?
