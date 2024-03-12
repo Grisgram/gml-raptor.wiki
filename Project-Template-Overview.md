@@ -7,7 +7,7 @@ When you create a new game from the template, it contains several folders and th
 
 It looks like this:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/4258cfa9-fa90-420f-95db-3a1e77d70a26)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/47903e68-3192-4ba2-ad74-8ac4871eb740)
 
 Unfortunately, GameMaker does not save the colors of folders in the template file, so on your side those folders will very likely not be colored like that. I got used to these colors over time, but that's just a personal taste.
 
