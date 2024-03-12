@@ -93,17 +93,17 @@ Theory is good, but hands-on is better, so let's look at how such a `StateMachin
 
 states
 .add_state("idle",
-    function(sdata) {
+    function(sdata, prev_state) {
         // The first function is "on_enter"
         // Do things, when this state starts. Mostly this is some Animation
         // and/or sound effect or a sprite change...
     },
-    function(sdata) {
+    function(sdata, frame) {
         // The second function is "step"
         // IMPLEMENT ONLY WHEN YOU REALLY NEED IT
         // This runs every frame
     },
-    function(sdata) {
+    function(sdata, new_state) {
         // The third function is "on_leave"
         // Is it ok to leave the state now?
         // return false, if not.
