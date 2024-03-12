@@ -70,7 +70,7 @@ states
 ```
 
 ## The pre-declared events
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/35958538-843d-4085-9789-649a81905423)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/bc02a5eb-a568-459b-bf07-dbcbd6f8f4b3)
 
 ## A real example
 So, how can we use this?
