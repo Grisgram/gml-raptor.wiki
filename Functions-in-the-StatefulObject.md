@@ -37,7 +37,7 @@ This function will do exactly this for you.
 /// @param {sprite}	_sprite_index_after	If set, the sprite_index to set when animation finished
 ///						NOTE: If this is not set, the _sprite_index will freeze
 ///						with image_speed = 0 at the last frame!
-/// @param {string} _state_after		The state to set on this object when the animation finished
+/// @param {string} 	_state_after		The state to set on this object when the animation finished
 ///						NOTE: The state is set AFTER the finished_callback has been 
 ///						invoked to avoid code in the "enter" event of the state 
 ///						interfering with the callback
