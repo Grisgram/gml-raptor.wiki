@@ -49,23 +49,20 @@ The `_gml_raptor_` folder contains all the core classes of `raptor`. You should 
 In the `_gml_raptor_packages_` folder are some of my own libraries that I included in the template.<br/>
 All of them are available as stand-alone repositories at github too:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/42f5297b-cc3d-4684-8b9d-a343d9c21df4)
-
-* [outline_shader_drawer](https://github.com/Grisgram/gml-outline-shader-drawer)
-* [animated-flag](https://github.com/Grisgram/gml-animated-flag)
-* [highscorer](https://github.com/Grisgram/gml-highscorer)
+||Link to the github repository|
+|---|---|
+|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/42f5297b-cc3d-4684-8b9d-a343d9c21df4)|● [animated-flag](https://github.com/Grisgram/gml-animated-flag)<br/>● [highscorer](https://github.com/Grisgram/gml-highscorer)<br/>● [outline_shader_drawer](https://github.com/Grisgram/gml-outline-shader-drawer)|
 
 If you do not plan to use any of them, you can safely delete them, **but remove the animated flag object from `rmMain` before you do so!**
 The default room contains one animated flag just to show, that everything is up and running.
 
 ## \_third_party_packages\_
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/fad88fd5-c0d1-4036-9db0-bbce08a5e0c9)
-
-This section contains the required libraries, `raptor` uses.
+This section contains the required libraries, `raptor` uses.<br/>
 While I am quite confident, that you have heard about _Scribble_, the others might be new for you, so here are all github links to the libraries:
-* [Scribble](https://github.com/JujuAdams/scribble)
-* [SNAP](https://github.com/JujuAdams/SNAP)
-* [Canvas](https://github.com/tabularelf/Canvas)
+
+||Link to the github repository|
+|---|---|
+|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/fad88fd5-c0d1-4036-9db0-bbce08a5e0c9)|● [Canvas](https://github.com/tabularelf/Canvas)<br/>● [Scribble](https://github.com/JujuAdams/scribble)<br/>● [SNAP](https://github.com/JujuAdams/SNAP)|
 
 Do not delete these, they are used in raptor core code!
 
@@ -112,4 +109,4 @@ In case, you really can't accept `rmMain` as the room's name, you must change on
 At the time of writing this documentation, this was `line#56` of the script.
 Enter the room name here, that shall be opened, when the initialization room has finished.
 
-That's it for the project structure! Head on now to [[Starting for the first time]].
+That's it for the project structure! Head on now to [[Starting a new game]].
