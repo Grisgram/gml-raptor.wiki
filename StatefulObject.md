@@ -43,6 +43,32 @@ This is the great interactivity feature of the `StateMachine`. You can receive i
 
 See how this works and why this is a really cool time-saver when you develop your game in the example below!
 
+# Reacting on sprite broadcasts
+One often underrated feature of GameMaker is its ability to broadcast string messages from sprites (and sequences), while they are running.
+
+Those can be very valuable to synchronize sounds to frames and other things, they are like _frame triggers_ on animations. Raptor's animation system is kind of a replacement of the sequences, so the `StatefulObject` will react only on _sprite broadcasts_, not on _sequence broadcasts_.
+
+If you placed some broadcasts in a sprite like here...
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/3d452f2d-434f-43d7-a12e-e1e1ecdfd383)
+
+...then, like with keyboard and mouse events, you will receive a `Broadcast state`. It's optional, like the input events, but you _may_ listen to a sprite broadcast in your object, if you want.
+
+> [!TIP]
+> _Sprite broadcasts_ are prefixed with `bc:` from the `StatefulObject`, followed by the string of the broadcast.<br/>
+> In the example above, the state you receive, would be `bc:footstep`
+
+The code reacting on this, could look like this:
+```js
+states
+.add_state( // ... some other states ... )
+.add_state("bc:footstep",
+	function(sdata, prev_state) {
+		play_sound(SFX_Knight_Walk1);
+		return prev_state;
+	}
+);
+```
+
 ## The pre-declared events
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/35958538-843d-4085-9789-649a81905423)
 
