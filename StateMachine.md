@@ -1,4 +1,4 @@
-The `StateMachine` is an easy-to-use but very powerful class that will help to control both objects and the entire game. It is paired with the [[Animation]] class. Using these together, most of your game will be managed by the state machines, and you won't need to worry much about your sprites, animations, and many other things related to the rendering of your game.
+The `StateMachine` is an easy-to-use but very powerful class that will help to control both, objects and the entire game. It is paired with the [[Animation]] class. Using these together, most of your game will be managed by the state machines, and you won't need to worry much about your sprites, animations, and many other things related to the rendering of your game.
 
 Before we dive deeper into the `StateMachine`, please take a moment to read about the [[ListPool]] class. This will help you understand how it all works.
 
