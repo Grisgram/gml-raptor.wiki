@@ -1,8 +1,7 @@
 
 # Project Structure
-When you create a new game from the template, it contains several folders and a `main` room:
+When you create a new game from the template, it contains several folders and two rooms:
 * The `rmStartup` (hidden in the `_GAME_SETUP_` section in the picture below)
-* The `_raptorTemplateRoom` (more on that later)
 * The `rmMain`, which is the room, you will see when you hit `F5`
 
 It looks like this:
