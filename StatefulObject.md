@@ -32,17 +32,6 @@ Read more on the concept of [[Shared States]].
 
 `raptor` declares two children of the `StatefulObject`: The `RaceTable` and the `RaceObject` which grants the benefit of random content being automatically stateful too.
 
-# Reacting on input events
-A simple single variable definition would not be enough to justify an entire object; there must be more in a `StatefulObject`. And there is!<br/>
-_Much, much more._<br/>
-
-When you click the `Events` buttons in GameMaker Studio on a `StatefulObject`, it shows a huge list of defined events on the screen.
-
-No worries, this will not cost you performance! Most of those events fire rarely (or never). The `StatefulObject` just implements all of them with a one-liner call to `set_state(...)` when one of these events occurs. If you look closely at the picture, you can see in the description next to each event which state will be set.<br/>
-This is the great interactivity feature of the `StateMachine`. You can receive inputs as states! And you can directly change to the follow-up state based on the input.
-
-See how this works and why this is a really cool time-saver when you develop your game in the example below!
-
 # Reacting on sprite broadcasts
 One often underrated feature of GameMaker is its ability to broadcast string messages from sprites (and sequences), while they are running.
 
@@ -68,6 +57,17 @@ states
 	}
 );
 ```
+
+# Reacting on input events
+A simple single variable definition would not be enough to justify an entire object; there must be more in a `StatefulObject`. And there is!<br/>
+_Much, much more._<br/>
+
+When you click the `Events` buttons in GameMaker Studio on a `StatefulObject`, it shows a huge list of defined events on the screen.
+
+No worries, this will not cost you performance! Most of those events fire rarely (or never). The `StatefulObject` just implements all of them with a one-liner call to `set_state(...)` when one of these events occurs. If you look closely at the picture, you can see in the description next to each event which state will be set.<br/>
+This is the great interactivity feature of the `StateMachine`. You can receive inputs as states! And you can directly change to the follow-up state based on the input.
+
+See how this works and why this is a really cool time-saver when you develop your game in the example below!
 
 ## The pre-declared events
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/bc02a5eb-a568-459b-bf07-dbcbd6f8f4b3)
