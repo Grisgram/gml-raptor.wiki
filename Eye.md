@@ -34,13 +34,13 @@ You can read them as percentage ranging from 0..1, where 1.0 means 100%.<br/>
 So, the backmost layer, the clouds, moved with 20% of the scroll speed and the trees with 40%, 60% and 80%.
 
 ## The Eye can do even more
-Aside of the powerful parallax scrolling effect, the `Eye` also offers functions to follow an object in the scene. GameMaker has this option also built-in, when you set up your viewport and camera, there an `Object Following` setting you can set at design time and even at runtime.
+Aside of the powerful parallax scrolling effect, the `Eye` also offers functions to follow an object in the scene. GameMaker has this option also built-in. When you set up your viewport and camera, there's an `Object Following` setting you can set at design time and even at runtime.
 
 _Why should you still pick the Eye over the built-in function?_
-Because, the built-in function...
-* Has no clear control, when the camera follows an object, whether it will stop at the room borders or not
-* It does not support code- and painless parallax scrolling
-* It is attached to _one_ camera only, while the `Eye` can switch cameras on-the-fly
+Because the built-in function...
+* ...has no clear control, when the camera follows an object, whether it will stop at the room borders or not
+* ...does not support code- and painless parallax scrolling
+* ...you have to clear and reapply a followed object, while you can easily `set_enabled` on an eye to temporary stop following
 
 ## Make the Eye follow an object in the scene
 It is as simple as invoking this one function:
