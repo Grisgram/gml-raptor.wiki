@@ -90,7 +90,7 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 ```
 
 ## Converter Functions
-These are small functions, that take one input value (the new value from the _source_ of the binding), and convert it to a target value/format, the receiving object can use or assign.
+These are small functions, that take one input value (the new value from the _source_ of the binding), and convert it to a target value/format, the _receiving object_ can use or assign.
 
 Here are two examples of "standard" converters, which are delivered with `raptor`:
 ```js
