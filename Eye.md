@@ -29,6 +29,37 @@ This demonstration has been created with an `Eye`, that had these settings:
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/152ca3d8-effe-49dd-beb7-ee43815c3078)
 
 The room had four background layers ("bg0"..."bg3"), those were entered in the `parallax_layers` array.<br/>
-The multipliers for those layers were `0.2`, `0.4`, `0.6` and `0.8`. You can read them as percentage ranging from 0..1, where 1.0 means 100%.<br/>
+The multipliers for those layers were `0.2`, `0.4`, `0.6` and `0.8`.<br/>
+You can read them as percentage ranging from 0..1, where 1.0 means 100%.<br/>
 So, the backmost layer, the clouds, moved with 20% of the scroll speed and the trees with 40%, 60% and 80%.
 
+## The Eye can do even more
+Aside of the powerful parallax scrolling effect, the `Eye` also offers functions to follow an object in the scene. GameMaker has this option also built-in, when you set up your viewport and camera, there an `Object Following` setting you can set at design time and even at runtime.
+
+_Why should you still pick the Eye over the built-in function?_
+Because, the built-in function...
+* Has no clear control, when the camera follows an object, whether it will stop at the room borders or not
+* It does not support code- and painless parallax scrolling
+* It is attached to _one_ camera only, while the `Eye` can switch cameras on-the-fly
+
+## Make the Eye follow an object in the scene
+It is as simple as invoking this one function:
+```js
+/// @function		attach_to(_instance)
+/// @description	Attach the eye to an object (or noone).
+///			As long as the eye is attached, the eye (and so the camera)
+///			will follow the attached object, keeping it in the center of the screen.
+```
+
+## Camera control
+You can switch the active camera of the `Eye` any time with
+```js
+/// @function	set_camera_index(_index)
+```
+
+and you can query the currently controlled camera through
+```js
+/// @function	get_camera_index()
+```
+
+That's all you need for the `Eye`. A very simple, but also very powerful object.
