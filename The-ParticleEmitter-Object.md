@@ -1,5 +1,5 @@
 There is also an object available in `raptor`, which you can put directly on a layer in your room, the `ParticleEmitter`. <br/>
-It can be found in the `_gml_raptor_/Objects` folder of the project templates.
+It can be found in the `_gml_raptor_/Objects` folder of the project template.
 
 This object is also used by the `ParticleManager` when you _create_ or _clone_ additional emitters in your scene. Read more about this in [[Multiple Emitters]].
 
