@@ -84,7 +84,7 @@
         * [[Raptor-internal broadcasts]]
     * [[CanvasDrawer]]
     * [[Coordinate Helpers]]
-    * [[Eye]]
+    * [[Eye]] (Parallax Scrolling)
     * [[ListPool]]
     * [[Little Helpers]]
     * [[ObjectPool]]
