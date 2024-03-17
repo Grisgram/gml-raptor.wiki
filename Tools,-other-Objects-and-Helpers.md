@@ -9,6 +9,7 @@ To name the most useful contents of the `Tools` folder, here is a list of the mo
 |---|---|
 |`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
 |[[CanvasDrawer]]|A wrapper object for the _Canvas_ library by @tabularelf which draws a Canvas as if it were a sprite|
+|[[Eye]]|The `Eye` is an extremely useful object for camera control and multi-layer parallax scrolling effects in your game|
 |`Files`|A group of _very handy_ helpers to load/save files with high performance due to buffer usage. This is one of the most important bases for the [[Savegame system]].|
 |`LayerManager`<br/>`TileScanner`|Two utility classes that help you batch-set layer visibility of entire groups, change background color, scan tile layers, provide detailled tile information and allow you to modify tile layers at will|
 |`LinqArray`|If you know C#, then you know Linq. This is an array implementation that lets you work with methods like `.Where(..).Skip(2).Select(...)` as you know it from the .net world|
