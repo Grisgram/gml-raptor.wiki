@@ -1,7 +1,8 @@
 The [Canvas library](https://github.com/tabularelf/Canvas) is a pretty cool wrapper for the `surface` system of GameMaker. It ensures, that the surface does not get lost, can save it as image, has a cache and lots of useful features.
 
 The only thing, Canvas does not have, is a companion object to draw the canvas to the scene without the need of a `draw` event in any of my objects, tracking the position, etc. Now, `CanvasDrawer` is exactly this missing link.
-You just drag it to the scene, set the variables and draw to it from anywhere.
+You just drag it to the scene, set the variables and draw to it from anywhere.<br/>
+It can be found in the `_gml_raptor_/Objects` folder of the project template.
 
 ## Variable definitions
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/2d293fb4-e1d1-418e-b2cf-36417e32a431)
