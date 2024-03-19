@@ -7,7 +7,7 @@ You can find it in File -> Preferences -> Paths
 Set this folder to your desired destination, you don't have to stick with the GameMaker default,<br/>and then extract the `gml-raptor-template-x.y.zip` project template from this repository to the folder set here.
 
 ## Take care about correct folders
-Many people struggle with unzipping and the resulting folder structure. Make sure, your _project templates_ folder looks like this and inside the folder, the template files are directly visible, without any additional subfolders, as shown in the picture below:
+Many people struggle with unzipping and the resulting folder structure. Make sure, your _project templates_ folder looks like this and _in the folder_, the template files are directly visible, without any additional subfolders, as shown in the picture below:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/cc9fdad2-8e8f-46b0-aa90-b748e791fdd3)
 
