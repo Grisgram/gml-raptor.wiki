@@ -7,6 +7,8 @@ To name the most useful contents of the `Tools` folder, here is a list of the mo
 
 | | |
 |---|---|
+|[[Audio]]|Background music, ambience, ui, sounds and voice channels|
+|[[Broadcasting]]|A message broadcasting system to track your achievements or to send out anything to the game|
 |`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
 |[[CanvasDrawer]]|A wrapper object for the _Canvas_ library by @tabularelf which draws a Canvas as if it were a sprite|
 |[[Eye]]|The `Eye` is an extremely useful object for camera control and multi-layer parallax scrolling effects in your game|
