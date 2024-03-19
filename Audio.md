@@ -78,7 +78,7 @@ These are the functions for room default audio:
 ```js
 /// @function set_room_default_audio(_room, _music, _ambience)
 /// @description Define a music track and an ambience track that shall start playing
-///				 automatically, when the room is entered
+///		 automatically, when the room is entered
 ```
 ```js
 /// @function get_default_music_for_room()
@@ -88,3 +88,16 @@ These are the functions for room default audio:
 /// @function get_default_ambience_for_room()
 /// @description Get the sound_id of the currently playing ambience stream
 ```
+
+### A small, real example
+This is how I do default audio in most of my _GameJams_. Those games most of the time consist of two rooms:
+* A `main` room (a nice background image together with a _How-to-play_ Button, a _Play_ Button and the _Credits_)
+* A `play` room (the actual game)
+
+I do this in the `Game_Configuration` script in the `onGameStart` function:
+```js
+	// Audio setup for rooms
+	set_room_default_audio(rmMain, mus_theme, amb_theme);
+	set_room_default_audio(rmPlay, mus_theme, amb_theme);
+```
+As you can see, _both rooms_ have the same sounds set. This is, where `raptor` will pick up the sound in the next room and just continue the stream, without restarting it.
