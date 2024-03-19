@@ -80,6 +80,7 @@
     * [[Mouse Cursor]]
     * [[ControlTree]]
 * [[Tools, other Objects and Helpers]]
+    * [[Audio]]
     * [[Broadcasting]]
         * [[Raptor-internal broadcasts]]
     * [[CanvasDrawer]]
