@@ -22,3 +22,19 @@ In addition, there's a 6th volume setting, the _master volume_, which is a multi
 |Sound|`.sound_enabled`<br/>`.sound_volume`|Your action sounds (footsteps, weapons, shots, explosions,...)|
 |Ui|`.ui_enabled`<br/>`.ui_volume`|Your ui sounds (Button clicks, opening/closing of windows, ...)|
 |Voice|`.voice_enabled`<br/>`.voice_volume`|Your talking characters and story tellers|
+
+> [!TIP]
+> You may modify any of the volume/enabled settings any time in your game, however, for the _ongoing streams_ (_Ambience_ and _Music_), you need to invoke `update_audio_volume()` after changing a setting to apply the new values to the running streams.
+
+## How to use the audio channels
+For each of the channels, there is a `play_*` function available:
+```
+* play_ui_sound(snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_voice   (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_sound   (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_music   (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_ambience(snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+```
+
+
+The three normally most acive channels (ambience, music and sound)
