@@ -70,7 +70,7 @@ This feature is especially useful when you designed your settings menu in a sepe
 To create a seemless experience when changing room, like in the settings-example above, `raptor` offers a mechanic to define the _default audio_ (music and ambience) for _each room in the game_.
 
 > [!TIP]
-> You can set the default audio for a room _any time_, you do not need to _be in that room_!<<br/>
+> You can set the default audio for a room _any time_, you do not need to _be in that room_!<br/>
 > I recommend, that you set up your default audios for all rooms in the `onGameStart` function of the `Game_Configuration` script.<br/>
 > If a room is entered and has a default audio set, the `ROOMCONTROLLER` will start playback for you. That's another reason, to use this feature, as it takes away the need to control the streams in each and every room again and again.
 
