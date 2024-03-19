@@ -42,7 +42,7 @@ For each of the channels, there is a `play_*` function available, and they are d
 * play_ambience (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
 ```
 
-Each of those functions `return a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).
+Each of those functions `returns a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).
 
 ## Stopping an audio
 For the three _non-streaming channels_, there is a function available to stop playback immediately:
