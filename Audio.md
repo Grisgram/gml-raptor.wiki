@@ -63,5 +63,28 @@ The _streaming channels_ have their own exclusive `stop_*` function, due to thei
 
 ### Why do you handle them differently?
 Because `raptor` is smart :-)<br/>
-Jokes aside, they are handled differently because raptor knows, which looping audio it is currently streaming, and when you change rooms, it will pick up and continue the sound exactly at the position, where you left a room, _if the new room has the same default audio settings than the previous one_.<br/>
+Jokes aside, they are handled differently, because raptor knows, which looping audio it is currently streaming, and when you change rooms, it will pick up and continue the sound exactly at the position, where you left a room, _if the new room has the same default audio settings than the previous one_ (see chapter below).<br/>
 This feature is especially useful when you designed your settings menu in a seperate room from the main menu room and want to have a seemless audio experience. The user won't recognize the room change, the audio won't restart.
+
+## Room Default Audio
+To create a seemless experience when changing room, like in the settings-example above, `raptor` offers a mechanic to define the _default audio_ (music and ambience) for _each room in the game_.
+
+> [!TIP]
+> You can set the default audio for a room _any time_, you do not need to _be in that room_!<<br/>
+> I recommend, that you set up your default audios for all rooms in the `onGameStart` function of the `Game_Configuration` script.<br/>
+> If a room is entered and has a default audio set, the `ROOMCONTROLLER` will start playback for you. That's another reason, to use this feature, as it takes away the need to control the streams in each and every room again and again.
+
+These are the functions for room default audio:
+```js
+/// @function set_room_default_audio(_room, _music, _ambience)
+/// @description Define a music track and an ambience track that shall start playing
+///				 automatically, when the room is entered
+```
+```js
+/// @function get_default_music_for_room()
+/// @description Get the sound_id of the currently playing music stream
+```
+```js
+/// @function get_default_ambience_for_room()
+/// @description Get the sound_id of the currently playing ambience stream
+```
