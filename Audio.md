@@ -27,14 +27,41 @@ In addition, there's a 6th volume setting, the _master volume_, which is a multi
 > You may modify any of the volume/enabled settings any time in your game, however, for the _ongoing streams_ (_Ambience_ and _Music_), you need to invoke `update_audio_volume()` after changing a setting to apply the new values to the running streams.
 
 ## How to use the audio channels
-For each of the channels, there is a `play_*` function available:
+For each of the channels, there is a `play_*` function available, and they are divided into two groups:
+* non-streaming channels (sound, ui and voice)
+* streaming channels (music and ambience)
+
 ```
-* play_ui_sound(snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
-* play_voice   (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
-* play_sound   (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
-* play_music   (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
-* play_ambience(snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+// Non-streaming channels
+* play_sound    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_voice    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_ui_sound (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+
+// streaming channels
+* play_music    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_ambience (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
 ```
 
+Each of those functions `return a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).
 
-The three normally most acive channels (ambience, music and sound)
+## Stopping an audio
+For the three _non-streaming channels_, there is a function available to stop playback immediately:
+```js
+/// @function		stop_sound(sound_id)
+/// @description	Stops any supplied playing sound_id
+```
+
+The _streaming channels_ have their own exclusive `stop_*` function, due to their streaming state.
+```js
+/// @function		stop_music()
+/// @description	Stops the currently playing music
+```
+```js
+/// @function		stop_ambience()
+/// @description	Stops the currently playing ambience sounds
+```
+
+### Why do you handle them differently?
+Because `raptor` is smart :-)<br/>
+Jokes aside, they are handled differently because raptor knows, which looping audio it is currently streaming, and when you change rooms, it will pick up and continue the sound exactly at the position, where you left a room, _if the new room has the same default audio settings than the previous one_.<br/>
+This feature is especially useful when you designed your settings menu in a seperate room from the main menu room and want to have a seemless audio experience. The user won't recognize the room change, the audio won't restart.
