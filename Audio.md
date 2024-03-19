@@ -42,7 +42,8 @@ For each of the channels, there is a `play_*` function available, and they are d
 * play_ambience (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
 ```
 
-Each of those functions `returns a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).<br/>
+Each of those functions `returns a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).
+
 You don't know, what a `listener_mask` is? The [GameMaker Manual](https://manual.gamemaker.io/monthly/en/#t=GameMaker_Language%2FGML_Reference%2FAsset_Management%2FAudio%2FAudio.htm) has a huge section about its audio system. For a small game, you might not need this, but for an ambitious project, you should grab the information provided there.
 
 ## Stopping an audio
