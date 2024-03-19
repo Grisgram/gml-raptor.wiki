@@ -16,7 +16,7 @@ In addition, there's a 6th volume setting, the _master volume_, which is a multi
 
 |Channel|AUDIOSETTINGS|Best used for|
 |---|---|---|
-|master|`.master_volume`|The multiplier for all other channels. Defaults to `1.0`|
+|Master|`.master_volume`|The multiplier for all other channels. Defaults to `1.0`|
 |Ambience|`.ambience_enabled`<br/>`.ambience_volume`|Your ambience sounds (atmosphere, wind, insects, water, etc).<br/>This is also used by _room_default_audio_ functions (see below)|
 |Music|`.music_enabled`<br/>`.music_volume`|Your background music.<br/>This is also used by _room_default_audio_ functions (see below)|
 |Sound|`.sound_enabled`<br/>`.sound_volume`|Your action sounds (footsteps, weapons, shots, explosions,...)|
