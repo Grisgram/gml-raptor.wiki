@@ -50,12 +50,12 @@ For each of the channels, there is a `play_*` function available, and they are d
 * play_ui_sound (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
 
 // streaming channels
-* play_music    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 9)
-* play_ambience (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 8)
+* play_music    (snd, gain = 1.0, fade_in_time_ms = 1000, loop = true, force_restart = false, pitch = 1.0, offset = 0, listener_mask = -1, priority = 9)
+* play_ambience (snd, gain = 1.0, fade_in_time_ms = 1000, loop = true, force_restart = false, pitch = 1.0, offset = 0, listener_mask = -1, priority = 8)
 
 // streaming overlays
-* play_music_overlay    (snd, gain = 1.0, pitch = 1.0, offset = 0)
-* play_ambience_overlay (snd, gain = 1.0, pitch = 1.0, offset = 0)
+* play_music_overlay    (snd, gain = 1.0, fade_in_time_ms = 1000, pitch = 1.0, offset = 0, listener_mask = -1)
+* play_ambience_overlay (snd, gain = 1.0, fade_in_time_ms = 1000, pitch = 1.0, offset = 0, listener_mask = -1)
 ```
 
 Each of those functions _returns a sound_id_, which you should keep in a variable to be able to control it later (like stopping it).
