@@ -37,13 +37,12 @@ To keep this page smaller in size, there are only the _music_ defaults shown her
 |`AUDIO_MUSIC_DEFAULT_LISTENER_MASK`|-1|The listener mask. Leave at default, if you don't have specific listeners in your game|
 |`AUDIO_MUSIC_DEFAULT_PRIORITY`|9|Audio stream priority. Compare with the other priority values in the file.|
 
-
 ## How to use the audio channels
 For each of the channels, there is a `play_*` function available, and they are divided into two groups:
 * non-streaming channels (sound, ui and voice)
 * streaming channels (music and ambience)
 
-```
+```js
 // Non-streaming channels
 * play_sound    (snd, gain, pitch, offset, listener_mask, priority)
 * play_voice    (snd, gain, pitch, offset, listener_mask, priority)
@@ -52,15 +51,25 @@ For each of the channels, there is a `play_*` function available, and they are d
 // streaming channels
 * play_music    (snd, gain, fade_in_time_ms, loop, force_restart, pitch, offset, listener_mask, priority)
 * play_ambience (snd, gain, fade_in_time_ms, loop, force_restart, pitch, offset, listener_mask, priority)
-
-// streaming overlays
-* play_music_overlay    (snd, gain, fade_in_time_ms, pitch, offset, listener_mask)
-* play_ambience_overlay (snd, gain, fade_in_time_ms, pitch, offset, listener_mask)
 ```
 
 Each of those functions _returns a sound_id_, which you should keep in a variable to be able to control it later (like stopping it).
 
 You don't know, what a `listener_mask` is? The [GameMaker Manual](https://manual.gamemaker.io/monthly/en/#t=GameMaker_Language%2FGML_Reference%2FAsset_Management%2FAudio%2FAudio.htm) has a huge section about its audio system. For a small game, you might not need this, but for an ambitious project, you should grab the information provided there.
+
+## Audio overlay in streaming channels
+Sometimes, you may want to "add" a sound to a streaming channel, like a random thunder in a rainy ambience. While you can, in theory, simply play the thunder through the `play_sound` function (which will work fine), you would play the sound with the sound-channel-priority, its default gain and so on. 
+
+So, what you _really want_, is to overlay an ambience _in the ambience channel_ with all the settings of this channel, from priority to fading timings (which a non-streaming channel does not support).
+
+That's, where the two `*_overlay` functions come into play. You can add any sound to the streaming channel, using all this channels' settings. Overlay sounds do not loop, but they use the fade-in and fade-out timings of the channel. The thunder mentioned above, overlaying a rainy ambience, is a very good example, how they should be used. That's, what they are here for.
+
+Here are the two available functions for the two streaming channels:
+```js
+// streaming overlays
+* play_music_overlay    (snd, gain, fade_in_time_ms, pitch, offset, listener_mask)
+* play_ambience_overlay (snd, gain, fade_in_time_ms, pitch, offset, listener_mask)
+```
 
 ## Updating streaming channels while they are playing
 The _ambience_ and the _music_ channel are very likely "playing all the time", as most games have a constant audio background. However, either through the settings dialog or through a hotkey, they might get muted at some point or their volume shall change.
