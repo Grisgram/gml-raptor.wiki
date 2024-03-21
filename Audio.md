@@ -62,7 +62,7 @@ Sometimes, you may want to "add" a sound to a streaming channel, like a random t
 
 So, what you _really want_, is to overlay an ambience _in the ambience channel_ with all the settings of this channel, from priority to fading timings (which a non-streaming channel does not even support).
 
-That's, where the two `*_overlay` functions come into play. You can add any sound to the streaming channel, using all this channels' settings. Overlay sounds do not loop, but they use the fade-in and fade-out timings of the channel. The thunder mentioned above, overlaying a rainy ambience, is a very good example, how they should be used. That's, what they are here for.
+That's, where the two `*_overlay` functions come into play. You can add any sound to the streaming channel, using all this channels' settings. Overlay sounds do not loop, but they use the fade-in timing of the channel. The thunder mentioned above, overlaying a rainy ambience, is a very good example, how they should be used. That's, what they are here for.
 
 Here are the two available functions for the two streaming channels:
 ```js
