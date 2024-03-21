@@ -44,9 +44,21 @@ For each of the channels, there is a `play_*` function available, and they are d
 * play_ambience_overlay (snd, gain = 1.0, pitch = 1.0, offset = 0)
 ```
 
-Each of those functions `returns a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).
+Each of those functions _returns a sound_id_, which you should keep in a variable to be able to control it later (like stopping it).
 
 You don't know, what a `listener_mask` is? The [GameMaker Manual](https://manual.gamemaker.io/monthly/en/#t=GameMaker_Language%2FGML_Reference%2FAsset_Management%2FAudio%2FAudio.htm) has a huge section about its audio system. For a small game, you might not need this, but for an ambitious project, you should grab the information provided there.
+
+## Updating streaming channels while they are playing
+The _ambience_ and the _music_ channel are very likely "playing all the time", as most games have a constant audio background. However, either through the settings dialog or through a hotkey, they might get muted at some point or their volume shall change.
+
+To simplify this task, `raptor` offers a function, to update both streaming channels on-the-fly while they play.
+```js
+/// @function		update_audio_streams()
+/// @description	Updates both streaming channels (music and ambience) with current
+///			values for volume and their enabled state. 
+///			You must invoke this function whenever you change the enabled state
+///			or the volume of a streaming channel
+``` 
 
 ## Stopping an audio
 For the three _non-streaming channels_, there is a function available to stop playback immediately:
@@ -65,13 +77,12 @@ The _streaming channels_ have their own exclusive `stop_*` function, due to thei
 /// @description	Stops the currently playing ambience sounds
 ```
 
-### Why do you handle them differently?
-Because `raptor` is smart :-)<br/>
-Jokes aside, they are handled differently, because raptor knows, which looping audio it is currently streaming, and when you change rooms, it will pick up and continue the sound exactly at the position, where you left a room, _if the new room has the same default audio settings than the previous one_ (see chapter below).<br/>
-This feature is especially useful when you designed your settings menu in a seperate room from the main menu room and want to have a seemless audio experience. The user won't recognize the room change, the audio won't restart.
+### Why are they handled differently?
+`raptor` knows, which looping audio it is currently streaming, and when you change rooms, it will pick up and continue the sound exactly at the position, where you left a room, _if the new room has the same default audio settings than the previous one_ (see chapter below).<br/>
+This feature is especially useful in situations, where multiple rooms _belong to each other_, for instance, when you designed your settings menu in a separate room from the main menu room and want to have a seamless audio experience. The user won't recognize the room change, the audio won't restart.
 
 ## Room Default Audio
-To create a seemless experience when changing room, like in the settings-example above, `raptor` offers a mechanic to define the _default audio_ (music and ambience) for _each room in the game_.
+To create a seamless experience when changing room, like in the settings-example above, `raptor` offers a mechanic to define the _default audio_ (music and ambience) for _each room in the game_.
 
 > [!TIP]
 > You can set the default audio for a room _any time_, you do not need to _be in that room_!<br/>
@@ -100,8 +111,8 @@ This is how I do default audio in most of my _GameJams_. Those games most of the
 
 I do this in the `Game_Configuration` script in the `onGameStart` function:
 ```js
-	// Audio setup for rooms
-	set_room_default_audio(rmMain, mus_theme, amb_theme);
-	set_room_default_audio(rmPlay, mus_theme, amb_theme);
+// Audio setup for rooms
+set_room_default_audio(rmMain, mus_theme, amb_theme);
+set_room_default_audio(rmPlay, mus_theme, amb_theme);
 ```
 As you can see, _both rooms_ have the same sounds set. This is, where `raptor` will pick up the sound in the next room and just continue the stream, without restarting it.
