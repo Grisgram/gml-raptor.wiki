@@ -1,12 +1,10 @@
-Audio support in `raptor` is held simple-enough to be adopted quickly and powerful-enough to support at least different channels with independent volume.
-
-The audio functions here do not have listener positions or any 3D feature you might desire, but for a 2D game they might be sufficient. However, audio is not the core-strength of raptor but I wanted to provide at least something, that does _more than the basic audio functions of GameMaker_.
+Audio support in `raptor` is held simple-enough to be adopted quickly and powerful-enough to support at least different channels with independent volume, overlays, streaming and listeners.
 
 For `raptor` audio, no classes or constructors are involved. It is implemented as a series of global functions, so you have it at hand all the time.
 
 ## raptor sound channels
 There are _five audio channels available_ in raptor, each with its own independent _volume_ and _enabled_ state (muting).<br/>
-In addition, there's a 6th volume setting, the _master volume_, which is a multiplier to all other channels, so can evenly increase or decrease all of them by modifying a single value.
+In addition, there's a 6th volume setting, the _master volume_, which is a multiplier to all other channels, so you can evenly increase or decrease all of them by modifying a single value.
 
 > [!TIP]
 > All volume values are normalized percentage values ranging from `0...1`, where 0 means silent and 1 means 100% volume.<br/>
@@ -33,13 +31,17 @@ For each of the channels, there is a `play_*` function available, and they are d
 
 ```
 // Non-streaming channels
-* play_sound    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
-* play_voice    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_sound    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 10)
+* play_voice    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 10)
 * play_ui_sound (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
 
 // streaming channels
-* play_music    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
-* play_ambience (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_music    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 9)
+* play_ambience (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 8)
+
+// streaming overlays
+* play_music_overlay    (snd, gain = 1.0, pitch = 1.0, offset = 0)
+* play_ambience_overlay (snd, gain = 1.0, pitch = 1.0, offset = 0)
 ```
 
 Each of those functions `returns a sound_id`, which you should keep in a variable to be able to control it later (like stopping it).
