@@ -45,17 +45,17 @@ For each of the channels, there is a `play_*` function available, and they are d
 
 ```
 // Non-streaming channels
-* play_sound    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 10)
-* play_voice    (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 10)
-* play_ui_sound (snd, gain = 1.0, pitch = 1.0, offset = 0, listener_mask = -1, priority = 7)
+* play_sound    (snd, gain, pitch, offset, listener_mask, priority)
+* play_voice    (snd, gain, pitch, offset, listener_mask, priority)
+* play_ui_sound (snd, gain, pitch, offset, listener_mask, priority)
 
 // streaming channels
-* play_music    (snd, gain = 1.0, fade_in_time_ms = 1000, loop = true, force_restart = false, pitch = 1.0, offset = 0, listener_mask = -1, priority = 9)
-* play_ambience (snd, gain = 1.0, fade_in_time_ms = 1000, loop = true, force_restart = false, pitch = 1.0, offset = 0, listener_mask = -1, priority = 8)
+* play_music    (snd, gain, fade_in_time_ms, loop, force_restart, pitch, offset, listener_mask, priority)
+* play_ambience (snd, gain, fade_in_time_ms, loop, force_restart, pitch, offset, listener_mask, priority)
 
 // streaming overlays
-* play_music_overlay    (snd, gain = 1.0, fade_in_time_ms = 1000, pitch = 1.0, offset = 0, listener_mask = -1)
-* play_ambience_overlay (snd, gain = 1.0, fade_in_time_ms = 1000, pitch = 1.0, offset = 0, listener_mask = -1)
+* play_music_overlay    (snd, gain, fade_in_time_ms, pitch, offset, listener_mask)
+* play_ambience_overlay (snd, gain, fade_in_time_ms, pitch, offset, listener_mask)
 ```
 
 Each of those functions _returns a sound_id_, which you should keep in a variable to be able to control it later (like stopping it).
