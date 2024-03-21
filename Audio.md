@@ -24,7 +24,7 @@ In addition, there's a 6th volume setting, the _master volume_, which is a multi
 > You may modify any of the volume/enabled settings any time in your game, however, for the _ongoing streams_ (_Ambience_ and _Music_), you need to invoke `update_audio_volume()` after changing a setting to apply the new values to the running streams.
 
 ## Audio configuration
-In the `_GAME_SETTINGS_` folder of the project template, you will find the `Audio_Configuration` script. Here you can set the defaults for all five channel types for your game.
+In the `_GAME_SETTINGS_` folder of the project template, you will find the `Audio_Configuration` script. Here you can set the defaults of all five channel types for your game.
 
 To keep this page smaller in size, there are only the _music_ defaults shown here, but when you open the file, you will see, that the values are available for each of the audio channels. Some channel types offer only a subset of the settings shown here, but they all follow the same scheme.
 |Setting|Default|Description|
