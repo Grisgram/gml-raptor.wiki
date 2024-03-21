@@ -29,13 +29,13 @@ In the `_GAME_SETTINGS_` folder of the project template, you will find the `Audi
 To keep this page smaller in size, there are only the _music_ defaults shown here, but when you open the file, you will see, that the values are available for each of the audio channels. Some channel types offer only a subset of the settings shown here, but they all follow the same scheme.
 |Setting|Default|Description|
 |---|---|---|
-|`AUDIO_MUSIC_CHANGE_OVERLAY`|`true`||
-|`AUDIO_MUSIC_DEFAULT_FADE_IN_MS`|`1000`|Duration of the fade-out of music|
-|`AUDIO_MUSIC_DEFAULT_FADE_OUT_MS`|`1000`|Duration of the fade-out of music, when you change the audio streamed|
-|`AUDIO_MUSIC_DEFAULT_LOOP`|`true`|Shall the audio play in a loop?|
-|`AUDIO_MUSIC_DEFAULT_PITCH`|`1.0`|The pitch modifier for the music|
-|`AUDIO_MUSIC_DEFAULT_LISTENER_MASK`|`-1`|The listener mask. Leave at default, if you don't have specific listeners in your game|
-|`AUDIO_MUSIC_DEFAULT_PRIORITY`|`9`|Audio stream priority. Compare with the other priority values in the file.|
+|`AUDIO_MUSIC_CHANGE_OVERLAY`|true||
+|`AUDIO_MUSIC_DEFAULT_FADE_IN_MS`|1000|Duration of the fade-out of music|
+|`AUDIO_MUSIC_DEFAULT_FADE_OUT_MS`|1000|Duration of the fade-out of music, when you change the audio streamed|
+|`AUDIO_MUSIC_DEFAULT_LOOP`|true|Shall the audio play in a loop?|
+|`AUDIO_MUSIC_DEFAULT_PITCH`|1.0|The pitch modifier for the music|
+|`AUDIO_MUSIC_DEFAULT_LISTENER_MASK`|-1|The listener mask. Leave at default, if you don't have specific listeners in your game|
+|`AUDIO_MUSIC_DEFAULT_PRIORITY`|9|Audio stream priority. Compare with the other priority values in the file.|
 
 
 ## How to use the audio channels
