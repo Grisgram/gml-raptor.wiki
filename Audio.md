@@ -60,7 +60,7 @@ You don't know, what a `listener_mask` is? The [GameMaker Manual](https://manual
 ## Audio overlay in streaming channels
 Sometimes, you may want to "add" a sound to a streaming channel, like a random thunder in a rainy ambience. While you can, in theory, simply play the thunder through the `play_sound` function (which will work fine), you would play the sound with the sound-channel-priority, its default gain and so on. 
 
-So, what you _really want_, is to overlay an ambience _in the ambience channel_ with all the settings of this channel, from priority to fading timings (which a non-streaming channel does not support).
+So, what you _really want_, is to overlay an ambience _in the ambience channel_ with all the settings of this channel, from priority to fading timings (which a non-streaming channel does not even support).
 
 That's, where the two `*_overlay` functions come into play. You can add any sound to the streaming channel, using all this channels' settings. Overlay sounds do not loop, but they use the fade-in and fade-out timings of the channel. The thunder mentioned above, overlaying a rainy ambience, is a very good example, how they should be used. That's, what they are here for.
 
