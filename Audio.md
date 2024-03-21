@@ -1,4 +1,4 @@
-Audio support in `raptor` is held simple-enough to be adopted quickly and powerful-enough to support at least different channels with independent volume, overlays, streaming and listeners.
+Audio support in `raptor` is held simple enough to be adopted quickly and powerful enough to support at least different channels with independent volume, overlays, streaming and listeners.
 
 For `raptor` audio, no classes or constructors are involved. It is implemented as a series of global functions, so you have it at hand all the time.
 
