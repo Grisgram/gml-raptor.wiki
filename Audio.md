@@ -29,7 +29,7 @@ In the `_GAME_SETTINGS_` folder of the project template, you will find the `Audi
 To keep this page smaller in size, there are only the _music_ defaults shown here, but when you open the file, you will see, that the values are available for each of the audio channels. Some channel types offer only a subset of the settings shown here, but they all follow the same scheme.
 |Setting|Default|Description|
 |---|--:|---|
-|`AUDIO_MUSIC_CHANGE_OVERLAY`|true||
+|`AUDIO_MUSIC_CHANGE_OVERLAY`|true|Defines, what shall happen, when you change the music. If you set overlay to true (default), then the fade_out of the old audio and the fade_in of the new audio will happen _at the same time_ (softly overlapping each other).<br/>If you set overlay to false, the fade_out is performed first, until silence, and afterwards the fade_in of the new music starts.<br/>Most of the time you get a way better and more immersive audio experience, when you overlay them, but there are situations, where _silence_ can be part of a dramatic effect.|
 |`AUDIO_MUSIC_DEFAULT_FADE_IN_MS`|1000|Duration of the fade-out of music|
 |`AUDIO_MUSIC_DEFAULT_FADE_OUT_MS`|1000|Duration of the fade-out of music, when you change the audio streamed|
 |`AUDIO_MUSIC_DEFAULT_LOOP`|true|Shall the audio play in a loop?|
