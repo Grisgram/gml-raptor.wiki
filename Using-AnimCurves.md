@@ -45,6 +45,14 @@ And with that you run an `Animation` using the "acLevelUp" `AnimCurve` with a de
 
 ---
 
+## The `values` member in an Animation
+Every `Animation` instance offers a property `values`, which is a [[Bindable|Property-Binding]] struct.<br/>
+This means, in addition to triggers, you can also easily bind a _watcher_ to any value of the curve, for instance, to update an effects layer to create animations on their values.<br/>
+It holds all running values of the animation, named the same as the _channel name_ in the _Animation Curve_, that it follows.
+
+Example:<br/>
+If you run an animation with a curve, that has a `x` and a `y` channel, then `values.x` and `values.y` hold the current values of the current frame of the curve.
+
 ## Multiple Channels
 I want to show you some `AnimCurves` I used in the game [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) where you can see how it looks to animate multiple values in a single `AnimCurve` asset.
 
