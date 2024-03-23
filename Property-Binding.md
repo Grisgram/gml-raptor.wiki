@@ -71,7 +71,7 @@ This is even more performant than _pull_ or _push_ binding, as the callback gets
 
 The two main objects/classes of `raptor` also offer a `Bindable` member:
 * [[StateMachine]]'s `data` member. Just call `states.binder().bind_*` to bind to any value in the data of a _StateMachine_.
-* [[Animation]]'s `value` member. Just call `youranim.binder().bind_*` to bind to _any_ running curve channel in the animation.
+* [[Animation]]'s `values` member. Just call `youranim.binder().bind_*` to bind to _any_ running curve channel in the animation.
   * This is extremely useful to animate _effect layers_ or any other things that are not only x/y coordinates of instances
   
 Create custom bindables:
