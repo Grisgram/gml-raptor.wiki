@@ -69,10 +69,9 @@ This is even more performant than _pull_ or _push_ binding, as the callback gets
 
 Many `raptor` objects and classes support a _Bindable_ struct, which lets you not only do _pull_ and _push_ binding, but also bind a watcher to any value.
 Currently supported are:
-* [[Saveable|The-Saveable-Object]]'s `data` member
 * [[StateMachine]]'s `data` member
-* [[Animation]]'s `data` member
-* AnimCurve's `values` member
+* [[Animation]]'s `value` member
+  * You can observe all running values in an animation with this
 
 But you can create custom bindables any time. 
 Just, instead of
@@ -86,6 +85,8 @@ do
 my_member = new Bindable(self); 
 my_member.myval = 0;
 ```
+Or derive from `Bindable` when you create your classes.
+
 After that, you can watch any property or value in _my_member_, by using the binder offered:
 ```js
 my_member.binder().bind_watcher("myval", function(new_value) {
