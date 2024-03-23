@@ -67,13 +67,14 @@ exists.
 
 This is even more performant than _pull_ or _push_ binding, as the callback gets invoked only when the value really changes, while in the other binding methods, the converter function needs to run every frame, because only after conversion, the binding can compare, whether the value changed.
 
-Many `raptor` objects and classes support a _Bindable_ struct, which lets you not only do _pull_ and _push_ binding, but also bind a watcher to any value.
-Currently supported are:
-* [[StateMachine]]'s `data` member
-* [[Animation]]'s `value` member
-  * You can observe all running values in an animation with this
+`raptor` offers a _Bindable_ struct, which you can use as base class, to create your own bindable classes, that offer all binding functionality.
 
-But you can create custom bindables any time. 
+The two main objects/classes of `raptor` also offer a `Bindable` member:
+* [[StateMachine]]'s `data` member. Just call `states.binder().bind_*` to bind to any value in the data of a _StateMachine_.
+* [[Animation]]'s `value` member. Just call `youranim.binder().bind_*` to bind to _any_ running curve channel in the animation.
+  * This is extremely useful to animate _effect layers_ or any other things that are not only x/y coordinates of instances
+  
+Create custom bindables:
 Just, instead of
 ```js
 my_member = {
