@@ -49,6 +49,51 @@ While it is technically possible to modify GameMaker structs and add members to 
 
 So we need a way to _inject_ a binding to such an object or struct class without modifying it. If you want that object to be the _target_ of such a binding, create a _push_ binding and modify any object or struct's member through one of your own properties. To receive, create a _pull_ binding.
 
+## Watcher binding
+Sometimes, you do not have the need to "mirror" a value from one object or struct to another one (like the shield following a player), but you just want to "monitor" a member of any type and get informed, when it changes.
+
+This can be anything, even running values from an _Animation Curve_, or the image_index of an object, some value in a _fx_struct_ of some effect layer.
+
+For this scenario, 
+```js
+/// @function bind_watcher(_my_property, _on_value_changed)
+/// @description Binds only a function on value change to a property. This is useful, if you
+///		 do not want to mirror the bound value to any other member, but just get informed,
+///		 when the watched value changes. The callback receives two arguments:
+///		 (new_value, old_value)
+static bind_watcher = function(_my_property, _on_value_changed) 
+```
+exists.
+
+This is even more performant than _pull_ or _push_ binding, as the callback gets invoked only when the value really changes, while in the other binding methods, the converter function needs to run every frame, because only after conversion, the binding can compare, whether the value changed.
+
+Many `raptor` objects and classes support a _Bindable_ struct, which lets you not only do _pull_ and _push_ binding, but also bind a watcher to any value.
+Currently supported are:
+* [[Saveable]]'s `data` member
+* [[StateMachine]]'s `data` member
+* [[Animation]]'s `data` member
+* AnimCurve's `values` member
+
+But you can create custom bindables any time. 
+Just, instead of
+```js
+my_member = {
+    myval: 0
+};
+```
+do
+```js
+my_member = new Bindable(self); 
+my_member.myval = 0;
+```
+After that, you can watch any property or value in _my_member_, by using the binder offered:
+```js
+my_member.binder().bind_watcher("myval", function(new_value) {
+    show_debug_message($"myvalue is now {new_value}");
+});
+```
+This callback gets invoked, when `myval` changes.
+
 ## What about performance of these things?
 Of course, everything comes with a performance cost, but for this feature it is extremely low. I have tested with `1500 bindings` in a scene with roughly `200 active moving objects` and multiple particle emitters active. On my machine (3070RTX), GameMaker still rendered way more than 1000 FPS in 1080p. If you create _many thousands_ of bindings, you might run into performance issues, but I don't think, that's a standard case. There's no problem in binding a couple, or even _some hundreds_ of objects to each other, or to bind values like the _Score_ or _Game Time_ to some UI Element. It just reduces code.<br/>
 Go ahead! Feel free to bind what you want!
