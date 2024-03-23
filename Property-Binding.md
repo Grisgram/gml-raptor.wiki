@@ -69,7 +69,7 @@ This is even more performant than _pull_ or _push_ binding, as the callback gets
 
 Many `raptor` objects and classes support a _Bindable_ struct, which lets you not only do _pull_ and _push_ binding, but also bind a watcher to any value.
 Currently supported are:
-* [[Saveable]]'s `data` member
+* [[Saveable|The-Saveable-Object]]'s `data` member
 * [[StateMachine]]'s `data` member
 * [[Animation]]'s `data` member
 * AnimCurve's `values` member
