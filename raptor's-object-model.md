@@ -27,6 +27,5 @@ In the project template, you find a folder `_gml_raptor_ui_`, which contains a f
 Together with the new [[ControlTree]] in `raptor3`, they form a powerful base for all UI-related tasks in your game! See [[UI Subsystem]], especially [[UI Skins]] and [[UI Themes]] to learn more!
 
 ## Object Hierarchy
-![raptor-objects](https://github.com/Grisgram/gml-raptor/assets/19487451/ada0b644-c067-4051-883f-996c2bae56d4)
-
+![raptor-objects](https://github.com/Grisgram/gml-raptor/assets/19487451/32d83fcf-f4d0-42b0-be73-ee3d507ce093)
 
