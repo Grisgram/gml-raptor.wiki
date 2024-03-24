@@ -54,19 +54,10 @@ Sometimes, you do not have the need to "mirror" a value from one object or struc
 
 This can be anything, even running values from an _Animation Curve_, or the image_index of an object, some value in a _fx_struct_ of some effect layer.
 
-For this scenario, 
-```js
-/// @function bind_watcher(_my_property, _on_value_changed)
-/// @description Binds only a function on value change to a property. This is useful, if you
-///		 do not want to mirror the bound value to any other member, but just get informed,
-///		 when the watched value changes. The callback receives two arguments:
-///		 (new_value, old_value)
-static bind_watcher = function(_my_property, _on_value_changed) 
-```
-exists.
-
+For this scenario, `bind_watcher` exists, which binds a value to a _callback function_.
 This is even more performant than _pull_ or _push_ binding, as the callback gets invoked only when the value really changes, while in the other binding methods, the converter function needs to run every frame, because only after conversion, the binding can compare, whether the value changed.
 
+## The `Bindable` class
 `raptor` offers a _Bindable_ struct, which you can use as base class, to create your own bindable classes, that offer all binding functionality.
 
 The two main objects/classes of `raptor` also offer a `Bindable` member:
@@ -100,9 +91,13 @@ This callback gets invoked, when `myval` changes.
 Of course, everything comes with a performance cost, but for this feature it is extremely low. I have tested with `1500 bindings` in a scene with roughly `200 active moving objects` and multiple particle emitters active. On my machine (3070RTX), GameMaker still rendered way more than 1000 FPS in 1080p. If you create _many thousands_ of bindings, you might run into performance issues, but I don't think, that's a standard case. There's no problem in binding a couple, or even _some hundreds_ of objects to each other, or to bind values like the _Score_ or _Game Time_ to some UI Element. It just reduces code.<br/>
 Go ahead! Feel free to bind what you want!
 
-# The "binder" variable
+# "binder" and "binder()"
 Each child of `_raptorBase` holds a variable called `binder`.<br/>
 With this, you can bind any value of the current object to any value from a source object (your current object is always the _receiver_ of a bound value, not the _sender_).
+
+> [!TIP]
+> _Object instances_, that are child of _raptorBase_, hold a `binder` variable.<br/>
+> _Struct classes_, like the _StateMachine_ or _Animation_ or any _Bindable()_ child, hold a `binder()` function.
 
 This `binder` is of type `PropertyBinder` and offers these functions:
 
@@ -136,6 +131,18 @@ This `binder` is of type `PropertyBinder` and offers these functions:
 
 The `converter` function (if set), is invoked every time, the value shall be compared to the previous value.<br/>
 The `on_value_changed` callback only runs, if a difference between the old and the new value is found.
+
+### bind_watcher
+```js
+/// @function bind_watcher(_my_property, _on_value_changed)
+/// @description Binds only a function on value change to a property. This is useful, if you
+///		 do not want to mirror the bound value to any other member, but just get informed,
+///		 when the watched value changes. The callback receives two arguments:
+///		 (new_value, old_value)
+/// @param {string}	_my_property		The name of your local property to bind
+/// @param {function}	_on_value_changed	A callback function receiving 2 arguments: (new_val, old_val)
+///						This callback is only invoked, if the bound value changed.
+```
 
 ### unbind
 ```js
