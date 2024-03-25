@@ -2,7 +2,7 @@ This is the "mother of all objects" in the `raptor` platform.
 
 As mentioned in [[raptor's object model]], it covers a very powerful feature, I call _click-through_, and it also is the base for [[UI Skins]].
 
-Let's find out, what this means.<br/>
+Let's find out, what this means.\
 `_raptorBase` delivers only a handful of variable definitions:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/952817ad-0ae3-4b10-8402-5c778ec133a8)
