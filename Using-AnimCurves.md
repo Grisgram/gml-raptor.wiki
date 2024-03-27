@@ -73,11 +73,10 @@ If you look at the pictures above, you will recognize that all of those curves h
 There are some animated values that need more input than just a curve if you want to keep everything in a `0..1` range.
 These values can be configured with one of the functions shown below to tell the `Animation` how to interpret the values it receives from a channel.
 
----
-
-**PLEASE NOTE:** You are _NOT FORCED_ to use these functions shown below! You may as well create your absolute values in the `AnimCurve` directly. Then you don't need any of them, but you will face the same limitations that `Sequences` have. You create a static, non-configurable `AnimCurve` for only one purpose. Most likely, you won't be able to _reuse_ the curve in multiple places.
-
-The **only exception** to this is the `image_blend` channel. You _must_ supply a starting and end color for this to work as described in the table below.
+> [!IMPORTANT]
+> **PLEASE NOTE:** You are _NOT FORCED_ to use these functions shown below! You may as well create your absolute values in the `AnimCurve` directly. Then > you don't need any of them, but you will face the same limitations that `Sequences` have. You create a static, non-configurable `AnimCurve` for only one purpose. Most likely, you won't be able to _reuse_ the curve in multiple places.
+>
+> The **only exception** to this is the `image_blend` channel. You _must_ supply a starting and end color for this to work as described in the table below.
 
 ---
 
