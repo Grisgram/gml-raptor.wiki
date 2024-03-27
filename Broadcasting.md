@@ -56,6 +56,9 @@ The `message_filter` uses the `string_match` function from the string utilities 
 var snd = new Sender();
 ```
 The `Sender` has no constructor parameters. You can create as many as you like.
+> [!IMPORTANT]
+> Keep in mind, _one sender is created for you_ by raptor. You can reach it through the `BROADCASTER` macro.
+> In most games, this one global broadcaster will be sufficient.
 
 ### Receiver
 ---
@@ -74,6 +77,7 @@ BROADCASTER.add_receiver(self, "kill_monsters_achievement_counter", "*_died",
         // broadcast.data  --> an optional data struct containing additional info or <undefined>
     }
 ```
+The `add_receiver` method returns `self` for call chaining, so you can add multiple receivers in one go, like you do with the StateMachine.
 
 ---
 
