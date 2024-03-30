@@ -18,3 +18,7 @@ In other words, an _emitter_ creates _particles_. While you will not get exclusi
 An emitter can _stream_ or _burst_ particles.<br/>
 A _stream_ is a constant... well... stream of particles coming out of the emitter. Where exactly they appear is defined by the _emitter range_. How many appear, is defined by the _particles_per_frame_ argument.<br/> 
 _Bursting_ particles is more like a one-shot effect (an explosion for instance or the dust bursting on ground when something big lands or jumps). As a _burst_ is not a _stream_, there is no _particles_per_frame_ argument, instead you define the intensity of the burst with a _particle_count_ argument. That many particles get created instantly, follow their rules until they die.
+
+---
+
+Continue reading in [[Emitter Functions]].
