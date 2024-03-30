@@ -7,12 +7,13 @@ This object is also used by the `ParticleManager` when you _create_ or _clone_ a
 The object offers a range of variables to set at design time in the room editor or at runtime.<br/>
 When you _create_ or _clone_ an emitter, the methods of the `ParticleManager` take care about the details here.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/81bfb566-c1e5-481a-9fea-7d92f8f8a256)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/221fb216-6694-4af4-b0b5-6fb1d2993e35)
 
 |Variable|Type|Description|
 |---|---|---|
 |`partsys_index`|integer|If you read the documentation to this point, you very likely already know, that this is either `undefined` if you have only one layer to render particles, or that this is the index for the `PARTSYS` macro and the index you set in the _Particle Editor_ when you created your particle effect|
 |`follow_instance`|object instance|Set this pointer to any instance in your room, to make the emitter follow that instance|
+|`follow_offset`|Coord2|Set the offset (x and y) the emitter shall keep to the instance it follows|
 |`scale_with_instance`|bool|More often than not your instances might change their size/scaling during their lifetime. Set this to true to have the emitter also scale with the instance in the scene|
 |`emitter_name`|string|The unique name of the emitter|
 |`stream_on_create`|bool|True, if this emitter shall start streaming particles immediately when created. Default = false|
