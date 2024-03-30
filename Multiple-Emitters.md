@@ -83,3 +83,7 @@ static emitter_attach = function(
 				particle_type_name = undefined,
 				follow_this_instance = true, use_object_pools = true) {
 ```
+
+---
+
+The final chapter: [[The ParticleEmitter Object]]
