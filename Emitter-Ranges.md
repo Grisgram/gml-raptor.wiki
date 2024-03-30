@@ -69,3 +69,7 @@ static emitter_get_range_min = function(name_or_emitter) {
 /// @description	Gets the max coordinates of an emitter as Coord2 or Coord2(-1,-1) if not found
 static emitter_get_range_max = function(name_or_emitter) {
 ```
+
+---
+
+Continue reading in [[Multiple Emitters]].
