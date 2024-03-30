@@ -78,3 +78,7 @@ You do not need an emitter to use it, but keep in mind, that the "virtual emitte
 /// @param {string} particle_name	The name of the particle type to spawn
 static spawn_particles = function(xpos, ypos, particle_count, particle_name) {
 ```
+
+---
+
+Next stop: [[Emitter Ranges]].
