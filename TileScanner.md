@@ -119,4 +119,5 @@ When loading your game, you can supply this loaded delta map to the _TileScanner
 ```
 
 ### How to use those functions
-The typical scenario is, that one of your saveable objects (maybe your... _MapController_?) receives `User Event 14` upon save, and `User Event 15` upon load. For details about those events, please see 
+The typical scenario is, that one of your saveable objects (maybe your... _MapController_?) receives `User Event 14` upon save, and `User Event 15` upon load. For details about those events, please see the [[Savegame System]].
+
