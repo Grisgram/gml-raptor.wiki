@@ -129,3 +129,12 @@ static restore_modified_tiles = function(_modified_tiles) {
 ### How to use those functions
 The typical scenario is, that one of your saveable objects (maybe your... _MapController_?) receives `User Event 14` upon save, and `User Event 15` upon load. For details about those events, please see the [[Savegame System]].
 
+Here is a typical example for saving and restoring a tile map through the `GLOBALDATA` object, which is always part of the savegame:
+```js
+// This is User Event 14 (saving)
+// In this example, the TileScanner is created by the ROOMCONTROLLER
+GLOBALDATA.map_data = ROOMCONTROLLER.scanner.get_modified_tiles();
+
+// This is User Event 15 (loading)
+ROOMCONTROLLER.scanner.restore_modified_tiles(GLOBALDATA.map_data);
+```
