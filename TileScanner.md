@@ -48,7 +48,16 @@ enum tile_orientation {
 
 ## Properties of the TileInfo
 In addition to the methods to _modify_ a tile, the _TileInfo_ struct offers some very useful information about the tile:
-
+|Property|Description|
+|-|-|
+|scanner|A pointer to the scanner, that created this _TileInfo_|
+|tiledata|The real _tiledata_ of the tile|
+|index|The index (of the tileset) for this tile|
+|orientation|One of the `tile_orientation` values|
+|empty|Boolean, whether this tile is empty|
+|position|The position (in _map fields_!) of the tile|
+|position_px|The position (in pixels) in the room of the tile|
+|center_px|The center-position (in pixels) in the room of the tile|
 
 
 # Setting up a TileScanner
