@@ -71,7 +71,8 @@ It's as easy as invoking the constructor:
 /// @description	Creates a TileScanner for the specified layer.
 ///			if scan_on_create is true, the constructor will immediately scan the layer
 ///			and fill the "tiles" array with data. 
-///			If you set it to false, tiles is an empty array of undefined's until you invoke "scan_layer()"
+///			If you set it to false, tiles is an empty array of undefined's 
+///			until you invoke "scan_layer()"
 function TileScanner(layername_or_id = undefined, scan_on_create = true) constructor {
 ```
 
