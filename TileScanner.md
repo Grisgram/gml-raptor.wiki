@@ -60,8 +60,8 @@ In addition to the methods to _modify_ a tile, the _TileInfo_ struct offers some
 |`center_px`|The center-position (in pixels) in the room of the tile|
 
 > [!IMPORTANT]
-> Due to the nature of _GML_, all of these properties are writable, but _you should treat them as begin read-only_!
-> **Only modify a tile through the offered functions, NEVER through the properties!**
+> Due to the nature of _GML_, all of these properties are writable, but _you should treat them as begin read-only_!\
+> **Only modify a tile through the offered functions, NEVER through the properties!**\
 > Only the functions update the tile in the map in the room. If you modify a property directly, you only mess up the data consistency between room and tiledata, but you will not create any visible effect with that.
 
 # Setting up a TileScanner
