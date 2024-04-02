@@ -112,10 +112,18 @@ When saving your game, you can request a _delta map_ of the tile map, containing
 When loading your game, you can supply this loaded delta map to the _TileScanner_ to restore the map state it had, when the game was saved.
 
 ```js
-
+/// @function get_modified_tiles()
+/// @description Gets an array of tiles that have been modified during runtime.
+///		 ATTENTION! This is only for saving them to the savegame.
+///		 Upon game load, invoke "restore_modified_tiles" with this array to
+///		 recover all changes
+static get_modified_tiles = function() {
 ```
 ```js
-
+/// @function restore_modified_tiles(_modified_tiles)
+/// @description Recovers all changed tiles from a savegame.
+///		 ATTENTION! This can only be used with the return value of "get_modified_tiles"!
+static restore_modified_tiles = function(_modified_tiles) {
 ```
 
 ### How to use those functions
