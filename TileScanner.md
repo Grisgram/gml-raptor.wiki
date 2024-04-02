@@ -101,3 +101,22 @@ if (scanner.get_tile_at_px(PLAYER.x,PLAYER.y).index == DOOR_TILE_CLOSED)
         .get_tile_at_px(PLAYER.x, PLAYER.y)
             .set_index(DOOR_TILE_OPENED);
 ```
+
+## Preparing for save and restore
+TileMaps can get huge and with the amount of properties offered, the size of your savegame can easily reach 50+ Megabytes, if you save the entire array of your tilemap.\
+Therefore it is very important, to reduce this amount of information as much as possible.
+
+Every method you invoke on a _TileInfo_ class sets the tile in a _modified_ state.\
+When saving your game, you can request a _delta map_ of the tile map, containing only those tiles, that were modified during runtime.
+
+When loading your game, you can supply this loaded delta map to the _TileScanner_ to restore the map state it had, when the game was saved.
+
+```js
+
+```
+```js
+
+```
+
+### How to use those functions
+The typical scenario is, that one of your saveable objects (maybe your... _MapController_?) receives `User Event 14` upon save, and `User Event 15` upon load. For details about those events, please see 
