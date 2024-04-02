@@ -24,4 +24,5 @@ To name the most useful contents of the `Tools` folder, here is a list of the mo
 |`SpriteDim`|`var dims = new SpriteDim(sprite_index);`<br/>A small utility class, that reads the dimensions and nine-slice information from a sprite_index, fail-safe with defaults if anything does not exist|
 |`Strings`|String helper functions, like `sprintf`, `starts_with`, `ends_with`, `skip_start`, `skip_end` and many more|
 |`Structs`|Some struct enhancements for nested structs, like `set_by_path`, `get_by_path`, `integrate`, `join`...|
+|[[TileScanner]]|A powerful tool for modifying and analyzing tile layers, with a delta-mechanism to save and restore modified maps|
 |`UnitTest`|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
