@@ -1,0 +1,89 @@
+The TileScanner offers some critical functionality for working with tile layers:
+
+* Scanning a map into an array of `TileInfo` structs
+* Finding a tile by its map-position or pixel-position
+* Filtering tiles by their index
+* Filtering tiles to get only those "currently in view"
+* Modifying tiles with all features of the room editor (rotation, flip, mirror, index, set_empty)
+* Converts the bitflag of the tile data to human-understandable _rotation_ values instead of a bit-combination of flip, mirror and rotate
+* Retrieve and restore a _delta_ set of tiles, which contains only those, which were modified at runtime (through the TileScanner), to have a more compact save game file
+
+# The TileInfo class
+Before going into details about the TileScanner itself, lets take a look at the _TileInfo_ class.\
+The TileScanner reads the entire map into an array of _TileInfo_ elements. When you access a tile through the _TileScanner_, you will always get a TileInfo (or an array of them) in return.
+
+## TileInfo Functions
+
+All functions of the _TileInfo_ class are chainable, so you can settle multiple changes in one go.
+
+```js
+/// @function set_empty()
+/// @description Clears this tile
+static set_empty = function() {
+```
+```js
+/// @function set_index(_tile_index)
+/// @description Assign a new index to the tile
+static set_index = function(_tile_index) {
+```
+```js
+/// @function set_flags(_flip = undefined, _rotate = undefined, _mirror = undefined)
+/// @description Modify the flags of a tile (flip, rotate, mirror)
+static set_flags = function(_flip = undefined, _rotate = undefined, _mirror = undefined) {
+```
+```js
+/// @function set_orientation(_tile_orientation)
+/// @description Rotate a tile to a specified orientation
+///		 You supply a tile_orientation enum member here:
+static set_orientation = function(_tile_orientation) {
+```
+```js
+enum tile_orientation {
+	right	= 0, // rotation   0° (default)
+	up	= 1, // rotation  90° ccw
+	left	= 2, // rotation 180° ccw
+	down	= 3, // rotation 270° ccw
+}
+```
+
+## Properties of the TileInfo
+In addition to the methods to _modify_ a tile, the _TileInfo_ struct offers some very useful information about the tile:
+
+
+
+# Setting up a TileScanner
+It's as easy as invoking the constructor:
+```js
+/// @function		TileScanner(layername_or_id, scan_on_create = true)
+/// @description	Creates a TileScanner for the specified layer.
+///			if scan_on_create is true, the constructor will immediately scan the layer
+///			and fill the "tiles" array with data. 
+///			If you set it to false, tiles is an empty array of undefined's until you invoke "scan_layer()"
+function TileScanner(layername_or_id = undefined, scan_on_create = true) constructor {
+```
+
+## Access a tile
+```js
+/// @function get_tile_at(map_x, map_y)
+/// @description Gets the TileInfo object at the specified map coordinates.
+///		 To get a tile from pixel coordinates, use get_tile_at_px(...)
+static get_tile_at = function(map_x, map_y) {
+```
+```js
+/// @function get_tile_at_px(_x, _y)
+/// @description Gets the TileInfo object at the specified pixel coordinates.
+///		 To get a tile from map coordinates, use get_tile_at(...)
+static get_tile_at_px = function(_x, _y) {
+```
+Both of these functions return `undefined`, if the supplied coordinates are outside of the map boundaries. They will not crash on invalid coordinates.
+
+Here's a short example of a typical use case:
+```js
+#macro DOOR_TILE_CLOSED		41
+#macro DOOR_TILE_OPENED		42
+
+if (scanner.get_tile_at_px(PLAYER.x,PLAYER.y).index == DOOR_TILE_CLOSED)
+    scanner
+        .get_tile_at_px(PLAYER.x, PLAYER.y)
+            .set_index(DOOR_TILE_OPENED);
+```
