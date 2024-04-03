@@ -102,6 +102,41 @@ if (scanner.get_tile_at_px(PLAYER.x,PLAYER.y).index == DOOR_TILE_CLOSED)
             .set_index(DOOR_TILE_OPENED);
 ```
 
+## Finding/Filtering Tiles
+In addition to looking up a single tile, as shown above, the word "Tile _Scanner_" suggests, that there's more than cherry-picking single tiles.\
+TileScanner can filter the huge array of tiles for you, so you get only those, you are interested in, for any specific situation.
+
+Filtering has two levels:
+* Filter all tiles of specific type(s)
+* Filter tiles, which are _currently in view_ (visible on screen)
+
+```js
+/// @function		find_tiles(indices...)
+/// @description	scans the layer for tiles. Specify up to 16 tile indices you want to find
+///			either directly as arguments or specify an array, containing the indices, if
+///			you are looking for more than 16 different tiles.
+///			NOTE: If you supply an array, this must be the ONLY argument!
+/// @returns {array}	Returns an array of TileInfo structs.
+static find_tiles = function() {
+```
+
+```js
+/// @function		find_tiles_in_view(_tiles_array = undefined, _camera_index = 0, _viewport_index = 0)
+/// @description	Returns only the tiles from the specified _tiles_array, that are currently in view
+///			of the specified camera.
+///			NOTE: if you do not specify a _tiles_array, the internal tiles array of the scanner is used,
+///			which contains all tiles of the level.
+///			But you may also supply a pre-filtered array, like a return value of find_tiles(...)
+/// @returns {array}	Returns an array of TileInfo structs.
+static find_tiles_in_view = function(_tiles_array = undefined, _camera_index = 0) {
+```
+
+> [!TIP]
+> **PLEASE NOTE:** The second function, _find_tiles_in_view_ takes an array as first argument.\
+> This means, you can do a two-step-filtering here! In your first step, you create an array of _TileInfo_ structs of the types you are interested in (like _walls_ or _floors_), and in a second step, you can reduce this to only the walls/floors currently _in view_!\
+> I recommend, that you prepare some pre-filtered arrays of tile types at the beginning of your level and then use those specialized arrays to strip them down to only the tiles visible to the player.
+> _find_tiles_in_view_ does not modify the array, so you can reuse your prefiltered array as often as you like.
+
 ## Preparing for save and restore
 TileMaps can get huge and with the amount of properties offered, the size of your savegame can easily reach 50+ Megabytes, if you save the entire array of your tilemap.\
 Therefore it is very important, to reduce this amount of information as much as possible.
