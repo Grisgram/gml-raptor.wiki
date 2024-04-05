@@ -15,15 +15,15 @@ It will be created by [[Containers]] in the `variable definitions` and contains 
 Before we go deeper in the details, let's take a look at a simple code sample, that is used to create the layout for the [[MessageBox Functions]] in `raptor` (I adapted the code a bit to fit better on the documentation page here).
 ```js
 control_tree
-.add_control(RaptorPanel, { startup_height: /*...some calculation */ })
+.add_control(Panel, { startup_height: /*...some calculation */ })
 	.set_margin(MESSAGEBOX_INNER_MARGIN, 0, MESSAGEBOX_INNER_MARGIN, MESSAGEBOX_INNER_MARGIN)
 	.set_dock(dock.bottom)
-	.add_control(RaptorPanel, { startup_height: ACTIVE_MESSAGE_BOX.__get_max_button_height() })
+	.add_control(Panel, { startup_height: ACTIVE_MESSAGE_BOX.__get_max_button_height() })
 		.set_name("panButtons")
 		.set_align(fa_middle, fa_center)
 		.step_out()
 	.step_out()
-.add_control(RaptorPanel)
+.add_control(Panel)
 	.set_dock(dock.fill)
 	.set_name("panContent")
 	.set_padding_all(MESSAGEBOX_INNER_MARGIN)
