@@ -2,21 +2,22 @@
 ## savegame_save_game
 ```JS
 /// @function			savegame_save_game(filename, cryptkey = "")
-/// @description		Saves the entire game state to a file.
-///				See docu in Saveable object for full documentation.
+/// @description		Saves the entire game state to a file
+///				See docu in Saveable object for full documentation
 /// @param {string} filename	Relative path inside the working_folder where to save the file
-/// @param {string=""} cryptkey	Optional. The key to use to encrypt the file.
-///				If not provided, the file is written in plain text (NOT RECOMMENDED!).
+/// @param {string=""} cryptkey	Optional. The key to use to encrypt the file
+///				If not provided, the file is written in plain text (NOT RECOMMENDED!)
+/// @returns {bool}		Success of the save operation
 ```
 
 ## savegame_load_game
 ```JS
 /// @function			savegame_load_game(filename, cryptkey = "")
-/// @description		Loads a previously saved game state (see savegame_save_game).
+/// @description		Loads a previously saved game state (see savegame_save_game)
 /// @param {string} filename	Relative path inside the working_folder to find the file
-/// @param {string=""} cryptkey	Optional. The same key that has been used to encrypt the file.
-///				If not provided, the file is expected to be plain text (NOT RECOMMENDED!).
-/// @returns {bool}		True, if the game loaded successfully, or false, if not.
+/// @param {string=""} cryptkey	Optional. The same key that has been used to encrypt the file
+///				If not provided, the file is expected to be plain text (NOT RECOMMENDED!)
+/// @returns {bool}		True, if the game loaded successfully, or false, if not
 ```
 
 ## savegame_exists
