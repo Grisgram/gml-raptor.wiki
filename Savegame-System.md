@@ -12,6 +12,11 @@ This is a very useful, small feature that prevents players from "save/load cheat
 
 `Savegame` must take care of many things, including performance. As far as I can tell, at the time of writing this, `Savegame` is as performant as it can be. Files are read and written through [SNAP](https://github.com/JujuAdams/SNAP) utilizing buffers for fast processing and not simple string concatenation.
 
+# The Workflows
+To get an idea, how complex creating a savegame is, look at these workflows:\
+![savegame-workflow](https://github.com/Grisgram/gml-raptor/assets/19487451/8a30a1d0-8956-48c7-bbb6-bba563072c7f)
+
+## Make sure, you read these
 With this introduction, let's step ahead and take a look at how Savegame works.
 
 | | |
