@@ -16,7 +16,15 @@
 /// @param {string} filename	Relative path inside the working_folder to find the file
 /// @param {string=""} cryptkey	Optional. The same key that has been used to encrypt the file.
 ///				If not provided, the file is expected to be plain text (NOT RECOMMENDED!).
-/// @returns {bool}		True if the game loaded successfully or false if not.
+/// @returns {bool}		True, if the game loaded successfully, or false, if not.
+```
+
+## savegame_exists
+```JS
+/// @function savegame_exists(_filename)
+/// @description	Checks, whether the specified savegame exists. Takes the
+///			SAVEGAME_FOLDER configuration path into account
+/// @returns {bool}	True, if the savegame exists, or false, if not.
 ```
 
 # Additional structs
