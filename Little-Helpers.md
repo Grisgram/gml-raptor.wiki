@@ -66,3 +66,30 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 /// @param {func} func		The function to execute
 /// @param {struct} data	An optional data struct to be forwarded to func. Defaults to undefined.
 ```
+
+## method_exists<br/invoke_if_exists
+```js
+/// @function 		method_exists(_instance, _method)
+/// @description 	Checks, whether a method with the specified name exists in _instance
+/// @returns {bool}	True, if a method with that name exists, otherwise false
+```
+
+```js
+/// @function 		invoke_if_exists(_instance, _method, ...)
+/// @description 	Invoke the method, if it exists, with all arguments specified after the
+///			_instance and _method arguments.
+///			NOTE: GameMaker supports a maximum of 16 arguments, 2 are already used for
+///			_instance and _method, so this leaves a maximum of 14 arguments for your call
+/// @returns {any} 	The return value of the method or undefined, if the method does not exist
+```
+
+## with_tag
+```js
+/// @function 		with_tag(_tag, _func, _data = undefined)
+/// @description 	Executes the specified function for all object instances that are tagged
+///			with the specified tag.
+///			NOTE: The function is temporary bound to the instance, so
+///			the code IN the function will run in the scope of the instance!
+///			You may also specify any _data object to be sent into each of 
+///			the invoked functions
+```
