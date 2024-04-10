@@ -21,7 +21,7 @@ Let's take a closer look at each of those groups.
 ## VIEW macros
 Those look at the scene from the active `Viewport`'s point of view.
 
-| Macro Name | Description | Code |
+| Macro Name | <div style="width:290px">Description</div> | Code |
 |------------|-------------|------|
 |`UI_VIEW_WIDTH`|The width (in pixels) of the UI layer|`display_get_gui_width()`|
 |`UI_VIEW_HEIGHT`|The height (in pixels) of the UI layer|`display_get_gui_height()`|
