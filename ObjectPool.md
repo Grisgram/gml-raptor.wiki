@@ -6,20 +6,20 @@ Even with smaller amounts of instances, something like little critters that run 
 
 This is, where object pools come in. Imagine them as a kind of storage box, where you put your objects in, and you take some out if you need them, and put them back in, when you do not need them now. You put them back in, you do not throw them into your trashcan. That's the difference.
 
-Now, the object pools in `raptor` are super easy to use and cause no overhead for you as developer. You just _use something else, instead of `instance_create_layer`_.<br>
+Now, the object pools in `raptor` are super easy to use and cause no overhead for you as developer. You just _use something else, instead of `instance_create_layer`_.\
 GameMaker helps us here natively with its mechanic to "activate/deactivate" objects. This is, what the object pools use. Deactivated objects do not cost rendering time (in contrast to "parking" unneeded objects outside of the visible area). Deactivated objects receive no events, are not in the render loop, they keep existing and don't get deallocated. That's all. And that's good.
 
 # Using the object pools
 There are two main methods, which will simply replace every `instance_create_layer` and `instance_destroy` calls in your game. That's all you need to do. Just replace the methods used and your objects are pooled.
 
 ## pool_get_instance
-This is the replacement for `instance_create_layer` and `instance_create_depth`.<br>
+This is the replacement for `instance_create_layer` and `instance_create_depth`.\
 
 ```js
 pool_get_instance(pool_name, object, layer_or_depth_if_new)
 ```
 
-You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third argument. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.<br>
+You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third argument. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.\
 The third argument is either the name of a layer or the depth, where the instance shall be placed, if a new one is created.
 
 Here's an example:
@@ -47,14 +47,18 @@ But of course, there's more. Because at the moment, we have taken one very impor
 The answer is quite simple: The object pools of `raptor` utilize two callback functions: `onPoolActivate` and `onPoolDeactivate` which you implement in your create event of the object.
 
 ## onPoolActivate
-This callback is invoked every time, an object is taken out of a pool. _Even if a new object is created, this callback will get invoked!_<br>
+This callback is invoked every time, an object is taken out of a pool, _even when a new object is created._\
 So, for pooled object, you put your initialization code in this function, and all is good.
-The exact timing of this callback is "just after it has been activated or created", it is already in the scene when this runs.<br>
+The exact timing of this callback is "just after it has been activated or created", it is already in the scene when this runs.\
 
-These values are applied to the object by default, _before_ `onPoolActivate` gets invoked:<br>
-The `x` and `y` position of the object requesting this object from the pool. So, if you player object requests a new bullet from the pool it will by default be placed at the player object's position. That's why you may want to adjust that in your `onPoolActivate` callback.<br>
+These values are applied to the object by default, _before_ `onPoolActivate` gets invoked:\
+The `x` and `y` position of the object requesting this object from the pool. So, if you player object requests a new bullet from the pool it will by default be placed at the player object's position. That's why you may want to adjust that in your `onPoolActivate` callback.\
 If the requesting object can't be determined (`self` does not point to an object instance), no coordinates get applied.
 
+> [!IMPORTANT]
+> `onPoolActive` also gets called, when a new instance is created!\
+> This makes the function a complete _replacement_ of everything, you would have done in the `Create` event of non-pooled objects.
+> Just do your "Create" in this function.
 
 Here's an example:
 ```js
@@ -86,7 +90,7 @@ onPoolDeactivate = function() {
 
 
 # Object pool names
-In theory, you can put all your pooled objects into a single pool. In reality, you might not want that. I suggest, that you create one pool (i.e. use a unique pool name) for each _type_ of pooled object, like "Bullets", "Critters", "Sparks", ... etc.<br>
+In theory, you can put all your pooled objects into a single pool. In reality, you might not want that. I suggest, that you create one pool (i.e. use a unique pool name) for each _type_ of pooled object, like "Bullets", "Critters", "Sparks", ... etc.\
 The more different types of objects you put into a single pool, the longer it takes to find an object of the requested type. If all your pools only contain one single type of object, you run the pools at maximum performance, as every request can always take the _first_ available object out of the pool, it never has to search through the pool to find an object of the requested type.
 
 I can not recommend enough to use those object pools! They make a significant difference in the performance of your game.
