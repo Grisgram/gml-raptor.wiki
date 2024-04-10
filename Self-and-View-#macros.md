@@ -33,8 +33,8 @@ Those look at the scene from the active `Viewport`'s point of view.
 ||The macros here deliver world coordinates||
 |`VIEW_WIDTH`	|The width of the active viewport|`view_wport[VIEWPORT_INDEX]`|
 |`VIEW_HEIGHT`	|The height of the active viewport|`view_hport[VIEWPORT_INDEX]`|
-|`VIEW_TOP_EDGE`	|The upper edge of the active viewport|`CAM_TOP_EDGE`|
-|`VIEW_LEFT_EDGE`	|The left edge of the active viewport|`CAM_LEFT_EDGE`|
+|`VIEW_TOP_EDGE`	|The upper edge of the active viewport|`view_yport[VIEWPORT_INDEX]`|
+|`VIEW_LEFT_EDGE`	|The left edge of the active viewport|`view_xport[VIEWPORT_INDEX]`|
 |`VIEW_RIGHT_EDGE`|The right edge of the active viewport|`(VIEW_LEFT_EDGE + UI_VIEW_WIDTH)`|
 |`VIEW_BOTTOM_EDGE`|The bottom edge of the active viewport|`(VIEW_TOP_EDGE  + UI_VIEW_HEIGHT)`|
 |`VIEW_CENTER_X`	|The horizontal center of the active viewport|`(VIEW_LEFT_EDGE + VIEW_WIDTH / 2)`|
