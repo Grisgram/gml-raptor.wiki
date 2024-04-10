@@ -21,7 +21,7 @@ Let's take a closer look at each of those groups.
 ## VIEW macros
 Those look at the scene from the active `Viewport`'s point of view.
 
-| Macro Name | <div style="width:290px">Description</div> | Code |
+| Macro Name | Description | Code |
 |------------|-------------|------|
 |`UI_VIEW_WIDTH`|The width (in pixels) of the UI layer|`display_get_gui_width()`|
 |`UI_VIEW_HEIGHT`|The height (in pixels) of the UI layer|`display_get_gui_height()`|
@@ -30,7 +30,7 @@ Those look at the scene from the active `Viewport`'s point of view.
 |`UI_VIEW_ASPECT_RATIO`|The view dimension ratio|`(UI_VIEW_WIDTH  / UI_VIEW_HEIGHT)`|
 |`UI_SCALE`|UI scale factor|`min(display_get_gui_width()/VIEW_WIDTH, display_get_gui_height()/VIEW_HEIGHT)`|
 ||||
-||The macros here deliver world coordinates||
+|The macros here deliver world coordinates|||
 |`VIEW_WIDTH`	|The width of the active viewport|`view_wport[VIEWPORT_INDEX]`|
 |`VIEW_HEIGHT`	|The height of the active viewport|`view_hport[VIEWPORT_INDEX]`|
 |`VIEW_TOP_EDGE`	|The upper edge of the active viewport|`view_yport[VIEWPORT_INDEX]`|
