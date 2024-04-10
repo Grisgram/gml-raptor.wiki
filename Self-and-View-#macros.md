@@ -19,7 +19,7 @@ Let's take a closer look at each of those groups.
 |`CAM_ASPECT_RATIO`|Camera view dimension ratio|`(CAM_WIDTH / CAM_HEIGHT)`|
 
 ## VIEW macros
-These macros deliver UI coordinates
+### These macros deliver UI coordinates
 | Macro Name | Description | Code |
 |------------|-------------|------|
 |`UI_VIEW_WIDTH`|The width (in pixels) of the UI layer|`display_get_gui_width()`|
@@ -29,8 +29,7 @@ These macros deliver UI coordinates
 |`UI_VIEW_ASPECT_RATIO`|The view dimension ratio|`(UI_VIEW_WIDTH  / UI_VIEW_HEIGHT)`|
 |`UI_SCALE`|UI scale factor|`min(display_get_gui_width()/VIEW_WIDTH,`<br/>`display_get_gui_height()/VIEW_HEIGHT)`|
 
-
-These macros deliver world (room-) coordinates
+### These macros deliver world (room-) coordinates
 | Macro Name | Description | Code |
 |------------|-------------|------|
 |`VIEW_WIDTH`	|The width of the active viewport|`view_wport[VIEWPORT_INDEX]`|
