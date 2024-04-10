@@ -27,7 +27,7 @@ These macros deliver UI coordinates
 |`UI_VIEW_CENTER_X`|Horizontal center point of the UI|`(UI_VIEW_WIDTH / 2)`|
 |`UI_VIEW_CENTER_Y`|Vertital center point of the UI|`(UI_VIEW_HEIGHT / 2)`|
 |`UI_VIEW_ASPECT_RATIO`|The view dimension ratio|`(UI_VIEW_WIDTH  / UI_VIEW_HEIGHT)`|
-|`UI_SCALE`|UI scale factor|`min(display_get_gui_width()/VIEW_WIDTH, display_get_gui_height()/VIEW_HEIGHT)`|
+|`UI_SCALE`|UI scale factor|`min(display_get_gui_width()/VIEW_WIDTH,`\`display_get_gui_height()/VIEW_HEIGHT)`|
 
 
 These macros deliver world (room-) coordinates
