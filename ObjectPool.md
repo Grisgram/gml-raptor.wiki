@@ -16,11 +16,11 @@ There are two main methods, which will simply replace every `instance_create_lay
 This is the replacement for `instance_create_layer` and `instance_create_depth`.<br>
 
 ```js
-pool_get_instance(pool_name, object, layername_or_id_if_new)
+pool_get_instance(pool_name, object, layer_or_depth_if_new)
 ```
 
 You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third argument. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.<br>
-If you do not supply the third parameter at all, the `layer` of the current object (`self.layer`) will be used.
+The third argument is either the name of a layer or the depth, where the instance shall be placed, if a new one is created.
 
 Here's an example:
 ```js
