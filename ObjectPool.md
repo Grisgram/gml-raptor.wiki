@@ -57,7 +57,7 @@ If the requesting object can't be determined (`self` does not point to an object
 
 > [!IMPORTANT]
 > `onPoolActive` also gets called, when a new instance is created!\
-> This makes the function a complete _replacement_ of everything, you would have done in the `Create` event of non-pooled objects.\
+> This makes the function a complete _replacement_ of everything, you would have done in the `Create` event of non-pooled objects.
 > Just do your "Create" in this function.
 
 Here's an example:
