@@ -67,7 +67,7 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 /// @param {struct} data	An optional data struct to be forwarded to func. Defaults to undefined.
 ```
 
-## method_exists<br/invoke_if_exists
+## method_exists<br/>invoke_if_exists
 ```js
 /// @function 		method_exists(_instance, _method)
 /// @description 	Checks, whether a method with the specified name exists in _instance
