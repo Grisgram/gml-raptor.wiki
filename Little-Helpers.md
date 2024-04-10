@@ -2,7 +2,7 @@ This is a group of helper functions that did not fit anywhere else and are too f
 
 ## is_between<br/>is_between_ex
 Test, if the specified `value` is between the `lower_bound` and the `upper_bound`, where<br/>`is_between` tests the range `including` both bounds, and<br/> `is_between_ex` tests `excluding` both bounds.
-```JS
+```jsdoc
 /// @function			is_between[_ex](val, lower_bound, upper_bound)
 /// @description		test if a value is between lower and upper bounds
 /// @param {real/int} value
@@ -12,7 +12,7 @@ Test, if the specified `value` is between the `lower_bound` and the `upper_bound
 ```
 
 ## is_any_of
-```JS
+```jsdoc
 /// @function			is_any_of(val, ...)
 /// @description		Specify any number of parameters after "val".
 ///				Determines if val is equal to any of them.
@@ -25,7 +25,7 @@ Test, if the specified `value` is between the `lower_bound` and the `upper_bound
 Gets, how many % `value` is of `total`.<br/>
 `percent` returns the full value (Example: val 30, total 50 -> returns 60(%)) and<br/>
 `percent_mult` returns a multiplier for the value, so `0.6` instead of `60`.
-```JS
+```jsdoc
 /// @function		percent(val, total)
 /// @description	Gets, how many % "of" is of "total"
 /// @param {real} val	The value
@@ -36,7 +36,7 @@ Gets, how many % `value` is of `total`.<br/>
 ## is_child_of
 GameMaker's `object_is_ancestor` has a little flaw: It returns `false` if the object _is exactly the ancestor_. If you test `object_is_ancestor(myGameObject, myGameObject)` you receive `false` because it is not _derived_ from `myGameObject`.<br/>
 This function here will return true in this case (and also uses `object_is_anchestor`, so you get the same results, except that the case `child==parent` also returns `true`).
-```JS
+```jsdoc
 /// @function					is_child_of(child, parent)
 /// @description				True, if the child is exactly parent type or derived from it
 /// @param {object_index} child
@@ -53,7 +53,7 @@ Executes the specified `func` after a waiting time of `delay` frames.
 
 See [[abort() vs finish()]], if you are unsure, what that means.
 
-```JS
+```jsdoc
 /// @function		run_delayed[_ex](owner, delay, func, data = undefined)
 /// @description	Executes a specified function in <delay> frames from now.
 ///			Behind the scenes this uses the __animation_empty function which
@@ -68,13 +68,13 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 ```
 
 ## method_exists<br/>invoke_if_exists
-```js
+```jsdoc
 /// @function 		method_exists(_instance, _method)
 /// @description 	Checks, whether a method with the specified name exists in _instance
 /// @returns {bool}	True, if a method with that name exists, otherwise false
 ```
 
-```js
+```jsdoc
 /// @function 		invoke_if_exists(_instance, _method, ...)
 /// @description 	Invoke the method, if it exists, with all arguments specified after the
 ///			_instance and _method arguments.
@@ -84,7 +84,7 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 ```
 
 ## with_tag
-```js
+```jsdoc
 /// @function 		with_tag(_tag, _func, _data = undefined)
 /// @description 	Executes the specified function for all object instances that are tagged
 ///			with the specified tag.
