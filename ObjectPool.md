@@ -13,7 +13,7 @@ GameMaker helps us here natively with its mechanic to "activate/deactivate" obje
 There are two main methods, which will simply replace every `instance_create_layer` and `instance_destroy` calls in your game. That's all you need to do. Just replace the methods used and your objects are pooled.
 
 ## pool_get_instance
-This is the replacement for `instance_create_layer` and `instance_create_depth`.\
+This is the replacement for `instance_create_layer` and `instance_create_depth`.
 
 ```js
 pool_get_instance(pool_name, object, layer_or_depth_if_new)
@@ -49,7 +49,7 @@ The answer is quite simple: The object pools of `raptor` utilize two callback fu
 ## onPoolActivate
 This callback is invoked every time, an object is taken out of a pool, _even when a new object is created._\
 So, for pooled object, you put your initialization code in this function, and all is good.
-The exact timing of this callback is "just after it has been activated or created", it is already in the scene when this runs.\
+The exact timing of this callback is "just after it has been activated or created", it is already in the scene when this runs.
 
 These values are applied to the object by default, _before_ `onPoolActivate` gets invoked:\
 The `x` and `y` position of the object requesting this object from the pool. So, if you player object requests a new bullet from the pool it will by default be placed at the player object's position. That's why you may want to adjust that in your `onPoolActivate` callback.\
@@ -57,7 +57,7 @@ If the requesting object can't be determined (`self` does not point to an object
 
 > [!IMPORTANT]
 > `onPoolActive` also gets called, when a new instance is created!\
-> This makes the function a complete _replacement_ of everything, you would have done in the `Create` event of non-pooled objects.
+> This makes the function a complete _replacement_ of everything, you would have done in the `Create` event of non-pooled objects.\
 > Just do your "Create" in this function.
 
 Here's an example:
