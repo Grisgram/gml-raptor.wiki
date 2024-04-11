@@ -46,6 +46,12 @@ But of course, there's more. Because at the moment, we have taken one very impor
 
 The answer is quite simple: The object pools of `raptor` utilize two callback functions: `onPoolActivate` and `onPoolDeactivate` which you implement in your create event of the object.
 
+| Callback | Replaces | Invoked when |
+|---|---|---|
+|`onPoolActivate`|`Create`|Object is created OR reactivated from pool|
+|`onPoolDeactivate`|`Destroy`|Object is removed from the scene|
+
+
 ## onPoolActivate
 This callback is invoked every time, an object is taken out of a pool, _even when a new object is created._\
 So, for pooled object, you put your initialization code in this function, and all is good.
