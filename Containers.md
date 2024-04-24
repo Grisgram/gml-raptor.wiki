@@ -1,5 +1,5 @@
 ### You are here:
-[[Base Controls]] - ✔`Containers` - [[Tooltips]] - [[Clickables]] - [[ListBox]] - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
+[[Base Controls]] - ✔`Containers` - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[ListBox]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
 
 ---
 
@@ -41,4 +41,4 @@ To configure the look & feel of the window, it offers these variable definitions
 ---
 
 ### You are here:
-[[Base Controls]] - ✔`Containers` - [[Tooltips]] - [[Clickables]] - [[ListBox]] - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
+[[Base Controls]] - ✔`Containers` - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[ListBox]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
