@@ -18,7 +18,7 @@ The _ListBox_ adds these Variable Definitions:\
 |`sorting`|Sort the items _ascending_ or _descending_ based on their text or do not sort them at all|
 |`wheel_scroll_lines`|The number of items the list shall scroll when the user uses the mouse wheel|
 |`max_items_shown`|Defines the maximum height of the dropdown.<br/>If more items are added, a scrollbar gets displayed|
-|`items`|An array of items. They must follow this pattern: `value:text`<br/>Example: `["en:English", "de:German"]`<br/>The part before the ":" colon will be the _valuemember_, and the second part will be the _displaymember_.<br/>This can be a LG string, like: `"de:=settings/languages/german"`|
+|`items`|An array of items. They must follow this pattern: `value:text`<br/>Example: `["en:English", "de:German"]`<br/>The part before the ":" colon will be the _valuemember_, and the second part will be the _displaymember_.<br/>This can be a LG string, like: `"de:=settings/languages/german"`<br/>Here is a small example, how a language-select box could look like when you use scribble texts with icons:<br/>![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a92b4be2-c618-480a-8a02-9f7b35f51ac7)<br/>This list has been created with this _items_ array:<br/>`["de:[ci_white][sprLG_de][/] Deutsch","en:[ci_white][sprLG_en][/] English"]`|
 |`selected_index`|The currently selected index in the list. Settings this at design time lets you pre-select a specific item|
 
 ---
