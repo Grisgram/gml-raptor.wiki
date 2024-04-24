@@ -3,7 +3,7 @@
 
 ---
 
-## The ListBox Control
+## ListBox
 
 ---
 
