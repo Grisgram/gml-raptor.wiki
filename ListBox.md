@@ -30,7 +30,7 @@ To manage the contents of your ListBox, you have several choices, like:
 No matter, which way you choose in your game, these are the functions, that allow you to modify the list contents:
 
 ### add_item
-The most comfortable way to add something to list, because you may cleanly supply a displaymember and a valuemember, without any "value:string" tricks.
+The most comfortable way to add something to the list, because you may cleanly supply a displaymember and a valuemember, without any "value:string" tricks.
 ```js
 /// @function add_item(_displaymember, _valuemember)
 /// @description Adds a new item to the list
