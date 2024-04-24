@@ -30,5 +30,5 @@ This object is the _base of all controls_. All the variable definitions you see 
 
 ---
 
-> [!NOTE]
-> You are here: ✔`Base Controls` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
+### You are here:
+✔`Base Controls` - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[ListBox]] - [[InputBox]] - [[Mouse Cursor]] - [[ControlTree]]
