@@ -4,7 +4,7 @@
 ---
 
 ## ListBox
-This is a dropdown list, that lets the user select one item. It is fully [[LG|LG Localization]] compatible and takes care of the length. If the text does not fit into the ListBox, it adds ellipsis (...) characters and a tooltip, which shows the full text.
+This is a dropdown list, that lets the user select one item. It is fully [[LG|LG Localization]] compatible and takes care of the text length. If the text does not fit into the ListBox, it adds ellipsis (...) characters and a tooltip, which shows the full text.
 
 The _ListBox_ adds these Variable Definitions:\
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/25d50dde-7500-4158-9d65-5cd4e00a6365)
