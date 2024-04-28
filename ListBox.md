@@ -7,10 +7,11 @@
 This is a dropdown list, that lets the user select one item. It is fully [[LG|LG Localization]] compatible and takes care of the text length. If the text does not fit into the ListBox, it adds ellipsis (...) characters and a tooltip, which shows the full text.
 
 The _ListBox_ adds these Variable Definitions:\
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/25d50dde-7500-4158-9d65-5cd4e00a6365)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/62b71cd9-99fa-46ce-8581-c14a2d7a62de)
 
 |||
 |---|---|
+|`list_style`|You may choose between `listbox_style.dropdown` and `listbox_style_listview`.<br/>The latter does not offer a box with an arrow, it displays only the panel of the list:<br/>|
 |`down_arrow_sprite`|You may change the sprite used to display the down-arrow.<br/>Look at the default sprite to know, how to design it and take care of the _origin_ of the sprite!|
 |`on_list_openeing`<br/>`on_list_opened`<br/>`on_list_closed`|Callbacks for the events, when the user interacts with the ListBox.<br/>**NOTE:** You may fill the `items` array in the `on_list_opening` callback too. You don't have to prefill it at design time.|
 |`on_item_selected`|The most important callback.<br/>Gets invoked, when the User selected an item from the list.<br/>The callback receives _two arguments_:<br/>The `valuemember` and the `displaymember` of the item|
