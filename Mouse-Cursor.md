@@ -29,7 +29,22 @@ Set a different cursor to use. `raptor` comes with predefined sprites for pointi
 /// @param {enum}	_mouse_cursor_sizing	Optional. If type is sizing, use one of these enum values:
 ///						mouse_cursor_sizing.we, ns, nwse or nesw 
 ///						These enums are named similar to GameMaker's mouse cursors
+set_cursor = function(_mouse_cursor_type, _mouse_cursor_sizing = 0) {
 ```
+
+### set_cursor_custom
+```js
+/// @function set_cursor_custom(_cursor_sprite)
+/// @description	Sets any custom sprite to be the mouse cursor sprite.
+///			This will also set "mouse_cursor_type.pointer".
+///			To reset to the default pointer cursor, invoke set_cursor(mouse_cursor_type.pointer).
+/// @param {sprite_index} _cursor_sprite	The sprite to set as the active mouse cursor
+set_cursor_custom = function(_cursor_sprite) {
+```
+
+### Why are there two different Mouse Cursor sprites?
+This is simply because I wanted to give you a comfortable way to create an _animated mouse cursor_ for your game. While the sprite with the sizing arrows will not be animated in most situations, there are many games that have at least a little animation on the default mouse cursor.\
+That's why they are seperated. The _arrow_ received its own sprite to be easily replaceable with an animated version.
 
 ## MouseCursorCompanion
 A `MouseCursorCompanion` is a second object you can attach to the MouseCursor. It will be displayed at the right side, vertically centered, of the MouseCursor. You may know this from Windows, it's called "Background activity" there, in older Windows versions, there has often been a small hourglass displayed next to the cursor, or some loading animation to signal the user, that there's something going on in the background.<br/>
@@ -55,6 +70,7 @@ Im games, however, we can use this in drag & drop operations to signal with some
 ///			the companion than the one set in the variable definition.
 /// @param {enum}	_companion_sprite	create a companion and assign the _sprite to it
 /// @param {enum}	_type			Optional. By default undefined. 
+set_companion = function(_companion_sprite, _type = undefined) {
 ```
 
 ### clear_companion
@@ -62,6 +78,7 @@ Im games, however, we can use this in drag & drop operations to signal with some
 /// @function 	clear_companion(reset_blend_color = true)
 /// @param {enum}	reset_blend_color 	True by default. If you had image_blend active, 
 ///						this resets to c_white.
+clear_companion = function(reset_blend_color = true) {
 ```
 
 ### destroy
@@ -69,6 +86,7 @@ Im games, however, we can use this in drag & drop operations to signal with some
 /// @function 	destroy()
 /// @description	Destroy the instance, set MOUSE_CURSOR to undefined and
 ///			set the window cursor back to cr_default
+destroy = function() {
 ```
 
 ---
