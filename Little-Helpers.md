@@ -9,6 +9,8 @@ Test, if the specified `value` is between the `lower_bound` and the `upper_bound
 /// @param {real/int} lower_bound
 /// @param {real/int} upper_bound
 /// @returns {bool} y/n
+function is_between(val, lower_bound, upper_bound) {
+function is_between_ex(val, lower_bound, upper_bound) {
 ```
 
 ## is_any_of
@@ -19,6 +21,7 @@ Test, if the specified `value` is between the `lower_bound` and the `upper_bound
 /// @param {any} val	The value to find
 /// @param {any} ...	List of values to search
 /// @returns {bool}	y/n
+function is_any_of(...) {
 ```
 
 ## percent<br/>percent_mult
@@ -31,6 +34,8 @@ Gets, how many % `value` is of `total`.<br/>
 /// @param {real} val	The value
 /// @param {real} total	100%
 /// @returns {real}	How many % of total is val. Example: val 30, total 50 -> returns 60(%)
+function percent(val, total) {
+function percent_mult(of, total) {
 ```
 
 ## is_child_of
@@ -42,6 +47,7 @@ This function here will return true in this case (and also uses `object_is_anche
 /// @param {object_index} child
 /// @param {object} parent
 /// @returns {bool}
+function is_child_of(child, parent) {
 ```
 
 ## run_delayed<br/>run_delayed_ex<br/>run_delayed_exf
@@ -65,6 +71,9 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 /// @param {int} delay		Number of frames to wait
 /// @param {func} func		The function to execute
 /// @param {struct} data	An optional data struct to be forwarded to func. Defaults to undefined.
+function run_delayed(owner, delay, func, data = undefined) {
+function run_delayed_ex(owner, delay, func, data = undefined) {
+function run_delayed_exf(owner, delay, func, data = undefined) {
 ```
 
 ## method_exists<br/>invoke_if_exists
@@ -72,6 +81,7 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 /// @function 		method_exists(_instance, _method)
 /// @description 	Checks, whether a method with the specified name exists in _instance
 /// @returns {bool}	True, if a method with that name exists, otherwise false
+function method_exists(_instance, _method) {
 ```
 
 ```js
@@ -81,6 +91,7 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 ///			NOTE: GameMaker supports a maximum of 16 arguments, 2 are already used for
 ///			_instance and _method, so this leaves a maximum of 14 arguments for your call
 /// @returns {any} 	The return value of the method or undefined, if the method does not exist
+function invoke_if_exists(_instance, _method) {
 ```
 
 ## with_tag
@@ -92,4 +103,25 @@ See [[abort() vs finish()]], if you are unsure, what that means.
 ///			the code IN the function will run in the scope of the instance!
 ///			You may also specify any _data object to be sent into each of 
 ///			the invoked functions
+function with_tag(_tag, _func, _data = undefined) {
+```
+
+## collider_first
+```js
+/// @function collider_first()
+/// @description Checks, if this is the first collision between self and other
+///		 (means: there has not been the same collision in the previous frame),
+///		 and returns true, if that's the case.
+///		 The function has no arguments, as it uses "self" and "other", like you
+///		 would, when coding in the collision event
+function collider_first() {
+```
+
+## construct_or_invoke
+```js
+/// @function construct_or_invoke(_script, args...)
+/// @description Tries to create the specified function (succeeds, if it is a constructor),
+///		 and if that fails, just invokes it and returns the result.
+///		 All arguments you specify are sent to the function.
+function construct_or_invoke(_script, ...) {
 ```
