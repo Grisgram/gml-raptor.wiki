@@ -21,7 +21,7 @@ function is_between_ex(val, lower_bound, upper_bound) {
 /// @param {any} val	The value to find
 /// @param {any} ...	List of values to search
 /// @returns {bool}	y/n
-function is_any_of(...) {
+function is_any_of(val1, val2, val3, ) {
 ```
 
 ## percent<br/>percent_mult
@@ -123,5 +123,5 @@ function collider_first() {
 /// @description Tries to create the specified function (succeeds, if it is a constructor),
 ///		 and if that fails, just invokes it and returns the result.
 ///		 All arguments you specify are sent to the function.
-function construct_or_invoke(_script, ...) {
+function construct_or_invoke(_script, arg1, arg2, arg3,) {
 ```
