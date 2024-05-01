@@ -30,12 +30,12 @@ Gets, how many % `value` is of `total`.<br/>
 `percent_mult` returns a multiplier for the value, so `0.6` instead of `60`.
 ```js
 /// @function		percent(val, total)
-/// @description	Gets, how many % "of" is of "total"
+/// @description	Gets, how many % "val" is of "total"
 /// @param {real} val	The value
 /// @param {real} total	100%
 /// @returns {real}	How many % of total is val. Example: val 30, total 50 -> returns 60(%)
 function percent(val, total) {
-function percent_mult(of, total) {
+function percent_mult(val, total) {
 ```
 
 ## is_child_of
@@ -131,4 +131,25 @@ function collider_cleanup() {
 ///		 and if that fails, just invokes it and returns the result.
 ///		 All arguments you specify are sent to the function.
 function construct_or_invoke(_script, arg1, arg2, arg3,) {
+```
+
+## struct_join<br/>struct_join_into
+```js
+/// @function		struct_join(structs...)
+/// @description	Joins two or more structs together into a new struct.
+///			NOTE: This is NOT a deep copy! If any struct contains other struct
+///			references, they are simply copied, not recursively converted to new references!
+///			ATTENTION! No static members can be transferred! Best use this for data structs only!
+/// @param {struct...} any number of structs to be joined together
+function struct_join(structs) {
+```
+
+```js
+/// @function		struct_join_into(target, sources...)
+/// @description	Integrate all source structs into the target struct by copying
+///			all members from source to target.
+///			NOTE: This is NOT a deep copy! If source contains other struct
+///			references, they are simply copied, not recursively converted to new references!
+///			ATTENTION! No static members can be transferred! Best use this for data structs only!
+function struct_join_into(target, sources) {
 ```
