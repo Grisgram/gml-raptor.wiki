@@ -106,7 +106,7 @@ function invoke_if_exists(_instance, _method) {
 function with_tag(_tag, _func, _data = undefined) {
 ```
 
-## collider_first
+## collider_first<br/>collider_cleanup
 ```js
 /// @function collider_first()
 /// @description Checks, if this is the first collision between self and other
@@ -116,6 +116,17 @@ function with_tag(_tag, _func, _data = undefined) {
 ///		 would, when coding in the collision event
 function collider_first() {
 ```
+
+```js
+/// @function collider_cleanup()
+/// @description This function is called in the "Room End" event of the RoomController.
+///		 It removes all cached results for the instance getting destroyed.
+function collider_cleanup() {
+```
+
+> [!IMPORTANT]
+> The `collider_cleanup` function has to go through all registered collisions, that occurred during the entire room lifetime.<br/>
+> If you have many many many collisions (speaking of many thousands), consider doing a clean up now and then to reduce memory load.
 
 ## construct_or_invoke
 ```js
