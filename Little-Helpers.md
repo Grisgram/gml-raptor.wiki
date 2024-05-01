@@ -1,7 +1,7 @@
 This is a group of helper functions that did not fit anywhere else and are too few (and too small) to get their own script for each.
 
 ## is_between<br/>is_between_ex
-Test, if the specified `value` is between the `lower_bound` and the `upper_bound`, where<br/>`is_between` tests the range `including` both bounds, and<br/> `is_between_ex` tests `excluding` both bounds.
+Test, if the specified `value` is between the `lower_bound` and the `upper_bound`, where<br/>`is_between` tests the range _including_ both bounds, and<br/> `is_between_ex` tests _excluding_ both bounds.
 ```js
 /// @function			is_between[_ex](val, lower_bound, upper_bound)
 /// @description		test if a value is between lower and upper bounds
