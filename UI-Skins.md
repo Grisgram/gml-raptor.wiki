@@ -139,7 +139,7 @@ In case, you don't know, what `.pdn` files are, these are done with [paint.net](
 
 As an overview, here are the sprites contained in the default skin:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/41dc81f4-c778-413e-b64e-5e9926b9d92c)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/0d7de785-0fc0-4846-b084-59cb7fbbcbba)
 
 
 ## Extending skins with new objects
