@@ -44,7 +44,7 @@ It is used to manage all known skins and offers methods to switch, add, remove o
 ```
 
 ### Access the currently active skin
-Similar to the `APP_THEME` macro, there is an `APP_SKIN` macro available, which points to the _instance_ of the active skin. 
+Similar to the `THEME` macro, there is a `SKIN` macro available, which points to the _instance_ of the active skin. 
 
 ## The UiSkin class
 As you can see in the `DefaultSkin` class, you received with the project template in the `_gml_raptor_ui_/skins` folder, this is a simple, straightforward class, which just holds a ds_map, that assigns a `struct` to each control type.
