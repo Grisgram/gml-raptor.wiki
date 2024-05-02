@@ -67,28 +67,45 @@ In addition to them, there is also an `APP_THEME` macro available, which points 
 ## The UiTheme class
 As you can see in the `DefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds some color values:
 ```js
-function DefaultTheme() : UiTheme("default") constructor {
+function DefaultTheme(_name = "default") : UiTheme(_name) constructor {
 
-	main	= CI_GLOBAL_MAIN;
-	bright	= CI_GLOBAL_BRIGHT;
-	dark	= CI_GLOBAL_DARK;
-	accent	= CI_GLOBAL_ACCENT;
+	// "Your" colors
+	main		= CI_GLOBAL_MAIN;
+	bright		= CI_GLOBAL_BRIGHT;
+	dark		= CI_GLOBAL_DARK;
+	accent		= CI_GLOBAL_ACCENT;
 
-	white	= CI_GLOBAL_WHITE;
-	black	= CI_GLOBAL_BLACK;
-	shadow	= CI_GLOBAL_SHADOW;
+	// Greyscales
+	white		= CI_GLOBAL_WHITE;
+	black		= CI_GLOBAL_BLACK;
+	shadow		= CI_GLOBAL_SHADOW;
+
+	// UI controls
+	control_back	= CI_GLOBAL_CONTROL_BACK;
+	control_dark	= CI_GLOBAL_CONTROL_DARK;
+	control_bright	= CI_GLOBAL_CONTROL_BRIGHT;
+	control_text	= CI_GLOBAL_CONTROL_TEXT;
+	window_back	= CI_GLOBAL_WINDOW_BACK;
+	window_focus	= CI_GLOBAL_WINDOW_FOCUS;
 
 }
 ```
 
-However, if you prefer to set your colors through method calls instead of assigning variables, it also offers two methods:
+However, if you prefer to set your colors through method calls instead of assigning variables, it also offers methods for each theme region:
 ```js
 /// @function set_colors(_main, _bright, _dark, _accent)
 /// @description Set the four "colorful" values of a theme in one go.
+static set_colors = function(_main, _bright, _dark, _accent) {
 ```
 ```js
 /// @function set_grayscales(_white, _black, _shadow)
-/// @description Set the three "grayscale" values of a theme in one go.
+/// @description Set the three "greyscale" values of a theme in one go.
+static set_grayscales = function(_white, _black, _shadow) {
+```
+```js
+/// @function set_control_colors(_control_back, _dark, _bright, _text, _window_back, _window_focus)
+/// @description Set the "ui controls" values of a theme in one go.
+static set_control_colors = function(_control_back, _dark, _bright, _text, _window_back, _window_focus) {
 ```
 
 ### The DefaultTheme
