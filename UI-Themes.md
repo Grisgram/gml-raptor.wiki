@@ -61,7 +61,7 @@ It is used to manage all known themes and offers methods to switch, add, remove 
 
 ### Access the currently active theme
 You have seen the `THEME_*` macros above, which let you access the predefined colors directly.<br/>
-In addition to them, there is also an `ACTIVE_THEME` macro available, which points to the _instance_ of the active theme. So you can access any custom added colors of the active theme through `THEME.your_color`. This also _works in variable definitions_ of your objects (see the last chapter at the bottom of this page).
+In addition to them, there is also an `THEME` macro available, which points to the _instance_ of the active theme. So you can access any custom added colors of the active theme through `THEME.your_color`. This also _works in variable definitions_ of your objects (see the last chapter at the bottom of this page).
 
 
 ## The UiTheme class
@@ -123,16 +123,15 @@ However, keep in mind, that for each color, there's also a global variable defin
 When you look at the default values of the variable definitions of a control, you can see, that the `THEME_*` macros are used a lot here to settle default colors on controls.
 
 Here is a small example:<br/>
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/24ced421-8649-46c1-b317-557aa8c55811)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/ff154550-ea0a-42e2-b008-c6fa5294a17d)
 
 This means, GameMaker is capable of interpreting at least macro definitions in variables of type "Colour". This means, we can use our extended colors in these variable definitions, too.
 
-Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `ACTIVE_THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
+Even without defining a new global variable for it, because the `UiThemeManager` also offers this global macro for us: `THEME`, which is a reference to the _theme instance_, that is currently active!<br/>
 So, even if we don't want to create a global macro + variable for each extended color, it is still usable here!
 
 This image is taken from a game of mine:
-
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/15c00c06-5ef6-400c-9a44-149498e7a2a0)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/424ca91a-863c-47a0-8b31-276779eb642a)
 
 The theme (at least a part of it, to keep the text smaller here), looks like this:
 ```js
