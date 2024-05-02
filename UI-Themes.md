@@ -131,7 +131,7 @@ Even without defining a new global variable for it, because the `UiThemeManager`
 So, even if we don't want to create a global macro + variable for each extended color, it is still usable here!
 
 This image is taken from a game of mine:
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/424ca91a-863c-47a0-8b31-276779eb642a)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/c07283fd-de64-4e68-bc92-48efe36f193a)
 
 The theme (at least a part of it, to keep the text smaller here), looks like this:
 ```js
