@@ -19,18 +19,22 @@ These colors define your theme, the default RGB values shown are raptor's defaul
 
 |Color name|Default RGB|Description|
 |---|---|---|
-|*Your CI colors*|||
-
-
-|`THEME_MAIN`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/179abf66-d6b2-4768-a337-8f972d468448) #6969E5|The main color of your theme, the main CI (corporate identity) color|
-|`THEME_BRIGHT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/1e2e5ffd-23e7-440f-bbe5-cc5ebc8427bd) #8787FF|A brighter version of the `main` color|
-|`THEME_DARK`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/7a58e3dc-89b7-4037-9d96-634337ec7b7d) #4B4BA5|A darker version of the `main` color|
-|`THEME_ACCENT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8d7e3795-a1e5-4bd3-be51-215da508befc) #AA11FF|An accent color (mostly a bit brighter than `main`,<br/>if you want to highlight something in your text)|
-|*Greyscales*|||
-|`THEME_WHITE` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9c034c66-2512-4945-a121-f448b6451d52) #FAFAFA|The color to use for white|
-|`THEME_BLACK` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/61eb19d1-9e74-43bb-bd92-1a06b03e770e) #070707|The color to use for black|
-|`THEME_SHADOW`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a8685302-5aa9-4396-8bb9-63de88383ba9) #808080|Shadow color|
-|*UI controls*|||
+|**Your CI colors**|||
+|`THEME_MAIN`  | ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/179abf66-d6b2-4768-a337-8f972d468448) `#6969E5`|The main color of your theme, the main CI (corporate identity) color|
+|`THEME_BRIGHT`| ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/1e2e5ffd-23e7-440f-bbe5-cc5ebc8427bd) `#8787FF`|A brighter version of the `main` color|
+|`THEME_DARK`  | ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/7a58e3dc-89b7-4037-9d96-634337ec7b7d) `#4B4BA5`|A darker version of the `main` color|
+|`THEME_ACCENT`| ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/8d7e3795-a1e5-4bd3-be51-215da508befc) `#AA11FF`|An accent color (mostly a bit brighter than `main`,<br/>if you want to highlight something in your text)|
+|**Greyscales**|||
+|`THEME_WHITE` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9c034c66-2512-4945-a121-f448b6451d52) `#FAFAFA`|The color to use for white|
+|`THEME_BLACK` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/61eb19d1-9e74-43bb-bd92-1a06b03e770e) `#070707`|The color to use for black|
+|`THEME_SHADOW`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a8685302-5aa9-4396-8bb9-63de88383ba9) `#808080`|Shadow color|
+|**UI controls**|||
+|`THEME_CONTROL_DARK`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/af558cc3-84e4-46e1-a5e9-f1f2e00a8168) `#A0A0A0`|Dark control color|
+|`THEME_CONTROL_BACK`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/ba196561-403f-43d2-bbd7-066f6018bf9b) `#C0C0C0`|Control background color|
+|`THEME_CONTROL_BRIGHT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/b04dd939-db47-49ea-80e8-8f6ddcd103ce) `#E0E0E0`|Light control color|
+|`THEME_CONTROL_TEXT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/61eb19d1-9e74-43bb-bd92-1a06b03e770e) `#070707`|Text color|
+|`THEME_WINDOW_BACK`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9c034c66-2512-4945-a121-f448b6451d52) `#FAFAFA`|Window background color|
+|`THEME_WINDOW_FOCUS`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/c6041d5b-f67a-4d61-9169-7399075a95a3) `#4080FF`|Window focus border|
 
 # The UiThemeManager
 One instance of this class is created at game startup for you. You can reach it through the global `UI_THEMES` macro.<br/>
