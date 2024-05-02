@@ -13,20 +13,22 @@ Use themes, create a [SPOT](https://en.wikipedia.org/wiki/Single_source_of_truth
 ## Colors of a theme
 You can access each color of the active theme through global `#macros` (the very left column in the table below). Due to the fact, that behind these macros, global variables are defined, you can even use these names in the `variable definitions` of your objects (in fact, all the raptor UI controls do exactly that to align with the current theme).
 
-If you do not set any theme, there's always the `default` theme (or _global_ theme, if you prefer) active in your game. In the [[Example Project]], theming is demonstrated. You can switch there between two themes in the demo.
+If you do not set any theme, there's always the `default` theme (or _global_ theme, if you prefer) active in your game. In the [[Example Project]], theming is demonstrated. You can switch there between several themes in the demo.
 
 These colors define your theme, the default RGB values shown are raptor's default theme colors:
 
 |Color name|Default RGB|Description|
 |---|---|---|
-|`APP_THEME_MAIN`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/832bf9fb-8b5e-47a1-83b2-40d9cd628674) #4080FF|The main color of your theme, the main CI (corporate identity) color|
-|`APP_THEME_BRIGHT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/e48fc3b9-4066-4974-b60d-9cd448bd5f41) #60AAFF|A brighter version of the `main` color|
-|`APP_THEME_DARK`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/373b79c5-d6a4-4e78-b458-eaf8522f4335) #3060DD|A darker version of the `main` color|
-|`APP_THEME_ACCENT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/85dda462-34be-4513-8ca3-340c91ae1e89) #8080FF|An accent color (mostly a bit brighter than `main`,<br/>if you want to highlight something in your text)|
-|||
-|`APP_THEME_WHITE` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9c034c66-2512-4945-a121-f448b6451d52) #FAFAFA|The color to use for white|
-|`APP_THEME_BLACK` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/61eb19d1-9e74-43bb-bd92-1a06b03e770e) #070707|The color to use for black|
-|`APP_THEME_SHADOW`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a8685302-5aa9-4396-8bb9-63de88383ba9) #808080|Shadow color|
+|*Your CI colors*|||
+|`THEME_MAIN`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/832bf9fb-8b5e-47a1-83b2-40d9cd628674) #4080FF|The main color of your theme, the main CI (corporate identity) color|
+|`THEME_BRIGHT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/e48fc3b9-4066-4974-b60d-9cd448bd5f41) #60AAFF|A brighter version of the `main` color|
+|`THEME_DARK`  |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/373b79c5-d6a4-4e78-b458-eaf8522f4335) #3060DD|A darker version of the `main` color|
+|`THEME_ACCENT`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/85dda462-34be-4513-8ca3-340c91ae1e89) #8080FF|An accent color (mostly a bit brighter than `main`,<br/>if you want to highlight something in your text)|
+|*Greyscales*|||
+|`THEME_WHITE` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/9c034c66-2512-4945-a121-f448b6451d52) #FAFAFA|The color to use for white|
+|`THEME_BLACK` |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/61eb19d1-9e74-43bb-bd92-1a06b03e770e) #070707|The color to use for black|
+|`THEME_SHADOW`|![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a8685302-5aa9-4396-8bb9-63de88383ba9) #808080|Shadow color|
+|*UI controls*|||
 
 # The UiThemeManager
 One instance of this class is created at game startup for you. You can reach it through the global `UI_THEMES` macro.<br/>
