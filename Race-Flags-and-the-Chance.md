@@ -1,17 +1,17 @@
 Each _race table_ has a property `loot_count`. It defines _how many_ items will drop when this table is queried.<br/>
-Each _race entry_ in a table has three flags, `enabled`, `always` and `unique`, as well as a `chance` value.
+Each _item_ in a table has three flags, `enabled`, `always` and `unique`, as well as a `chance` value.
 
-`loot_count` is an integer value and should be zero or greater. It is undefined (not tested and makes no sense) if you set this to a negative value.<br/>
+`loot_count` is an integer value and should be zero or greater. It is undefined (not tested and makes no sense) if you set this to a negative value.\
 The `flags` are booleans, which means in terms of a json file, `1 = true` and `0 = false`.
 
 Even though race tables are created through a json config file, they are all but read-only!<br/>
 `Race` is _designed for manipulating these tables at runtime_.
 
-There is a `get...` and a `set...` function for each single entry, property, or value a race table contains.
-
 ## loot\_count
 Defines how many items will drop from this table when it is queried.<br/>
-**NOTE:** This may not be true, if several items with the flag `always = 1` are in the table! See below at the `always` documentation.
+>[!NOTE]
+> **NOTE:** This value may be exceeded, if several items with the flag `always = 1` are in the table!\
+> See below at the `always` documentation.
 
 ## enabled
 Any item in a race table can be `enabled` or `disabled`.<br/>
