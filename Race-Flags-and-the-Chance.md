@@ -22,6 +22,15 @@ Say, you build a loot table of all weapons in your game (or all armor, or even a
 So, you will very likely have `attributes` on all those items. Two of them might read `area_min_level` and `area_max_level` which define in what level range this item can drop.<br/>
 When calculating loot after a monster has been slain, you loop through the table and set all items to `enabled = 1` where their `area_min_level` and `area_max_level` covers the area level of the current region where your player is, and you set all others to `enabled = 0` and voilá: You can be sure the player _cannot_ find that legendary weapon in this poor rabbit!
 
+Here's a short code example, how this could look in your code. Details about all this are explained in detail later, just keep on reading!
+```js
+var subset = race.tables.monster_loot.filter_items()
+    .for_attribute(function(a) { 
+        return is_between(current_area_level, a.area_min_level, a.area_max_level); 
+    })
+    .execute();
+```
+
 This example works 1:1 if you create random maps or want to spawn random monsters in a dungeon/an area. In a race-organized game, you will have one or more race tables containing monsters, treasures, etc. So, when creating the level, you enable/disable all monsters and treasures whose area_level fits (or does not fit) the area level you are generating. With a simple loop, you can generate entire random worlds with only a handful of race tables.
 
 ## always
