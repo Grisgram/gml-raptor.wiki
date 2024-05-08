@@ -10,7 +10,7 @@ Even though race tables are created through a json config file, they are all but
 ## loot\_count
 Defines how many items will drop from this table when it is queried.<br/>
 >[!NOTE]
-> **NOTE:** This value may be exceeded, if several items with the flag `always = 1` are in the table!\
+> This value may be exceeded, if several items with the flag `always = 1` are in the table!\
 > See below at the `always` documentation.
 
 ## enabled
