@@ -128,7 +128,7 @@ You can see here:
 * There is only one entry for each "type of field" in the dungeon
 * Except for the _trap_, all items are set to `always = 1`, which means, each dungeon will contain at least one of each type
 * _ExitField_ and _AnvilField_ (the repair station) are in addition set to `unique = 1`, so each level will contain exactly _one_ exit field and _one_ repair station
-* Then, instead of adding all possible enemies, traps and spawns to this table (which would end up in a huge load of _chance_ values to balance, I simply added _three reference tables_, one for each spawn (monsters, traps and treasures)
+* Then, instead of adding all possible enemies, traps and spawns to this table (which would end up in a huge load of _chance_ values to balance), I simply added _three reference tables_, one for each spawn (monsters, traps and treasures)
 * This way, it way easy to set and balance chances for the level: mostly it will be monsters (chance 35), followed by treasures (chance 25) and finally traps (chance 10) have the least chance of appearing, as those are quite deadly elements in the dungeon
 
 <details>
