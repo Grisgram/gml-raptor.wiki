@@ -27,8 +27,8 @@ More information about that can be found in the [[Race Functions]] page.
 
 ## Custom named attributes
 Race supports adding custom attributes to each item in a table.\
-This struct must be named `attributes`. You may put any data you need into this.
-You can assign any value or datatype to an attribute, even methods (at runtime)!<br/>
+This struct must be named `attributes`. You may put any data you need into this.\
+You can assign any value or datatype to an attribute, even methods (at runtime)!
 	
 Here is an example of what it looks like to create custom attributes in the json file:
 ```json
