@@ -124,7 +124,7 @@ race.add_table(new RaceTable("loot", {
 ```
 
 Alternatively, you can use the `RaceItem` class, which makes this a bit more compact:
-In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a [null-drop](https://github.com/Grisgram/gml-raptor/wiki/Race-File-Specifications#null-drops-no-drop) to the table.
+In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a [[null-drop|Race-File-Specifications#null-drops-no-drop]] to the table.
 ```js
 race.add_table(new RaceTable("loot", {
 	loot_count: 1,
@@ -138,7 +138,7 @@ race.add_table(new RaceTable("loot", {
 }));		
 ```
 
-In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a null-drop to the table.
+In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a [[null-drop|Race-File-Specifications#null-drops-no-drop]] to the table.
 
 ## Manipulating item states
 
