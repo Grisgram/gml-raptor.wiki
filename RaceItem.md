@@ -2,7 +2,7 @@ When you query a table either on the Race object through `race.query_table(table
 
 The reason, why the result is a struct and not an array is simple:\
 It allows you to supply this result to _any Race function, taking an item subset as argument_!\
-Examples are the item filters and all `set_all_*` functions, a table has to offer. Those functions make no difference between the items _in_ a table or a supplied subset of them.
+Examples are the [[ Race Item Filters]] and all `set_all_*` functions, a table has to offer. Those functions make no difference between the items _in_ a table or a supplied subset of them.
 
 ## The RaceItem class
 |Property|Description|
