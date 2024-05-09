@@ -88,6 +88,7 @@ Invoke the constructor, give the table a name and supply the _table_struct_.
 > The table struct given, _must match the [[Race File Specifications]]_, so it must have:
 > * a `loot_count` member
 > * an `items: { }` struct
+> * after creating it, add it to Race through `race.add_table(...)`
 ```js
 /// @func RaceTable(_name, _table_struct)
 function RaceTable(_name = "", _table_struct = undefined) constructor {
