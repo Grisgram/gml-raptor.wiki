@@ -82,17 +82,28 @@ static execute = function() {
 ## Example
 Here is an example for a query to a table that contains monsters. Only _beast_ and _undead_ monsters shall appear in that imaginary level. To avoid clustering of too many monsters of the same type, they all shall have a maximum chance of 100, and, if they are _elite_ monsters, their level must be _20 or less_.
 
-Look closely, this example creates a _sub-filter of another filter_. This means, only the items, that passed the first filter will be processed in the second filter. This way, you can build hierarchical filters
+Look closely, this example creates a _sub-filter of another filter_. This means, only the items, that passed the first filter will be processed in the second filter. This way, you can build hierarchical filters, or manipulate only a subset of pre-filtered items.\
+In this example, it is used, to reduce the chance to 100, but only for the items, that have been filtered by the first pass (beasts, undead and elites < level 20).
 
 ```js
 var table = race.tables.monsters;
 table.reset();
+table.set_all_enabled(0);
+
 var subset_monsters = table.filter_items()
     .for_attribute(function(attrs) { 
         var rv = is_any_of(attrs.monster_type, "undead", "beast");
         if (attrs.elite == 1 && attrs.level > 20) rv = false;
         return rv;
-    });
+    })
+    .execute();
 
-var subset_chances = table.filter
+var subset_chances = table.filter_items(subset_monsters)
+    .for_chance(function(chance) { return chance > 100; })
+    .execute();
+
+table.set_all_enabled(1, subset_monsters);
+table.set_all_chances(100, subset_chances);
+
+var spawns = table.query(); // contains only beasts and undead and elites < level 20 with a max-chance of 100
 ```
