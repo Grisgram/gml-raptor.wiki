@@ -106,6 +106,39 @@ static query = function(_layer_name_or_depth = undefined, _pool_name = "") {
 ///		NOTE: Temp tables and manually added tables can not be reset!
 static reset = function(_recursive) {
 ```
+## The RaceItem Class
+Race offers a little convenience helper class, `RaceItem`, which allows you add new items with less typing.
+
+To create the table struct, you can simply code the struct, as you would with any other struct:
+```js
+race.add_table(new RaceTable("loot", {
+	loot_count: 1,
+	items: {
+		item0: { type: "grp1_item0", chance: 10.0, enabled: 0, unique: 0, always: 0 },
+		item1: { type: "grp1_item1", chance: 10.0, enabled: 0, unique: 0, always: 0 },
+		item2: { type: "grp2_item2", chance: 10.0, enabled: 0, unique: 0, always: 0 },
+		item3: { type: "grp2_item3", chance: 10.0, enabled: 0, unique: 0, always: 0 },
+		nulldrop: { type: null, chance: 10.0, enabled: 0, unique: 0, always: 0 }
+	}
+}));		
+```
+
+Alternatively, you can use the `RaceItem` class, which makes this a bit more compact:
+In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a null-drop to the table.
+```js
+race.add_table(new RaceTable("loot", {
+	loot_count: 1,
+	items: {
+		item0: new RaceItem("grp1_item0", 10, 0, 0, 0),
+		item1: new RaceItem("grp1_item1", 10, 0, 0, 0),
+		item2: new RaceItem("grp2_item2", 10, 0, 0, 0),
+		item3: new RaceItem("grp2_item3", 10, 0, 0, 0),
+		nulldrop: new RaceNullItem(10)
+	}
+}));		
+```
+
+In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a null-drop to the table.
 
 ## Manipulating item states
 
