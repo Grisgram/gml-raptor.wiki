@@ -22,13 +22,12 @@ Each of them has a name ("object1", "DemoItem1", etc...) and also contains the s
 However, the most important value here is `type`.<br/>
 This field holds the **name** of the _object in the asset browser_ (the object name) that can drop.<br/>
 The table will call `instance_create_layer()` with this name to create an instance of the object when it drops.
-Each `RaceTable` object has a variable `race_drop_on_layer` which must hold the _layer name_ and where to drop the loot.<br/>
-If you do not use the `RaceTable` object but instead invoke the `race_query()` method directly in code, you must supply the _layer name_ as a parameter to this function call. More information about that is in the [[Race Functions]] page.
+You must supply a _layer_name_or_depth_ as an argument to a call, to tell race, where to drop the item/object.\
+More information about that can be found in the [[Race Functions]] page.
 
 ## Custom named attributes
-Race supports adding custom attributes to each item in a table. This can be done either from the json or at runtime through the
-`race_get_attribute()/race_set_attribute()` functions.<br/>
-With the first attribute you set, an `attributes` sub-struct is created for that item which holds all attributes.
+Race supports adding custom attributes to each item in a table.\
+This struct must be named `attributes`. You may put any data you need into this.
 You can assign any value or datatype to an attribute, even methods (at runtime)!<br/>
 	
 Here is an example of what it looks like to create custom attributes in the json file:
@@ -41,14 +40,15 @@ Here is an example of what it looks like to create custom attributes in the json
     },
 ```
 
-In this item, two custom attributes are added: the `gold_value` and a `min_level`.<br/>
-They can be retrieved at runtime with `race_get_attribute(table, item_name, attribute_name)` or set through the `race_set_attribute(...)` function.
+In this item, two custom attributes are added: the `gold_value` and a `min_level`.\
+As it is just a struct, you can access it at runtime through `item.attributes.xxx`, as you would access any other struct member in any other object.\
+The item filter function also offers a `.for_attribute(...)` filter.
 
 ## Null drops (no drop)
 To create a variable amount of items dropped by a query, you can add a `null drop` value to the table. This is a special item, that will drop "nothing". Based on the chance and uniqueness of such a null drop, you can create queries that drop, for example, "up-to-four items".
 
-To create a null drop, set the `type` of the item to the string `"<null>"`.
-The real example below shows this in the attached race table file.
+To create a null drop, set the `type` of the item to the string `"<null>"`.\
+If you create your table in code, there is a `RACE_NULL_ITEM` macro available, which resolves to this string.
 
 ## Sub References (Table recursion)
 To understand how recursion is implemented in the json structs, let's look at a standard item first:
@@ -57,8 +57,12 @@ To understand how recursion is implemented in the json structs, let's look at a 
     "CoolWeapon": {"type": "WeaponObject", "always": 0, "unique": 1, "enabled": 1, "chance": 36.0, },
 ```
 
-The `type` is `WeaponObject` which will result in a call to `instance_create_layer(x, y, race_drop_on_layer, asset_get_index("WeaponObject"))` when it
-receives a query.
+The `type` is `WeaponObject`.\
+This will result in a call to 
+```js
+instance_create(x, y, _layer_name_or_depth_, asset_get_index("WeaponObject"));
+``` 
+when it gets hit by a query.
 
 Now, instead of a single item (WeaponObject), we can add entire tables as an entry to a table.<br/>
 When a query finds such a subtable, it begins recursively querying that subtable. If another subsubtable is found, the recursion continues
@@ -78,7 +82,7 @@ To add a subtable by_reference, use an equals sign (`=`) together with the refer
     "Weapons": {"type": "=weapons_table", "always": 0, "unique": 1, "enabled": 1, "chance": 36.0, },
 ```
 
-When a query finds this entry, the query simply continues in the `weapons_table`, using the properties found there.
+When a query finds this entry, the query simply continues in the `weapons_table`, using the items and properties found there.
 
 ## Add as_a_copy
 To add a subtable as a copy, use a plus sign (`+`) together with the table name to copy in the `type` field like this:
@@ -86,24 +90,24 @@ To add a subtable as a copy, use a plus sign (`+`) together with the table name 
     "Weapons": {"type": "+weapons_table", "always": 0, "unique": 1, "enabled": 1, "chance": 36.0, },
 ```
 
-NOTE: By default, Copy-References are resolved on the first encounter of such an entry. Very deep structures can have a minor performance impact on the frame
-where the deep copy takes place. However, they are resolved only once with the values the copied table has when the copy is performed.
+NOTE: By default, Copy-References are resolved on the first encounter of such an entry. Very deep structures can have a minor performance impact on the frame, where the deep copy takes place. However, they are resolved only once with the values, the copied table has, when the copy is performed.
 
 # A real example
 To make things more clear, I want to show you a real-life example of one of the race files I used in the game [One (K)night alone](https://github.com/Grisgram/gjam-one-knight-alone) which I did for a game jam in 2022.
 This was the file that created all the dungeon levels, chests, barrels, monsters and even decided how much weapon-bonus you get when you use an anvil _and even "dropped" the string to use from LG for what the hero would say when the anvil is used!_
 
-Take a few minutes and look closely at the file - I hope it will inspire you to see what can be done with race quite easily. In the jam game, there is no complicated code for generating the random levels. It's just setting the `loot_count` to the number of fields to generate based on level size through `race_table_set_loot_count(...)` followed by a call to the `race_query` function.
+Take a few minutes and look closely at the file - I hope it will inspire you to see what can be done with race quite easily. In the jam game, there is no complicated code for generating the random levels. It's just setting the `loot_count` to the number of fields to generate based on level size, followed by a call to the `query` function.
 
 This is the source code of `One (K)niht alone` that creates _all_ dungeon levels. No kidding. That's it...
 
-```JS
-	var tbl = race_table_reset(RACE_FIELDS_TABLE_NAME);
-	// x * y -1 because field(0,0) is always empty (hero starts there)
-	race_table_set_loot_count(tbl, sizex * sizey - 1);
-	var result = race_query(RACE_FIELDS_TABLE_NAME, LAYER_FIELDS);
-
+```js
+	var tbl = race.reset_table("fields");
+	// (x * y - 1) because field(0,0) is always empty (hero starts there)
+	race.tables.fields.fields.loot_count = sizex * sizey - 1;
+	var result = race.tables.fields.query(LAYER_FIELDS);
 ```
+> [!NOTE]
+> **Yes**, those three lines of code generate the entire random dungeon!
 
 <details>
   <summary>Click to expand the full data file!</summary>
