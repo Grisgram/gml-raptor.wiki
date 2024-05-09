@@ -76,7 +76,7 @@ static table_exists = function(_name) {
 ///			members of the returned RaceItems will be undefined.
 ///			LOOT IS STILL GENERATED! There are just no items spawned.
 /// @param {string=""} pool_name	Optional. If supplied, objects will be taken from the
-///									specified ObjectPool, so less new instances are created.
+///					specified ObjectPool, so less new instances are created.
 static query_table = function(_name, _layer_name_or_depth = undefined, _pool_name = "") {
 ```
 
