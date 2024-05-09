@@ -13,7 +13,7 @@ Examples are the [[Race Item Filters]] and all `set_all_*` functions, a table ha
 |`item`|The item struct of the item. This contains also all `.attributes` of the item|
 
 > [!NOTE]
-> A note on `attributes`: If the race entry had no attributes, this member is set to an _empty struct_ `{}` by Race and is _never_ `undefined`.
+> A note on `attributes`: If the race entry had no attributes, this member is set to an _empty struct_ `{}` by Race, and is _never_ `undefined`.
 
 All contained objects already exist on the layer and are instantiated.\
 Their `onCreate` events have already been executed.\
@@ -45,11 +45,3 @@ When this drops in a query, the result struct looks like this:
 |`table_name`|Contains "Epics"|
 |`item_name`|Contains "EpicWeapon1"|
 |`item`|Contains `{"type": "Thunderstrike", "always": 0, "unique": 1, "enabled": 1, "chance": 1.05, "attributes" : { "base_damage": 1250.0 }`|
-
-| | |
-|---|---|
-|`name`|`string` "EpicWeapon1"|
-|`type`|`string` "Thunderstrike"|
-|`data`|`struct`<br/>`{"type": "Thunderstrike", "always": 0, "unique": 1, "enabled": 1, "chance": 1.05, "attributes" : { "base_damage": 1250.0, } }`|
-|`attributes`|`struct`<br/>`{ "base_damage": 1250.0, }`|
-|`instance`|Thunderstrike(1000036) <- a "living" instance in the room (or `undefined`)|
