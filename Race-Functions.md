@@ -110,9 +110,10 @@ static reset = function(_recursive) {
 
 See more details about item filtering here: [[Race Item Filters]].
 ```js
-/// @func filter_items()
-/// @desc Returns a new RaceItemFilter builder
-static filter_items = function() {
+/// @func filter_items(_items = undefined)
+/// @desc Returns a new RaceItemFilter builder for all items of this table,
+///       or for a subset of pre-filtered items, if you supply a filter result as argument
+static filter_items = function(_items = undefined) {
 ```
 
 ```js
