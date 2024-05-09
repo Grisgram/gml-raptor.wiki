@@ -94,21 +94,63 @@ function RaceTable(_name = "", _table_struct = undefined) constructor {
 ```
 
 ```js
-
+/// @func	query(_layer_name_or_depth = undefined, _pool_name = "")
+/// @desc	Perform a loot query
+static query = function(_layer_name_or_depth = undefined, _pool_name = "") {
 ```
+
 ```js
-
+/// @func	reset(_recursive)
+/// @desc	Reset this table to the state when it was loaded from file.
+///			NOTE: Temp tables and manually added tables can not be reset!
+static reset = function(_recursive) {
 ```
+
+## Manipulating item states
+
+See more details about item filtering at [[Race Item Filters]].
 ```js
-
+/// @func filter_items()
+/// @desc Returns a new RaceItemFilter builder
+static filter_items = function() {
 ```
+
 ```js
-
+/// @func set_all_enabled(_enabled, _items = undefined)
+/// @desc Sets all items, or optionally a filtered item set, to the specified enabled value
+static set_all_enabled = function(_enabled, _items = undefined) {
 ```
+
 ```js
-
+/// @func set_all_unique(_unique, _items = undefined)
+/// @desc Sets all items, or optionally a filtered item set, to the specified unique value
+static set_all_unique = function(_unique, _items = undefined) {
 ```
+
 ```js
-
+/// @func set_all_always(_always, _items = undefined)
+/// @desc Sets all items, or optionally a filtered item set, to the specified always value
+static set_all_always = function(_always, _items = undefined) {
 ```
 
+```js
+/// @func set_all_chances(_chance, _items = undefined)
+/// @desc Sets all items, or optionally a filtered item set, to the specified chance value
+static set_all_chances = function(_chance, _items = undefined) {
+```
+
+```js
+/// @func set_all_chances_modify_by(_delta, _items = undefined)
+/// @desc Modifies all chances, or optionally a filtered item set, by the specified delta
+static set_all_chances_modify_by = function(_delta, _items = undefined) {
+```
+
+```js
+/// @func set_all_chances_multiply_by(_multiply, _items = undefined)
+/// @desc Multiplies all chances, or optionally a filtered item set, by the specified multiplier
+static set_all_chances_multiply_by = function(_multiply, _items = undefined) {
+```
+
+---
+
+Continue reading in [[Race Item Filters]].
