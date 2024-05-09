@@ -47,8 +47,13 @@ The item filter function also offers a `.for_attribute(...)` filter.
 ## Null drops (no drop)
 To create a variable amount of items dropped by a query, you can add a `null drop` value to the table. This is a special item, that will drop "nothing". Based on the chance and uniqueness of such a null drop, you can create queries that drop, for example, "up-to-four items".
 
-To create a null drop, set the `type` of the item to the string `"<null>"`.\
+To create a null drop, set the `type` of the item to the string `null` (in json) or to `undefined` (in GML).\
 If you create your table in code, there is a `RACE_NULL_ITEM` macro available, which resolves to this string.
+
+> [!TIP]
+> You can add multiple `null` drops to your table to be able to create not only a result set of "up-to-4" items, but even result sets of "2-4 items"!\
+> Set the `loot_count = 4` and add _two null drops_,, each of them `unique = 1` and there can be 0-2 null drops, reducing the result set to 2-4.
+> Your combination options are endless with Race. It is as powerful as your creativity, when you design your tables.
 
 ## Sub References (Table recursion)
 To understand how recursion is implemented in the json structs, let's look at a standard item first:
