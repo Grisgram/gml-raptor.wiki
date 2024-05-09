@@ -63,7 +63,7 @@ Here is an example for an attributes predicate, which will include all items, wh
 ```js
 var subset = mytable.filter_items().for_attribute(
     function(attrs) {
-        return attrs.min_level >= current_area_level; // current_area_level is assumed to be a variable in your game
+        return attrs.min_level >= area_level; // area_level is assumed to be a variable in your game
     })
     .execute();
 ```
