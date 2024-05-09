@@ -53,7 +53,7 @@
     * [[Race File Specifications]]
     * [[Race Functions]]
     * [[Race Item Filters]]
-    * [[Race Result Entry]]
+    * [[RaceItem]]
 * [[StateMachine]]
     * [[StateMachine Functions]]
     * [[StatefulObject]]
