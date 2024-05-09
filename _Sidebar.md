@@ -52,6 +52,7 @@
     * [[Race Flags and the Chance]]
     * [[Race File Specifications]]
     * [[Race Functions]]
+    * [[Race Item Filters]]
     * [[Race Result Entry]]
 * [[StateMachine]]
     * [[StateMachine Functions]]
