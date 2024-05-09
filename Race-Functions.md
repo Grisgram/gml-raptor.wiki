@@ -102,13 +102,13 @@ static query = function(_layer_name_or_depth = undefined, _pool_name = "") {
 ```js
 /// @func	reset(_recursive)
 /// @desc	Reset this table to the state when it was loaded from file.
-///			NOTE: Temp tables and manually added tables can not be reset!
+///		NOTE: Temp tables and manually added tables can not be reset!
 static reset = function(_recursive) {
 ```
 
 ## Manipulating item states
 
-See more details about item filtering at [[Race Item Filters]].
+See more details about item filtering here: [[Race Item Filters]].
 ```js
 /// @func filter_items()
 /// @desc Returns a new RaceItemFilter builder
