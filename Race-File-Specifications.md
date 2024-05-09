@@ -48,7 +48,7 @@ The item filter function also offers a `.for_attribute(...)` filter.
 To create a variable amount of items dropped by a query, you can add a `null drop` value to the table. This is a special item, that will drop "nothing". Based on the chance and uniqueness of such a null drop, you can create queries that drop, for example, "up-to-four items".
 
 To create a null drop, set the `type` of the item to `null` (in json) or to `undefined` (in GML).\
-If you create your table in code, there is a `RaceNullItem(...)` class available, which creates such an entry for you.
+If you create your table in code, there is a [[RaceNullItem(...)|Race-Functions#the-raceitem-class]] class available, which creates such an entry for you.
 
 > [!TIP]
 > You can add multiple `null` drops to your table to be able to create not only a result set of "up-to-4" items, but even result sets of "2-4 items"!\
