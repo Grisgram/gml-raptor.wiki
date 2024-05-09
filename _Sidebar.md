@@ -51,7 +51,6 @@
 * [[RACE (The Random Content Engine)]]
     * [[Race Flags and the Chance]]
     * [[Race File Specifications]]
-    * [[Race Objects]]
     * [[Race Functions]]
     * [[Race Result Entry]]
 * [[StateMachine]]
