@@ -46,7 +46,7 @@ static for_attribute = function(_predicate) {
 
 ## Predicate functions
 The `.for_chance` and `.for_attribute` filters take a _predicate function_ as argument.\
-These are functions, that receive one argument and _must return a bool value_.\
+These are functions, that receive one argument and _must return a bool value_.
 * Return `true` to include the item in the result set
 * Return `false` to skip it
 
