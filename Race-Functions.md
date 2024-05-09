@@ -106,7 +106,7 @@ static query = function(_layer_name_or_depth = undefined, _pool_name = "") {
 ///		NOTE: Temp tables and manually added tables can not be reset!
 static reset = function(_recursive) {
 ```
-## The RaceItem Class
+# The RaceItem Class
 Race offers a little convenience helper class, `RaceItem`, which allows you add new items with less typing.
 
 To create the table struct, you can simply code the struct, as you would with any other struct:
@@ -123,7 +123,7 @@ race.add_table(new RaceTable("loot", {
 }));		
 ```
 
-Alternatively, you can use the `RaceItem` class, which makes this a bit more compact:
+Alternatively, you can use the `RaceItem` class, which makes this a bit more compact:\
 In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a [[null-drop|Race-File-Specifications#null-drops-no-drop]] to the table.
 ```js
 race.add_table(new RaceTable("loot", {
@@ -137,8 +137,6 @@ race.add_table(new RaceTable("loot", {
 	}
 }));		
 ```
-
-In addition, there is another helper available, the `RaceNullItem` class, which allows you to add a [[null-drop|Race-File-Specifications#null-drops-no-drop]] to the table.
 
 ## Manipulating item states
 
