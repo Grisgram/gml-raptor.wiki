@@ -1,7 +1,8 @@
 Each _race table_ has a property `loot_count`. It defines _how many_ items will drop when this table is queried.<br/>
 Each _item_ in a table has three flags, `enabled`, `always` and `unique`, as well as a `chance` value.
 
-`loot_count` is an integer value and should be zero or greater. IIf you set this to a negative value, the value is set to `0`, when you start a query.\
+`loot_count` is an integer value and should be zero or greater.\
+If you set this to a negative value, the value is set to `0`, when you start a query.\
 The `flags` are booleans, which means in terms of a json file, `1 = true` and `0 = false`.
 
 Even though race tables are created through a json config file, they are all but read-only!<br/>
