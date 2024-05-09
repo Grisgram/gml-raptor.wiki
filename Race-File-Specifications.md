@@ -109,6 +109,28 @@ This is the source code of `One (K)niht alone` that creates _all_ dungeon levels
 > [!NOTE]
 > **Yes**, those three lines of code generate the entire random dungeon!
 
+You can expand the full file below, but let's take a closer look at the _entry table_ of such a random dungeon query, where you can see, how you can set up things like this:
+```json
+{
+    "map_fields": {
+        "loot_count": 1,
+        "items": {
+            "exit":     {"type": "ExitField",        "always": 1, "unique": 1, "enabled": 1, "chance": 1.0,  "attributes": { "type": "LevelExit" } },
+            "anvil":    {"type": "AnvilField",       "always": 1, "unique": 1, "enabled": 1, "chance": 20.0, "attributes": { "type": "Anvil" } },
+            "empty":    {"type": "EmptyField",       "always": 1, "unique": 0, "enabled": 1, "chance": 30.0 },
+            "monster":  {"type": "=monster_spawns",  "always": 1, "unique": 0, "enabled": 1, "chance": 35.0 },
+            "trap":     {"type": "=trap_spawns",     "always": 0, "unique": 0, "enabled": 1, "chance": 10.0 },
+            "treasure": {"type": "=treasure_spawns", "always": 1, "unique": 0, "enabled": 1, "chance": 25.0 },
+        },
+    },
+```
+You can see here:
+* There is only one entry for each "type of field" in the dungeon
+* Except for the _trap_, all items are set to `always = 1`, which means, each dungeon will contain at least one of each type
+* _ExitField_ and _AnvilField_ (the repair station) are in addition set to `unique = 1`, so each level will contain exactly _one_ exit field and _one_ repair station
+* Then, instead of adding all possible enemies, traps and spawns to this table (which would end up in a huge load of _chance_ values to balance, I simply added _three reference tables_, one for each spawn (monsters, traps and treasures)
+* This way, it way easy to set and balance chances for the level: mostly it will be monsters (chance 35), followed by treasures (chance 25) and finally traps (chance 10) have the least chance of appearing, as those are quite deadly elements in the dungeon
+
 <details>
   <summary>Click to expand the full data file!</summary>
 
