@@ -52,7 +52,7 @@ If you create your table in code, there is a `RaceNullItem(...)` class available
 
 > [!TIP]
 > You can add multiple `null` drops to your table to be able to create not only a result set of "up-to-4" items, but even result sets of "2-4 items"!\
-> Set the `loot_count = 4` and add _two null drops_,, each of them `unique = 1` and there can be 0-2 null drops, reducing the result set to 2-4.\
+> Set the `loot_count = 4` and add _two null drops_, make each of them `unique = 1` and there can be 0-2 null drops, reducing the result set to 2-4.\
 > Your combination options are endless with Race. It is as powerful as your creativity, when you design your tables.
 
 ## Sub References (Table recursion)
