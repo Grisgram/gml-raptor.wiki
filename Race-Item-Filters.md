@@ -1,5 +1,5 @@
 Item filters in Race follow the _builder pattern_, which means, they are a group of chainable functions, which you may combine freely to build the item filter you need for your next `set_all_*` call.\
-A filter _must be completed_ by a call to `.execute();`
+A filter _must be completed_ by a call to `.build();`, which is a common finalizer for builder pattern classes.
 
 ## How to create a filter
 A filter, or _subset_ of items in a table is started by calling `table.filter_items()`.\
@@ -56,7 +56,7 @@ var subset = mytable.filter_items().for_chance(
     function(chance) {
         return chance < 100;
     })
-    .execute();
+    .build();
 ```
 
 Here is an example for an attributes predicate, which will include all items, which have an attribute value `min_level` greater than or equal to the current area level:
@@ -65,18 +65,18 @@ var subset = mytable.filter_items().for_attribute(
     function(attrs) {
         return attrs.min_level >= area_level; // area_level is assumed to be a variable in your game
     })
-    .execute();
+    .build();
 ```
 
-## Execute
+## Build
 > [!NOTE]
-> **All** filters must end with a call to `.execute()`!\
+> **All** filters must end with a call to `.build()`!\
 > This function builds the subset by applying all filters to all items of the table
 
 ```js
-/// @func execute()
+/// @func build()
 /// @desc Executes the filter and returns a struct with matching items
-static execute = function() {
+static build = function() {
 ```
 
 ## Example
@@ -96,11 +96,11 @@ var subset_monsters = table.filter_items()
         if (attrs.elite == 1 && attrs.level > 20) rv = false;
         return rv;
     })
-    .execute();
+    .build();
 
 var subset_chances = table.filter_items(subset_monsters)
     .for_chance(function(chance) { return chance > 100; })
-    .execute();
+    .build();
 
 table.set_all_enabled(1, subset_monsters);
 table.set_all_chances(100, subset_chances);
