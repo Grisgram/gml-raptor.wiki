@@ -1,3 +1,7 @@
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - ✔`RaceResult`
+
+---
+
 When you query a table either on the Race object through `race.query_table(tablename,...)` or directly on the table through `table.query(...)`, you will receive a _struct_ (not an array!), containing the result of the query.
 
 The reason, why the result is a struct and not an array is simple:\
@@ -45,3 +49,7 @@ When this drops in a query, the result struct looks like this:
 |`table_name`|Contains "Epics"|
 |`item_name`|Contains "EpicWeapon1"|
 |`item`|Contains `{"type": "Thunderstrike", "always": 0, "unique": 1, "enabled": 1, "chance": 1.05, "attributes" : { "base_damage": 1250.0 }`|
+
+---
+
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - ✔`RaceResult`
