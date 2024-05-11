@@ -51,6 +51,17 @@ When this drops in a query, the result struct looks like this:
 |`item_name`|Contains "EpicWeapon1"|
 |`item`|Contains `{"type": "Thunderstrike", "always": 0, "unique": 1, "enabled": 1, "chance": 1.05, "attributes" : { "base_damage": 1250.0 }`|
 
+## onRaceDrop Callback
+Sometimes you might want to know, when an item got hit by a query, when it _drops_.\
+To react on the moment, when an item gets spawned through a Race query, you may create 
+```js
+onRaceDrop = function(_item_struct) {
+}
+```
+
+If this function exists in the spawned object, it will be invoked, right after the object has been created.\
+This means, _the query is still running, there might be more drops occuring after this one_.
+
 ---
 
 ### You are here:
