@@ -1,3 +1,7 @@
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - ✔`Race File Specs` - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
+
+---
+
 Race files are normal json files containing the properties of items to drop and any additional information you want to store as custom attributes.
 
 First, lets look at a "standard" race table:
@@ -243,3 +247,7 @@ You can see here:
 ---
 
 Continue reading in [[Race Functions]].
+
+---
+
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - ✔`Race File Specs` - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
