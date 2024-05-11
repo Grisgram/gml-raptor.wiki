@@ -1,5 +1,5 @@
 ### You are here:
-[[Race|RACE (The Random Content Engine)]] - ✔[[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
+[[Race|RACE (The Random Content Engine)]] - ✔`Race Flags` - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
 
 ---
 
@@ -99,4 +99,4 @@ Now that you know what flags and settings exist, it is time to take a closer loo
 ---
 
 ### You are here:
-[[Race|RACE (The Random Content Engine)]] - ✔[[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
+[[Race|RACE (The Random Content Engine)]] - ✔`Race Flags` - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
