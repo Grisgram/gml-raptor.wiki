@@ -1,3 +1,8 @@
+### You are here:
+✔`Race` - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
+
+---
+
 # Introduction
 
 Race comes with a bunch of functions that will make your life easier when it comes to random content.<br/>
@@ -36,3 +41,8 @@ Don't get confused about all these new terms. We will go through them one by one
 This is as easy as invoking the `race.query_table(table, layer, pool);` method, or simply call `query` on a `RaceTable` class in your code.
 
 With the knowledge that dropping loot is a one-liner, you'll have a powerful randomization tool at your disposal by the end of this section. Let's read on in [[Race Flags and the Chance]].
+
+---
+
+### You are here:
+✔`Race` - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
