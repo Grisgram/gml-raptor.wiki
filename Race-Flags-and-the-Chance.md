@@ -1,3 +1,8 @@
+### You are here:
+[[Race|RACE (The Random Content Engine)]] - ✔[[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
+
+---
+
 Each _race table_ has a property `loot_count`. It defines _how many_ items will drop when this table is queried.<br/>
 Each _item_ in a table has three flags, `enabled`, `always` and `unique`, as well as a `chance` value.
 
@@ -90,3 +95,8 @@ There are helper functions available to modify or multiply all chances by a give
 ---
 
 Now that you know what flags and settings exist, it is time to take a closer look at the [[Race File Specifications]].
+
+---
+
+### You are here:
+[[Race|RACE (The Random Content Engine)]] - ✔[[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - [[Race Item Filters]] - [[RaceResult]]
