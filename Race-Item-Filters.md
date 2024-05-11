@@ -1,3 +1,7 @@
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - ✔`Race Item Filters` - [[RaceResult]]
+
+---
+
 Item filters in Race follow the _builder pattern_, which means, they are a group of chainable functions, which you may combine freely to build the item filter you need for your next `set_all_*` call.\
 A filter _must be completed_ by a call to `.build();`, which is a common finalizer for builder pattern classes.
 
@@ -107,3 +111,7 @@ table.set_all_chances(100, subset_chances);
 
 var spawns = table.query(); // contains only beasts and undead and elites < level 20 with a max-chance of 100
 ```
+
+---
+
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - [[Race Functions]] - ✔`Race Item Filters` - [[RaceResult]]
