@@ -1,3 +1,7 @@
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - ✔`Race Functions` - [[Race Item Filters]] - [[RaceResult]]
+
+---
+
 # Creating a Race instance
 ```js
 /// @func Race(_filename_without_extension, _add_file_to_cache = false)
@@ -187,3 +191,7 @@ static set_all_chances_multiply_by = function(_multiply, _items = undefined) {
 ---
 
 Continue reading in [[Race Item Filters]].
+
+---
+
+[[Race|RACE (The Random Content Engine)]] - [[Race Flags|Race Flags and the Chance]] - [[Race File Specs|Race File Specifications]] - ✔`Race Functions` - [[Race Item Filters]] - [[RaceResult]]
