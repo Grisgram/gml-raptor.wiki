@@ -45,18 +45,22 @@ It is used to manage all known themes and offers methods to switch, add, remove 
 /// @function add_theme(_theme, _activate_now = false)
 /// @description Add a theme to the manager. If a theme with the same name already exists,
 ///              it is overwritten.
+static add_theme = function(_theme, _activate_now = false) {
 ```
 ```js
 /// @function activate_theme(_theme_name)
 /// @description Activate a registered theme. Requires room_restart.
+static activate_theme = function(_theme_name) {
 ```
 ```js
 /// @function remove_theme(_theme_name)
 /// @description Delete a registered theme.
+static remove_theme = function(_theme_name) {
 ```
 ```js
 /// @function get_theme(_theme_name)
 /// @description Access a registered theme through its name.
+static get_theme = function(_theme_name) {
 ```
 
 ### Access the currently active theme
