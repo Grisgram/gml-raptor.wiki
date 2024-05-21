@@ -18,13 +18,12 @@ Is also `Saveable`, but it additionally offers an instance variable `text` that 
 ### StatefulObject
 This will very likely be the base object for all your living and interactive objects in the game whether they're switches, doors, monsters or even the player object itself. Use the power of the [[StateMachine]]. It works in perfect harmony with raptor's [[Animation]] subsystem.
 
-### RaceObject
-Everything around random maps, random loot, random monster spawns and any dynamic content will utilize [[RACE (The Random Content Engine)]]. If this is your parent, you're ready to be spawned dynamically, right out of a `.json` loot table.
-
 ### UI Controls
 In the project template, you find a folder `_gml_raptor_ui_`, which contains a full set of _skin- and theme-able controls_.
 
 Together with the new [[ControlTree]] in `raptor3`, they form a powerful base for all UI-related tasks in your game! See [[UI Subsystem]], especially [[UI Skins]] and [[UI Themes]] to learn more!
+
+In addition, [[RACE (The Random Content Engine)]] will spice your game up with an easy-to-use way to randomize the content in your game.
 
 ## Object Hierarchy
 ![raptor-objects](https://github.com/Grisgram/gml-raptor/assets/19487451/32d83fcf-f4d0-42b0-be73-ee3d507ce093)
