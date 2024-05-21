@@ -113,6 +113,8 @@ This `binder` is of type `PropertyBinder` and offers these functions:
 ///						Must return a converted value, that the object can use.
 /// @param {function}	     _on_value_changed	A callback function receiving 2 arguments: (new_val, old_val)
 ///						This callback is only invoked, if the bound value changed.
+static bind_pull = function(_my_property, _source_instance, _source_property, 
+			    _converter = undefined, _on_value_changed = undefined) {
 ```
 
 ### bind_push
@@ -127,6 +129,8 @@ This `binder` is of type `PropertyBinder` and offers these functions:
 ///						Must return a converted value, that the object can use.
 /// @param {function}	     _on_value_changed	A callback function receiving 2 arguments: (new_val, old_val)
 ///						This callback is only invoked, if the bound value changed.
+static bind_push = function(_my_property, _target_instance, _target_property, 
+			    _converter = undefined, _on_value_changed = undefined) {
 ```
 
 The `converter` function (if set), is invoked every time, the value shall be compared to the previous value.<br/>
@@ -142,12 +146,7 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 /// @param {string}	_my_property		The name of your local property to bind
 /// @param {function}	_on_value_changed	A callback function receiving 2 arguments: (new_val, old_val)
 ///						This callback is only invoked, if the bound value changed.
-```
-
-### unbind
-```js
-/// @function unbind = function(_my_property)
-/// @description Deletes the binding of the specified property.
+static bind_watcher = function(_my_property, _on_value_changed) {
 ```
 
 ### unbind_source
@@ -160,6 +159,7 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 ///		 Due to the nature of Step, it is impossible to say, whether the binding
 ///		 engine or the instance, that receives a binding will processed first.
 ///		 So see this as a security belt in case of an unlucky processing order.
+static unbind_source = function() {
 ```
 
 ### unbind_all
@@ -168,6 +168,7 @@ The `on_value_changed` callback only runs, if a difference between the old and t
 /// @description Deletes ALL bindings of the current object.
 ///		 NOTE: This is called for you in the "CleanUp" event of _raptorBase!
 ///		 Normally, you do not need to deal with this method.
+static unbind_all = function() {
 ```
 
 ## Converter Functions
