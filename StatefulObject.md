@@ -30,8 +30,6 @@ Read more on the concept of [[Shared States]].
 
 ---
 
-`raptor` declares two children of the `StatefulObject`: The `RaceTable` and the `RaceObject` which grants the benefit of random content being automatically stateful too.
-
 # Reacting on sprite broadcasts
 One often underrated feature of GameMaker is its ability to broadcast string messages from sprites (and sequences), while they are running.
 
