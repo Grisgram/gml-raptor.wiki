@@ -29,18 +29,22 @@ It is used to manage all known skins and offers methods to switch, add, remove o
 /// @function add_skin(_skin, _activate_now = false)
 /// @description Add a skin to the manager. If a skin with the same name already exists,
 ///              it is overwritten.
+static add_skin = function(_skin, _activate_now = false) {
 ```
 ```js
 /// @function activate_skin(_skin_name)
 /// @description Activate a registered skin. Does NOT requires room_restart, works instant!
+static activate_skin = function(_skin_name) {
 ```
 ```js
 /// @function remove_skin(_skin_name)
 /// @description Delete a registered skin from the manager.
+static remove_skin = function(_skin_name) {
 ```
 ```js
 /// @function get_skin(_skin_name)
 /// @description Access a registered skin through its name.
+static get_skin = function(_skin_name) {
 ```
 
 ### Access the currently active skin
