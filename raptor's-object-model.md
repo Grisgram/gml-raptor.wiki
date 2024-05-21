@@ -16,7 +16,7 @@ All `Saveable` objects will automatically be part of the savegame. This (or one 
 Is also `Saveable`, but it additionally offers an instance variable `text` that will automatically resolve to a localized string from the [[LG Localization]] subsystem.
 
 ### StatefulObject
-This (or its child, the `RaceObject`) will very likely be the base object for all your living and interactive objects in the game whether they're switches, doors, monsters or even the player object itself. Use the power of the [[StateMachine]]. It works in perfect harmony with raptor's [[Animation]] subsystem.
+This will very likely be the base object for all your living and interactive objects in the game whether they're switches, doors, monsters or even the player object itself. Use the power of the [[StateMachine]]. It works in perfect harmony with raptor's [[Animation]] subsystem.
 
 ### RaceObject
 Everything around random maps, random loot, random monster spawns and any dynamic content will utilize [[RACE (The Random Content Engine)]]. If this is your parent, you're ready to be spawned dynamically, right out of a `.json` loot table.
