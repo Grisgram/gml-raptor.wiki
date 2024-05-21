@@ -15,7 +15,7 @@ Examples are the [[Race Item Filters]] and all `set_all_*` functions, a table ha
 |`instance`|The dropped instance. This member is always `undefined`, if you did not supply a `_layer_name_or_depth_` argument to the `query(...)` function|
 |`table_name`|The name of the Race table, where this item dropped|
 |`item_name`|The name of the item|
-|`item`|The [[RaceItem]] struct. This contains also all `.attributes` of the item|
+|`item`|The [RaceItem](https://github.com/Grisgram/gml-raptor/wiki/Race-Functions#the-raceitem-class) struct. This contains also all `.attributes` of the item|
 
 > [!NOTE]
 > A note on `attributes`: If the race entry had no attributes, this member is set to an _empty struct_ `{}` by Race, and is _never_ `undefined`.
