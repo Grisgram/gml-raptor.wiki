@@ -28,6 +28,52 @@ This object is the _base of all controls_. All the variable definitions you see 
 |`autosize`|By default, every control will resize itself based on the (formatted) text dimensions of the underlying scribble text object, except it is part of a [[ControlTree]], then the layouting of the tree will take over to calculate correct render size|
 |`adopt_object_properties`|This enum allows you _apply properties to the scribble text object_.<br/>Options available are:<br/>`none` - Nothing is applied (the default)<br/>`alpha` - The `image_alpha` and `image_blend` of the sprite will be applied to the scribble text<br/>`full` - In addition to alpha and blend, scribble receives _also_ `image_xscale/yscale` and the `image_angle` values|
 
+## Important Functions
+
+```js
+/// @func get_window()
+/// @desc If this control is embedded in a Window or Panel, this function returns
+///	  the Window/Panel instance, otherwise undefined
+get_window = function() {
+```
+
+```js
+/// @func is_window_interactive()
+/// @desc If this control is embedded in a Window or Panel, this function returns
+///	  the window's LAYER_OR_OBJECT_HIDDEN state.
+///	  If it is not part of a window or panel, false is returned.
+is_window_interactive = function() {
+```
+
+```js
+/// @func get_window_tree()
+/// @desc If this control is embedded in a Window or Panel, this function returns
+///	  the root tree of the control hierarchy
+get_window_tree = function() {
+```
+
+```js
+/// @func get_parent()
+/// @desc If this control is embedded in a control tree, this function returns
+///	  the direct parent control of this one (i.e. a Panel or something similar)
+get_parent = function() {
+```
+
+```js
+/// @func get_parent_tree()
+/// @desc If this control is embedded in a control tree, this function returns
+///	  the parent control tree of this one
+get_parent_tree = function() {
+```
+
+```js
+/// @func is_topmost()
+/// @desc True, if this control is the topmost (= lowest depth) at the specified position
+///	  NOTE: This is an override of the method in _raptorBase, which compares against _raptorBase!
+///	  This method here checks only controls (_baseControl) to be more specific in finding topmost
+is_topmost = function(_x, _y) {
+```
+
 ---
 
 ### You are here:
