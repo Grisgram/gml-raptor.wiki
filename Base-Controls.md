@@ -38,11 +38,11 @@ get_window = function() {
 ```
 
 ```js
-/// @func is_window_interactive()
+/// @func is_window_hidden()
 /// @desc If this control is embedded in a Window or Panel, this function returns
 ///	  the window's LAYER_OR_OBJECT_HIDDEN state.
 ///	  If it is not part of a window or panel, false is returned.
-is_window_interactive = function() {
+is_window_hidden = function() {
 ```
 
 ```js
