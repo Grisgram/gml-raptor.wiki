@@ -4,7 +4,7 @@ While the former creates your globals and prepares everything your game needs, t
 
 This is, what the `GameStarter` is designed for.<br/>
 It generalizes the moments of the game start by abstracting the initialization of the first room (`rmStartup`), loading your settings and invokes two callbacks: `onGameStart` and `onGameEnd`.\
-In addition to that, a simulated async operation can be performed through the `onLoadingScreen(task)` callback. More on that, see below.
+In addition to that, a simulated async operation can be performed through the `onLoadingScreen(task, frame)` callback. More on that, see below.
 
 These functions are defined in the `Game_Configuration` script of the `_GAME_SETUP_` folder of the project, thus taking away the need of fiddling code into any events of objects and instead provide a clean function where you can do your initialization tasks.
 
@@ -54,18 +54,70 @@ Overview of available variables:
 |---|:-:|---|
 |`spinner_sprite`| `sprLoadingSpinner` |There is a default spinner animation sprite included with `raptor`. It can be found in the `_gml_raptor/UI/default_sprites` folder of the project template and its name is `sprLoadingSpinner`.<br/>It looks like this and rotates slowly clockwise, like a standard loading animation.<br/>![5677f50d-213b-4b44-82bd-d49b31961c6c](https://user-images.githubusercontent.com/19487451/198215603-8a90cad5-e7a8-444b-8210-cb58b92d9aaa.png)|
 |`spinner_font`|`undefined`|You _must_ set a font to be used to render the text next to the spinner animation.<br/>If you don't set a font, no text will be drawn.|
-|`spinner_text`			| `"Connecting to server..."` | Assign any text here and it will be shown on screen. The default message is just an english generic connect message, you may want to change that with localized strings from the [[LG Localization]] during your async operations.|
+|`GAMESTARTER.show_loading_text(_LG_string)`| `"Connecting to server..."` | Assign any text here and it will be shown on screen. The default message is just an english generic connect message, you may want to change that with localized strings from the [[LG Localization]] during your async operations.|
 
-### Example async startup implementation
+## The `onLoadingScreen(task, frame)` Callback
+This function will be invoked every step by the `GAMESTARTER` and is defined (empty) in your _Game_Configuration_ script.
+
+Here are some basic strategy tipps, how to work with this one:
+* You receive two arguments: `task` and `frame`. The latter starts with `0` and increases by `1` each frame.
+* About `task`: Store your state and all other things you need to continue next frame in this struct. It will be sent to you each frame.
+* Return as fast as possible, so the game can advance to next frame (and the spinner keeps rotating).
+* Design your code in a way, it can continue next frame, where it left off in the previous one. Store everything for that in `task`.
+* Example: Instead of a "repeat (100000)" during startup, maybe do only 1000 ... _things_ ... at a time and store your counter in `task`, in the next frame, you do the next 1000 things, and so on. _Split your actions as much as possible_.
+* The better you split your actions, the smoother the loading experience will be for your players.
+
+### Example onLoadingScreen implementation
+This is a part of the code I used in a game jam to load my data files before entering the main menu. It was necessary, because itch.io stored the files somewhere in the google cloud and it took like 0.5 seconds for each file to be loaded in HTML.
+
+```js
+function onLoadingScreen(task, frame) {
+	// pre-load and cache the level files
+	if (frame == 0) {
+		task.levels = {
+			name: "levels",
+			i: 0, // "i" like in "for (var i = 0;...)"
+			list: file_read_text_file_lines($"levels/levels.dat")
+		};
+	}
+
+	var nextthing = (task.levels.i > -1) ? task.levels : undefined;
+
+	if (nextthing != undefined) {
+		var loadstring = LG($"startup/loading_{nextthing.name}");
+		var counter = $"{(nextthing.i+1)}/{array_length(nextthing.list)}";
+		ilog($"Loading {nextthing.name} {counter}");
+
+		// shows something like "1/5 Loading Levels"
+		GAMESTARTER.show_startup_text($"{counter} {loadstring}");
+
+		// Read only one level per frame
+		var line = nextthing.list[@nextthing.i];
+		file_read_struct($"{nextthing.name}/{line}", FILE_CRYPT_KEY, true);
+		nextthing.i++;
+
+		// If we reach the end of the array, set the counter to -1
+		if (nextthing.i == array_length(nextthing.list)) nextthing.i = -1;
+	}
+	
+	// returns true (=continue) as long as we don't reach -1
+	return (task.levels.i > -1);
+}
+```
+
+### Example async startup implementation without onLoadingScreen
 Here is a short example of the implementation I use for game jams when connecting to my api for cloud based high scores. It's reduced to the important parts that show the manipulation of the `GameStarter` variables through async startup.
+I do not need `onLoadingScreen` here, as the http requests are implemented very nicely in GameMaker and the connection truly runs in a background thread, which gets synced into the game loop, when something happens.\
+This exmaple here shall show you, how to manipulate the `GAMESTARTER` variables.
 
 ```js
 function connectToApi() {
     if (USE_API) {
+        GAMESTARTER.show_loading_text("Connecting to server...");
+
         GAMESTARTER.wait_for_async_tasks = true;
         GAMESTARTER.async_wait_timeout = 300; // 5 seconds
         GAMESTARTER.spinner_font = fntTitle;
-        GAMESTARTER.spinner_text = "Connecting to server...";
         API.connect(api_connected, api_failed);
     } else {
         // My Jam template CAN work offline, so no wait time if no api required
@@ -74,13 +126,13 @@ function connectToApi() {
 }
 
 function api_connected() {
-    GAMESTARTER.spinner_text = "Loading Highscores...";
+    GAMESTARTER.show_loading_text("Loading Highscores...");
     HIGHSCORES = API.get_highscores(highscores_loaded, api_failed); // just the next call to the api
 }
 
 function api_failed() {
+    GAMESTARTER.show_loading_text("Server connect failed!");
     GAMESTARTER.wait_for_async_tasks = false; // <-- proceed to next room
-    GAMESTARTER.spinner_text = "Server connect failed!";
     log("Api connection for highscores failed!");
 }
 
