@@ -3,21 +3,28 @@ Two of the most important moments in a game are the "start" and the "end" of the
 While the former creates your globals and prepares everything your game needs, the latter is responsible for cleaning up and maybe disconnecting from any external resources or servers.
 
 This is, what the `GameStarter` is designed for.<br/>
-It generalizes the moments of the game start by abstracting the initialization of the first room (`rmStartup`), loading your settings and invokes two callbacks: `onGameStart` and `onGameEnd`.
+It generalizes the moments of the game start by abstracting the initialization of the first room (`rmStartup`), loading your settings and invokes two callbacks: `onGameStart` and `onGameEnd`.\
+In addition to that, a simulated async operation can be performed through the `onLoadingScreen(task)` callback. More on that, see below.
 
 These functions are defined in the `Game_Configuration` script of the `_GAME_SETUP_` folder of the project, thus taking away the need of fiddling code into any events of objects and instead provide a clean function where you can do your initialization tasks.
 
 But the `GameStarter` does much more for your game. Let's start with some variables.
 
 ## Variable Definitions of the GameStarter
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/a983ca0b-e543-419a-b73d-157fe1848e84)
+![image](https://github.com/Grisgram/gml-raptor/assets/19487451/3cf2911c-fde6-4580-9c41-d33340ea2fd0)
 
 |Variable|Description|
 |---|---|
 |`goto_room_after_init`|This is the room that will be entered after the `onGameStart` callback (and any async operations, more on that below) are finished|
 |`fade_in_frames_first_room`|The `GameStarter` uses the [[Room Transitions]] of the [[RoomController]] to allow a soft fade-in of the first user-visible room in the game. The default value `0` disables fading and just shows the room|
 
-Edit the settings of the `GameStarter` in `rmStartup`.
+> [!TIP]
+> To change some of the variables, you can _either_ edit the settings of the `GameStarter` in `rmStartup`,
+> _or_ you can use these macros, which are available directly in the _Game_Configuration_ script, so you don't need the room editor or the object editor:\
+> > `#macro ROOM_AFTER_STARTER		rmMain`\
+> > `#macro STARTER_ASYNC_MIN_WAIT_TIME	90`\
+> > `#macro STARTER_FIRST_ROOM_FADE_IN	45`
+
 
 ## Game initialization: More than just loading a settings file
 Most modern games communicate with a backend, be it Steam or Firebase or your own server, maybe you are even hosting your own api. These operations are asynchronous and work through callbacks, which means, your may not simply leave the `rmStartup` while connect requests or other async operations are still running.
