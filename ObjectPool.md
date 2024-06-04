@@ -4,7 +4,7 @@ Imagine a shooting game, where hundreds of bullets are created, swoooshing over 
 
 Even with smaller amounts of instances, something like little critters that run around in your level to make it look more "alive" and disappear after some time or any imaginable "recurring" type of objects: Why should you always create new instances? Wouldn't it be better, to just "take them out of the scene until you need them again"? Without having the full overhead of creation and destruction every time?
 
-This is, where object pools come in. Imagine them as a kind of storage box, where you put your objects in, and you take some out if you need them, and put them back in, when you do not need them now. You put them back in, you do not throw them into your trashcan. That's the difference.
+This is, where object pools come in. Imagine them as a kind of storage box, where you put your objects in, and you take some out if you need them, and put them back in, when you do not need them now. _You put them back in_, you do not throw them into your trashcan. That's the difference.
 
 Now, the object pools in `raptor` are super easy to use and cause no overhead for you as developer. You just _use something else, instead of `instance_create_layer`_.\
 GameMaker helps us here natively with its mechanic to "activate/deactivate" objects. This is, what the object pools use. Deactivated objects do not cost rendering time (in contrast to "parking" unneeded objects outside of the visible area). Deactivated objects receive no events, are not in the render loop, they keep existing and don't get deallocated. That's all. And that's good.
@@ -16,11 +16,12 @@ There are two main methods, which will simply replace every `instance_create_lay
 This is the replacement for `instance_create_layer` and `instance_create_depth`.
 
 ```js
-pool_get_instance(pool_name, object, layer_or_depth_if_new)
+pool_get_instance(pool_name, object, layer_or_depth_if_new, [_init_struct])
 ```
 
 You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third argument. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.\
-The third argument is either the name of a layer or the depth, where the instance shall be placed, if a new one is created.
+The final argument, the `_init_struct` is a struct which will be forwarded to the `onPoolActivate` callback the object will receive.
+We can not use the instance creation feature of GameMaker here, as the instance does already exist, when it is taken out of the pool. Instead, this struct is always sent to _onPoolActivate_, even if the pool created a new instance. Read more about this callback below in the callbacks section.
 
 Here's an example:
 ```js
@@ -29,9 +30,10 @@ var next_bullet = pool_get_instance("Bullets", obj_bullet, "bullet_layer");
 
 ## pool_return_instance
 Instead of destroying your instance, you send it back to the pool with this function. It knows, from which pool it has been taken and will be returned to the very same pool.
+This function also supports sending any struct to the `onPoolDeactivate` callback into the object before it gets deactivated.
 
 ```js
-pool_return_instance(instance = self)
+pool_return_instance(instance = self, [_struct})
 ```
 
 Here's an example for the bullet above. Let's assume, we are in the "leaves room" or any other event, where the bullets shall stop rendering.
@@ -48,11 +50,11 @@ The answer is quite simple: The object pools of `raptor` utilize two callback fu
 
 | Callback | Replaces | Invoked when |
 |---|---|---|
-|`onPoolActivate`|`Create`|Object is created OR reactivated from pool|
-|`onPoolDeactivate`|`Destroy`|Object is removed from the scene|
+|`onPoolActivate(_data)`|`Create`|Object is created OR reactivated from pool.<br/>The `_data` struct is the struct you supplied through `pool_get_instance`.|
+|`onPoolDeactivate(_data)`|`Destroy`|Object is removed from the scene.<br/>The `_data` struct is the struct you supplied through `pool_return_instance`.|
 
 
-## onPoolActivate
+## onPoolActivate(_data)
 This callback is invoked every time, an object is taken out of a pool, _even when a new object is created._\
 So, for pooled object, you put your initialization code in this function, and all is good.
 The exact timing of this callback is "just after it has been activated or created", it is already in the scene when this runs.
