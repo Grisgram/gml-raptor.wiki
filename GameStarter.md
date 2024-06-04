@@ -74,6 +74,7 @@ This is a part of the code I used in a game jam to load my data files before ent
 function onLoadingScreen(task, frame) {
 	// pre-load and cache the level files
 	if (frame == 0) {
+		// Set up our todo-list in the first frame
 		task.levels = {
 			name: "levels",
 			i: 0, // "i" like in "for (var i = 0;...)"
