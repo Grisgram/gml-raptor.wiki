@@ -16,7 +16,15 @@ There are two main methods, which will simply replace every `instance_create_lay
 This is the replacement for `instance_create_layer` and `instance_create_depth`.
 
 ```js
-pool_get_instance(pool_name, object, layer_or_depth_if_new, [_init_struct])
+/// @func	pool_get_instance(pool_name, object, layer_name_or_depth_if_new, _init_struct = undefined)
+/// @desc	Gets (or creates) an instance for the specified pool.
+///		NOTE: To return an instance later to a pool, it must have been created with this function!
+///		In the rare case, you need to manually assign an already existing instance
+///		to a pool, use the function pool_assign_instance(...)
+///		The optional _struct will be sent as argument to onPoolActivate (which gets called ALWAYS,
+///		no matter if this is a fresh instance or resurrected from a pool)
+/// @returns {instance}
+function pool_get_instance(pool_name, object, layer_name_or_depth_if_new, _struct = undefined) {
 ```
 
 You supply a pool name (more on that below), specify the object to take from the pool, and in case, a new instance is needed (no more objects of this type in the pool), you specify _either a layer name or a number as depth_ as the third argument. If you specify a number here, `instance_create_depth` will be used internally, otherwise the object is created through `instance_create_layer`.\
@@ -38,10 +46,61 @@ pool_return_instance(instance = self, [_struct})
 
 Here's an example for the bullet above. Let's assume, we are in the "leaves room" or any other event, where the bullets shall stop rendering.
 ```js
-pool_return_instance(self);
+/// @func	pool_return_instance(instance = self, _struct = undefined)
+/// @desc	Returns a previously fetched instance back into its pool
+///		An optional _struct may be supplied as parameter to the onPoolDeactivate callback.
 ```
 
 That's it for the most simple usage of object pooling.
+
+## Pool Helper Functions
+There are some additional helper functions available which might help here and there in some specific situations.
+
+```js
+/// @func	pool_return_or_destroy(instance = self, _struct = undefined)
+/// @desc	In highly dynamic games, it may occur, that you don't know whether a specific
+///		instance has been aquired from a pool or not. In this case, this function is very handy,
+///		because it checks, if it's possible to return it to its pool, or just destroy it.
+function pool_return_or_destroy(instance = self, _struct = undefined) {
+```
+
+```js
+/// @func	pool_is_assigned(instance = self)
+/// @desc	Checks, whether the instance has a pool assignment (i.e. "pool_return_instance" may be used)
+function pool_is_assigned(instance = self) {
+```
+
+```js
+/// @func	pool_assign_instance(pool_name, instance)
+/// @desc	Assign an instance to a pool so it can be returned to it.
+function pool_assign_instance(pool_name, instance) {
+```
+
+```js
+/// @func	pool_get_size(pool_name)
+/// @desc	Gets current size of the pool
+function pool_get_size(pool_name) {
+```
+
+```js
+/// @func	pool_clear(pool_name)
+/// @desc	Clears a named pool and destroys all instances contained
+/// @param {string} pool_name
+function pool_clear(pool_name) {
+```
+
+```js
+/// @func	pool_clear_all()
+/// @desc	Clear all pools.
+///		NOTE: The ROOMCONTROLLER automatically does this for you in the RoomEnd event
+function pool_clear_all() {
+```
+
+```js
+/// @func	pool_dump_all()
+/// @desc	Dumps the names and sizes of all registered pools to the log
+function pool_dump_all() {
+```
 
 # Object pool callbacks
 But of course, there's more. Because at the moment, we have taken one very important step out of sight with these pools: The _Code_ in the create event! What, if we need to set up things every time a bullet appears? If the create event does never run again, how can we do that?
