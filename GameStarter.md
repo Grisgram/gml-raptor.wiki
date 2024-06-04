@@ -19,8 +19,8 @@ But the `GameStarter` does much more for your game. Let's start with some variab
 |`fade_in_frames_first_room`|The `GameStarter` uses the [[Room Transitions]] of the [[RoomController]] to allow a soft fade-in of the first user-visible room in the game. The default value `0` disables fading and just shows the room|
 
 > [!TIP]
-> To change some of the variables, you can _either_ edit the settings of the `GameStarter` in `rmStartup`,
-> _or_ you can use these macros, which are available directly in the _Game_Configuration_ script, so you don't need the room editor or the object editor:\
+> To change these variables, you can _either_ edit the settings of the `GameStarter` in `rmStartup`,
+> _or_ you can use these macros, which are available directly in the _Game_Configuration_ script, so you don't need the room editor or the object editor:
 > > `#macro ROOM_AFTER_STARTER		rmMain`\
 > > `#macro STARTER_ASYNC_MIN_WAIT_TIME	90`\
 > > `#macro STARTER_FIRST_ROOM_FADE_IN	45`
