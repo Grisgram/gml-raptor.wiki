@@ -68,23 +68,23 @@ If the requesting object can't be determined (`self` does not point to an object
 > This makes the function a complete _replacement_ of everything, you would have done in the `Create` event of non-pooled objects.
 > Just do your "Create" in this function.
 
-Here's an example:
+Here's an example, which also demonstrates the usage of the `_data` parameter:
 ```js
-onPoolActivate = function() {
+onPoolActivate = function(_data) {
     PLAYER_OBJ.ammo--;
-    x = PLAYER_OBJ.x - 30;
-    y = PLAYER_OBJ.y - 30;
+    x = _data.target.x - 30;
+    y = _data.target.y - 30;
     image_alpha = 0.5;
-    image_blend = c_red;
+    image_blend = _data.overlay_color;
     // ...and a thousand other init things you may want to do
 }
 ```
 
-## onPoolDeactivate
+## onPoolDeactivate(_data)
 This callback occurs, whenever an object is put back into a pool. The exact timing is "just before the object gets deactivated", so it is still in the scene when this callback runs.
 
 ```js
-onPoolDeactivate = function() {
+onPoolDeactivate = function(_data) {
     global.achievements.bullets_fired++;
     image_alpha = 0;
 }
