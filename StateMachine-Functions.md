@@ -106,6 +106,19 @@ static add_state_shared = function(_state) {
 static set_state = function(name, enter_override = undefined, leave_override = undefined) {
 ```
 
+## set_state_enabled
+```JS
+/// @func set_state_enabled(name, enabled)
+/// @desc	Set a state to be enabled or not
+///		A disabled state can not be entered.
+///		Disabling the active state does NOT cause
+///		the state to be left! You stay in there.
+///		NOTE: You may use a wildcard string (like "bc:*") as
+///		the state name here! If you do, all states, that match
+///		this wildcard will be set to the desired enabled state.
+static set_state_enabled = function(name, enabled) {
+```
+
 ## delete_state
 ```JS
 /// @function 		delete_state(_name)
@@ -129,16 +142,6 @@ static has_active_state = function() {
 /// @description	Get the name of the active state
 /// @returns {string} 	The name of the active state or undefined if there is none.
 static active_state_name = function() {
-```
-
-## set_state_enabled
-```JS
-/// @func set_state_enabled(name, enabled)
-/// @desc	Set a state to be enabled or not
-///		A disabled state can not be entered.
-///		Disabling the active state does NOT cause
-///		the state to be left! You stay in there.
-static set_state_enabled = function(name, enabled) {
 ```
 
 ## get_state
