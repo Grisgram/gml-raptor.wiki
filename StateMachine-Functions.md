@@ -108,7 +108,7 @@ static set_state = function(name, enter_override = undefined, leave_override = u
 
 ## set_state_enabled
 ```JS
-/// @func set_state_enabled(name, enabled)
+/// @func set_state_enabled(name_or_wildcard, enabled)
 /// @desc	Set a state to be enabled or not
 ///		A disabled state can not be entered.
 ///		Disabling the active state does NOT cause
@@ -116,7 +116,7 @@ static set_state = function(name, enter_override = undefined, leave_override = u
 ///		NOTE: You may use a wildcard string (like "bc:*") as
 ///		the state name here! If you do, all states, that match
 ///		this wildcard will be set to the desired enabled state.
-static set_state_enabled = function(name, enabled) {
+static set_state_enabled = function(name_or_wildcard, enabled) {
 ```
 
 ## delete_state
