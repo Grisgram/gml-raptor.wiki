@@ -15,6 +15,7 @@ You may specify any number of predefined `State` struct instances directly to th
 /// 		 predefined states.
 /// @param {instance} _owner  The owner of the StateMachine. MUST be an object instance!
 /// @param {State...} states  Any number (up to 15) of State(...) instances that define the states
+function StateMachine(_owner) constructor {
 ```
 
 ## events_enabled
@@ -45,6 +46,7 @@ events_enabled = function() {
 ///			new events_enabled function by simply overriding (redefining)
 ///			the .events_enabled member of this state machine directly.
 /// @param {func} func	The function to assign as events_enabled evaluator
+static set_events_enabled_func = function(func) {
 ```
 
 ## clear_states
@@ -55,6 +57,7 @@ events_enabled = function() {
 ///			NOTE: The on_leave callback of any active state will NOT be invoked!
 ///			This reset is instant.
 /// @param {bool}	reset_data	Default true. The data variable will be reset also.
+static clear_states = function(reset_data = true) {
 ```
 
 ## lock_animation
@@ -69,6 +72,7 @@ events_enabled = function() {
 /// @param {Animation} _animation		The animation to wait for to finish.
 /// @param {bool} _buffer_state_change  Optional. if true, the last set_state will be set 
 ///						when the animation finishes.
+static lock_animation = function(_animation, _buffer_state_change = true) {
 ```
 
 ## add_state
@@ -79,6 +83,7 @@ events_enabled = function() {
 /// @param {func} _on_enter  Optional. Callback to invoke when this state gets entered
 /// @param {func} step       Optional. Callback to invoke every frame while in this state
 /// @param {func} _on_leave  Optional. Callback to invoke when this state shall be left
+static add_state = function(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined) {
 ```
 
 ## add_state_shared
@@ -88,6 +93,7 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @description	 Adds a shared state to the StateMachine. 
 ///			 NOTE: If a state with that name already exists, it is overwritten!
 /// @param {State} state The shared state to add
+static add_state_shared = function(_state) {
 ```
 
 ## set_state
@@ -97,6 +103,7 @@ Read all about [[Shared States]] to understand, when this is used.
 ///			an error is logged and the object stays in the current state.
 /// @param {func} enter_override  Optional. Replace the original on_enter for this transition with something else
 /// @param {func} leave_override  Optional. Replace the original on_leave for this transition with something else
+static set_state = function(name, enter_override = undefined, leave_override = undefined) {
 ```
 
 ## delete_state
@@ -105,6 +112,7 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @description	Delete a state from the StateMachine.
 ///			If the object is currently in this state, the delete request is silently ignored.
 /// @param {string} 	_name  The name of the state to delete.
+static delete_state = function(name) {
 ```
 
 ## has_active_state
@@ -112,6 +120,7 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @function 		has_active_state()
 /// @description	Check whether the StateMachine is currently in a valid state
 /// @returns {bool} 	true/false Is the object in a valid state?
+static has_active_state = function() {
 ```
 
 ## active_state_name
@@ -119,6 +128,17 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @function 		active_state_name()
 /// @description	Get the name of the active state
 /// @returns {string} 	The name of the active state or undefined if there is none.
+static active_state_name = function() {
+```
+
+## set_state_enabled
+```JS
+/// @func set_state_enabled(name, enabled)
+/// @desc	Set a state to be enabled or not
+///		A disabled state can not be entered.
+///		Disabling the active state does NOT cause
+///		the state to be left! You stay in there.
+static set_state_enabled = function(name, enabled) {
 ```
 
 ## get_state
@@ -126,6 +146,7 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @function get_state(name)
 /// @description	Get the state instance with the given name
 /// @returns {State} 	The requested state or undefined if there is none.
+static get_state = function(name) {
 ```
 
 ## get_active_state
@@ -133,6 +154,7 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @function get_active_state()
 /// @description	Get the state instance of the currently active state
 /// @returns {State} 	The requested state or undefined if there is none.
+static get_active_state = function() {
 ```
 
 ## rename_state
@@ -143,6 +165,7 @@ Read all about [[Shared States]] to understand, when this is used.
 ///			NOTE: If the state to rename does not exist, the rename request is silently ignored.
 /// @param {string} old_name   The current name of the state
 /// @param {string} new_name   The new name to assign.
+static rename_state = function(old_name, new_name) {
 ```
 
 ## state_exists
@@ -151,6 +174,7 @@ Read all about [[Shared States]] to understand, when this is used.
 /// @description	Check whether the specified state exists
 /// @param {string} name   The name of the state to check
 /// @returns {bool} true/false State exists?
+static state_exists = function(name) {
 ```
 
 ## set_allow_re_enter_state
@@ -161,6 +185,7 @@ Read all about [[Shared States]] to understand, when this is used.
 ///			will cause the on_leave of the current state followed by on_enter of
 ///			the same to be invoked.
 /// @param {bool}	allow  Set to true if re-entering the current state is allowed (Default = false)
+static set_allow_re_enter_state = function(allow) {
 ```
 
 ## set_on_destroy
@@ -170,12 +195,14 @@ Read all about [[Shared States]] to understand, when this is used.
 ///			Use this if you need to destroy/free resources allocated in the data of the
 ///			StateMachine (like ds_lists or ds_maps).
 /// @param {func} 	func	Function to invoke when this StateMachine is destroyed.
+static set_on_destroy = function(func) {
 ```
 
 ## destroy
 ```JS
 /// @function destroy()
 /// @description	Destroy this StateMachine. The on_destroy callback will be invoked, if one is set.
+static destroy = function() {
 ```
 
 ---
