@@ -33,12 +33,15 @@ function file_read_text_file_async(filename, cryptkey = "", remove_utf8_bom = tr
 ```
 
 ```js
-/// @func	file_read_text_file_lines(filename, cryptkey = "", remove_empty_lines = true, remove_utf8_bom = true, add_to_cache = false)
+/// @func	file_read_text_file_lines(filename, cryptkey = "", remove_empty_lines = true, 
+///					  remove_utf8_bom = true, add_to_cache = false)
 /// @desc	Reads an entire file and returns the contents as string array, line by line
 ///		Checks whether the file exists, and if not, undefined returned.
 ///		Returns undefined, if the file is not a text file
-function file_read_text_file_lines      (filename, cryptkey = "", remove_empty_lines = true, remove_utf8_bom = true, add_to_cache = false) {
-function file_read_text_file_lines_async(filename, cryptkey = "", remove_empty_lines = true, remove_utf8_bom = true, add_to_cache = false) {
+function file_read_text_file_lines      (filename, cryptkey = "", remove_empty_lines = true, 
+					 remove_utf8_bom = true, add_to_cache = false) {
+function file_read_text_file_lines_async(filename, cryptkey = "", remove_empty_lines = true, 
+					 remove_utf8_bom = true, add_to_cache = false) {
 ```
 
 ```js
@@ -70,13 +73,14 @@ function file_write_struct_async(filename, struct, cryptkey = "") {
 ```
 
 > [!NOTE]
-> The following function is meant to be used, when [Sandbox in GameMaker](https://manual.gamemaker.io/monthly/en/Additional_Information/The_File_System.htm) is disabled and will mostly be used, when you write tools, but not in actual games.
+> The following function is meant to be used, when [Sandbox in GameMaker](https://manual.gamemaker.io/monthly/en/Additional_Information/The_File_System.htm) is disabled and will mostly be used, when you write tools, but not in actual games.\
+> Information about the `_attributes` argument can be found at the [GameMaker Attributes Page](https://manual-en.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FFile_System%2Ffile_attributes.htm).
 
 ```js
 /// @func	file_list_directory(_folder = "", _wildcard = "*.*", _recursive = false, attributes = 0)
 /// @desc	List all matching files from a directory in an array, optionally recursive
 ///		_attributes	is one of the attr constants according to yoyo manual
-///		https://manual-en.yoyogames.com/#t=GameMaker_Language%2FGML_Reference%2FFile_Handling%2FFile_System%2Ffile_attributes.htm
+///		
 function file_list_directory(_folder = "", _wildcard = "*.*", _recursive = false, _attributes = 0) {
 ```
 
