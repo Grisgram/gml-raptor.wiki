@@ -116,7 +116,7 @@ file_some_function_async(<your arguments>)
 All the async functions return an instance of a raptor-internal `__FileAsyncWorker` class, which offers these callbacks. They get invoked, when the async operation finishes.\
 In case, you want to look deeper into the source code: The `Async Save/Load` event of GameMaker is handled by the `GAMECONTROLLER` persistent object of raptor. This is the one, communicating with the AsyncWorkers.
 
-> [!INFO]
+> [!NOTE]
 > The `on_failed` callback only gets invoked, if an **Exception** occurred during the async operation! That's why it has been marked as _optional_ in the code scheme above.\
 > Non-existing files and similar fails end up in normal calls to `.on_finished`, but the `_result` argument will contain `undefined`
 
@@ -128,4 +128,4 @@ That totally depends on the function you called, but is considered to be intuiti
 |Any `*_write_*`|A `bool` telling you the success state|
 |`read_lines`|A `string[]` containing all the file lines or `undefined`, if a file could not be read|
 |`read_file`|A `string` holding the entire contents of the file or `undefined`, if a file could not be read|
-|`read_struct`|A `struct` that has been parsed out of the file. If the struct contained a `construct` marker, it even has it original type, as the constructor has been invoked|
+|`read_struct`|A `struct` that has been parsed out of the file. If the struct contained a `construct` marker, it even has its original type, as the constructor has been invoked|
