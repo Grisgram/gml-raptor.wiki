@@ -28,7 +28,8 @@ As mentioned at the top of this page, both systems, synchronous and asynchronous
 /// @desc	Reads an entire file and returns the contents as string
 ///		checks whether the file exists, and if not, undefined returned.
 ///		Returns undefined, if the file is not a text file
-function file_read_text_file(filename, cryptkey = "", remove_utf8_bom = true, add_to_cache = false) {
+function file_read_text_file      (filename, cryptkey = "", remove_utf8_bom = true, add_to_cache = false) {
+function file_read_text_file_async(filename, cryptkey = "", remove_utf8_bom = true, add_to_cache = false) {
 ```
 
 ```js
@@ -36,31 +37,36 @@ function file_read_text_file(filename, cryptkey = "", remove_utf8_bom = true, ad
 /// @desc	Reads an entire file and returns the contents as string array, line by line
 ///		Checks whether the file exists, and if not, undefined returned.
 ///		Returns undefined, if the file is not a text file
-function file_read_text_file_lines(filename, cryptkey = "", remove_empty_lines = true, remove_utf8_bom = true, add_to_cache = false) {
+function file_read_text_file_lines      (filename, cryptkey = "", remove_empty_lines = true, remove_utf8_bom = true, add_to_cache = false) {
+function file_read_text_file_lines_async(filename, cryptkey = "", remove_empty_lines = true, remove_utf8_bom = true, add_to_cache = false) {
 ```
 
 ```js
 /// @func	file_write_text_file(filename, text, cryptkey = "")
 /// @desc	Saves a given text as a plain text file. Can write any string, not only json.
-function file_write_text_file(filename, text, cryptkey = "") {
+function file_write_text_file      (filename, text, cryptkey = "") {
+function file_write_text_file_async(filename, text, cryptkey = "") {
 ```
 
 ```js
 /// @func	file_write_text_file_lines(filename, lines_array, cryptkey = "", line_delimiter = "\n")
 /// @desc	Saves a given string array as a plain text file.
-function file_write_text_file_lines(filename, lines_array, cryptkey = "", line_delimiter = "\n") {
+function file_write_text_file_lines      (filename, lines_array, cryptkey = "", line_delimiter = "\n") {
+function file_write_text_file_lines_async(filename, lines_array, cryptkey = "", line_delimiter = "\n") {
 ```
 
 ```js
 /// @func	file_read_struct(filename, cryptkey = "", add_to_cache = false)
 /// @desc	Reads a given struct from a file, optionally encrypted
-function file_read_struct(filename, cryptkey = "", add_to_cache = false) {
+function file_read_struct      (filename, cryptkey = "", add_to_cache = false) {
+function file_read_struct_async(filename, cryptkey = "", add_to_cache = false) {
 ```
 
 ```js
 /// @func	file_write_struct(filename, struct, cryptkey = "")
 /// @desc	Saves a given struct to a file, optionally encrypted
-function file_write_struct(filename, struct, cryptkey = "") {
+function file_write_struct      (filename, struct, cryptkey = "") {
+function file_write_struct_async(filename, struct, cryptkey = "") {
 ```
 
 > [!NOTE]
