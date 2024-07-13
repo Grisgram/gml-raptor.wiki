@@ -84,3 +84,48 @@ function file_write_struct_async(filename, struct, cryptkey = "") {
 function file_list_directory(_folder = "", _wildcard = "*.*", _recursive = false, _attributes = 0) {
 ```
 
+## Why is there a "write_text" and "write_struct" function?
+The reason is, that behind the `read/write_struct` functions, a very powerful feature of raptor is hiding: **Class reconstruction**.
+
+There is a command, `construct(...)` in raptor, which will set a marker on all struct classes, so they can be recreated when loaded from a file (i.e. their constructor gets invoked instead of just creating an anonymous struct instance.
+
+To use this feature, just create your struct classes like this:
+
+|No reconcstruction possible|Reconstruction possible|
+|---|---|
+|`function abc() constructor {`<br/>`    somevar = "";`<br/>`}`<br/>|`function abc() constructor {`<br/>`    construct(abc);`<br/>`    somevar = "";`<br/>`}`<br/>|
+
+Just by putting this one line in your class, it gets serializable and will be reconstructed, when you load it from a file.\
+Keep this in mind, when you create your classes.\
+You can see many many applications of this throughout the raptor source code. Almost all script classes are reconstructible.
+
+# Invoking The Async Functions
+While invoking the Sync functions is a simple, straightforward function call and needs no explanation, the async mechanism depends on a callback to be invoked, when the async operation finished.
+
+All async functions follow this scheme:\
+```js
+file_some_function_async(<your arguments>)
+.on_finished(function(_result) {
+})
+[optional!]
+.on_failed(function() {
+})
+;
+```
+
+All the async functions return an instance of a raptor-internal `__FileAsyncWorker` class, which offers these callbacks. They get invoked, when the async operation finishes.\
+In case, you want to look deeper into the source code: The `Async Save/Load` event of GameMaker is handled by the `GAMECONTROLLER` persistent object of raptor. This is the one, communicating with the AsyncWorkers.
+
+> [!INFO]
+> The `on_failed` callback only gets invoked, if an **Exception** occurred during the async operation! That's why it has been marked as _optional_ in the code scheme above.\
+> Non-existing files and similar fails end up in normal calls to `.on_finished`, but the `_result` argument will contain `undefined`
+
+## What does the `_result` contain?
+That totally depends on the function you called, but is considered to be intuitive (like you would expect a string[], when you read a file line-by-line and a string containing the whole file if you do not read it line-by-line).
+
+|Function|Result contains|
+|---|---|
+|Any `*_write_*`|A `bool` telling you the success state|
+|`read_lines`|A `string[]` containing all the file lines or `undefined`, if a file could not be read|
+|`read_file`|A `string` holding the entire contents of the file or `undefined`, if a file could not be read|
+|`read_struct`|A `struct` that has been parsed out of the file. If the struct contained a `construct` marker, it even has it original type, as the constructor has been invoked|
