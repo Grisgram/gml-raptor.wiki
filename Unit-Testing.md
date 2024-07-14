@@ -6,7 +6,8 @@ You may think, it's not so important in game development. If you do, you are wro
   <summary>Read, why unit testing is important (click to expand)</summary>
 
 ### Sherlock Holmes
-**Sherlock Holmes once said: "When you have eliminated the impossible, whatever remains, however improbable, must be the truth."**
+**Sherlock Holmes once said:\
+"When you have eliminated the impossible, whatever remains, however improbable, must be the truth."**
 
 This principle of eliminating the impossible is a central element in Holmes' deductive method and can also be applied to software development, particularly to unit testing.
 
