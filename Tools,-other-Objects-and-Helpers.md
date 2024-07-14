@@ -11,6 +11,7 @@ To name the most useful contents of the `Tools` folder, here is a list of the mo
 |[[Broadcasting]]|A message broadcasting system to track your achievements or to send out anything to the game|
 |`Buffers`|Buffer management, encrypting, hex-dumps for debugging and more|
 |[[CanvasDrawer]]|A wrapper object for the _Canvas_ library by @tabularelf which draws a Canvas as if it were a sprite|
+|[[Coordinate Helpers]]|A set of coordinate calculation classes for 2D, 3D and 4D vectors|
 |[[Eye]]|The `Eye` is an extremely useful object for camera control and multi-layer parallax scrolling effects in your game|
 |`Files`|A group of _very handy_ helpers to load/save files with high performance due to buffer usage. This is one of the most important bases for the [[Savegame system]].|
 |`LayerManager`<br/>`TileScanner`|Two utility classes that help you batch-set layer visibility of entire groups, change background color, scan tile layers, provide detailled tile information and allow you to modify tile layers at will|
