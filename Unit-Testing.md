@@ -243,7 +243,7 @@ Define these in your suite, and they will get called:
 
 `suite_start` gets invoked _before the first test runs_. You receive a `data` object. Anything you put into this `data`, will be delivered to each test of the suite and can be picked up there. See this example:
 ```js
-suite_start = function(data) {
+ut.suite_start = function(data) {
     data.test_server_url = "https://my.cool.server/unit_testing/";
     data.transmit_buffer = buffer_create(16384, buffer_grow, 1);
 }
@@ -251,7 +251,7 @@ suite_start = function(data) {
 
 `suite_finish` gets invoked _after the last test of the suite_. It is meant to clean up resources allocated, like buffers or any `ds_*` lists/maps.
 ```js
-suite_finish = function(data) {
+ut.suite_finish = function(data) {
     buffer_delete(data.transmit_buffer);
 }
 ```
@@ -260,13 +260,48 @@ Similar to the two suite-functions, there's also a start/finish pair for each te
 
 `test_start` gets invoked _before each test_. You will receive the name of the test, that is about to start (this is the name of the test function, like `skip_end_ok`).
 ```js
-test_start = function(current_test_name, data) {
+ut.test_start = function(current_test_name, data) {
     buffer_fill(data.transmit_buffer, 0, buffer_u8, 0, -1);
 }
 ```
 
 `test_finish` gets invoked _after each test_. As with test_start, you will receive the name of the test, that just finished.
 ```js
-test_finish = function(current_test_name, data) {
+ut.test_finish = function(current_test_name, data) {
+}
+```
+
+## Async unit testing
+In GameMaker, there are several situations, where you have to deal with async code. Be it async file access or network traffic or any other situation available through the `async` events.
+
+To allow testing of async code, UTE offers two functions, to tell the engine, that the test is not finished, when it reaches the end of the code. It tells the engine to _wait_ until the callback arrives.
+
+```js
+/// @func start_async(_timeout_frames = 60)
+/// @desc Tell the engine to wait for "finish_async" or a timeout
+static start_async = function(_timeout_frames = 60) {
+```
+```js
+/// @func finish_async()
+/// @desc Tell the engine, that the async operation is complete
+static finish_async = function() {
+```
+
+This is explained best through an example of one of the async-file unit tests in raptor:\
+(I shortened the test code to the relevant parts, look for `// <--` hints, to understand, what's going on)
+
+```js
+ut.tests.file_text_plain_async_ok = function(test, data) {
+	test.start_async();			// <-- Tell the engine to switch to async mode
+	var testfile = "unit_test/test_enc.jx";
+	var testkey = "";
+	var testcontent = "This\nFile\nContains\n4 lines";
+	
+	file_write_text_file_async(testfile, testcontent, testkey)
+	.on_finished(function(res) {		// <-- This is the async callback, arriving... "later"
+		global.test.assert_not_null(...);
+		global.test.assert_true(...);
+		global.test.finish_async();	// <-- Tell the engine, async is complete. 
+	}).start();
 }
 ```
