@@ -5,6 +5,7 @@ You may think, it's not so important in game development. If you do, you are wro
 <details>
   <summary>Read, why unit testing is important (click to expand)</summary>
 
+### Sherlock Holmes
 **Sherlock Holmes once said: "When you have eliminated the impossible, whatever remains, however improbable, must be the truth."**
 
 This principle of eliminating the impossible is a central element in Holmes' deductive method and can also be applied to software development, particularly to unit testing.
@@ -31,5 +32,150 @@ This is, where unit testing comes in (or integration testing, to be more correct
 
 By using the process of elimination, we can more quickly identify the root cause of the problem, rather than having to go through all the code. This makes unit testing a valuable tool for increasing the efficiency of software development and reducing maintenance costs.
 
-When you now start the bug hunt, you can look at your unit tests and say "ok... this and this and this and this is unit tested, it's 'green', I skip that". And then you will find, there's only so much code left, that _must the source of the problem_, because everything else can't be.
+When you now start the bug hunt, you can look at your unit tests and say "ok... this and this and this and this is unit tested, it's 'green', I skip that". And then you will find, there's only so much code left, that _must the source of the problem_, because everything else can't be. And then you _hunt_ a bug, instead of wasting hours in debugging code, that is not the root cause of the troubles.
 </details>
+
+# UTE - The Unit Test Engine In Raptor
+In the project template you will find a configuration `unit_testing` (in the top right corner of GameMaker where you choose the platform, VM/YYC and so on, you also find the available _configurations_).\
+![image](https://github.com/user-attachments/assets/221c972b-fdba-432c-bf28-ea8e98b8d8a1)
+
+If you activate it, your game will behave differently, while it is active:
+* It redirects your start room to the unit test room (don't panic! It does not _change_ your project! This redirect is only active, while this configuration is active!)
+* When you hit F5 now, the game will run all unit tests it can find in the current project, as long as the _name of the unit test function_ matches the `UNIT_TEST_FUNCTION_PREFIX` that is set in the `UnitTest_Configuration` script of your `_GAME_SETUP_` folder.
+* The room will show you a list of tests and their result, just watch and look, if everything is ` OK ` and green.
+
+## Write your own tests
+Running the `_unit_testing_` will also launch all of raptor's internal unit tests, unless you change the prefix to something else than the default of `unit_test_`.
+
+## Create one test file for each component
+I recommend, that you create one test script for each component of your game. As an example, see the `_unit_tests_` folder in the gml_raptor folder:
+![image](https://github.com/user-attachments/assets/cf0324eb-31b7-430f-803d-204b35d96e89)
+
+This way, you will never lose control, where to look for a specific test.
+
+In terms of UTE, each of these files is called a _Test Suite_.
+
+## How to create a test script
+The best way to learn, how to write a unit test file is, to look into existing files.\
+We'll go through one of them step-by-step now.
+
+1. Make sure, the function is declared only when you have the `unit_testing` configuration active.\
+This should be the first line in your script file:
+```js
+if (!CONFIGURATION_UNIT_TESTING) exit;
+```
+
+2. Create the unit test function and make sure, the name of the function matches the `UNIT_TEST_FUNCTION_PREFIX`:
+```js
+function unit_test_Strings() {
+```
+
+3. Create a unit test instance (I name mine always `ut`, short for unit test, because it's quick to write):
+```js
+	// The argument "Strings" is just the name of the test suite.
+	// You will see this name when running the test, so give it a senseful name
+	var ut = new UnitTest("Strings");
+```
+
+4. Write your tests (more details about the functionality here a bit below, after the step-by-step explanation)
+```js
+	ut.tests.skip_end_ok	= function(test, data) {
+		var t = string_skip_end("1234567890", 1);
+		test.assert_equals("123456789", t, "skip 1");
+		
+		t = string_skip_end("1234567890", 3);
+		test.assert_equals("1234567", t, "skip 3");
+	};
+```
+
+5. Run the test suite (this is the last line of your function)
+```js
+	ut.run();
+}
+```
+
+<details>
+
+<summary>Click here to the whole script as one block</summary>
+
+```js
+if (!CONFIGURATION_UNIT_TESTING) exit;
+
+function unit_test_Strings() {
+
+	var ut = new UnitTest("Strings");
+	
+	ut.tests.skip_end_ok	= function(test, data) {
+		var t = string_skip_end("1234567890", 1);
+		test.assert_equals("123456789", t, "skip 1");
+		
+		t = string_skip_end("1234567890", 3);
+		test.assert_equals("1234567", t, "skip 3");
+	};
+
+	ut.run();
+}
+```
+</details>
+
+## The anatomy of a unit test function and the `assert_*` commands
+You create a new test by adding a function to `ut.tests.`:
+```js
+	ut.tests.skip_end_ok	= function(test, data) {
+```
+
+**Naming convention:** In the industry you will find many test projects, that follow this scheme for naming a unit test:\
+`<tested_function>[_situation]_<expected_result>`
+
+This means: A test is named as the function it tests, followed by the situation of the test (optional), followed by the expected result, like in:
+```
+skip_start_ok
+skip_start_throws_exception
+skip_start_negative_index_ok
+skip_start_longer_than_string_ok
+... and so on ...
+```
+
+You do not have to follow this rule, but it makes the test way better readable, if you do.
+
+### Arguments of the test function
+The test function will receive two arguments from the test engine:
+* `test` - The instance of the test (= `ut`) in case you defined some variables in your test suite
+* `data` - A custom data object you have defined for each of your tests (more on that later)
+
+### How to test something
+A unit test should follow this scheme:
+
+1. Create the instance you want to test
+2. Execute the method you want to test
+3. Check the results (assert errors)
+
+This scheme is also referred to as `ICE` test: `I`nstance-`C`all-`E`xamine.\
+In GameMaker, we also have global functions, so there's not always an instance involved, but at least the Call-Examine part is true here too.
+
+Having this information, let's take a look again at the unit test above:
+```js
+	ut.tests.skip_end_ok	= function(test, data) {
+		var t = string_skip_end("1234567890", 1);
+		test.assert_equals("123456789", t, "skip 1");
+		
+		t = string_skip_end("1234567890", 3);
+		test.assert_equals("1234567", t, "skip 3");
+	};
+```
+
+1. The test is named `skip_end_ok`. So we know, it will test the function `skip_end` and we expect a positive result.
+2. In the function, you see a `var t = string_skip_end(...)`. This is the `C`, the Call. 
+3. `test.assert_equals` will check, whether the contents of `t`, our result of the function call, matches the expected result. This is the `E`xamine.
+
+We **always spend the call a variable for the result and examine the result. We NEVER call the function directly in an assert statement!**\
+This here would not be correct (although it would work), when you follow a clean testing scheme:
+```
+test.assert_equals("123456789", string_skip_end("1234567890", 1), "skip 1");
+```
+1. This test is harder to read
+2. You have to clear variable, where the result is stored.
+3. This means, if you want to assert multiple things on the result you have to call the method again and again and again. It shall run only **once**.
+
+> [!TIP]
+> Avoid writing your test like this. **Always** make a clear call to the tested function and keep the result in a variable.
