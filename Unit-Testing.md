@@ -170,12 +170,103 @@ Having this information, let's take a look again at the unit test above:
 
 We **always spend the call a variable for the result and examine the result. We NEVER call the function directly in an assert statement!**\
 This here would not be correct (although it would work), when you follow a clean testing scheme:
-```
+```js
 test.assert_equals("123456789", string_skip_end("1234567890", 1), "skip 1");
 ```
 1. This test is harder to read
-2. You have to clear variable, where the result is stored.
+2. You have no clear variable, where the result is stored.
 3. This means, if you want to assert multiple things on the result you have to call the method again and again and again. It shall run only **once**.
 
 > [!TIP]
-> Avoid writing your test like this. **Always** make a clear call to the tested function and keep the result in a variable.
+> Avoid writing your test like this. **Always** make a clear call to the tested function and keep the result in a variable!
+
+### test.assert*
+The test engine offers a series of `assert` functions, which will report the result to the test engine, so it can print the outcome in the test report to the log and the unit test room.
+
+```js
+/// @func	assert_equals(expected, actual, message = "")
+/// @desc	performs an equality value check. test fails, if "expected != actual"
+static assert_equals = function(expected, actual, message = "") {
+```
+```js
+/// @func	assert_not_equals(expected, actual, message = "")
+/// @desc	performs an non-equality value check. test fails, if "expected == actual"
+static assert_not_equals = function(expected, actual, message = "") {
+```
+```js
+/// @func	assert_true(actual, message = "")
+/// @desc	performs a value check for true. test fails, if actual == false
+static assert_true = function(actual, message = "") {
+```
+```js
+/// @func	assert_false(actual, message = "")
+/// @desc	performs a value check for false. test fails, if actual == true
+static assert_false = function(actual, message = "") {
+```
+```js
+/// @func	assert_null(actual, message = "")
+/// @desc	performs a value check against "undefined" and "noone". test fails, if actual is neither.
+static assert_null = function(actual, message = "") {
+```
+```js
+/// @func	assert_not_null(actual, message = "")
+/// @desc	performs a value check against "undefined" and "noone". test fails, if actual is any of them.
+static assert_not_null = function(actual, message = "") {
+```
+
+### Additional test control functions
+```js
+/// @func fail(message = "")
+/// @desc fails the test immediately. Use this, if you expected an exception and your test
+///       should never reach this line.
+static fail = function(message = "") {
+```
+```js
+/// @func success()
+/// @desc Sets the test as being successful. Use this, if you expect an exception, in your CATCH.
+static success = function() {
+```
+```js
+/// @func expect_exception(_error_message_contains = "")
+/// @desc Instead of writing your own try/catch in a test, you can tell the engine, that you
+///       expect an exception with a given error text. If it occurs, the test is successful.
+static expect_exception = function(_error_message_contains = "") {
+```
+
+## Global Test Data For Your Suite
+As mentioned above, there is a second argument delivered to each test function, the `data`.\
+UTE allows you to define global test data for each test, so you can copying lots of code in each test. Instead, you define it once as suite-global and have it delivered to each unit test within the suite.
+
+For this, there are four functions that work on suite- or test-level to aid you with common data to be used across tests.
+
+Define these in your suite, and they will get called:
+
+`suite_start` gets invoked _before the first test runs_. You receive a `data` object. Anything you put into this `data`, will be delivered to each test of the suite and can be picked up there. See this example:
+```js
+suite_start = function(data) {
+    data.test_server_url = "https://my.cool.server/unit_testing/";
+    data.transmit_buffer = buffer_create(16384, buffer_grow, 1);
+}
+```
+
+`suite_finish` gets invoked _after the last test of the suite_. It is meant to clean up resources allocated, like buffers or any `ds_*` lists/maps.
+```js
+suite_finish = function(data) {
+    buffer_delete(data.transmit_buffer);
+}
+```
+
+Similar to the two suite-functions, there's also a start/finish pair for each test:
+
+`test_start` gets invoked _before each test_. You will receive the name of the test, that is about to start (this is the name of the test function, like `skip_end_ok`).
+```js
+test_start = function(current_test_name, data) {
+    buffer_fill(data.transmit_buffer, 0, buffer_u8, 0, -1);
+}
+```
+
+`test_finish` gets invoked _after each test_. As with test_start, you will receive the name of the test, that just finished.
+```js
+test_finish = function(current_test_name, data) {
+}
+```
