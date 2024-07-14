@@ -24,7 +24,7 @@ Why did this happen?
 
 For such a simple situation, we have easily a large group of _possible reasons_. Debugging this is a mess, especially when you might not have a way to reproduce this exact issue and timing again.
 
-This is, where unit testing comes in (or integration testing, to be more correct in the definition of terms, if you use external data in your test).
+This is, where unit testing comes in (or _integration testing_, to be more correct in the definition of terms, if you use external data in your test).
 
 * If you have stable, reproducible tests for your collision code, you know, "this code is clean"
 * If you have stable, reproducible tests for your distance calculation, you know, "this code is clean"
