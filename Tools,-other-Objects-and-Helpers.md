@@ -25,4 +25,4 @@ To name the most useful contents of the `Tools` folder, here is a list of the mo
 |`Strings`|String helper functions, like `sprintf`, `starts_with`, `ends_with`, `skip_start`, `skip_end` and many more|
 |`Structs`|Some struct enhancements for nested structs, like `set_by_path`, `get_by_path`, `integrate`, `join`...|
 |[[TileScanner]]|A powerful tool for modifying and analyzing tile layers, with a delta-mechanism to save and restore modified maps|
-|[[Unit Testing]]|A complete unit testing suite for your data classes. Look into the `_unit_tests_` folder to see how you can test your code!|
+|[[Unit Testing]]|A complete unit testing suite for your data classes. See how you can test your code!|
