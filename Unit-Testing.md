@@ -305,3 +305,13 @@ ut.tests.file_text_plain_async_ok = function(test, data) {
 	}).start();
 }
 ```
+
+---
+
+That's it for unit testing in general and in GameMaker/raptor.
+
+I know, writing unit tests takes a bit of time, but the more experience you gain in this topic, the faster you get. And in the long run, this is a fact:
+
+> UNIT TESTS SAVE TIME
+
+Yes, the immediate progress is a bit slower but you get this "lost" time back _multiple times_, when you start polishing your game and start hunting all the day-1-glitches and inconsistencies. _You will never face most of them_, if your background code is already thoroughly tested with unit tests!
