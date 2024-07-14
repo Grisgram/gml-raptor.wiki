@@ -235,7 +235,7 @@ static expect_exception = function(_error_message_contains = "") {
 
 ## Global Test Data For Your Suite
 As mentioned above, there is a second argument delivered to each test function, the `data`.\
-UTE allows you to define global test data for each test, so you can copying lots of code in each test. Instead, you define it once as suite-global and have it delivered to each unit test within the suite.
+UTE allows you to define global test data for each test, so you can avoid copying lots of code in each test. Instead, you define it once as suite-global and have it delivered to each unit test within the suite.
 
 For this, there are four functions that work on suite- or test-level to aid you with common data to be used across tests.
 
