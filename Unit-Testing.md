@@ -140,7 +140,7 @@ You do not have to follow this rule, but it makes the test way better readable, 
 
 ### Arguments of the test function
 The test function will receive two arguments from the test engine:
-* `test` - The instance of the test (= `ut`) in case you defined some variables in your test suite
+* `test` - The instance of the test (= `ut`). You need this to `assert_*` your results
 * `data` - A custom data object you have defined for each of your tests (more on that later)
 
 ### How to test something
