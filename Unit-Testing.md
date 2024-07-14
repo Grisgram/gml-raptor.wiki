@@ -258,7 +258,7 @@ ut.suite_finish = function(data) {
 
 Similar to the two suite-functions, there's also a start/finish pair for each test:
 
-`test_start` gets invoked _before each test_. You will receive the name of the test, that is about to start (this is the name of the test function, like `skip_end_ok`).
+`test_start` gets invoked _before each test_. You will receive the name of the test, that is about to start (this is the name of the test function, like `"skip_end_ok"`).
 ```js
 ut.test_start = function(current_test_name, data) {
     buffer_fill(data.transmit_buffer, 0, buffer_u8, 0, -1);
@@ -293,9 +293,6 @@ This is explained best through an example of one of the async-file unit tests in
 ```js
 ut.tests.file_text_plain_async_ok = function(test, data) {
 	test.start_async();			// <-- Tell the engine to switch to async mode
-	var testfile = "unit_test/test_enc.jx";
-	var testkey = "";
-	var testcontent = "This\nFile\nContains\n4 lines";
 	
 	file_write_text_file_async(testfile, testcontent, testkey)
 	.on_finished(function(res) {		// <-- This is the async callback, arriving... "later"
