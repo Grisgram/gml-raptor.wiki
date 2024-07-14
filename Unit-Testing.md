@@ -305,7 +305,7 @@ ut.tests.file_text_plain_async_ok = function(test, data) {
 
 ---
 
-That's it for unit testing in general and in GameMaker/raptor.
+### That's it for unit testing in general and in GameMaker/raptor.
 
 I know, writing unit tests takes a bit of time, but the more experience you gain in this topic, the faster you get. And in the long run, this is a fact:
 
