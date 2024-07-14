@@ -96,7 +96,7 @@ function unit_test_Strings() {
 
 <details>
 
-<summary>Click here to the whole script as one block</summary>
+<summary>Click here to see the whole script as one block</summary>
 
 ```js
 if (!CONFIGURATION_UNIT_TESTING) exit;
