@@ -35,7 +35,7 @@ By using the process of elimination, we can more quickly identify the root cause
 When you now start the bug hunt, you can look at your unit tests and say "ok... this and this and this and this is unit tested, it's 'green', I skip that". And then you will find, there's only so much code left, that _must the source of the problem_, because everything else can't be. And then you _hunt_ a bug, instead of wasting hours in debugging code, that is not the root cause of the troubles.
 </details>
 
-# UTE - The Unit Test Engine In Raptor
+# UTE - The Unit Test Engine in Raptor
 In the project template you will find a configuration `unit_testing` (in the top right corner of GameMaker where you choose the platform, VM/YYC and so on, you also find the available _configurations_).\
 ![image](https://github.com/user-attachments/assets/221c972b-fdba-432c-bf28-ea8e98b8d8a1)
 
@@ -48,7 +48,7 @@ If you activate it, your game will behave differently, while it is active:
 Running the `_unit_testing_` will also launch all of raptor's internal unit tests, unless you change the prefix to something else than the default of `unit_test_`.
 
 ## Create one test file for each component
-I recommend, that you create one test script for each component of your game. As an example, see the `_unit_tests_` folder in the gml_raptor folder:
+I recommend, that you create one test script for each component of your game. As an example, see the `_unit_tests_` folder in the gml_raptor folder:\
 ![image](https://github.com/user-attachments/assets/cf0324eb-31b7-430f-803d-204b35d96e89)
 
 This way, you will never lose control, where to look for a specific test.
