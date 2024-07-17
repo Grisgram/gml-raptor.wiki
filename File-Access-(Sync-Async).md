@@ -110,7 +110,7 @@ file_some_function_async(<your arguments>)
 [optional!]
 .on_failed(function() {
 })
-.start()    // <-- NEVER FORGET THIS!
+.start()    <-- NEVER FORGET THIS!
 ;
 ```
 
