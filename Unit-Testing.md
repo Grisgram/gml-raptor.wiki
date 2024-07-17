@@ -150,7 +150,7 @@ A unit test should follow this scheme:
 2. Execute the method you want to test
 3. Check the results (assert errors)
 
-This scheme is also referred to as `ICE` test: `I`nstance-`C`all-`E`xamine.\
+This scheme is also referred to as `ICE` test: `I`nstanciate-`C`all-`E`xamine.\
 In GameMaker, we also have global functions, so there's not always an instance involved, but at least the Call-Examine part is true here too.
 
 Having this information, let's take a look again at the unit test above:
@@ -168,14 +168,17 @@ Having this information, let's take a look again at the unit test above:
 2. In the function, you see a `var t = string_skip_end(...)`. This is the `C`, the Call. 
 3. `test.assert_equals` will check, whether the contents of `t`, our result of the function call, matches the expected result. This is the `E`xamine.
 
-We **always spend the call a variable for the result and examine the result. We NEVER call the function directly in an assert statement!**\
+> [!NOTE]
+> **We ALWAYS spend the call a variable for the result and examine the result.**\
+> **We NEVER call the function directly in an assert statement!**
+
 This here would not be correct (although it would work), when you follow a clean testing scheme:
 ```js
 test.assert_equals("123456789", string_skip_end("1234567890", 1), "skip 1");
 ```
 1. This test is harder to read
 2. You have no clear variable, where the result is stored.
-3. This means, if you want to assert multiple things on the result you have to call the method again and again and again. It shall run only **once**.
+3. If you want to assert multiple things on the result you have to call the method again and again and again. It shall run only **once**.
 
 > [!TIP]
 > Avoid writing your test like this. **Always** make a clear call to the tested function and keep the result in a variable!
