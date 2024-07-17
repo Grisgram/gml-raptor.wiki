@@ -130,7 +130,7 @@ As the async functions follow the builder pattern, every method (including `.sta
 This is important to know, because both, the `.on_finished` and the `.on_failed` callback registrations functions allow _multiple callbacks_ to be registered! They will be invoked in the order they are registered.
 
 ### Where is this important?
-Let's take the [[Savegame System]] as an example. It works async, as any other submodule of raptor, which means, at the moment, where you invoke `savegame_save_game(...)`, your game is _not_ saved! It just _started saving_. And while there are callbacks/overrides available in each [[Saveable Object]], you might want to have a specific callback to be invoked, when saving finished, and not one in each single saveable instance.
+Let's take the [[Savegame System]] as an example. It works async, as any other submodule of raptor, which means, at the moment, where you invoke `savegame_save_game(...)`, your game is _not_ saved! It just _started saving_. And while there are callbacks/overrides available in each [[Saveable Object|The Saveable Object]], you might want to have a specific callback to be invoked, when saving finished, and not one in each single saveable instance.
 
 So, even when the savegame system internally already uses a `.on_finished` callback, you still can add your own!
 ```js
