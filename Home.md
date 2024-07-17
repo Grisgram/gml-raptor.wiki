@@ -45,5 +45,5 @@ So please, if you still want to use Feather, ignore the errors it shows from wit
 |[[StateMachine]]|*Control your objects, control your game*|
 |[[Animation]]|*Powerful and more easy to use than sequences*|
 |[[UI Subsystem]]|*Hierarchical UI System*|
-|[[Tools, other Objects and Helpers]]|Audio, Files, Tiles, Camera, Testing, ...|
+|[[Tools, other Objects and Helpers]]|*Audio, Files, Tiles, Camera, Testing, ...*|
 
