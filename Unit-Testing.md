@@ -303,6 +303,13 @@ ut.tests.file_text_plain_async_ok = function(test, data) {
 }
 ```
 
+### global.test
+If you examined the code above closely, you have recognized, that the `assert_` calls are not done through `test.assert_*`, but through `global.test.assert_*`.
+
+Due to the nature of _async testing_, your main thread has left the test function some time ago, so _test_ is no longer an active and not even a known pointer in the async callback. That's why UTE provides you a global variable, `global.test` to access the currently (async) running test. It points to the same test instance, the `test` argument of the unit test function had.
+
+This means, you can even assert anything as usual, you just use `global.test` while in the async callback.
+
 ---
 
 ### That's it for unit testing in general and in GameMaker/raptor.
