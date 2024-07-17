@@ -124,6 +124,24 @@ In case, you want to look deeper into the source code: The `Async Save/Load` eve
 > [!TIP]
 > One common mistake, when using the `_async` functions, is, that you forget, that you are working with a _builder pattern_ and therefore forget to call `.start()` as last action!
 
+## Multiple Callbacks
+As the async functions follow the builder pattern, every method (including `.start()`!) return `self`, so you can build chains of calls.
+
+This is important to know, because both, the `.on_finished` and the `.on_failed` callback registrations functions allow _multiple callbacks_ to be registered! They will be invoked in the order they are registered.
+
+### Where is this important?
+Let's take the [[Savegame System]] as an example. It works async, as any other submodule of raptor, which means, at the moment, where you invoke `savegame_save_game(...)`, your game is _not_ saved! It just _started saving_. And while there are callbacks/overrides available in each [[Saveable Object]], you might want to have a specific callback to be invoked, when saving finished, and not one in each single saveable instance.
+
+So, even when the savegame system internally already uses a `.on_finished` callback, you still can add your own!
+```js
+savegame_save_game("game.sav", FILE_CRYPT_KEY)
+.on_finished(function(res) {
+    ilog($"Game saved. Success = {res}");
+});
+```
+
+This callback will be invoked _after_ the raptor-internal callback, where all the saveable callbacks are invoked and the user events are launched. But still, you can have your own callback, when the operation finished. And this is a great async feature of raptor!
+
 ## What does the `_result` contain?
 That totally depends on the function you called, but is considered to be intuitive (like you would expect a string[], when you read a file line-by-line and a string containing the whole file if you do not read it line-by-line).
 
