@@ -19,7 +19,7 @@ When you look in other big libraries from other authors like Juju or Elf, you se
 
 So please, if you still want to use Feather, ignore the errors it shows from within the raptor library. They are not errors, they are false positives but they are so many, that I can't open tickets for them. It's just too much. Some of them can't even be turned off as they result from macros, which Feather does not understand.
 
-# Create a game
+# Create a Game
 | | |
 |------------|-------------|
 |[[Installing the Template]]|*Step-by-Step how to get the template working in your GameMaker installation*|
@@ -33,7 +33,7 @@ So please, if you still want to use Feather, ignore the errors it shows from wit
 |[[Self and View #macros]]|*Macros that help in positioning and calculating object positions*|
 |[[Utility and Helper #macros]]|*QoL macros that make some of the GML stuff a bit easier to read*|
 
-# All subsystems explained
+# All Subsystems Explained
 | | |
 |------------|-------------|
 |[[raptor's object model]]|*The most important objects that raptor provides and their hierarchy*|
