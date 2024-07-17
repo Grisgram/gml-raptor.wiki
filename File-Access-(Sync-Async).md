@@ -103,10 +103,10 @@ You can see many many applications of this throughout the raptor source code. Al
 While invoking the Sync functions is a simple, straightforward function call and needs no explanation, the async mechanism depends on a callback to be invoked, when the async operation finished.
 
 All async functions follow this scheme:\
-```js
+```
 file_some_function_async(<your arguments>)
 .set_data("property", "value")   <-- Transport any data value from your current function to the callback
-                                     Repeat as often as you like. in the callback, _data contains all the values
+                                     Repeat as often as you like. In the callback, _data contains all the values
 .on_finished(function(_result, _data) {
 })
 [optional!]
