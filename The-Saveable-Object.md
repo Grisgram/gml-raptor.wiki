@@ -42,28 +42,26 @@ It is up to you whether you prefer to place functions in the Create event or to 
 More on the exact timing and what you should do when using the `User Events` or redefine some of the functions shown here can be found in [[Workflow and User Events]].
 
 ```JS
-/// @function		onGameSaving()
-/// @description	invoked per instance during game save
+/// @func	onGameSaving()
+/// @desc	invoked per instance during game save
 onGameSaving = function() {
-	log(MY_NAME + ": onGameSaving (auto-apply data variable)");
 };
 
-/// @function		onGameSaved()
-/// @description	Invoked AFTER all objects have been saved
-onGameSaved = function() {
-	log(MY_NAME + ": onGameSaved");
+/// @func	onGameSaved(_result)
+/// @desc	Invoked AFTER saving 
+///			_result is a bool containing the success state
+onGameSaved = function(_result) {
 }
 
-/// @function		onGameLoading(loaded_data)
-/// @description	occurs when this object has been loaded
+/// @func	onGameLoading()
+/// @desc	occurs when this object has been loaded
 onGameLoading = function() {
-	log(MY_NAME + ": onGameLoading (auto-apply data variable)");
 }
 
-/// @function		onGameLoaded()
-/// @description	occurs after all objects have been loaded
-onGameLoaded = function() {
-	log(MY_NAME + ": onGameLoaded");
+/// @func	onGameLoaded(_result)
+/// @desc	occurs after all objects have been loaded
+///			_result is a bool containing the success state
+onGameLoaded = function(_result) {
 }
 ```
 
