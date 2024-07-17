@@ -91,7 +91,7 @@ There is a command, `construct(...)` in raptor, which will set a marker on all s
 
 To use this feature, just create your struct classes like this:
 
-|No reconcstruction possible|Reconstruction possible|
+|No reconstruction possible|Reconstruction possible|
 |---|---|
 |`function abc() constructor {`<br/>`    somevar = "";`<br/>`}`<br/>|`function abc() constructor {`<br/>`    construct(abc);`<br/>`    somevar = "";`<br/>`}`<br/>|
 
@@ -105,10 +105,12 @@ While invoking the Sync functions is a simple, straightforward function call and
 All async functions follow this scheme:\
 ```js
 file_some_function_async(<your arguments>)
-.on_finished(function(_result) {
+.set_data("property", "value")   <-- Transport any data value from your current function to the callback
+                                     Repeat as often as you like. in the callback, _data contains all the values
+.on_finished(function(_result, _data) {
 })
 [optional!]
-.on_failed(function() {
+.on_failed(function(_data) {
 })
 .start()    <-- NEVER FORGET THIS!
 ;
