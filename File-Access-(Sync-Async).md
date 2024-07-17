@@ -110,7 +110,7 @@ file_some_function_async(<your arguments>)
 [optional!]
 .on_failed(function() {
 })
-.start()
+.start()    // <-- NEVER FORGET THIS!
 ;
 ```
 
@@ -121,7 +121,7 @@ In case, you want to look deeper into the source code: The `Async Save/Load` eve
 > The `on_failed` callback only gets invoked, if an **Exception** occurred during the async operation! That's why it has been marked as _optional_ in the code scheme above.\
 > Non-existing files and similar fails end up in normal calls to `.on_finished`, but the `_result` argument will contain `undefined`
 
-> [!NOTE]
+> [!TIP]
 > One common mistake, when using the `_async` functions, is, that you forget, that you are working with a _builder pattern_ and therefore forget to call `.start()` as last action!
 
 ## What does the `_result` contain?
