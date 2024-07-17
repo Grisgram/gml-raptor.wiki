@@ -103,7 +103,7 @@ You can see many many applications of this throughout the raptor source code. Al
 While invoking the Sync functions is a simple, straightforward function call and needs no explanation, the async mechanism depends on a callback to be invoked, when the async operation finished.
 
 All async functions follow this scheme:\
-```
+```js
 file_some_function_async(<your arguments>)
 .set_data("property", "value")   <-- Transport any data value from your current function to the callback
                                      Repeat as often as you like. In the callback, _data contains all the values
@@ -137,15 +137,18 @@ Let's take the [[Savegame System]] as an example. It works async, as any other s
 So, even when the savegame system internally already uses a `.on_finished` callback, you still can add your own!
 ```js
 savegame_save_game("game.sav", FILE_CRYPT_KEY)
-.on_finished(function(res) {
-    ilog($"Game saved. Success = {res}");
+.on_finished(function(result, data) {
+    ilog($"Game saved. Success = {result}");
 });
 ```
 
-This callback will be invoked _after_ the raptor-internal callback, where all the saveable callbacks are invoked and the user events are launched. But still, you can have your own callback, when the operation finished. And this is a great async feature of raptor!
+This callback will be invoked _after_ the raptor-internal callback, where all the _Saveable_ callbacks are invoked and the user events are launched. But still, you can have your own callback, when the operation finished. And this is a great async feature of raptor!
 
 ## What does the `_result` contain?
 That totally depends on the function you called, but is considered to be intuitive (like you would expect a string[], when you read a file line-by-line and a string containing the whole file if you do not read it line-by-line).
+
+## What does the `_data` contain?
+Whatever you like! Use the `.set_data("property", value)` function to fill an internal struct of the async worker. This is the content of your `_data` parameter. Use it, to transport any local variables, that might exist only in your local function to the callback.
 
 |Function|Result contains|
 |---|---|
