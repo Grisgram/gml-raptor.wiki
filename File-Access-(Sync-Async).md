@@ -144,11 +144,8 @@ savegame_save_game("game.sav", FILE_CRYPT_KEY)
 
 This callback will be invoked _after_ the raptor-internal callback, where all the _Saveable_ callbacks are invoked and the user events are launched. But still, you can have your own callback, when the operation finished. And this is a great async feature of raptor!
 
-## What does the `_result` contain?
+### What does the `_result` contain?
 That totally depends on the function you called, but is considered to be intuitive (like you would expect a string[], when you read a file line-by-line and a string containing the whole file if you do not read it line-by-line).
-
-## What does the `_data` contain?
-Whatever you like! Use the `.set_data("property", value)` function to fill an internal struct of the async worker. This is the content of your `_data` parameter. Use it, to transport any local variables, that might exist only in your local function to the callback.
 
 |Function|Result contains|
 |---|---|
@@ -156,3 +153,6 @@ Whatever you like! Use the `.set_data("property", value)` function to fill an in
 |`read_lines`|A `string[]` containing all the file lines or `undefined`, if a file could not be read|
 |`read_file`|A `string` holding the entire contents of the file or `undefined`, if a file could not be read|
 |`read_struct`|A `struct` that has been parsed out of the file. If the struct contained a `construct` marker, it even has its original type, as the constructor has been invoked|
+
+### What does the `_data` contain?
+Whatever you like! Use the `.set_data("property", value)` function to fill an internal struct of the async worker. This is the content of your `_data` parameter. Use it, to transport any local variables, that might exist only in your local function to the callback.
