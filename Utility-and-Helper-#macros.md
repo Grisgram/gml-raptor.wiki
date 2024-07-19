@@ -5,6 +5,9 @@
 GameMaker developers know that not every platform supports a clean exit from the game, especially consoles (and iOS) react not at all or even crash your game, if you call the `game_end()` function of GameMaker.<br/>
 So, instead of calling `game_end();`, just write `EXIT_GAME;` when you want to quit. The macro does nothing if running on a platform that does not support `game_end`, otherwise, it calls it and ends the game.
 
+> [!NOTE]
+> With release 2408 of raptor, this macro does even more:\
+> It ensures, that all `async` operations are finished before exiting the game! So, this macro is clearly your best option to quit.
 
 ### IS_HTML
 Convenient replacement of the always-reappearing `(os_browser != browser_not_a_browser)`.
