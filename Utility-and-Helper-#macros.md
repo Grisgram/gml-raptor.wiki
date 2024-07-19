@@ -58,7 +58,7 @@ First, there are some "private" macros, that build the base for event detection:
 |`__CONTROL_IS_TARGET_XY`|The object is the `top most` of its own position (`x,y`)|
 |`__INSTANCE_UNREACHABLE`|`__LAYER_OR_OBJECT_HIDDEN` or `__HIDDEN_BEHIND_POPUP` is true|
 
-These macros are used to form these terms:
+Those macros above are used to form these terms:
 |#macro|Resolves to|
 |---|---|
 |Bool expressions||
