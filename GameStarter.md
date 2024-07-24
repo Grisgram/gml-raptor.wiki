@@ -142,10 +142,10 @@ function highscores_loaded() {
 }
 ```
 
-# Run custom async loops
+# Run Custom Async Loops
 The system used by raptor, when the `onLoadingScreen` callback is invoked every frame, is referred as an "async loop" internally.
 
-`GAMESTARTER` offers you a function to run _any function_ as an async loop, not only `onGameStarted`.\
+`GAMESTARTER` offers you a function to run _any function_ as an async loop, not only `onLoadingScreen`.\
 One implementation of this is the [[LG_hotswap|https://github.com/Grisgram/gml-raptor/wiki/Other-LG-Functions#lg_hotswap]] function from [[LG localization]].
 
 ## run_async_loop
@@ -168,3 +168,14 @@ One implementation of this is the [[LG_hotswap|https://github.com/Grisgram/gml-r
 ///		room. If you specify nothing, the game stays in the current room and the spinner
 ///		is just shown as overlay while loading.
 ```
+
+Basically you simply set a callback function (`_looper`) to be invoked every frame, which follows the same rules, `onLoadingScreen` does:
+* Gets invoked every frame
+* Receives up to three arguments: `task`, `frame` and optional `data`
+* Returns true while it wants to continue its tasks
+
+In addition to that, _run_async_loop_ offers
+* A `_finished_callback` to get informed, when the loop has exited
+* An optional `_looper_data` struct, which is sent as third argument to the looper function _and_ as argument to the `_finished_callback`
+* You may choose freely, whether the game should return to the black startup-loading screen with the spinner, while the loop is running
+* You may specify a target room and/or a transition to a target room to have the room changed for you, when the loop is done
