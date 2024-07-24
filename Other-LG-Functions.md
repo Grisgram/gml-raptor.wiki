@@ -39,10 +39,13 @@
 
 ## LG_hotswap
 ```JS
-/// @func	LG_hotswap(new_locale, _finished_callback = undefined)
+/// @func	LG_hotswap(new_locale, _finished_callback = undefined, _switch_to_loading_screen = false)
 /// @desc	Reload the LG system with a new language.
 ///		As this is an async function, you may specify a callback to be
 ///		invoked, when loading finished.
+///		The third argument tells raptor, whether it shall move to the loading screen with the spinner
+///		while reloading. Default = false, but you should set it to true, if you have very large language
+///		files, which might take a second or two to load
 ```
 
 ## LG_resolve
