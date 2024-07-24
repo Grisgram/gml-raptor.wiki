@@ -26,12 +26,11 @@
 
 ## LG_hotswap
 ```JS
-/// @function		LG_hotswap(new_locale)
-/// @param {string} 	new_locale	The new locale to switch to.
-/// @description	Reload the LG system with a new language.
-///	+------------------------------------------------------------------------------------------------+
-///	| (!) ATTENTION! This function will call LG_Init(), load the file, and restart the current room! |
-///	+------------------------------------------------------------------------------------------------+
+/// @func	LG_hotswap(new_locale, _switch_to_loading_screen = false)
+/// @desc	Reload the LG system with a new language.
+///		Specify true as second argument to have the game switch to the
+///		loading screen, while the async reload is running.
+///		By default, a language swap is done in-place (in current room)
 ```
 
 ## LG_resolve
