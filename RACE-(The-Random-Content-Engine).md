@@ -18,7 +18,43 @@ RACE will help you with your game development in all of these situations (and mo
 > The most important thing about RACE is:\
 > **The elements have different chances to be picked. It is a *weighted* randomizer!**
 
-# Race classes
+# Create a Race Instance
+Race is a script constructor class, so you create an instance through `new Race(...)`.
+
+```js
+/// @func	Race(_filename, _load_async = true, _add_file_to_cache = RACE_CACHE_FILE_DEFAULT)
+/// @desc	Create a new random content engine, optionally loading the file async.
+///		NOTE: When you load the file async, you may NOT use this race instance immediately after
+///		creating it! Instead, you should add a callback through the on_load_finished(...) function
+///		of this Race instance
+///		Async loading should be the default and it should be done during game-startup
+///		in the onLoadingScreen callback of the Game_Configuration script.
+function Race(_filename = "", _load_async = true, _add_file_to_cache = RACE_CACHE_FILE_DEFAULT) constructor {
+```
+
+The constructor of Race will load the file, you specified.\
+This can be done synchronously or asynchronously, where the latter is the default and allows you to get notified, when the async loading of the file is finished.
+
+See these examples for creating a Race instance synchronously and asynchronously.
+```js
+// Load synchronously
+var race = new Race("myRaceFile", false); // <-- "false" disables async load
+// You can use the Race instance already here in the next line
+// This is convenient, but you accept maybe a frame drop or a short freeze when loading sync.
+```
+```js
+// Load asynchronously
+var race = new Race("myRaceFile")
+    .on_load_finished(function() {
+        ilog("--- Race loading finished ---");
+    }
+);
+// You can NOT use the Race instance already here in the next line!!
+// Loading is still in progress. Instead do your follow-up action in the callback!
+
+```
+
+# Race Classes
 |Class|Description|
 |---|---|
 |`Race`|The main class, create a new random content engine with `var race = new Race()`|
