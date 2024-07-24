@@ -32,7 +32,7 @@ Race is a script constructor class, so you create an instance through `new Race(
 function Race(_filename = "", _load_async = true, _add_file_to_cache = RACE_CACHE_FILE_DEFAULT) constructor {
 ```
 
-The constructor of Race will load the file, you specified.\
+The constructor of Race will load the file you specified.\
 This can be done synchronously or asynchronously, where the latter is the default and allows you to get notified, when the async loading of the file is finished.
 
 See these examples for creating a Race instance synchronously and asynchronously.
@@ -47,11 +47,9 @@ var race = new Race("myRaceFile", false); // <-- "false" disables async load
 var race = new Race("myRaceFile")
     .on_load_finished(function() {
         ilog("--- Race loading finished ---");
-    }
-);
+    });
 // You can NOT use the Race instance already here in the next line!!
 // Loading is still in progress. Instead do your follow-up action in the callback!
-
 ```
 
 # Race Classes
