@@ -142,7 +142,7 @@ function highscores_loaded() {
 }
 ```
 
-# Run Custom Async Loops
+## Run Custom Async Loops
 The system used by raptor, when the `onLoadingScreen` callback is invoked every frame, is referred as an "async loop" internally.
 
 `GAMESTARTER` offers you a function to run _any function_ as an async loop, not only `onLoadingScreen`.\
