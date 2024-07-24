@@ -24,8 +24,8 @@ RACE will help you with your game development in all of these situations (and mo
 |`Race`|The main class, create a new random content engine with `var race = new Race()`|
 |`RaceTable`|Represents one single loot table|
 |`RaceItem`|Used in the result sets of dropped loot and contains the item data and the dropped object instance|
-|`RaceItemFilter`|Used to create subsets of items in a `RaceTable`. Aquired through `racetable.filter_items(...)`|
-|`RaceResult`|Contains the result of a `.query()` on a `RaceTable`|
+|`RaceItemFilter`|Used to create subsets of items in a `RaceTable`. Aquired through [[Race Item Filters]]|
+|`RaceResult`|Contains the result of a `.query()` on a `RaceTable`, see [[RaceResult]]|
 
 # How Race works
 Race is organized into tables (loot-tables). These are created in `.json` files or in code.\
