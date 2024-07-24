@@ -143,7 +143,7 @@ function highscores_loaded() {
 ```
 
 ## Run Custom Async Loops
-The system used by raptor, when the `onLoadingScreen` callback is invoked every frame, is referred as an "async loop" internally.
+The system used by raptor, when the `onLoadingScreen` callback is invoked every frame, is referred to as an "async loop" internally.
 
 `GAMESTARTER` offers you a function to run _any function_ as an async loop, not only `onLoadingScreen`.\
 One implementation of this is the [[LG_hotswap|https://github.com/Grisgram/gml-raptor/wiki/Other-LG-Functions#lg_hotswap]] function from [[LG localization]].
