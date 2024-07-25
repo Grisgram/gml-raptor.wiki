@@ -47,7 +47,6 @@
     * [[Savegame functions]]
 * [[LG Localization]]
     * [[The LG(...) Function]]
-    * [[References and Variables]]
     * [[Other LG Functions]]
 * [[RACE (The Random Content Engine)]]
     * [[Race Flags and the Chance]]
