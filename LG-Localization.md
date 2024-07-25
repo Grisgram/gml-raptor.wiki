@@ -59,5 +59,4 @@ Here is a part of the default language_en.json file that comes with the project 
 You can create as many json objects (or groups, if you prefer that name) as you like.
 More complex games will likely have more group levels. Feel free to cascade as deep as you want, LG can handle it!
 
-Find all details about how to use, access, and resolve the strings from the json files in [[The LG(...) Function]],<br/>
-or go to [[Other LG Functions]] for all other functions `LG` has to offer.
+Find all details about how to use, access, and resolve the strings from the json files in [[The LG(...) Function]], find out, how to create _string references_ and access _global and local variables_ in [[References and Variables]], or go to [[Other LG Functions]] for all other functions `LG` has to offer.
