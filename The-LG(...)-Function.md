@@ -19,7 +19,18 @@ Here is an example for string references:
     "credit" : "Written by [?author]." -> Will resolve to "Written by Mike."
 ```
 
-### Random picks
+### Access Local and Global Variables
+LG can even access local and global variables from your running game through the `[::` (global) and `[:` (local) commands.
+
+Here are some examples\
+`Score: [::_score]` will access the variable `global._score` and put its value into the string at this position
+
+Imagine an inventory of a vendor in your RPG and you want to print the cost of an item:\
+`[:cost]` will look for a local variable in the current scope named `cost` and print its value into the string at this position
+
+Those variable are resolved live, so if their value changes, the string automatically changes too.
+
+### Random Picks
 `LG` supports "random picks" if some character should say "one out of x" possible statements, like greetings, curses or cheers when something happens in game.
 
 To have `LG` pick one string randomly, you must either create a sub-object in json or create a group of strings that all share the same prefix.<br/>
