@@ -29,6 +29,7 @@ As mentioned at the top of this page, both systems, synchronous and asynchronous
 ///		checks whether the file exists, and if not, undefined returned.
 ///		Returns undefined, if the file is not a text file
 function file_read_text_file      (filename, cryptkey = "", remove_utf8_bom = true, add_to_cache = false) {
+///		If the file does not exist or an exception occurs, the on_failed callback gets invoked
 function file_read_text_file_async(filename, cryptkey = "", remove_utf8_bom = true, add_to_cache = false) {
 ```
 
@@ -40,6 +41,7 @@ function file_read_text_file_async(filename, cryptkey = "", remove_utf8_bom = tr
 ///		Returns undefined, if the file is not a text file
 function file_read_text_file_lines      (filename, cryptkey = "", remove_empty_lines = true, 
 					 remove_utf8_bom = true, add_to_cache = false) {
+///		If the file does not exist or an exception occurs, the on_failed callback gets invoked
 function file_read_text_file_lines_async(filename, cryptkey = "", remove_empty_lines = true, 
 					 remove_utf8_bom = true, add_to_cache = false) {
 ```
@@ -48,6 +50,7 @@ function file_read_text_file_lines_async(filename, cryptkey = "", remove_empty_l
 /// @func	file_write_text_file(filename, text, cryptkey = "")
 /// @desc	Saves a given text as a plain text file. Can write any string, not only json.
 function file_write_text_file      (filename, text, cryptkey = "") {
+///		If an exception occurs, the on_failed callback gets invoked
 function file_write_text_file_async(filename, text, cryptkey = "") {
 ```
 
@@ -55,6 +58,7 @@ function file_write_text_file_async(filename, text, cryptkey = "") {
 /// @func	file_write_text_file_lines(filename, lines_array, cryptkey = "", line_delimiter = "\n")
 /// @desc	Saves a given string array as a plain text file.
 function file_write_text_file_lines      (filename, lines_array, cryptkey = "", line_delimiter = "\n") {
+///		If an exception occurs, the on_failed callback gets invoked
 function file_write_text_file_lines_async(filename, lines_array, cryptkey = "", line_delimiter = "\n") {
 ```
 
@@ -62,6 +66,7 @@ function file_write_text_file_lines_async(filename, lines_array, cryptkey = "", 
 /// @func	file_read_struct(filename, cryptkey = "", add_to_cache = false)
 /// @desc	Reads a given struct from a file, optionally encrypted
 function file_read_struct      (filename, cryptkey = "", add_to_cache = false) {
+///		If the file does not exist or an exception occurs, the on_failed callback gets invoked
 function file_read_struct_async(filename, cryptkey = "", add_to_cache = false) {
 ```
 
@@ -69,6 +74,7 @@ function file_read_struct_async(filename, cryptkey = "", add_to_cache = false) {
 /// @func	file_write_struct(filename, struct, cryptkey = "")
 /// @desc	Saves a given struct to a file, optionally encrypted
 function file_write_struct      (filename, struct, cryptkey = "") {
+///		If an exception occurs, the on_failed callback gets invoked
 function file_write_struct_async(filename, struct, cryptkey = "") {
 ```
 
@@ -120,8 +126,8 @@ All the async functions return an instance of a raptor-internal `__FileAsyncWork
 In case, you want to look deeper into the source code: The `Async Save/Load` event of GameMaker is handled by the `GAMECONTROLLER` persistent object of raptor. This is the one, communicating with the AsyncWorkers.
 
 > [!NOTE]
-> The `on_failed` callback only gets invoked, if an **Exception** occurred during the async operation! That's why it has been marked as _optional_ in the code scheme above.\
-> Non-existing files and similar fails end up in normal calls to `.on_finished`, but the `_result` argument will contain `undefined`
+> The `on_failed` callback only gets invoked, if an **Exception** occurred (or the file does not exist in a `read_*_async` call) during the async operation! That's why it has been marked as _optional_ in the code scheme above.\
+> Content/parsing fails end up in normal calls to `.on_finished`, but the `_result` argument will contain `undefined`
 
 > [!TIP]
 > One common mistake, when using the `_async` functions, is, that you forget, that you are working with a _builder pattern_ and therefore forget to call `.start()` as last action!
