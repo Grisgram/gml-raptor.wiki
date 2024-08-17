@@ -99,7 +99,7 @@ To use this feature, just create your struct classes like this:
 
 |No reconstruction possible|Reconstruction possible|
 |---|---|
-|`function abc() constructor {`<br/>`    somevar = "";`<br/>`}`<br/>|`function abc() constructor {`<br/>`    construct(abc);`<br/>`    somevar = "";`<br/>`}`<br/>|
+|![image](https://github.com/user-attachments/assets/bdbeeb63-a429-4ac6-8c44-cc456832601a)|![image](https://github.com/user-attachments/assets/c7b4f671-d59e-4644-8409-6f3bdbbce145)|
 
 Just by putting this one line in your class, it gets serializable and will be reconstructed, when you load it from a file.\
 Keep this in mind, when you create your classes.\
