@@ -13,6 +13,13 @@ This method creates a filter attached to the items of the table.
 You can then combine any of these filter functions (see a full example at the end of this page):
 
 ```js
+/// @func for_name(_name_wildcard)
+/// @desc Filters item names by a string_match pattern, like "monster*" or "*treasure"
+///       A wildcard may contain a `*` at the beginning, the end, or both.
+static for_name = function(_name_wildcard) {
+```
+
+```js
 /// @func for_type(_type_wildcard)
 /// @desc Filters item types by a string_match pattern, like "monster*" or "*treasure"
 ///       A wildcard may contain a `*` at the beginning, the end, or both.
