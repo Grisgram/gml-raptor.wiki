@@ -11,8 +11,6 @@ This object is the _base of all controls_. All the variable definitions you see 
 
 ![image](https://github.com/user-attachments/assets/06156e11-f809-4ba7-b00c-0cfa6ec44557)
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/7e82e6d3-4f8b-4b4a-bb16-999760fbd98d)
-
 | | |
 |---|---|
 |`text`|The most important variable. It contains the text to be displayed on the control.<br/>You see the value `=text/not/set` as default entered here. This shall show you, how to enter text values.<br/><br/>You can enter any string directly like "Start Game" or "Exit Game", but if the value starts with an equals sign (`=`), it will be resolved through [[LG Localization]]. The path-string is the path in the LG file.<br/>Look at the [[Example Project]] to see how this works|
