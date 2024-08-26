@@ -9,6 +9,8 @@ As you have seen in the image of the object hierarchy in [[UI Subsystem]], the c
 ## Variable definitions: _baseControl
 This object is the _base of all controls_. All the variable definitions you see here, are available in _every raptor control_.
 
+![image](https://github.com/user-attachments/assets/06156e11-f809-4ba7-b00c-0cfa6ec44557)
+
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/7e82e6d3-4f8b-4b4a-bb16-999760fbd98d)
 
 | | |
@@ -19,6 +21,8 @@ This object is the _base of all controls_. All the variable definitions you see 
 |`is_enabled`|A bool value which lets you disable a control, so it will not react on any event and in addition gets rendered through the [[GrayscaleShader]], so it looks like any disabled control you know from classic desktop development|
 |`on_enabled_changed`|A callback that gets invoked, when the enabled state of the control changes through the `set_enabled` function.|
 |`font_to_use`|You can use any font and also any _dynamically baked scribble font_ in this property. It is a `"string"`, not an asset or expression|
+|`outline_color`|If you use a baked outline font from `scribble`, you can set the outline color of the text here|
+|`shadow_color`<br/>`shadow_alpha`|If you use a baked outline font from `scribble`, you can set the shadow values of the text here|
 |`startup_width`<br/>`startup_height`|If you set those to something different, than `-1`, the control will be rendered with these dimensions, when created. Leave it at `-1`, to make use of `autosize` and/or the drawn dimensions in the _Room Editor_|
 |`min_width`<br/>`min_height`|Minimum render dimensions|
 |`scribble_text_align`|What you enter here will be prefixed to the `text` before it gets rendered. This can reduce the amount of formatting commands in your LG files greatly and makes it easier for translators to convert to other languages|
