@@ -8,7 +8,7 @@ The form the last group of controls, those with a `checked` state. `raptor` offe
 
 This group adds these variables to the list:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/c6429ce5-6d5b-4f1d-8faf-2a745d893753)
+![image](https://github.com/user-attachments/assets/90d260d6-2b53-4232-89b1-8ff921306a62)
 
 | | |
 |---|---|
