@@ -7,12 +7,12 @@
 This is a text box control allowing the user to input data.<br/>
 It extends the `Clickable Controls` by these additional `Variable Definitions`:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/77233e64-27f3-4c9d-95d6-080f117f6161)
-
+![image](https://github.com/user-attachments/assets/9f4cf578-afaf-42be-9698-67cb7014552b)
 
 | | |
 |---|---|
 |`text_color_focus`|Text color to use while this `InputBox` has the focus, defaulted through [[UI Themes]]|
+|`border_color_focus`|Border color (surrounding the InputBox) to use while this `InputBox` has the focus, defaulted through [[UI Themes]]|
 |`select_all_on_focus`|If true, all text will be selected, when the InputBox receives focus|
 |`on_text_changed`|Callback to invoke, when the text changes|
 |`on_got_focus`|Callback to invoke, when it receives focus|
