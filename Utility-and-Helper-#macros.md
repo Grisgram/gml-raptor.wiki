@@ -50,8 +50,8 @@ Together with this value, there are two evenly important globals available:
 
 |||
 |---|---|
-|`DELTA_TIME_SECS`|The delta time of the last frame in seconds (this is the normal unit for delta time, not the microseconds, GameMaker delivers by default) _multiplied with the `GAME_SPEED`!<br/>So, if you also plan all your animations and timings based on `GAME_SPEED` they all will act the same. If GAME_SPEED is `0`, this value also holds `0`, so you can use it freely to calculate your realtime effects.|
-|`DELTA_TIME_SECS_REAL`|In some situations, however, it might be important, to have the _real_ time elapsed since the last frame, independant of the `GAME_SPEED` (like measuring the time, or showing a timer on screen -- time always runs at the same speed, no matter what value the `GAME_SPEED` variable has. Use this for a time measurement that is not affected by `GAME_SPEED`|
+|`DELTA_TIME_SECS`|The delta time of the last frame in seconds (this is the normal unit for delta time, not the microseconds, GameMaker delivers by default) _multiplied with the `GAME_SPEED`_!<br/>So, if you also plan all your animations and timings based on `GAME_SPEED` they all will act the same. If GAME_SPEED is `0`, this value also holds `0`, so you can use it freely to calculate your realtime effects.|
+|`DELTA_TIME_SECS_REAL`|In some situations, however, it might be important, to have the _real_ time elapsed since the last frame, independant of the `GAME_SPEED` (like measuring the time, or showing a timer on screen -- time always runs at the same speed, no matter what value the `GAME_SPEED` variable has.<br/>Use this for a time measurement that is not affected by `GAME_SPEED`|
 
 ### GUI_EVENTs
 When an event such as a mouse click or a key press fires for an object in the GUI, you generally only want that code to run in the case it's the selected foreground element, and not on a hidden layer. The below macros provide information about, and reduce the boilerplate for checking such conditions.
