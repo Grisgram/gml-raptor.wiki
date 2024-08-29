@@ -43,7 +43,7 @@ A global frame counter that holds the current frame number rendered since the ga
 
 ### GAME_SPEED
 A global variable, has a default value of `1` and can be seen as a multiplier, similar to `image_speed` known from sprites.\
-Use this variable to fasten up or slow down your game. All `Animations` and real time effects of raptor use this function.
+Use this variable to fasten up or slow down your game. All `Animations` and real time effects of raptor react on this value.
 To "freeze" (pause) your game, simply set this to `0`.
 
 ### GUI_EVENTs
