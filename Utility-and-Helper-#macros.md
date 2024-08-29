@@ -41,6 +41,10 @@ Similar to `MY_NAME` but only holds the instance id without the name.
 ### GAME_FRAME
 A global frame counter that holds the current frame number rendered since the game has started (across all rooms).
 
+### GAME_SPEED
+A global variable, has a default value of `1` and can be seen as a multiplier, similar to `image_speed` known from sprites.\
+Use this variable to fasten up or slow down your game. All `Animations` and real time effects of raptor use this function.
+To "freeze" (pause) your game, simply set this to `0`.
 
 ### GUI_EVENTs
 When an event such as a mouse click or a key press fires for an object in the GUI, you generally only want that code to run in the case it's the selected foreground element, and not on a hidden layer. The below macros provide information about, and reduce the boilerplate for checking such conditions.
