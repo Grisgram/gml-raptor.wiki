@@ -38,7 +38,7 @@ Printing out the instance id can help you find nasty bugs when something doesn't
 Similar to `MY_NAME` but only holds the instance id without the name.
 
 
-### GAMEFRAME
+### GAME_FRAME
 A global frame counter that holds the current frame number rendered since the game has started (across all rooms).
 
 
