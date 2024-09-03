@@ -81,7 +81,7 @@ Or derive from `Bindable` when you create your classes.
 
 After that, you can watch any property or value in _my_member_, by using the binder offered:
 ```js
-my_member.binder().bind_watcher("myval", function(new_value) {
+my_member.binder().bind_watcher("myval", function(new_value, old_value, source_instance) {
     show_debug_message($"myvalue is now {new_value}");
 });
 ```
@@ -180,5 +180,12 @@ Here are two examples of "standard" converters, which are delivered with `raptor
 ```
 ```js
 #macro NUMBER_TO_STRING_CONVERTER	function(_value) { return string(_value); }
+```
+
+## on_value_changed
+This callback can be added to any binding and will receive 3 parameters, but as always is GML, you only need to declare those, you need.
+
+```js
+on_value_changed(new_value, old_value, source_instance)
 ```
 
