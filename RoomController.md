@@ -4,6 +4,17 @@ The reason is, that the `RoomController` has a lot of features and methods that 
 
 It defines lots of macros and offers some very helpful methods to control the camera, like _zooming_ and _shaking_ and _moving_.
 
+# Variables of the RoomController
+![image](https://github.com/user-attachments/assets/37632c6a-90af-42f7-a295-29e164ab38ed)
+
+|Variable|Description|
+|---|---|
+|`particle_layer_names`|This holds either a string or an array of strings with the names of the layers, where you want your [[Particle Effects]] to spawn. Read the documentation about the raptor particle systems for more information|
+|`hide_mouse_cursor`|Some games need a mouse, some don't. Set this to `true`, to have your mouse cursor hidden when you enter the room that is controlled by this `RoomController` instance. See the next flag below, to understand the options, you have|
+|`show_mouse_on_popups`|Works only, if `hide_mouse_cursor` is set to `true`. Activating this second flag will reshow the mouse cursor, whenever you show any popup view (via the `show_popup()` function) or use any of the [[MessageBox Functions]]|
+|`adapt_app_surface`|If this is `true`, then the `RoomController` will resize the application surface to the dimensions of the main viewport in this room (index `0`). As you should always use the _RoomTemplate_ for raptor rooms, all your rooms should have `viewport[0]` enabled|
+
+
 # Game UI
 With `Release 3.0`, a new macro, `UI_ROOT` has been added to the `RoomController`.
 
