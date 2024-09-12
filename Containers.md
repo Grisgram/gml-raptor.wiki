@@ -18,6 +18,20 @@ They only add two additional variable definitions to the [[Base Controls]]:
 ## The Panel Object
 This is a lightweight invisible object, that acts "just as a container". It does nothing by itself, except that it provides its own [[ControlTree]], so you can add controls to it.
 
+## The ScrollPanel Object
+This is a very powerful container, as it allows you to freely scroll its contents. It offers many options for drag support, wheel support and even scrollbars.
+
+![image](https://github.com/user-attachments/assets/fd680fc9-c822-4f04-aa86-06cf791b7684)
+
+|||
+|---|---|
+|`horizontal_scrollbar`<br/>`vertical_scrollbar`|Show/Hide the scrollbars.|
+|`drag_xoffset`<br/>`drag_yoffset`|Set the initial "drag" position. Use this to center the view or for any situation, where "top left corner" is not the ideal starting position of the content.|
+|`mouse_drag_mode`|The enum offers: `.none`, `.left`, `.middle` and `.right`<br/>Hold and drag with the specified button to freely pan the content.|
+|`mouse_drag_inverted`|Like the "Invert Y-Axis" option, you might know from some games. Inverts the X and Y movement when dragging with the mouse.|
+|`mouse_drag_multiplier`|Sometimes you might want to show some really _huge_ thing as scrollable content. By default, dragging is translated 1:1 from your mouse movement to the drag position (you move the mouse 100 pixels, and so does the content).<br/>However, if your content is really huge, you might want to have this movement a bit faster. This value is the multiplier for the translation from your mouse movement to the drag distance.|
+|`wheel_scroll_lines`|Named identically to the other controls with mouse-support, this values sets "how much" vertical scroll happens, when you use the mouse wheel. The default 3 Lines are roughly like 36 pixels (3 lines á 12px font size, which is the default).|
+
 ## The Window Object
 This control allows you to create your game's UI windows, be it the _Settings_, _Statistics_ or any other kind of detail window in a strategy game, whatever you can imagine. Create your layout by adding controls to the [[ControlTree]] of the window.
 
