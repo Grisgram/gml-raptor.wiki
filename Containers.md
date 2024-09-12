@@ -21,6 +21,8 @@ This is a lightweight invisible object, that acts "just as a container". It does
 ## The ScrollPanel Object
 This is a very powerful container, as it allows you to freely scroll its contents. It offers many options for drag support, wheel support and even scrollbars.
 
+Its best used for world maps, mini maps or any other scrolling content, like the normally quite long texts of class descriptions in fantasy games.
+
 ![image](https://github.com/user-attachments/assets/fd680fc9-c822-4f04-aa86-06cf791b7684)
 
 |||
