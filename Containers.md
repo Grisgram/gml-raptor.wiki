@@ -10,7 +10,7 @@ They only add two additional variable definitions to the [[Base Controls]]:
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/6a3c49e9-f783-4aa1-9a3e-3cd7fc3e0cc0)
 
-|Variable|Description|
+|||
 |---|---|
 |`control_tree`|This expression defines the [[ControlTree]] for the new [[UI Subsystem]] from `release 3.0`.|
 |`maximize_on_create`|Set this to true to have the control align itself to the maximum size,<br/>either of the gui size (if `draw_on_gui` is true), or the view size|
