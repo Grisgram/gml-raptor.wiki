@@ -89,7 +89,7 @@ function GameStatistics() : VersionedDataStruct() constructor {
     losses = 0;
     // .... tons of statistics fields ....
 
-    savegame_upgrade_v2 = function() {
+    static savegame_upgrade_v2 = function() {
         // add a new statistics value to the class
         // The next time, this gets saved, the "head_shots" will be part of the class
         head_shots = 0;
