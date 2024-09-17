@@ -47,7 +47,10 @@ Version upgrade works a bit different between structs and object instances, beca
 > The upgrade methods are called on the newly created object, just BEFORE `onGameLoading`, `UserEvent15` and `onGameLoaded` are invoked.
 
 Please note also:
-* For `structs`, to have them be part of the version check chain, make sure, they are a child class of `VersionedDataStruct`. This parent class performs the version check for you, with the same naming rules for the upgrade methods, that apply for objects.
+* For `structs`, to have them be part of the version check chain, make sure, you meet all the requirements for a versioning:
+  * Your struct is a child class of `VersionedDataStruct`. This parent class performs the version check for you, with the same naming rules for the upgrade methods, that apply for objects. The `VersionedDataStruct` class adds a member `file_version` to your struct and adds itself as a receiver for the raptor internal broadcast `__RAPTOR_BROADCAST_GAME_LOADED`, which occurs at the end of the game load process. When the broadcast arrives, it performs the version check on the struct and removes itself as a receiver.
+  * You used the `construct` method (see `Example 2` below) in your data class. Only then, savegame can restore your class through the original constructor (which will call the parent constructor, which will do the registration for the broadcast.
+
 * For `objects`, make sure to place these methods in the `CREATE` event of your object, so the method is known when the object is created!
 
 ---
@@ -79,6 +82,8 @@ This is a short example for a data struct for some game_statistics class.
 
 ```js
 function GameStatistics() : VersionedDataStruct() constructor {
+    construct(GameStatistics);
+
     hours_played = 0;
     wins = 0;
     losses = 0;
