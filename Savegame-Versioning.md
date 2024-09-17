@@ -35,16 +35,15 @@ in order, so you always need only to code the "delta to the previous version" in
 
 ## Structs vs. Objects
 
-Version upgrade works a bit different between structs and object instances, because for objects, the upgrade call happens immediately, when the object is restored, but for structs the call happens after the entire tree of one struct is restored, for each of the child structs and the root struct.
+Version upgrade works in a fixed timeline, as it is expected, that objects depend on data structs and not vice versa.
 
 ### Version Upgrade Timeline
 * `GLOBALDATA` is restored (entire tree) --> then, version check for each struct in `GLOBALDATA` of the savegame
 * `STRUCTS` is restored (entire tree) --> then, version check for each struct in `STRUCTS` of the savegame
-* `INSTANCES` are restored
-  * When an instance is restored --> version check for this instance
+* All restored object instances do their version check
 
 > [!NOTE]
-> The upgrade methods are called on the newly created object, just BEFORE `onGameLoading`, `UserEvent15` and `onGameLoaded` are invoked.
+> The upgrade methods on object instances are invoked just BEFORE `onGameLoading`, `UserEvent15` and `onGameLoaded` are invoked.
 
 Please note also:
 * For `structs`, to have them be part of the version check chain, make sure, you meet all the requirements for a versioning:
