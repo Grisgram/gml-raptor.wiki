@@ -48,6 +48,7 @@ Version upgrade works a bit different between structs and object instances, beca
 
 Please note also:
 * For `structs`, to have them be part of the version check chain, make sure, you meet all the requirements for a versioning:
+  * The `savegame_upgrade_v*` method must be `static` in your data struct
   * Your struct is a child class of `VersionedDataStruct`. This parent class performs the version check for you, with the same naming rules for the upgrade methods, that apply for objects. The `VersionedDataStruct` class adds a member `file_version` to your struct and adds itself as a receiver for the raptor internal broadcast `__RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`, which occurs at the end of the game load process, right before the version check of object instances. When the broadcast arrives, it performs the version check on the struct and removes itself as a receiver.
   * You used the `construct` method (see `Example 2` below) in your data class. Only then, savegame can restore your class through the original constructor (which will call the parent constructor, which will do the registration for the broadcast.
 
