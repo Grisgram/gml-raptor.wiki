@@ -33,8 +33,18 @@ in order, so you always need only to code the "delta to the previous version" in
 
 ---
 
-NOTE: The upgrade methods are called on the newly created object, just BEFORE onGameLoading,
-UserEvent15 and onGameLoaded are invoked.
+## Structs vs. Objects
+
+Version upgrade works a bit different between structs and object instances, because for objects, the upgrade call happens immediately, when the object is restored, but for structs the call happens after the entire tree of one struct is restored, for each of the child structs and the root struct.
+
+### Version Upgrade Timeline
+* `GLOBALDATA` is restored (entire tree) --> then, version check for each struct in `GLOBALDATA` of the savegame
+* `STRUCTS` is restored (entire tree) --> then, version check for each struct in `STRUCTS` of the savegame
+* `INSTANCES` are restored
+  * When an instance is restored --> version check for this instance
+
+> [!NOTE]
+> The upgrade methods are called on the newly created object, just BEFORE `onGameLoading`, `UserEvent15` and `onGameLoaded` are invoked.
 
 Make sure to place these methods in the `CREATE` event of your object, so the method is known when the object is created!
 
