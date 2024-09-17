@@ -59,12 +59,12 @@ The sample code below could be part of the `Create` event of the `Attack` object
 /// Imaginary create event
 event_inherited();
 
-savegame_upgrade_version2 = function() {
+savegame_upgrade_v2 = function() {
     // add a new imaginary skill to an imaginary skills struct in your data
     variable_struct_set(data.skills, "FantasticBlow", new AttackSkill(15)); // 15 is the default damage
 }
 
-savegame_upgrade_version4 = function() {
+savegame_upgrade_v4 = function() {
     var blow = variable_struct_get(data.skills, "FantasticBlow");
     blow.default_damage = 10;  // Reduce it to 10 as these are the rules for this patch
 }
