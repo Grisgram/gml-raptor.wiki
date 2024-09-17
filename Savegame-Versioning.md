@@ -46,7 +46,9 @@ Version upgrade works a bit different between structs and object instances, beca
 > [!NOTE]
 > The upgrade methods are called on the newly created object, just BEFORE `onGameLoading`, `UserEvent15` and `onGameLoaded` are invoked.
 
-Make sure to place these methods in the `CREATE` event of your object, so the method is known when the object is created!
+Please note also:
+* For `structs`, to have them be part of the version check chain, make sure, they are a child class of `VersionedDataStruct`. This parent class performs the version check for you, with the same naming rules for the upgrade methods, that apply for objects.
+* For `objects`, make sure to place these methods in the `CREATE` event of your object, so the method is known when the object is created!
 
 ---
 
