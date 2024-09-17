@@ -52,6 +52,8 @@ Please note also:
 
 ---
 
+## Example 1: An Object Instance
+
 This all sounds way more complicated than it is. Let's continue with the imaginary situation of loading a version 1 file in a version 4 game.<br/>
 Let's assume, version 2 brought new skills to the game, version 3 had no additional data for the loaded object, but we need to do something in version 4, because the default value of the damage of the skill is now set to 10 instead of 15 as it has been before.
 
@@ -69,6 +71,24 @@ savegame_upgrade_v2 = function() {
 savegame_upgrade_v4 = function() {
     var blow = variable_struct_get(data.skills, "FantasticBlow");
     blow.default_damage = 10;  // Reduce it to 10 as these are the rules for this patch
+}
+```
+
+## Example 2: A Data Struct
+This is a short example for a data struct for some game_statistics class.
+
+```js
+function GameStatistics() : VersionedDataStruct() constructor {
+    hours_played = 0;
+    wins = 0;
+    losses = 0;
+    // .... tons of statistics fields ....
+
+    savegame_upgrade_v2 = function() {
+        // add a new statistics value to the class
+        // The next time, this gets saved, the "head_shots" will be part of the class
+        head_shots = 0;
+    }
 }
 ```
 
