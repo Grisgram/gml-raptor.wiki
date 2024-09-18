@@ -41,7 +41,7 @@ onTransitBack = function(_transition_data) {
 
 It receives a data struct with these members:
 ```js
-transition_data = {
+_transition_data = {
 	target_room: undefined, 
 	transition: undefined, 
 	cancel: false
