@@ -11,6 +11,48 @@ ROOMCONTROLLER.transit(new FadeTransition(rmMain, 30, 30));
 ```
 Where the three parameters are: The room to go to, the frames (duration) of the fade-out and the frames for the fade-in of the new room. That's it!
 
+## The Room Chain and `transit_back`
+In addition, to this very comfortable animated room-change mechanism, the `ROOMCONTROLLER` does more for you. 
+
+It records the chain of rooms, each room you enter will be put on a stack, so the RoomController knows, where you came from, just like in a mobile app, where's always a "back" button available.
+
+You can go "back" to the previous room, anytime by calling `ROOMCONTROLLER.transit_back()`. This function needs no arguments, it knows everything from the RoomController's internal data.
+
+### The `onTransitBack` callback
+However, either when you have the [[RoomController]] variable `escape_leaves_room` set to `true`, or when you manually call `transit_back()`, the callback method `onTransitBack` gets invoked on your RoomController:
+
+```js
+/// @func	onTransitBack(_transition_data)
+/// @desc	If escape_leaves_room is active, this is invoked, before the room is left.
+///			THIS ONLY EVER GETS INVOKED, WHEN THE USER PRESSES THE ESC KEY **AND**
+///			"escape_leaves_room" is true **AND** no popup is curently visible.
+///			_target_room contains the room, this will change to, or undefined
+///			if there is no room before this one. In this case, the game will exit.
+///			Return true to allow the room change or false to abort it and stay in this room.
+onTransitBack = function(_transition_data) {
+	// Example reaction:
+	// If you want to stay in this room
+	// _transition_data.cancel = true;
+	// ...or supply a transition to the target room
+	// _transition_data.transition = new FadeTransition(_transition_data.target_room, 20, 20);
+	// ...or do nothing of the above to have a simple room_goto fired to the target room
+}
+```
+
+It receives a data struct with these members:
+```js
+transition_data = {
+	target_room: undefined, 
+	transition: undefined, 
+	cancel: false
+};
+```
+
+As shown in the code comments above, you can set the members of this struct, to whatever you like:
+* Set the `transition` to any animation, you would like to have occur for the travel back
+* You might even redirect to another room, by manipulating `target_room` (not recommended! This member is sent to the function to let you see, where the travel target is, but in theory, yes, you may override this)
+* Cancel the navigation, and stay in the current room, by setting `_transition_data.cancel = true;`
+
 ## Transitions contained in raptor
 Out of the box, there are some transitions packaged with `raptor`.<br/>
 Watch this video - here you can see all transitions in action.
