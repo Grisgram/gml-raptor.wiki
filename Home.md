@@ -10,7 +10,7 @@ Of course, you are not forced to work in this structure, but the way it is set u
 *The example will help you understand how your thinking pattern should be when doing things "the raptor way"*
 
 # raptor and Feather
-Please let me start with a strong recommendation, to _turn feather off_.\
+Please let me start with a strong recommendation, to _turn Feather off_.\
 Even though I tried to disable and ignore all Feather messages throughout all raptor libraries, it still shows lots of errors and warnings, which are simply wrong.\
 Feather gets confused heavily by the use of macros and the language design of GML simply does not allow strong type checking on a level, Feather tries to achieve.\
 My personal opinion is, that Feather is so bad, that the only viable way to use it, is, to not use it at all.
