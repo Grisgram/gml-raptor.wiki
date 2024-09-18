@@ -5,7 +5,7 @@ The reason is, that the `RoomController` has a lot of features and methods that 
 It defines lots of macros and offers some very helpful methods to control the camera, like _zooming_ and _shaking_ and _moving_.
 
 # Variables of the RoomController
-![image](https://github.com/user-attachments/assets/37632c6a-90af-42f7-a295-29e164ab38ed)
+![image](https://github.com/user-attachments/assets/edba94b6-9025-48b1-9e63-e6ca94f6f42a)
 
 |Variable|Description|
 |---|---|
@@ -13,6 +13,7 @@ It defines lots of macros and offers some very helpful methods to control the ca
 |`hide_mouse_cursor`|Some games need a mouse, some don't. Set this to `true`, to have your mouse cursor hidden when you enter the room that is controlled by this `RoomController` instance. See the next flag below, to understand the options, you have.|
 |`show_mouse_on_popups`|Works only, if `hide_mouse_cursor` is set to `true`. Activating this second flag will reshow the mouse cursor, whenever you show any popup view (via the `show_popup()` function) or use any of the [[MessageBox Functions]].|
 |`adapt_app_surface`|If this is `true`, then the `RoomController` will resize the application surface to the dimensions of the main viewport in this room (index `0`). As you should always use the _RoomTemplate_ for raptor rooms, all your rooms should have `viewport[0]` enabled anyways.|
+|`escape_leaves_room`|Tired of writing the same "KeyPress-ESC" code over and over again? Just set this to true, to make the RoomController navigate back to the previous room, when you press the ESC key.<br/>Navigation will only take place, if there is currently no popup visible.<br/>The callback method `onTransitBack` will be invoked in your RoomController, so you can control the [[Room Transitions]], that shall be used.|
 
 
 # Game UI
