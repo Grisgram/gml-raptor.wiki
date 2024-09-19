@@ -6,14 +6,15 @@
 ## Container Controls
 This is a new control type since `version 3.0` and is the base control for `Window` and `Panel`, where each of them has additional children, like `MessageBoxWindow` and the `UiRootPanel`.
 
-They only add two additional variable definitions to the [[Base Controls]]:
+They only add three additional variable definitions to the [[Base Controls]]:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/6a3c49e9-f783-4aa1-9a3e-3cd7fc3e0cc0)
+![image](https://github.com/user-attachments/assets/bcfcc967-7998-4696-badc-6b3b4552d863)
 
 |||
 |---|---|
 |`control_tree`|This expression defines the [[ControlTree]] for the new [[UI Subsystem]] from `release 3.0`.|
 |`maximize_on_create`|Set this to true to have the control align itself to the maximum size,<br/>either of the gui size (if `draw_on_gui` is true), or the view size|
+|`container_is_touchable`|By default, containers are "transparent" for the mouse, they don't receive mouse_enter/leave events. Set this to true, to change this.|
 
 ## The Panel Object
 This is a lightweight invisible object, that acts "just as a container". It does nothing by itself, except that it provides its own [[ControlTree]], so you can add controls to it.
