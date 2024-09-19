@@ -253,6 +253,12 @@ The right and bottom docks have a bit a different default behavior due to the wa
 /// @description Callback to invoke when the root container gets destroyed
 ```
 
+### on_shown
+```js
+/// @function on_shown(_callback)
+/// @description Invoked once after the first draw of the tree
+```
+
 ### UI_ROOT
 There is also one "root" tree available in each room, created by the [[RoomController]]. You can access it through the `UI_ROOT` macro. It is recommended to setup your ingame-UI through this tree, for instance in the `Room Start` event of the [[RoomController]].
 
