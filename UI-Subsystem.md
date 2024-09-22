@@ -41,7 +41,7 @@ The controls are built object-oriented (as far as GML allows this) and follow th
 |Label|The most basic UI element, just a scribble string (`text`)|
 |**[[Containers]]**||
 |Panel|An invisible container that helps you aligning your layout|
-|ScrollPanel|A Panel with scrollbars where you can assign any Content and it will scroll it, no matter, how big it is.<br/>_This control uses the new function `gpu_set_scissor()` provided by GameMaker, makes the clipping area directly on the graphics card and is therefore blazing fast!|
+|ScrollPanel|A Panel with scrollbars where you can assign any Content and it will scroll it, no matter, how big it is.<br/>_This control uses the new function `gpu_set_scissor()` provided by GameMaker, makes the clipping area directly on the graphics card and is therefore blazing fast!_|
 |Window|A very powerful, movable, sizable dynamic window which can be used for every dialog|
 |WindowXButton|A special `ImageButton`, used by the `Window` object|
 |MessageBoxWindow|A special `Window`, used by the `MessageBox` Functions|
