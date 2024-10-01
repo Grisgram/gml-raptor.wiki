@@ -42,9 +42,10 @@ onTransitBack = function(_transition_data) {
 It receives a data struct with these members:
 ```js
 _transition_data = {
-	target_room: undefined, 
-	transition: undefined, 
-	cancel: false
+        escape_pressed: <whether esc has been pressed>,
+	target_room: <the room you will redirect to>, 
+	transition: <set a transition to use or leave it undefined>, 
+	cancel: <set this to true to abort the room change>
 };
 ```
 
