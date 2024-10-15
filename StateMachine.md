@@ -23,9 +23,6 @@ To set a new state in an object, you invoke the `.set_state(...)` method.
 /// @function 		set_state(name, enter_override = undefined, leave_override = undefined)
 /// @description	Set a new state in the object. You may override the defined state events
 ///			for this one state change if you need to.
-///			NOTE: If you override a state, the original state is NOT lost!
-///			It is even still available as additional parameter when on_enter
-///			is invoked. See on_enter/on_leave docs!
 /// @param {func} enter_override Override the on_enter of the new state for this change.
 /// @param {func} leave_override Override the on_leave of the current state for this change.
 ```
@@ -34,8 +31,9 @@ There are several scenarios where this is useful. An example would be that you w
 
 ---
 
-**Important notice about `set_state`:** By default you cannot enter or set the same state that is currently active. If an object is in its "Idle" state, a call to `set_state("Idle");` will be silently ignored.<br/>
-This default behavior has been chosen to allow setting a state without consequences (by re-launching the `on_enter` method) if it is already active.
+> [!NOTE]
+> **Important notice about `set_state`:** By default you cannot enter or set the same state that is currently active. If an object is in its "Idle" state, a call to `set_state("Idle");` will be silently ignored.<br/>
+> This default behavior has been chosen to allow setting a state without consequences (by re-launching the `on_enter` method) if it is already active.
 
 However, you can change this default behavior by invoking
 
@@ -49,12 +47,11 @@ Like most other methods of the `StateMachine` this one is chainable too.
 
 ## on_enter
 ```JS
-/// @function 		on_enter(state_data, previous_state, original_on_enter)
+/// @function 		on_enter(state_data, previous_state, previous_result)
 /// @description	The object enters a new state.
-/// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
+/// @param {struct} state_data		The data object of the state machine. Shared between all states.
 /// @param {string} previous_state 	The state the object had before.
-/// @param {func}   original_on_enter 	If this is an override of on_enter, this parameter contains the 
-/// 					original on_enter event, so you can invoke it, if you need to.
+/// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
 ```
 Invoked when the object _enters_ a state.<br/>
 You may return a `string` from this function which must be the name of another state. If you do, the object will immediately `leave` the current state and `enter` the state you returned.<br/>
@@ -62,10 +59,11 @@ If you do not return a `string` from this method, the object will stay in this s
 
 ## step
 ```JS
-/// @function 		step(state_data, frame)
+/// @function 		step(state_data, frame, previous_result)
 /// @description	Invoked onve per frame.
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {int}    frame		The number of frames this state has been active. First frame receives 0.
+/// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
 ```
 Invoked every frame.<br/>
 In most cases, you will leave this function `undefined`, but there are states (like Monsters looking for a player or wandering around randomly) where a new decision might be available each frame.
@@ -73,17 +71,53 @@ This method also allows you to return a `string` the same way the `on_enter` met
 
 ## on_leave
 ```JS
-/// @function 		on_leave(state_data, new_state, original_on_leave)
+/// @function 		on_leave(state_data, new_state, previous_result)
 /// @description	The object is about to leave its current state.
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {string} new_state 		The state the object wants to go to.
-/// @param {func}   original_on_leave 	If this is an override of on_leave, this parameter contains the 
-/// 					original on_leave event, so you can invoke it, if you need to.
+/// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
 ```
 Invoked when the object _wants to leave_ a state.<br/>
 This method allows you to return a `boolean` value (or nothing - if you don't return anything, `true` is assumed) indicating whether it is ok to leave the state. If you want to forbid the state change, return `false`, otherwise return `true` or don't return anything.
 
 With this return value you can implement your transition rules by accepting or cancelling a state change away from the current state.
+
+## State Inheritance
+In the function descriptions above you have seen a `previous_result` parameter and the description was something like "... the parent-on_enter function". Let me explain this.
+
+If you create your game object oriented (what you should!), you will likely have some base objects, like a generic "Card" object in a card game or some "Enemy" and "Player" base objects. Those objects have children. Like the "Enemy" could have "Beast", "Demon" and "Angel" children, which all do their thing.
+
+Now, what should happen, if the base object declares a state, say "attack", but the attack shall look different on each child? You will likely say "Well, when I declare the same state a second time, the latter shall replace the former".
+
+Well, this is true, in some, maybe in most cases. But what if the generic base object also does damage calculation, apply buffs, send broadcasts to the achievement-receiver and does lots of other stuff and you "just want to play a specific animation", without copying the base code over to your object?
+
+And in a good object oriented design, this is exactly, what you will face. Your parent objects all "do their bit of work", but you don't want to copy that code, you don't want to destroy all of your parent object's actions! This would not be object oriented.
+
+For this reason, `StateMachine` does _not_ delete/overwrite a state, if you declare it a second or even third time. Instead, it puts it on a stack, together with all the parent states with the same name. When you now enter this state, all the on_enter functions will run in order, from the very base object through the inheritance chain and your child's on_enter will run last.
+
+And this is the reason for the third parameter, the `previous_result`. In this you receive the string, your parent _would have returned_, if it were the last in the chain. You can use this to return it, you can examine it and decide differently or you can simply ignore it and return whatever you like.
+
+### How to replace a state
+But of course, there _might_ be situations, even in object oriented design, where you really want to _replace_ the base state with the new one. Where the inheritance chain shall not survive.
+
+For this, there's the (chainable) `.delete_state` method available.
+
+Instead of
+```js
+states
+    .add_state("yourstate,
+        function(sdata, prev_state) { ... do your thing ...}
+    );
+```
+simply write
+```js
+states
+    .delete_state("yourstate")
+    .add_state("yourstate,
+        function(sdata, prev_state) { ... do your thing ...}
+    );
+```
+and delete the existing before you create yours. Your state will then be the first in an entirely new chain.
 
 ## A real example
 Theory is good, but hands-on is better, so let's look at how such a `StateMachine` is declared in code.
@@ -133,7 +167,7 @@ Each of these declarations is ok and will compile fine:
 * `function() {}`
 * `function(sdata) {}`
 * `function(sdata, prev_state) {}`
-* `function(sdata, prev_state, original) {}`
+* `function(sdata, prev_state, previous_result) {}`
 
 ### The almighty data. Again!
 The first parameter, each of these callbacks receives, is a data struct. I normally name it `sdata` (means "state_data") to avoid confusion with the `data` member of my objects, because all game objects are `Saveable` and therefore own a `data` variable on object level.
