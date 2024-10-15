@@ -2,7 +2,7 @@ The `StateMachine` class is a simple yet powerful tool designed to help manage b
 
 Before diving into the details, it's worth reading about the [[ListPool]] class.  Understanding this will give you insights into how the `StateMachine` works in conjunction with other elements.
 
-I’ll assume you’re familiar with finite state machines (FSMs). If not, you can learn more about FSM theory on [here at wikipedia](https://en.wikipedia.org/wiki/Finite-state_machine).
+I’ll assume you’re familiar with finite state machines (FSMs). If not, you can learn more about FSM theory on [wikipedia](https://en.wikipedia.org/wiki/Finite-state_machine).
 
 # The StateMachine class
 All functions of the `StateMachine` are chainable, so you can declare all your states in one go in the `Create` event of your objects.
