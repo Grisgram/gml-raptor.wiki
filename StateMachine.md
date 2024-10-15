@@ -105,7 +105,7 @@ For this, there's the (chainable) `.delete_state` method available.
 Instead of
 ```js
 states
-    .add_state("yourstate,
+    .add_state("yourstate",
         function(sdata, prev_state) { ... do your thing ...}
     );
 ```
@@ -113,7 +113,7 @@ simply write
 ```js
 states
     .delete_state("yourstate")
-    .add_state("yourstate,
+    .add_state("yourstate",
         function(sdata, prev_state) { ... do your thing ...}
     );
 ```
