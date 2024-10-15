@@ -1,6 +1,6 @@
-The 'StateMachine' class is a simple yet powerful tool designed to help manage both individual objects and the entire game. Paired with the [[Animation]] class, these tools allow you to efficiently handle most aspects of game management, from controlling sprites to animations and rendering.
+The `StateMachine` class is a simple yet powerful tool designed to help manage both individual objects and the entire game. Paired with the [[Animation]] class, these tools allow you to efficiently handle most aspects of game management, from controlling sprites to animations and rendering.
 
-Before diving into the details, it's worth reading about the [[ListPool]] class.  Understanding this will give you insights into how the 'StateMachine' works in conjunction with other elements.
+Before diving into the details, it's worth reading about the [[ListPool]] class.  Understanding this will give you insights into how the `StateMachine` works in conjunction with other elements.
 
 I’ll assume you’re familiar with finite state machines (FSMs). If not, you can learn more about FSM theory on [here at wikipedia](https://en.wikipedia.org/wiki/Finite-state_machine).
 
