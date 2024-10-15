@@ -83,7 +83,7 @@ This method allows you to return a `boolean` value (or nothing - if you don't re
 With this return value you can implement your transition rules by accepting or cancelling a state change away from the current state.
 
 ## State Inheritance
-In the function descriptions above you have seen a `previous_result` parameter and the description was something like "... the parent-on_enter function". Let me explain this.
+In the function descriptions above you have seen a `previous_result` parameter and the description was something like "... the return value of the parent-on_enter function". Let me explain this.
 
 If you create your game object oriented (what you should!), you will likely have some base objects, like a generic "Card" object in a card game or some "Enemy" and "Player" base objects. Those objects have children. Like the "Enemy" could have "Beast", "Demon" and "Angel" children, which all do their thing.
 
