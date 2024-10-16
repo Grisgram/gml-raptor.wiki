@@ -13,9 +13,7 @@ Each state supports three optional methods:
 * `step`: Invoked once per frame while the object is in this state. 
 * `on_leave`: Called when the state is about to change.
 
-Each of these allows you different things. All of them are optional.
-
-To set a new state in an object, you invoke the `.set_state(...)` method. 
+You can change an object’s state by calling the `.set_state(...)` method. 
 
 ## set_state
 ```JS
