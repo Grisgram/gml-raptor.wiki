@@ -49,7 +49,7 @@ onGameSaving = function() {
 
 /// @func	onGameSaved(_result)
 /// @desc	Invoked AFTER saving 
-///			_result is a bool containing the success state
+///		_result is a bool containing the success state
 onGameSaved = function(_result) {
 }
 
@@ -60,7 +60,7 @@ onGameLoading = function() {
 
 /// @func	onGameLoaded(_result)
 /// @desc	occurs after all objects have been loaded
-///			_result is a bool containing the success state
+///		_result is a bool containing the success state
 onGameLoaded = function(_result) {
 }
 ```
