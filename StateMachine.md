@@ -7,7 +7,6 @@ I’ll assume you’re familiar with finite state machines (FSMs). If not, you c
 # The StateMachine class
 All functions in the `StateMachine` are chainable, meaning you can declare all your states in a single call within the `Create` event of your objects.
 
-Let's start with the basic concepts and options you have with the `StateMachine`.<br/>
 The concept is straightforward: you define a list of named states for your object. 
 Each state supports three optional methods:
 * `on_enter`: Called when entering the state.
