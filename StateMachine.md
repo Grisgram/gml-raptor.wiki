@@ -5,14 +5,14 @@ Before diving into the details, it's worth reading about the [[ListPool]] class.
 I’ll assume you’re familiar with finite state machines (FSMs). If not, you can learn more about FSM theory on [wikipedia](https://en.wikipedia.org/wiki/Finite-state_machine).
 
 # The StateMachine class
-All functions of the `StateMachine` are chainable, so you can declare all your states in one go in the `Create` event of your objects.
+All functions in the `StateMachine` are chainable, meaning you can declare all your states in a single call within the `Create` event of your objects.
 
 Let's start with the basic concepts and options you have with the `StateMachine`.<br/>
-Put simply, you just declare a list of named states your object can have.
-Each of those states supports three methods: 
-* `on_enter`
-* `step` 
-* `on_leave`
+The concept is straightforward: you define a list of named states for your object. 
+Each state supports three optional methods:
+* `on_enter`: Called when entering the state.
+* `step`: Invoked once per frame while the object is in this state. 
+* `on_leave`: Called when the state is about to change.
 
 Each of these allows you different things. All of them are optional.
 
