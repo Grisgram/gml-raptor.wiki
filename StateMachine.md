@@ -82,7 +82,7 @@ With this return value you can implement your transition rules by accepting or c
 ## State Inheritance
 In the function descriptions above you have seen a `previous_result` parameter and the description was something like "... the return value of the parent-on_enter function". Let me explain this.
 
-When designing your game using object-oriented principles (as you should!), you will likely have some base objects, like a generic "Card" object in a card game or some "Enemy" and "Player" base objects. These base objects can have child objects. For example, an "Enemy" might have child objects like "Beast," "Demon," and "Angel," each with their own behaviors.
+When designing your game using object-oriented principles (as you should!), you will likely have some base objects, like a generic "Card" object in a card game or some "Enemy" and "Player" base objects. These base objects can have child objects. For example, an "Enemy" might have child objects like "Beast," "Demon," and "Angel", each with their own behaviors.
 Now, imagine the base object defines a state, say "attack," but each child object needs to handle the "attack" differently. You might think, “If I redefine the state in the child object, it should override the one in the base class.”
 
 That’s often true, but what if the base object also handles things like damage calculation, applying buffs, sending achievement notifications, and more? You may just want to add a specific animation without copying all the base code into the child object.
