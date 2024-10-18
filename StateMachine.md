@@ -30,7 +30,7 @@ There are several scenarios where this is useful. An example would be that you w
 
 > [!NOTE]
 > **Important Note about `set_state`:** By default calling `set_state` with the same state name does nothing if that state is already active.
-For example, if an object is in the "Idle" state and you call `set_state("Idle")`, it will be ignored. This prevents unnecessary state re-entry and re-triggering of on_enter.
+For example, if an object is in the "Idle" state and you call `set_state("Idle")`, it will be ignored. This prevents unnecessary state re-entry and re-triggering of `on_enter`.
 
 However, if needed, you can allow re-entry by calling:
 
