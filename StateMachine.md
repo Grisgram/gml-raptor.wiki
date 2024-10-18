@@ -29,16 +29,16 @@ There are several scenarios where this is useful. An example would be that you w
 ---
 
 > [!NOTE]
-> **Important notice about `set_state`:** By default you cannot enter or set the same state that is currently active. If an object is in its "Idle" state, a call to `set_state("Idle");` will be silently ignored.<br/>
-> This default behavior has been chosen to allow setting a state without consequences (by re-launching the `on_enter` method) if it is already active.
+> **Important Note about `set_state`:** By default calling `set_state` with the same state name does nothing if that state is already active.
+For example, if an object is in the "Idle" state and you call `set_state("Idle")`, it will be ignored. This prevents unnecessary state re-entry and re-triggering of on_enter.
 
-However, you can change this default behavior by invoking
+However, if needed, you can allow re-entry by calling:
 
 ```JS
 states.set_allow_re_enter_state(true);
 ```
 
-Like most other methods of the `StateMachine` this one is chainable too.
+Like most methods in `StateMachine`, this is chainable.
 
 ---
 
