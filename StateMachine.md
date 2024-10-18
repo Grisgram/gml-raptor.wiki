@@ -82,17 +82,17 @@ With this return value you can implement your transition rules by accepting or c
 ## State Inheritance
 In the function descriptions above you have seen a `previous_result` parameter and the description was something like "... the return value of the parent-on_enter function". Let me explain this.
 
-If you create your game object oriented (what you should!), you will likely have some base objects, like a generic "Card" object in a card game or some "Enemy" and "Player" base objects. Those objects have children. Like the "Enemy" could have "Beast", "Demon" and "Angel" children, which all do their thing.
+When designing your game using object-oriented principles (as you should!), you will likely have some base objects, like a generic "Card" object in a card game or some "Enemy" and "Player" base objects. These base objects can have child objects. For example, an "Enemy" might have child objects like "Beast," "Demon," and "Angel," each with their own behaviors.
+Now, imagine the base object defines a state, say "attack," but each child object needs to handle the "attack" differently. You might think, “If I redefine the state in the child object, it should override the one in the base class.”
 
-Now, what should happen, if the base object declares a state, say "attack", but the attack shall look different on each child? You will likely say "Well, when I declare the same state a second time, the latter shall replace the former".
+That’s often true, but what if the base object also handles things like damage calculation, applying buffs, sending achievement notifications, and more? You may just want to add a specific animation without copying all the base code into the child object.
 
-Well, this is true, in some, maybe in most cases. But what if the generic base object also does damage calculation, apply buffs, send broadcasts to the achievement-receiver and does lots of other stuff and you "just want to play a specific animation", without copying the base code over to your object?
-
-And in a good object oriented design, this is exactly, what you will face. Your parent objects all "do their bit of work", but you don't want to copy that code, you don't want to destroy all of your parent object's actions! This would not be object oriented.
+In a well-designed object-oriented system, this is exactly what you'll encounter. The parent objects take care of their responsibilities, but you don’t want to duplicate or destroy their functionality. That wouldn’t be object-oriented.
 
 For this reason, `StateMachine` does _not_ delete/overwrite a state, if you declare it a second or even third time. Instead, it puts it on a stack, together with all the parent states with the same name. When you now enter this state, all the on_enter functions will run in order, from the very base object through the inheritance chain and your child's on_enter will run last.
 
-And this is the reason for the third parameter, the `previous_result`. In this you receive the string, your parent _would have returned_, if it were the last in the chain. You can use this to return it, you can examine it and decide differently or you can simply ignore it and return whatever you like.
+This explains the purpose of the `previous_result`parameter. It contains the string, your parent _would have returned_, if it were the last in the chain. You can use this to return it, you can examine it and decide differently or you can simply ignore it and return whatever you like.
+
 
 ### How to replace a state
 But of course, there _might_ be situations, even in object oriented design, where you really want to _replace_ the base state with the new one. Where the inheritance chain shall not survive.
