@@ -14,8 +14,8 @@ But before I go into detail, let's look at the timing in the workflow, especiall
 | `SAVEGAME_SAVE_IN_PROGRESS = true`	| `SAVEGAME_LOAD_IN_PROGRESS = true`	|
 | onGameSaving (User Event 14)		| onGameLoading (function)		|
 | onGameSaving (function)		| `SAVEGAME_LOAD_IN_PROGRESS = false`	|
-| `SAVEGAME_SAVE_IN_PROGRESS = false`	| onGameLoaded  (function)		|
-| onGameSaved  (function)		| onGameLoaded  (User Event 15)		|
+| `SAVEGAME_SAVE_IN_PROGRESS = false`	| onGameLoaded  (User Event 15)		|
+| onGameSaved  (function)		| onGameLoaded  (function)		|
 
 You can see, the present participle `...ing` (Sav_ing, Load_ing) functions are invoked while the progress variables are `true` and the past tense `...ed` functions are invoked after the flags return to `false`. So, from a timing view, after the process has completed, but before the control is given back to the game. From the call stack perspective, we are still in the `save` or `load` function respectively.
 
