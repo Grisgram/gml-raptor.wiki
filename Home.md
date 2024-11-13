@@ -11,11 +11,9 @@ Of course, you are not forced to work in this structure, but the way it is set u
 
 # raptor and Feather
 Please let me start with a strong recommendation, to _turn Feather off_.\
-Even though I tried to disable and ignore all Feather messages throughout all raptor libraries, it still shows lots of errors and warnings, which are simply wrong.\
-Feather gets confused heavily by the use of macros and the language design of GML simply does not allow strong type checking on a level, Feather tries to achieve.\
-My personal opinion is, that Feather is so bad, that the only viable way to use it, is, to not use it at all.
-
-When you look in other big libraries from other authors like Juju or Elf, you see a `// Feather ignore all` in almost every file of each library. This is a strong sign, that even other authors stopped bothering about this totally failed feature. 
+Even though I tried to disable and ignore all Feather messages throughout all raptor libraries, it still shows lots of errors and warnings, which are wrong and originate from a misinterpretation of the code.\
+Feather gets heavily confused by the use of macros and the language design of GML simply does not allow strong type checking on a level, Feather tries to achieve.\
+So, taking these effects together, the constant false positive warnings and errors Feather produces, I see no reliable way to use Feather in a bigger professional project.
 
 So please, if you still want to use Feather, ignore the errors it shows from within the raptor library. They are not errors, they are false positives but they are so many, that I can't open tickets for them. It's just too much. Some of them can't even be turned off as they result from macros, which Feather does not understand.
 
