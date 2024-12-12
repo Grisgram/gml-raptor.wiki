@@ -125,7 +125,7 @@ race.add_table(new RaceTable("loot", {
 		item3: { type: "grp2_item3", chance: 10.0, enabled: 0, unique: 0, always: 0 },
 		nulldrop: { type: null, chance: 10.0, enabled: 0, unique: 0, always: 0 }
 	}
-}));		
+}));
 ```
 
 Alternatively, you can use the `RaceItem` class, which makes this a bit more compact:\
@@ -140,7 +140,7 @@ race.add_table(new RaceTable("loot", {
 		item3: new RaceItem("grp2_item3", 10, 0, 0, 0),
 		nulldrop: new RaceNullItem(10)
 	}
-}));		
+}));
 ```
 
 ## Manipulating item states
