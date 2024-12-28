@@ -153,3 +153,29 @@ function struct_join(structs) {
 ///			ATTENTION! No static members can be transferred! Best use this for data structs only!
 function struct_join_into(target, sources) {
 ```
+
+## string_match
+A comfortable wildcard engine, allowing you to create mask- oder filter-expressions.
+
+Filter character is `*` and can be placed like this:
+|Position|Description|Example|
+|---|---|---
+|`*` at the start of the string|Means "string ends with"|`*llo` -> `hello`|
+|`*` at the end of the string|Means "string starts with"|`he*` -> `hello`|
+|`*` at both ends|Means "contains"|`*ell*` -> `hello`|
+
+```js
+/// @func	string_match(str, wildcard_str)
+/// @desc	Checks whether a string matches a specific wildcard string.
+///		Wildcard character is '*' and it can appear at the beginning,
+///		the end, or both.
+///		* at the beginning means "ends_with" (hello -> *llo)
+///		* at the end means "starts_with" (hello -> he*)
+///		* on both ends means "contains" (hello -> *ell*)
+///		NOTE: if no '*' is in wildcard_str, then a == exact match counts!
+///		Examples:
+///		string_match("hello", "hel*") -> true
+///		string_match("hello", "*hel*") -> true
+///		string_match("hello", "*hel") -> false
+function string_match(str, wildcard_str) {
+```
