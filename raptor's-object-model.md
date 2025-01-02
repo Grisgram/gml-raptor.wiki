@@ -9,6 +9,11 @@ The reason for this is, that this object covers one of the most powerful feature
 > [!IMPORTANT]
 > Make sure, you read the features of this base object in [[_raptorBase]].
 
+### \_raptorTooltipBase
+Enhances the `_raptorBase` with tooltip functionality. Two new variable definitions are added:
+* `tooltip_text`: A [[LG|The LG Subsystem]]-compatible string to be displayed as tooltip when the mouse hovers over
+* `tooltip_object`: The asset/game object to use to display the tooltip. The default is `Tooltip`, which comes with raptor.
+
 ### Saveable
 All `Saveable` objects will automatically be part of the savegame. This (or one of its children) is by far the most important object to derive from. See the documentation of the [[Savegame System]] on how to work with objects of that type.
 
