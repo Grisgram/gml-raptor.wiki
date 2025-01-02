@@ -33,7 +33,7 @@ Also, new with release 3.0, there's _theming_ and _skins_ implemented in raptor.
 
 ## Available controls
 The controls are built object-oriented (as far as GML allows this) and follow this hierarchy:
-![raptor-objects-ui](https://github.com/Grisgram/gml-raptor/assets/19487451/eb6ca62b-7c14-4caa-82fc-a21c005216ab)
+![raptor-objects-ui](https://github.com/user-attachments/assets/367207cb-d00e-437d-bd2a-5953d31246df)
 
 |Control|Description|
 |---|---|
