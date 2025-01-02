@@ -11,7 +11,7 @@ The reason for this is, that this object covers one of the most powerful feature
 
 ### \_raptorTooltipBase
 Enhances the `_raptorBase` with tooltip functionality. Two new variable definitions are added:
-* `tooltip_text`: A [[LG|The LG Subsystem]]-compatible string to be displayed as tooltip when the mouse hovers over
+* `tooltip_text`: A [[LG Localization]]-compatible string to be displayed as tooltip when the mouse hovers over
 * `tooltip_object`: The asset/game object to use to display the tooltip. The default is `Tooltip`, which comes with raptor.
 
 ### Saveable
