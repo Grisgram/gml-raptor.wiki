@@ -78,8 +78,8 @@ static lock_animation = function(_animation, _buffer_state_change = true) {
 ## add_state
 ```JS
 /// @function		add_state(_name, _on_enter = undefined, _on_step = undefined, _on_leave = undefined)
-/// @description	Defines a new state for the StateMachine.
-///			NOTE: If a state with that name already exists, it is overwritten!
+/// @description	Defines a new state for the StateMachine and adds it to the inheritance chain.
+///			NOTE: If you want to REPLACE the base object's state, use .delete_state(...) first!
 /// @param {func} _on_enter  Optional. Callback to invoke when this state gets entered
 /// @param {func} step       Optional. Callback to invoke every frame while in this state
 /// @param {func} _on_leave  Optional. Callback to invoke when this state shall be left
