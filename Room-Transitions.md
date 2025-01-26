@@ -18,6 +18,10 @@ It records the chain of rooms, each room you enter will be put on a stack, so th
 
 You can go "back" to the previous room, anytime by calling `ROOMCONTROLLER.transit_back()`. This function needs no arguments, it knows everything from the RoomController's internal data.
 
+### Controlling the transit_back stack
+It may be required, to _avoid_ recording a room in the transit_back stack of the `ROOMCONTROLLER`. This can be trampoline rooms, which are just redirecting from one map to another, loading screens or other rooms, which shall be skipped, when a `transit_back` occurs.
+For this, the `ROOMCONTROLLER` offer a variable definition: `record_in_transit_chain`. Set this to false to not record the room in the chain.
+
 ### The `onTransitBack` callback
 However, either when you have the [[RoomController]] variable `escape_leaves_room` set to `true`, or when you manually call `transit_back()`, the callback method `onTransitBack` gets invoked on your RoomController:
 
