@@ -5,7 +5,7 @@ The reason is, that the `RoomController` has a lot of features and methods that 
 It defines lots of macros and offers some very helpful methods to control the camera, like _zooming_ and _shaking_ and _moving_.
 
 # Variables of the RoomController
-![image](https://github.com/user-attachments/assets/edba94b6-9025-48b1-9e63-e6ca94f6f42a)
+![image](https://github.com/user-attachments/assets/f4915a0c-a3e1-40ed-804e-0c930f2ddc7a)
 
 |Variable|Description|
 |---|---|
