@@ -7,9 +7,12 @@ Quite easy. Instead of doing a `room_goto(newRoom)` call, you do a `ROOMCONTROLL
 
 See this example for a better understanding:
 ```js
-ROOMCONTROLLER.transit(new FadeTransition(rmMain, 30, 30));
+ROOMCONTROLLER.transit(new FadeTransition(rmMain, 30, 30, [_data]));
 ```
 Where the three parameters are: The room to go to, the frames (duration) of the fade-out and the frames for the fade-in of the new room. That's it!
+
+Optionally you may send any `_data` struct with a transition (every transition takes one as constructor argument), which is stored in the transition.\
+In the target room, you can access the running transition through the `ACTIVE_TRANSITION` macro. The `.data` member of this active transition contains the `_data` struct you sent when the transition was constructed. This is an elegant way to transfer data/arguments from the source to the destination room.
 
 ## The Room Chain and `transit_back`
 In addition, to this very comfortable animated room-change mechanism, the `ROOMCONTROLLER` does more for you. 
@@ -67,7 +70,7 @@ Watch this video - here you can see all transitions in action.
 
 ### FadeTransition
 ```js
-new FadeTransition(rmMain, 30, 30)
+new FadeTransition(rmMain, 30, 30, [_data])
 ```
 **Parameters:**
 - new room
@@ -77,7 +80,7 @@ new FadeTransition(rmMain, 30, 30)
 
 ### PixelateTransition
 ```js
-new PixelateTransition(rmMain, 45, 45, 32)
+new PixelateTransition(rmMain, 45, 45, 32, [_data])
 ```
 **Parameters:**
 - new room
@@ -89,7 +92,7 @@ new PixelateTransition(rmMain, 45, 45, 32)
 ### BlendTransition
 
 ```js
-new BlendTransition(rmMain, 60)
+new BlendTransition(rmMain, 60, [_data])
 ```
 **Parameters:**
 - new room
@@ -98,7 +101,7 @@ new BlendTransition(rmMain, 60)
 ### SlideTransition
 
 ```js
-new SlideTransition(rmMain, 60, acBounceX)
+new SlideTransition(rmMain, 60, acBounceX, [_data])
 ```
 **Parameters:**
 - new room
