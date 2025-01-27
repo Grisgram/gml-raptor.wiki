@@ -167,3 +167,39 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 /// @param {int=0} camera_index		Index of the camera to move.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
 ```
+
+# Other Callbacks
+The `ROOMCONTROLLER` holds some additional callbacks which get invoked by raptor, when certain events occur.
+
+The template room controller you get, when you use the raptor room templates already contains empty implementations of these callbacks.
+
+```js
+// Invoked, when the transition to this room is finished and
+// the scene is visible.
+// The _data argument contains the data that has been sent
+// when the transition was instantiated in the previous room.
+onTransitFinished = function(_data) {
+}
+```
+
+```js
+// Invoked, when you start loading a game in a different room
+// and when this room is the target room of the savegame.
+// If something goes wrong during load and object restore,
+// this function is invoked.
+// The exception has already been written to the error log.
+onGameLoadFailed = function(_exception) {
+	elog($"**ERROR** Game load failed: {_exception.message}");
+}
+```
+
+```js
+/// @func	onTransitBack(_transition_data)
+/// @desc	Invoked, when the "transit_back" method is called
+///		_transition_data has these members:
+///		.cancel (set to true to stay in this room)
+///		.target_room
+///		.transition (set a transition to animate room change)
+onTransitBack = function(_transition_data) {
+}
+```
