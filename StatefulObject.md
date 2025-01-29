@@ -30,6 +30,25 @@ Read more on the concept of [[Shared States]].
 
 ---
 
+# Reacting on state changes
+There may be situations, when you'd like to get informed, when the state of the object changes.
+
+An example could be a state, which runs a specific animation (like attacking or jumping), and you'd like to know, when it finished. Of course, you could simply use the `on_leave` function of the state or invoke a method, when the animation finished, but what, if you have _many_ states, attacking, moving, defending, jumping, falling, etc... There could be a dozen states or more, and all you want to know is, when the state _changes to something else_.
+
+You don't want the same code a dozen times in each leave function of every state.
+
+For this scenario, the `StatefulObject` defines a callback function:
+```js
+/// @func	on_state_changed(_state, _prev_state)
+/// @desc	This callback gets invoked, when the state changed.
+///			Useful to react on state changes, independent of the state.
+///			The arguments are string; the name of the new and previous state.
+on_state_changed = function(_state, _prev_state) {
+```
+
+It gets invoked directly from the state machine, whenever the current state changed. You receive the new and the previous state name as string arguments.
+Just declare this method in your child object of StatefulObject and you will be informed.
+
 # Reacting on sprite broadcasts
 One often underrated feature of GameMaker is its ability to broadcast string messages from sprites (and sequences), while they are running.
 
