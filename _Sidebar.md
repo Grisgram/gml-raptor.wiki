@@ -29,6 +29,7 @@
         * [[BrowserGameController]]
     * [[RoomController]]
         * [[Room Transitions]]
+        * [[Transition Example]]
 * [[Particle Effects]]
     * [[Particle Effects Runtime]]
     * [[Emitter Functions]]
