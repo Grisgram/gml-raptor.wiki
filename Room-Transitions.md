@@ -142,3 +142,7 @@ I suggest, you take a look at the `RoomTransitions` script, which can be found i
 It contains the base class `__RoomTransition` which must be the parent, when you implement your own, as well as the shown transitions in the video above. It's just a few lines of (I hope, self-explanatory) code.
 
 Don't hesitate to ask me for assistance, if you get stuck, implementing your own transitions!
+
+---
+
+To see a complete example of a transition, including data being transferred from room A to room B, see [[Transition Example]].
