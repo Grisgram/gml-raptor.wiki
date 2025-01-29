@@ -39,7 +39,7 @@ onTransitBack = function(_transition_data) {
 ```
 
 Make sure, you are aware of the timing:
-* `Create` runs _immediately, when the instance of the room controller is created
+* `Create` runs _immediately_, when the instance of the room controller is created
 * `onTransitFinished` will be invoked in 45 frames from now, when the fade-in is completed
 
 Knowing this, we can say:
