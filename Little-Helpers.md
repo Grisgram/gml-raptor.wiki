@@ -133,7 +133,9 @@ function collider_cleanup() {
 function construct_or_invoke(_script, arg1, arg2, arg3,) {
 ```
 
-## struct_join<br/>struct_join_into
+## struct_join<br/>struct_join_into<br/>struct_join_no_rebind<br/>struct_join_into_no_rebind
+Using the functions ending with `_no_rebind` will not rebind methods in the structs to the new struct, instead the method pointers are just copied.
+
 ```js
 /// @function		struct_join(structs...)
 /// @description	Joins two or more structs together into a new struct.
