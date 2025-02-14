@@ -119,6 +119,32 @@ static set_state = function(name, enter_override = undefined, leave_override = u
 static set_state_enabled = function(name_or_wildcard, enabled) {
 ```
 
+## STATE_ENABLE_EVENTS<br/>STATE_DISABLE_EVENTS
+These two macros provide a convenient way to enable/disable all `ev:*` states in a single line.
+
+This is often used during spawn of objects, while their spawn animations run and they shall not react on mouse/keyboard input yet. A typical way of using these two looks like this:
+
+```js
+// Create event of your object
+states
+.add_state("idle")
+.add_state("spawn",
+    function(sdata, prev_state) {
+        // run some spawn animation (look at the finished trigger!)
+        animation_run(self, ...., acSomeCurve,, "idle")
+        .add_finished_trigger(function() {
+            STATE_ENABLE_EVENTS; // Now the object is ready to interact
+        }
+    }
+)
+.add_state(...) // add many other states
+
+.set_state("spawn") // spawn when created...
+;
+
+STATE_DISABLE_EVENTS; // ... but immediately disable all events
+```
+
 ## delete_state
 ```JS
 /// @function 		delete_state(_name)
