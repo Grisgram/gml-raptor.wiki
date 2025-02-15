@@ -102,6 +102,10 @@ function RaceTable(_name = "", _table_struct = undefined) constructor {
 ```js
 /// @func	query(_layer_name_or_depth = undefined, _pool_name = "")
 /// @desc	Perform a loot query
+///		NOTE: If you do not supply a _layer_name_or_depth, NO INSTANCES
+///		will be created by the query() function!
+///		You can batch-create all instances from the result set through
+///		create_instances(queryresult) on this table afterwards.
 static query = function(_layer_name_or_depth = undefined, _pool_name = "") {
 ```
 
