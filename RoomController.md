@@ -178,6 +178,11 @@ The template room controller you get, when you use the raptor room templates alr
 // the scene is visible.
 // The _data argument contains the data that has been sent
 // when the transition was instantiated in the previous room.
+// NOTE: If this room has been entered through the savegame system
+// and a transition was specified to enter the room when loading,
+// this _data member has been enriched by a "was_loading = true"
+// member. With this, you can always distinguish between a "normal"
+// enter of the room or an enter caused by game load.
 onTransitFinished = function(_data) {
 }
 ```
