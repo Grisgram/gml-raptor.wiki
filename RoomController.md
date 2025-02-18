@@ -207,3 +207,18 @@ onGameLoadFailed = function(_exception) {
 onTransitBack = function(_transition_data) {
 }
 ```
+
+## onTransitFinished Example
+Here is an example, how you can detect, whether a room has been entered through the savegame system or "normally".
+
+This is, how you can distinguish between a game load scenario and a fresh startup of a room:
+```js
+onTransitFinished = function(_data) {
+    if (!vsget(_data, "was_loading", false)) {
+        // The room has been created normally, not through savegame
+        myplayer = instance_create(... ...); // spawn your player
+    } else {
+        // The game has just been loaded, so your player is likely aready there
+    }
+}
+```
