@@ -195,7 +195,8 @@ This is one of the most powerful helper functions. It interprets a string at run
 ///		If _with_inheritance is true, interpret also succeeds if the _instance is a child of the
 ///		type name of _str. It is automatically detected, whether _instance is an object or class instance.
 ///		Example: 
-///		- You are ("self") an object or an instance of type Enemy that contains .data.name with a value of "Mummy"
+///		- You are ("self") an object or an instance of type Enemy 
+///		  that contains .data.name with a value of "Mummy"
 ///		- You call string_interpret("Enemy.data.name:Mummy", self) and it returns true, because
 ///		  your .data.name == "Mummy"
 ///		- Would you call it with ("Enemy.data.name:Scarab", self) it would return false.
