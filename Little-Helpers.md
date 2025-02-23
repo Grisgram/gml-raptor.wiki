@@ -181,3 +181,24 @@ Filter character is `*` and can be placed like this:
 ///		string_match("hello", "*hel") -> false
 function string_match(str, wildcard_str) {
 ```
+
+## string_interpret
+This is one of the most powerful helper functions. It interprets a string at runtime against a living object or class instance and returns, whether the specified variable in the instance has the value you are looking for.
+
+```js
+/// @func	string_interpret(_str, _instance, _with_inheritance = true)
+/// @desc	Interprets a string that may contain dot-notation, like
+///		"myinst.data.name:value" and interprets this against the supplied instance.
+///		If _str does not contain a dot-notation, name_of(_instance,false) is compared against _str.
+///		If _str ends with "()", the last part of the chain is considered a function and will be invoked
+///		on the instance. ONLY PARAMETERLESS FUNCTIONS ARE SUPPORTED! (like ".get_name()")
+///		If _with_inheritance is true, interpret also succeeds if the _instance is a child of the
+///		type name of _str. It is automatically detected, whether _instance is an object or class instance.
+///		Example: 
+///		- You are ("self") an object or an instance of type Enemy that contains .data.name with a value of "Mummy"
+///		- You call string_interpret("Enemy.data.name:Mummy", self) and it returns true, because
+///		  your .data.name == "Mummy"
+///		- Would you call it with ("Enemy.data.name:Scarab", self) it would return false.
+///		This function is very useful to connect variables/members of objects in string, like when
+///		you read data from json and want to compare it with runtime data of your living objects.
+```
