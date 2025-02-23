@@ -200,6 +200,8 @@ This is one of the most powerful helper functions. It interprets a string at run
 ///		- You call string_interpret("Enemy.data.name:Mummy", self) and it returns true, because
 ///		  your .data.name == "Mummy"
 ///		- Would you call it with ("Enemy.data.name:Scarab", self) it would return false.
-///		This function is very useful to connect variables/members of objects in string, like when
+///		This function is very useful to connect variables/members of objects in strings, like when
 ///		you read data from json and want to compare it with runtime data of your living objects.
+///		Boolean conversion is automatically in place, ":true" and ":false" are compared with "1" and "0"
+///		(which is gml default)
 ```
