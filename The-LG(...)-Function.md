@@ -32,8 +32,10 @@ Those variable are resolved live, so if their value changes, the string automati
 
 > [!TIP]
 > There is even more!\
-> If the name entered after `:` or `::` points to a method in the scope (global or local), LG detects this and will invoke the function!\
-> So you can not only reference `[:name]`, but also `[:compose_character_name]` which might be a function that returns some combined string.\
+> If the name entered after `:` or `::` points to a method in the scope (global or local),\
+> LG detects this and will invoke the function!\
+> So you can not only reference `[:name]`, but also `[:compose_character_name]`,\
+> which might be a function that returns some combined string.\
 > Only paramaterless functions are supported here. 
 
 ### Random Picks
