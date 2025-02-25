@@ -19,7 +19,7 @@ Here is an example for string references:
     "credit" : "Written by [?author]." -> Will resolve to "Written by Mike."
 ```
 
-### Access Local and Global Variables
+### Access Local and Global Variables and Functions
 LG can even access local and global variables from your running game through the `[::` (global) and `[:` (local) commands.
 
 Here are some examples\
@@ -29,6 +29,12 @@ Imagine an inventory of a vendor in your RPG and you want to print the cost of a
 `[:cost]` will look for a local variable in the current scope named `cost` and print its value into the string at this position
 
 Those variable are resolved live, so if their value changes, the string automatically changes too.
+
+> [!TIP]
+> There is even more!\
+> If the name entered after `:` or `::` points to a method in the scope (global or local), LG detects this and will invoke the function!\
+> So you can not only reference `[:name]`, but also `[:compose_character_name]` which might be a function that returns some combined string.\
+> Only paramaterless functions are supported here. 
 
 ### Random Picks
 `LG` supports "random picks" if some character should say "one out of x" possible statements, like greetings, curses or cheers when something happens in game.
