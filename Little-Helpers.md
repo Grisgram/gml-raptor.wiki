@@ -165,20 +165,24 @@ Filter character is `*` and can be placed like this:
 |`*` at the start of the string|Means "string ends with"|`*llo` -> `hello`|
 |`*` at the end of the string|Means "string starts with"|`he*` -> `hello`|
 |`*` at both ends|Means "contains"|`*ell*` -> `hello`|
+|`*` somewhere in the middle|Means "start and end with"|`he*o` -> `hello` but also `hey-ho`|
+|Combine `*` freely!|Any number, any place|`He*o*Wo*d*` matches `Hello, World` too|
 
 ```js
 /// @func	string_match(str, wildcard_str)
 /// @desc	Checks whether a string matches a specific wildcard string.
-///		Wildcard character is '*' and it can appear at the beginning,
-///		the end, or both.
+///		Wildcard character is '*' and it can appear anywhere in the string, any number of times.
 ///		* at the beginning means "ends_with" (hello -> *llo)
 ///		* at the end means "starts_with" (hello -> he*)
 ///		* on both ends means "contains" (hello -> *ell*)
+///		* somewhere in the middle means "starts with and ends with" (hello -> he*o)
+///		You may combine the above in any way you like! ("Hello, World" -> "He*o*Wo*d*")
 ///		NOTE: if no '*' is in wildcard_str, then a == exact match counts!
 ///		Examples:
 ///		string_match("hello", "hel*") -> true
 ///		string_match("hello", "*hel*") -> true
 ///		string_match("hello", "*hel") -> false
+/// @returns {bool}	
 function string_match(str, wildcard_str) {
 ```
 
