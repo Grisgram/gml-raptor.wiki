@@ -186,26 +186,33 @@ Filter character is `*` and can be placed like this:
 function string_match(str, wildcard_str) {
 ```
 
-## string_interpret
-This is one of the most powerful helper functions. It interprets a string at runtime against a living object or class instance and returns, whether the specified variable in the instance has the value you are looking for.
+## string_interpret_compare<br/>string_interpret_execute
+These are two of the most powerful helper functions.\
+They interpret a string at runtime against a living object or class instance and return:\
+* (_compare): whether the specified variable in the instance has the value you are looking for, or\
+* (_execute): execute the string against the specified object and return the result
 
 ```js
-/// @func	string_interpret(_str, _instance, _with_inheritance = true)
+/// @func	string_interpret_compare(_str, _instance, _with_inheritance = true)
 /// @desc	Interprets a string that may contain dot-notation, like
 ///		"myinst.data.name:value" and interprets this against the supplied instance.
-///		If _str does not contain a dot-notation, name_of(_instance,false) is compared against _str.
-///		If _str ends with "()", the last part of the chain is considered a function and will be invoked
-///		on the instance. ONLY PARAMETERLESS FUNCTIONS ARE SUPPORTED! (like ".get_name()")
-///		If _with_inheritance is true, interpret also succeeds if the _instance is a child of the
-///		type name of _str. It is automatically detected, whether _instance is an object or class instance.
-///		Example: 
-///		- You are ("self") an object or an instance of type Enemy 
-///		  that contains .data.name with a value of "Mummy"
-///		- You call string_interpret("Enemy.data.name:Mummy", self) and it returns true, because
-///		  your .data.name == "Mummy"
-///		- Would you call it with ("Enemy.data.name:Scarab", self) it would return false.
-///		This function is very useful to connect variables/members of objects in strings, like when
-///		you read data from json and want to compare it with runtime data of your living objects.
-///		Boolean conversion is automatically in place, ":true" and ":false" are compared with "1" and "0"
-///		(which is gml default)
 ```
+```js
+/// @func	string_interpret_execute(_str, _instance)
+/// @desc	Interprets a string that may contain dot-notation, like
+///		"myinst.data.name" and interprets this against the supplied instance.
+```
+
+Some examples on these two functions:
+### string_interpret_compare
+You supply a string and a value to check. It is interpreted and compared with the instance. The result is a boolean, telling you, whether the values match or not.
+`string_interpret_compare("data.initialization.class_name:BossEnemy", objInstance);`
+This will look into `objInstance` and check, if it has a `data.initialization.class_name` (following the entire call chain, the dot-notation!).
+The value of this _class_name_ is compared to "BossEnemy". If the object is a BossEnemy, this returns true, otherwise false.
+
+### string_interpret_execute
+Similar to _compare, but this function will return you the value.
+`string_interpret_execute("data.initialization.class_name", objInstance);`
+Calling this will return you, whatever value `objInstance` has stored in its `data.initialization.class_name` member.
+
+This is a very convenient way to get information out of an object on a string basis, like when you load those strings from a json file in highly configurable games, where most of the runtime data is configured through json files.
