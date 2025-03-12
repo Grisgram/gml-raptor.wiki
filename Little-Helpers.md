@@ -188,8 +188,8 @@ function string_match(str, wildcard_str) {
 
 ## string_interpret_compare<br/>string_interpret_execute
 These are two of the most powerful helper functions.\
-They interpret a string at runtime against a living object or class instance and return:\
-* (_compare): whether the specified variable in the instance has the value you are looking for, or\
+They interpret a string at runtime against a living object or class instance and return:
+* (_compare): whether the specified variable in the instance has the value you are looking for, or
 * (_execute): execute the string against the specified object and return the result
 
 ```js
