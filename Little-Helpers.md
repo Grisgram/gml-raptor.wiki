@@ -79,9 +79,9 @@ function layer_of(_instance) {
 ```js
 /// @func	address_of(_instance)
 /// @desc	Similar to name_of, but returns only the pointer 
-///			(a unique, but fake, pointer in html5) of the instance
-///			as a string, without its type name or other informations
-///			or undefined, when _instance is undefined
+///		(a unique, but fake, pointer in html5) of the instance
+///		as a string, without its type name or other informations
+///		or undefined, when _instance is undefined
 function address_of(_instance) {
 ```
 
