@@ -216,3 +216,13 @@ Similar to _compare, but this function will return you the value.
 Calling this will return you, whatever value `objInstance` has stored in its `data.initialization.class_name` member.
 
 This is a very convenient way to get information out of an object on a string basis, like when you load those strings from a json file in highly configurable games, where most of the runtime data is configured through json files.
+
+## extract_init
+```js
+/// @func	extract_init(_struct, _remove = false)
+/// @desc	Extracts an "init" member of the specified struct, if it exists,
+///		and returns it. Optionally, the "init" is also removed from the _struct.
+///		This is especially useful for instance creation, when you read data 
+///		from json configuration files, that might or might-not contain init structs.
+///		Use it like "instance_create(...., extract_init(json));
+```
