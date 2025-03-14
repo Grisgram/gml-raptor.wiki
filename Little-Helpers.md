@@ -50,6 +50,98 @@ This function here will return true in this case (and also uses `object_is_anche
 function is_child_of(child, parent) {
 ```
 
+## asset_of
+Small inline-helper to convert json-strings, that contain asset names to asset indices.
+```js
+/// @func	asset_of(_expression)
+/// @desc	Checks whether _expression is the NAME of an asset (like "objEnemy") 
+///		and returns asset_get_index(_expression) if yes, otherwise _expression is returned.
+function asset_of(_expression) {
+	gml_pragma("forceinline");
+	return is_string(_expression) ? asset_get_index(_expression) : _expression;
+}
+```
+
+## layer_of
+```js
+/// @func	layer_of(_instance)
+/// @desc	retrieve the layer name or depth of _instance
+///		if instance is nullish, -1 is returned (gms default for "no layer")
+function layer_of(_instance) {
+```
+
+## address_of
+> [!NOTE]
+> This function is extremely powerful, as it reliably is capable of uniquely identifying struct- and object points even in the HTML runtime!
+> Javascript does not support pointers, so comparing two identical structures would result in a false positive comparison in HTML, if you just compare the hashes of the instances.
+> This function manages the difference and returns a solid pointer simulation even for HTML! 🎯🚀
+
+
+```js
+/// @func	address_of(_instance)
+/// @desc	Similar to name_of, but returns only the pointer (a unique, but fake, pointer in html5) of the instance
+///		as a string, without its type name or other informations or undefined, when _instance is undefined
+```
+
+## typename_of
+```js
+/// @func	typename_of(_object_or_script_type)
+/// @desc	Gets the type name (= asset name) of either an object or a script asset
+function typename_of(_object_or_script_type) {
+```
+
+## name_of
+```js
+/// @func	name_of(_instance)
+/// @desc	If _instance is undefined, undefined is returned,
+///		otherwise MY_NAME or object_get_name of the instance is returned,
+///		depending on the _with_ref_id parameter.
+///		To cover the undefined scenario, this function is normally used like this:
+///		var instname = name_of(my_instance) ?? "my default";
+/// @param {object_index} _instance	The instance to retrieve the name of.
+function name_of(_instance, _with_ref_id = true) {
+```
+
+## object_tree
+```js
+/// @func	object_tree(_object_or_instance, _as_strings = true)
+/// @desc	Gets the entire object hierarchy as an array for the specified object type or instance.
+///		At position[0] you will find the _object_or_instance's object_index and at the
+///		last position of the array you will find the root class of the tree.
+function object_tree(_object_or_instance, _as_strings = true) {
+```
+
+## class_tree
+```js
+/// @func	class_tree(_class_instance)
+/// @desc	Gets the entire class hierarchy as an array for the specified instance.
+///		At position[0] you will find the _class_instance's name and at the
+///		last position of the array you will find the root class name of the tree.
+///		NOTE: This function only works if you used the "construct" function of raptor
+///		and the argument MUST BE a living instance of the class!
+function class_tree(_class_instance) {
+```
+
+## is_class_of
+**Exact class match**
+```js
+/// @func	is_class_of(_struct, _class_name)
+/// @desc	Returns, whether the struct has used the "construct" command 
+///			and the type is the specified class_name
+function is_class_of(_struct, _class_name) {
+```
+
+## is_child_class_of
+**Exact class match or child_of**
+```js
+/// @func	is_child_class_of(_struct, _class_name)
+/// @desc	Returns, whether the struct has used the "construct" command 
+///			and the type is the specified class_name
+///			or the specified _class_name appears anywhere 
+///			in the inheritance chain of this _struct
+function is_child_class_of(_struct, _class_name) {
+```
+
 ## run_delayed<br/>run_delayed_ex<br/>run_delayed_exf
 Executes the specified `func` after a waiting time of `delay` frames.
 
