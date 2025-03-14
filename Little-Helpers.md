@@ -76,11 +76,13 @@ function layer_of(_instance) {
 > Javascript does not support pointers, so comparing two identical structures would result in a false positive comparison in HTML, if you just compare the hashes of the instances.
 > This function manages the difference and returns a solid pointer simulation even for HTML! 🎯🚀
 
-
 ```js
 /// @func	address_of(_instance)
-/// @desc	Similar to name_of, but returns only the pointer (a unique, but fake, pointer in html5) of the instance
-///		as a string, without its type name or other informations or undefined, when _instance is undefined
+/// @desc	Similar to name_of, but returns only the pointer 
+///			(a unique, but fake, pointer in html5) of the instance
+///			as a string, without its type name or other informations
+///			or undefined, when _instance is undefined
+function address_of(_instance) {
 ```
 
 ## typename_of
