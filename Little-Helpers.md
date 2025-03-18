@@ -319,6 +319,7 @@ This is a very convenient way to get information out of an object on a string ba
 ///		This is especially useful for instance creation, when you read data 
 ///		from json configuration files, that might or might-not contain init structs.
 ///		Use it like "instance_create(...., extract_init(json));
+function extract_init(_struct, _remove = false) {
 ```
 
 ## asset_from_json<br/>asset_to_json
@@ -327,8 +328,10 @@ These functions serialize/deserialize an assets name to its reference and vice v
 ```js
 /// @func	asset_from_json(_asset_name_or_type)
 /// @desc	Recreates the asset index from a type name read from json or a savegame
+function asset_from_json(_asset_name_or_type) {
 ```
 ```js
 /// @func	asset_to_json(_asset_name_or_type)
 /// @desc	Convert an asset (or object) name to a string to be saved to json or a savegame
+function asset_to_json(_asset_name_or_type) {
 ```
