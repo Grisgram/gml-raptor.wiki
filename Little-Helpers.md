@@ -290,11 +290,13 @@ They interpret a string at runtime against a living object or class instance and
 /// @func	string_interpret_compare(_str, _instance, _with_inheritance = true)
 /// @desc	Interprets a string that may contain dot-notation, like
 ///		"myinst.data.name:value" and interprets this against the supplied instance.
+function string_interpret_compare(_str, _instance, _with_inheritance = true) {
 ```
 ```js
 /// @func	string_interpret_execute(_str, _instance)
 /// @desc	Interprets a string that may contain dot-notation, like
 ///		"myinst.data.name" and interprets this against the supplied instance.
+function string_interpret_execute(_str, _instance) {
 ```
 
 Some examples on these two functions:
