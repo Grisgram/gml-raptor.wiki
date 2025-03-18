@@ -337,3 +337,17 @@ function asset_from_json(_asset_name_or_type) {
 /// @desc	Convert an asset (or object) name to a string to be saved to json or a savegame
 function asset_to_json(_asset_name_or_type) {
 ```
+
+## color_from_array<br/>color_to_array
+These functions convert a color to and from a 3-elements-array to be saved or restored from a json file.
+
+```js
+/// @func	color_from_array(_rgb_array)
+/// @desc	Reads a 3-element-array into an rgb color from a json array
+function color_from_array(_rgb_array) {
+```
+```js
+/// @func	color_to_array(_color)
+/// @desc	Converts any color to a 3-element-array, which can be stored in a json
+function color_to_array(_color) {
+```
