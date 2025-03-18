@@ -324,18 +324,18 @@ This is a very convenient way to get information out of an object on a string ba
 function extract_init(_struct, _remove = false) {
 ```
 
-## asset_from_json<br/>asset_to_json
+## asset_from_string<br/>asset_to_string
 These functions serialize/deserialize an assets name to its reference and vice versa for saving object/asset types to json and load them back.
 
 ```js
-/// @func	asset_from_json(_asset_name_or_type)
+/// @func	asset_from_string(_asset_name)
 /// @desc	Recreates the asset index from a type name read from json or a savegame
-function asset_from_json(_asset_name_or_type) {
+function asset_from_string(_asset_name) {
 ```
 ```js
-/// @func	asset_to_json(_asset_name_or_type)
-/// @desc	Convert an asset (or object) name to a string to be saved to json or a savegame
-function asset_to_json(_asset_name_or_type) {
+/// @func	asset_to_string(_asset)
+/// @desc	Convert an asset to a string to be saved to json or a savegame
+function asset_to_string(_asset) {
 ```
 
 ## color_from_array<br/>color_to_array
