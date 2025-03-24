@@ -60,10 +60,10 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @returns {bool} is_selected         Indicates if the given virtual room is now selected.
 ```
 
-## set_camera_to_phisical_room
+## set_camera_to_physical_room
 ```JS
-/// @function		set_camera_to_phisical_room()
-/// @description	Sets the camera min/max coordinates according to the phisical room.
+/// @function		set_camera_to_physical_room()
+/// @description	Sets the camera min/max coordinates according to the physical room.
 ///                     (No virtual room is now selected.)
 /// @returns N/A
 ```
