@@ -35,12 +35,12 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
 ```
 
-## remove_virtual_room
+## delete_virtual_room
 ```JS
-/// @function		remove_virtual_room(_name)
-/// @description	Removes the given room if it is not currently selected.
+/// @function		delete_virtual_room(_name)
+/// @description	Delets the given room if it is not currently selected.
 /// @param {string} name                The name of the given virtual room.
-/// @returns {bool} is_removed          Indicates if the given virtual room was removed.
+/// @returns {bool} is_deleted          Indicates if the given virtual room was deleted.
 ```
 
 ## is_virtual_room_selected
