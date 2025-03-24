@@ -1,10 +1,8 @@
 # Comming Soon!
 
 # Virtual Room functions
-***
 
 ## get_virtual_room
-***
 ```JS
 /// @function		get_virtual_room(_name)
 /// @description	Returns a virtual room with the given name.
@@ -14,7 +12,6 @@
 ```
 
 ## create_virtual_room
-***
 ```JS
 /// @function		create_virtual_room(_x, _y, _width, _height, _name)
 /// @description	Creates and returns the new virtual room.
@@ -27,7 +24,6 @@
 ```
 
 ## remove_virtual_room
-***
 ```JS
 /// @function		remove_virtual_room(_name)
 /// @description	Removes the given room if it is not currently selected.
@@ -36,7 +32,6 @@
 ```
 
 ## is_virtual_room_selected
-***
 ```JS
 /// @function		is_virtual_room_selected(_name)
 /// @description	Checks if a virtual room is currently selected.
@@ -45,7 +40,6 @@
 ```
 
 ## set_camera_to_virtual_room
-***
 ```JS
 /// @function		set_camera_to_virtual_room(_name)
 /// @description	Sets the camera min/max coordinates according to the given virtual room.
@@ -55,7 +49,6 @@
 ```
 
 ## set_camera_to_phisical_room
-***
 ```JS
 /// @function		set_camera_to_phisical_room()
 /// @description	Sets the camera min/max coordinates according to the phisical room.
