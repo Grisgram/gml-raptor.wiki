@@ -3,6 +3,7 @@ In the project template, you can see, that there is one specific `RoomController
 The reason is, that the `RoomController` has a lot of features and methods that work on the _current room's settings_, like _Camera_, _Viewport(s)_ and the _room size_. It's not a good idea to create one persistent `RoomController` object for your entire game. That's, what a [[GameController]] is for.
 
 It defines lots of macros and offers some very helpful methods to control the camera, like _zooming_ and _shaking_ and _moving_.
+However, with [[Virtual Rooms]] you can bring your control over the camera's viewport to the next level!
 
 # Variables of the RoomController
 ![image](https://github.com/user-attachments/assets/f4915a0c-a3e1-40ed-804e-0c930f2ddc7a)
@@ -42,7 +43,7 @@ These macros hold translated values from the world coordinates to the UI coordin
 |`GUI_MOUSE_HAS_MOVED`<br/>`MOUSE_HAS_MOVED`|`true`, if anything has changed, otherwise `false`.<br/>Both macros hold the same value, they point to the same variable, there's nothing calculated twice.<br/>The second macro only exists for better readable code (it may look strange if you query a `GUI` mouse movement in a code part that has nothing to do with the `GUI`)|
 
 # Camera control
-`RoomController` offers some methods to animate the camera. Use these to add some nice effects to your game. But first, some details about how they work and what you need to know.
+`RoomController` offers some methods to animate the camera. Use these to add some nice effects to your game. But first, some details about how they work and what you need to know. But keep in mind that the camera control is also effected by [[Virtual Rooms]]!
 
 ## camera_action_data
 All these methods return a `camera_action_data` struct, which, while being an internal struct of `raptor`, and therefore you should not tinker with it too much, offers one important end-user function.
