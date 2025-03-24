@@ -30,6 +30,7 @@
     * [[RoomController]]
         * [[Room Transitions]]
         * [[Transition Example]]
+        * [[Virtual Rooms]]
 * [[Particle Effects]]
     * [[Particle Effects Runtime]]
     * [[Emitter Functions]]
