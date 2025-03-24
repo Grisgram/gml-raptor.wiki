@@ -53,4 +53,5 @@
 /// @function		set_camera_to_phisical_room()
 /// @description	Sets the camera min/max coordinates according to the phisical room.
 ///                     (No virtual room is now selected.)
+/// @returns N/A
 ```
