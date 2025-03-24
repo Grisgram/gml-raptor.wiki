@@ -1,6 +1,17 @@
 # Virtual Room Management System
 This system provides functions for creating, managing, and navigating "virtual rooms" within a larger phisical room. These virtual rooms act as distinct, moveable areas, allowing for dynamic room organization and camera control. It offers precise control over the camera's viewport, allowing developers to seamlessly transition between these virtual rooms and the game's primary "physical room".
 
+# Virtual Room #macros
+
+|Macro|Description|
+|---|---|
+|`VIRTUAL_ROOM`| Stores the selected virtual room. (The global variable is undefined if no room is currently selected.)|
+|`VIRTUAL_ROOM_WIDTH`<br/>`VIRTUAL_ROOM_HEIGHT`|Width and height of the selected virtual room.|
+|`VIRTUAL_ROOM_TOP_EDGE`<br/>`VIRTUAL_ROOM_BOTTOM_EDGE`|Top and bottom edge of the selected virtual room.|
+|`VIRTUAL_ROOM_LEFT_EDGE`<br/>`VIRTUAL_ROOM_RIGHT_EDGE`|Left and right edge of the selected virtual room.|
+|`VIRTUAL_ROOM_CENTER_X`<br/>`VIRTUAL_ROOM_CENTER_Y`|Center of the selcted virtual room.|
+|`VIRTUAL_ROOM_ASPECT_RATIO`|Aspect ration of the selcted virtual room. (VIRTUAL_ROOM_WIDTH / VIRTUAL_ROOM_HEIGHT)|
+
 # Virtual Room functions
 
 ## get_virtual_room
