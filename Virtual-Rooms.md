@@ -1,1 +1,63 @@
-Comming Soon!
+# Comming Soon!
+
+# Virtual Room functions
+***
+
+## get_virtual_room
+***
+```JS
+/// @function		get_virtual_room(_name)
+/// @description	Returns a virtual room with the given name.
+///                     (You may want to modify your virtual room at runtime.)
+/// @param {string} name                The name of the given virtual room.
+/// @returns {struct} virtual_room      The runtime struct for the virtual room.
+```
+
+## create_virtual_room
+***
+```JS
+/// @function		create_virtual_room(_x, _y, _width, _height, _name)
+/// @description	Creates and returns the new virtual room.
+/// @param {real} _x                    The left edge of the virtual room.
+/// @param {real} _y                    The top edge of the virtual room.
+/// @param {real} _width                The width of the virtual room.
+/// @param {real} _height               The height of the virtual room.
+/// @param {string} _name               The identifier of the virtual room.
+/// @returns {struct} virtual_room      The runtime struct for the virtual room.
+```
+
+## remove_virtual_room
+***
+```JS
+/// @function		remove_virtual_room(_name)
+/// @description	Removes the given room if it is not currently selected.
+/// @param {string} name                The name of the given virtual room.
+/// @returns {bool} is_removed          Indicates if the given virtual room was removed.
+```
+
+## is_virtual_room_selected
+***
+```JS
+/// @function		is_virtual_room_selected(_name)
+/// @description	Checks if a virtual room is currently selected.
+/// @param {string} name                The name of the given virtual room.
+/// @returns {bool} is_selected         Indicates if the given virtual room is selected.
+```
+
+## set_camera_to_virtual_room
+***
+```JS
+/// @function		set_camera_to_virtual_room(_name)
+/// @description	Sets the camera min/max coordinates according to the given virtual room.
+///                     (The given virtual room is now selected.)
+/// @param {string} name                The name of the given virtual room.
+/// @returns {bool} is_selected         Indicates if the given virtual room is now selected.
+```
+
+## set_camera_to_phisical_room
+***
+```JS
+/// @function		set_camera_to_phisical_room()
+/// @description	Sets the camera min/max coordinates according to the phisical room.
+///                     (No virtual room is now selected.)
+```
