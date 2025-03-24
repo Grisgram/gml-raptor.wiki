@@ -9,8 +9,8 @@ This system provides functions for creating, managing, and navigating "virtual r
 |`VIRTUAL_ROOM_WIDTH`<br/>`VIRTUAL_ROOM_HEIGHT`|Width and height of the selected virtual room.|
 |`VIRTUAL_ROOM_TOP_EDGE`<br/>`VIRTUAL_ROOM_BOTTOM_EDGE`|Top and bottom edge of the selected virtual room.|
 |`VIRTUAL_ROOM_LEFT_EDGE`<br/>`VIRTUAL_ROOM_RIGHT_EDGE`|Left and right edge of the selected virtual room.|
-|`VIRTUAL_ROOM_CENTER_X`<br/>`VIRTUAL_ROOM_CENTER_Y`|Center of the selcted virtual room.|
-|`VIRTUAL_ROOM_ASPECT_RATIO`|Aspect ration of the selcted virtual room. <br/> (VIRTUAL_ROOM_WIDTH / VIRTUAL_ROOM_HEIGHT)|
+|`VIRTUAL_ROOM_CENTER_X`<br/>`VIRTUAL_ROOM_CENTER_Y`|Center of the selected virtual room.|
+|`VIRTUAL_ROOM_ASPECT_RATIO`|Aspect ratio of the selected virtual room. <br/> (VIRTUAL_ROOM_WIDTH / VIRTUAL_ROOM_HEIGHT)|
 
 # Virtual Room functions
 
