@@ -1,5 +1,5 @@
 # Virtual Room Management System
-This system provides functions for creating, managing, and navigating "virtual rooms" within a larger phisical room. These virtual rooms act as distinct, moveable areas, allowing for dynamic room organization and camera control. It offers precise control over the camera's viewport, allowing developers to seamlessly transition between these virtual rooms and the game's primary "physical room".
+This system provides functions for creating, managing, and navigating "virtual rooms" within a larger physical room. These virtual rooms act as distinct, moveable areas, allowing for dynamic room organization and camera control. It offers precise control over the camera's viewport, allowing developers to seamlessly transition between these virtual rooms and the game's primary "physical room".
 
 # Virtual Room #macros
 
