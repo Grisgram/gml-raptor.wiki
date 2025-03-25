@@ -44,28 +44,30 @@ virtual_room_is_active = function(_name) {
 
 ## virtual_room_create
 ```JS
-/// @function		virtual_room_create(_name, _x, _y, _width, _height)
+/// @function		virtual_room_create(_name, _x, _y, _width, _height, _activate = false)
 /// @description	Creates and returns the new virtual room.
+/// @param {string} _name               The identifier of the virtual room.
 /// @param {real} _x                    The left edge of the virtual room.
 /// @param {real} _y                    The top edge of the virtual room.
 /// @param {real} _width                The width of the virtual room.
 /// @param {real} _height               The height of the virtual room.
-/// @param {string} _name               The identifier of the virtual room.
+/// @param {bool} _activate             Indicates if the virtual room should be activated on creation.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
-virtual_room_create = function(_name, _x, _y, _width, _height) {
+virtual_room_create = function(_name, _x, _y, _width, _height, _activate = false) {
 ```
 
 ## virtual_room_update
 ```JS
-/// @function		virtual_room_update(_name, _x, _y, _width, _height)
+/// @function		virtual_room_update(_name, _x, _y, _width, _height, _activate = false)
 /// @description	Updates an existing virtual room.
+/// @param {string} _name               The identifier of the virtual room.
 /// @param {real} _x                    The left edge of the virtual room.
 /// @param {real} _y                    The top edge of the virtual room.
 /// @param {real} _width                The width of the virtual room.
 /// @param {real} _height               The height of the virtual room.
-/// @param {string} _name               The identifier of the virtual room.
+/// @param {bool} _activate             Indicates if the virtual room should be activated on creation.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
-virtual_room_update = function(_name, _x, _y, _width, _height) {
+virtual_room_update = function(_name, _x, _y, _width, _height, _activate = false) {
 ```
 
 ## virtual_room_delete
