@@ -62,6 +62,7 @@ To change this, you can use this function to replace the AnimCurve with a more s
 /// @param {string} x_channel_name	Name of the channel for the x-coordinate
 /// @param {string} y_channel_name	Name of the channel for the y-coordinate
 /// @returns {camera_action_data} struct Self, to be chainable.
+static set_anim_curve = function(curve, x_channel_name = "x", y_channel_name = "y") {
 ```
 
 ---
@@ -96,6 +97,7 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 /// @param {real} yintensity	Vertical intensity (in pixels).
 /// @param {int=0} camera_index	Index of the camera to shake.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
+screen_shake = function(frames, xinstensity, yintensity, camera_index = 0) {
 ```
 
 ## camera_zoom_to
@@ -108,6 +110,7 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 ///					will be queued to start afterwards.
 /// @param {int=0} camera_index		Index of the camera to zoom.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
+camera_zoom_to = function(frames, new_width, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_zoom_by
@@ -120,6 +123,7 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 ///					will be queued to start afterwards.
 /// @param {int=0} camera_index		Index of the camera to zoom.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
+camera_zoom_by = function(frames, width_delta, min_width, max_width, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_move_to
@@ -139,6 +143,7 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 /// @param {camera_align} 		Alignment of the target coordinates. Default is cam_align.top_left.
 /// @param {int=0} camera_index		Index of the camera to move.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
+camera_move_to = function(frames, target_x, target_y, enqueue_if_running = true, camera_align = cam_align.top_left, camera_index = 0) {
 ```
 
 ## camera_move_by
@@ -152,6 +157,7 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 ///					will be queued to start afterwards.
 /// @param {int=0} camera_index		Index of the camera to move.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
+camera_move_by = function(frames, distance_x, distance_y, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_look_at
@@ -167,6 +173,7 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 ///					will be queued to start afterwards.
 /// @param {int=0} camera_index		Index of the camera to move.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
+camera_look_at = function(frames, target_x, target_y, enqueue_if_running = true, camera_index = 0) {
 ```
 
 # Other Callbacks
