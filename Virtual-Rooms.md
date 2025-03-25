@@ -21,6 +21,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 ///                     (You may want to modify your virtual room at runtime.)
 /// @param {string} _name               The name of the given virtual room.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
+get_virtual_room = function(_name) {
 ```
 
 ## virtual_room_exists
@@ -29,6 +30,16 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @description	Checks if a virtual room with the given name exists.
 /// @param {string} _name               The name of the virtual room.
 /// @returns {bool} exists              Indicates if the virtual room exists.
+virtual_room_exists = function(_name) {
+```
+
+## is_virtual_room_selected
+```JS
+/// @function		is_virtual_room_selected(_name)
+/// @description	Checks if a virtual room is currently selected.
+/// @param {string} _name               The name of the given virtual room.
+/// @returns {bool} is_selected         Indicates if the given virtual room is selected.
+is_virtual_room_selected = function(_name) {
 ```
 
 ## create_virtual_room
@@ -41,6 +52,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @param {real} _height               The height of the virtual room.
 /// @param {string} _name               The identifier of the virtual room.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
+create_virtual_room = function(_x, _y, _width, _height, _name) {
 ```
 
 ## delete_virtual_room
@@ -49,14 +61,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @description	Delets the given room if it is not currently selected.
 /// @param {string} _name               The name of the given virtual room.
 /// @returns {bool} is_deleted          Indicates if the given virtual room was deleted.
-```
-
-## is_virtual_room_selected
-```JS
-/// @function		is_virtual_room_selected(_name)
-/// @description	Checks if a virtual room is currently selected.
-/// @param {string} _name               The name of the given virtual room.
-/// @returns {bool} is_selected         Indicates if the given virtual room is selected.
+delete_virtual_room = function(_name) {
 ```
 
 ## set_camera_to_virtual_room
@@ -66,6 +71,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 ///                     (The given virtual room is now selected.)
 /// @param {string} _name               The name of the given virtual room.
 /// @returns {bool} is_selected         Indicates if the given virtual room is now selected.
+set_camera_to_virtual_room = function(_name) {
 ```
 
 ## set_camera_to_physical_room
@@ -74,4 +80,5 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @description	Sets the camera min/max coordinates according to the physical room.
 ///                     (No virtual room is now selected.)
 /// @returns N/A
+set_camera_to_physical_room = function() {
 ```
