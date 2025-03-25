@@ -5,23 +5,23 @@ This system provides functions for creating, managing, and navigating "virtual r
 
 |Macro|Description|
 |---|---|
-|`VIRTUAL_ROOM`| Stores the selected virtual room. (The global variable is undefined if no room is currently selected.)|
-|`VIRTUAL_ROOM_WIDTH`<br/>`VIRTUAL_ROOM_HEIGHT`|Width and height of the selected virtual room.|
-|`VIRTUAL_ROOM_TOP_EDGE`<br/>`VIRTUAL_ROOM_BOTTOM_EDGE`|Top and bottom edge of the selected virtual room.|
-|`VIRTUAL_ROOM_LEFT_EDGE`<br/>`VIRTUAL_ROOM_RIGHT_EDGE`|Left and right edge of the selected virtual room.|
-|`VIRTUAL_ROOM_CENTER_X`<br/>`VIRTUAL_ROOM_CENTER_Y`|Center of the selected virtual room.|
-|`VIRTUAL_ROOM_ASPECT_RATIO`|Aspect ratio of the selected virtual room. <br/> (VIRTUAL_ROOM_WIDTH / VIRTUAL_ROOM_HEIGHT)|
+|`VIRTUAL_ROOM`| Stores the selected virtual room. (The global variable is undefined if no room is currently active.)|
+|`VIRTUAL_ROOM_WIDTH`<br/>`VIRTUAL_ROOM_HEIGHT`|Width and height of the active virtual room.|
+|`VIRTUAL_ROOM_TOP_EDGE`<br/>`VIRTUAL_ROOM_BOTTOM_EDGE`|Top and bottom edge of the active virtual room.|
+|`VIRTUAL_ROOM_LEFT_EDGE`<br/>`VIRTUAL_ROOM_RIGHT_EDGE`|Left and right edge of the active virtual room.|
+|`VIRTUAL_ROOM_CENTER_X`<br/>`VIRTUAL_ROOM_CENTER_Y`|Center of the active virtual room.|
+|`VIRTUAL_ROOM_ASPECT_RATIO`|Aspect ratio of the active virtual room. <br/> (VIRTUAL_ROOM_WIDTH / VIRTUAL_ROOM_HEIGHT)|
 
 # Virtual Room functions
 
-## get_virtual_room
+## virtual_room_get
 ```JS
-/// @function		get_virtual_room(_name)
+/// @function		virtual_room_get(_name)
 /// @description	Returns a virtual room with the given name.
 ///                     (You may want to modify your virtual room at runtime.)
 /// @param {string} _name               The name of the given virtual room.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
-get_virtual_room = function(_name) {
+virtual_room_get = function(_name) {
 ```
 
 ## virtual_room_exists
@@ -33,18 +33,18 @@ get_virtual_room = function(_name) {
 virtual_room_exists = function(_name) {
 ```
 
-## is_virtual_room_selected
+## virtual_room_is_activated
 ```JS
-/// @function		is_virtual_room_selected(_name)
-/// @description	Checks if a virtual room is currently selected.
+/// @function		virtual_room_is_activated(_name)
+/// @description	Checks if a virtual room is currently active.
 /// @param {string} _name               The name of the given virtual room.
-/// @returns {bool} is_selected         Indicates if the given virtual room is selected.
-is_virtual_room_selected = function(_name) {
+/// @returns {bool} is_selected         Indicates if the given virtual room is active.
+virtual_room_is_activated = function(_name) {
 ```
 
-## create_virtual_room
+## virtual_room_create
 ```JS
-/// @function		create_virtual_room(_x, _y, _width, _height, _name)
+/// @function		virtual_room_create(_name, _x, _y, _width, _height)
 /// @description	Creates and returns the new virtual room.
 /// @param {real} _x                    The left edge of the virtual room.
 /// @param {real} _y                    The top edge of the virtual room.
@@ -52,33 +52,46 @@ is_virtual_room_selected = function(_name) {
 /// @param {real} _height               The height of the virtual room.
 /// @param {string} _name               The identifier of the virtual room.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
-create_virtual_room = function(_x, _y, _width, _height, _name) {
+virtual_room_create = function(_name, _x, _y, _width, _height) {
 ```
 
-## delete_virtual_room
+## virtual_room_update
 ```JS
-/// @function		delete_virtual_room(_name)
-/// @description	Delets the given room if it is not currently selected.
+/// @function		virtual_room_update(_name, _x, _y, _width, _height)
+/// @description	Updates an existing virtual room.
+/// @param {real} _x                    The left edge of the virtual room.
+/// @param {real} _y                    The top edge of the virtual room.
+/// @param {real} _width                The width of the virtual room.
+/// @param {real} _height               The height of the virtual room.
+/// @param {string} _name               The identifier of the virtual room.
+/// @returns {struct} virtual_room      The runtime struct for the virtual room.
+virtual_room_update = function(_name, _x, _y, _width, _height) {
+```
+
+## virtual_room_delete
+```JS
+/// @function		virtual_room_delete(_name)
+/// @description	Delets the given room if it is not currently active.
 /// @param {string} _name               The name of the given virtual room.
 /// @returns {bool} is_deleted          Indicates if the given virtual room was deleted.
-delete_virtual_room = function(_name) {
+virtual_room_delete = function(_name) {
 ```
 
-## set_camera_to_virtual_room
+## virtual_room_activate
 ```JS
-/// @function		set_camera_to_virtual_room(_name)
+/// @function		virtual_room_activate(_name)
 /// @description	Sets the camera min/max coordinates according to the given virtual room.
-///                     (The given virtual room is now selected.)
+///                     (The given virtual room is now active.)
 /// @param {string} _name               The name of the given virtual room.
-/// @returns {bool} is_selected         Indicates if the given virtual room is now selected.
-set_camera_to_virtual_room = function(_name) {
+/// @returns {bool} is_selected         Indicates if the given virtual room is now active.
+virtual_room_activate = function(_name) {
 ```
 
-## set_camera_to_physical_room
+## virtual_room_deactivate
 ```JS
-/// @function		set_camera_to_physical_room()
+/// @function		virtual_room_deactivate()
 /// @description	Sets the camera min/max coordinates according to the physical room.
-///                     (No virtual room is now selected.)
+///                     (No virtual room is now active.)
 /// @returns N/A
-set_camera_to_physical_room = function() {
+virtual_room_deactivate = function() {
 ```
