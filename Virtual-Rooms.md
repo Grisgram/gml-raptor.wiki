@@ -19,8 +19,16 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @function		get_virtual_room(_name)
 /// @description	Returns a virtual room with the given name.
 ///                     (You may want to modify your virtual room at runtime.)
-/// @param {string} name                The name of the given virtual room.
+/// @param {string} _name               The name of the given virtual room.
 /// @returns {struct} virtual_room      The runtime struct for the virtual room.
+```
+
+## virtual_room_exists
+```JS
+/// @function		virtual_room_exists(_name)
+/// @description	Checks if a virtual room with the given name exists.
+/// @param {string} _name               The name of the virtual room.
+/// @returns {bool} exists              Indicates if the virtual room exists.
 ```
 
 ## create_virtual_room
@@ -39,7 +47,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 ```JS
 /// @function		delete_virtual_room(_name)
 /// @description	Delets the given room if it is not currently selected.
-/// @param {string} name                The name of the given virtual room.
+/// @param {string} _name               The name of the given virtual room.
 /// @returns {bool} is_deleted          Indicates if the given virtual room was deleted.
 ```
 
@@ -47,7 +55,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 ```JS
 /// @function		is_virtual_room_selected(_name)
 /// @description	Checks if a virtual room is currently selected.
-/// @param {string} name                The name of the given virtual room.
+/// @param {string} _name               The name of the given virtual room.
 /// @returns {bool} is_selected         Indicates if the given virtual room is selected.
 ```
 
@@ -56,7 +64,7 @@ This system provides functions for creating, managing, and navigating "virtual r
 /// @function		set_camera_to_virtual_room(_name)
 /// @description	Sets the camera min/max coordinates according to the given virtual room.
 ///                     (The given virtual room is now selected.)
-/// @param {string} name                The name of the given virtual room.
+/// @param {string} _name               The name of the given virtual room.
 /// @returns {bool} is_selected         Indicates if the given virtual room is now selected.
 ```
 
