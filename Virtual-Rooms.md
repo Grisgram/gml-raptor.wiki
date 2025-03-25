@@ -33,13 +33,13 @@ virtual_room_get = function(_name) {
 virtual_room_exists = function(_name) {
 ```
 
-## virtual_room_is_activated
+## virtual_room_is_active
 ```JS
-/// @function		virtual_room_is_activated(_name)
+/// @function		virtual_room_is_active(_name)
 /// @description	Checks if a virtual room is currently active.
 /// @param {string} _name               The name of the given virtual room.
-/// @returns {bool} is_selected         Indicates if the given virtual room is active.
-virtual_room_is_activated = function(_name) {
+/// @returns {bool} is_active           Indicates if the given virtual room is active.
+virtual_room_is_active = function(_name) {
 ```
 
 ## virtual_room_create
