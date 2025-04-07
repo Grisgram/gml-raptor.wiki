@@ -29,7 +29,7 @@ This holds a boolean that returns true while the [[Savegame System]] is serializ
 See the documentation of the [[Savegame System]] for more details about how and when you might want to use this.
 
 ### SAVEGAME_LOAD_IN_PROGRESS
-This holds a boolean that returns true while the [[Savegame System]] is serializing your object data from the savegame file and is actively creating your game objects.<br/>
+This holds a boolean that returns true while the [[Savegame System]] is deserializing your object data from the savegame file and is actively creating your game objects.<br/>
 See the documentation of the [[Savegame System]] for more details about how and when you might want to use this.
 
 ---
