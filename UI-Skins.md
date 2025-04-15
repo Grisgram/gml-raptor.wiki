@@ -51,7 +51,7 @@ static get_skin = function(_skin_name) {
 Similar to the `THEME` macro, there is a `SKIN` macro available, which points to the _instance_ of the active skin. 
 
 ## The UiSkin class
-As you can see in the `DefaultSkin` class, you received with the project template in the `_gml_raptor_ui_/skins` folder, this is a simple, straightforward class, which just holds a ds_map, that assigns a `struct` to each control type.
+As you can see in the `DefaultSkin` class, you received with the project template in the `_gml_raptor_ui_/skins` folder, this is a simple, straightforward class, which just assigns a `struct` to each control type.
 
 > [!TIP]
 > Read it again: You assign a `struct`, not just a sprite asset! This means, you can change _anything_ in an object when you skin it!
@@ -73,15 +73,15 @@ The most easy thinkable way of a skin is, to only change the sprite_index of an 
 It would look like this:
 ```js
 function MyBasicSkin() : UiSkin("basic") constructor {
-	asset_skin[? "CheckBox"]	= { sprite_index: sprMyCoolCheckBox }
-	asset_skin[? "InputBox"]	= { sprite_index: sprMyEvenCoolerInputBox }
-	asset_skin[? "Label"]	= { sprite_index: sprBestOfAllLabels }
-	asset_skin[? "MouseCursor"]	= { 
+	asset_skin[$ "CheckBox"]	= { sprite_index: sprMyCoolCheckBox }
+	asset_skin[$ "InputBox"]	= { sprite_index: sprMyEvenCoolerInputBox }
+	asset_skin[$ "Label"]	= { sprite_index: sprBestOfAllLabels }
+	asset_skin[$ "MouseCursor"]	= { 
  						sprite_index: sprDefaultMouseCursor,
 						mouse_cursor_sprite: sprDefaultMouseCursor,
  						mouse_cursor_sprite_sizing: sprDefaultMouseCursorSizing
  					  }
-	asset_skin[? "Window"]	= { sprite_index: sprFancyWindowFrame }
+	asset_skin[$ "Window"]	= { sprite_index: sprFancyWindowFrame }
 }
 ```
 
@@ -105,9 +105,9 @@ function DefaultSkin() : UiSkin("default") constructor {
 	}
 
 	// ...you can use this then to apply the same structure to multiple elements
-	asset_skin[? "CheckBox"]		= text_control(sprDefaultCheckbox);
-	asset_skin[? "InputBox"]		= text_control(sprDefaultInputBox);
-	asset_skin[? "Label"]			= text_control(sprDefaultLabel);
+	asset_skin[$ "CheckBox"]		= text_control(sprDefaultCheckbox);
+	asset_skin[$ "InputBox"]		= text_control(sprDefaultInputBox);
+	asset_skin[$ "Label"]			= text_control(sprDefaultLabel);
 
 	// You don't have to create a function, you may as well create a template struct
 	// (this is taken from the "wood" skin from the template project)
@@ -119,9 +119,9 @@ function DefaultSkin() : UiSkin("default") constructor {
 		titlebar_height: 38
 	}
 
-	asset_skin[? "Window"]			= window_def;
-	asset_skin[? "MessageBoxWindow"]	= window_def;
-	asset_skin[? "DemoLoginWindow"]		= window_def;
+	asset_skin[$ "Window"]			= window_def;
+	asset_skin[$ "MessageBoxWindow"]	= window_def;
+	asset_skin[$ "DemoLoginWindow"]		= window_def;
 
 }
 ```
@@ -147,7 +147,11 @@ As an overview, here are the sprites contained in the default skin:
 
 
 ## Extending skins with new objects
-It's as easy as adding the object's name as key and the struct to use to the ds_map of the skin.<br/>
+It's as easy as adding the object's name as key and the struct to use to the struct of the skin.<br/>
 Just add it.<br/>
 When you activate a skin, raptor loops through the keys and applies all struct elements on them!
+
+This also includes inheritance on all levels. To change the look of all Buttons in your game, simply set a skin for the `TextButton` object, and every child of it will also inherit the skin. It works like CSS, just better. 
+
+You may also create your skins as json files, as skins are fully [[Raptor RichJson Format]] compatible.
 
