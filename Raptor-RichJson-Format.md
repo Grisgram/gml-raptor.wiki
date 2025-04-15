@@ -1,4 +1,4 @@
-The so called RichJSON Format acts as an extension to the standard JSON Format and brings many new commands and allows you to have struct inheritance!
+The so called RichJson Format acts as an extension to the standard Json Format and brings many new commands and allows you to have struct inheritance!
 
 ## Struct Inheritance
 ```JS
