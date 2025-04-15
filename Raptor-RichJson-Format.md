@@ -9,12 +9,12 @@ The so called `RichJson Format` acts as an extension to the standard Json Format
      "B": {
           "memberB": "content"
      },
-     "C::A, #global:__ui_theme/active_theme, B": {
+     "C::A, #global:my_global_struct/G, B": {
           "memberC": "content"
      }
 }
 ```
-Note the `::` in the key of `"C::A, #global:__ui_theme/active_theme, B"`, this character is interpreted as an inheritance character, everything after `::` is interpreted as a reference. In this case we have three references `A`, `B` and a global variable `__ui_theme/active_theme`.
+Note the `::` in the key of `"C::A, #global:my_global_struct/G, B"`, this character is interpreted as an inheritance character, everything after `::` is interpreted as a reference. In this case we have three references `A`, `B` and a global variable `my_global_struct/G`.
 ```JS
 {
      "A": {
@@ -24,9 +24,10 @@ Note the `::` in the key of `"C::A, #global:__ui_theme/active_theme, B"`, this c
           "memberB": "content"
      },
      "C": {
-          "memberA": "content"
-          "memberB": "content"
-          "memberC": "content"
+          "memberA": "content",
+          "memberB": "content",
+          "memberC": "content",
+          "memberG": "content"
      }
 }
 ```
