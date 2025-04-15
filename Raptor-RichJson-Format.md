@@ -35,4 +35,56 @@ Note the `::` in the key of `“C::A, B”`, this character is interpreted as an
 
 ## String Commands
 ``
+### #file
+```JS
+"member": "#file:game_files/mycontent.json"
+```
+Loads a file into this member, like "#file:game_files/mycontent.json".
+
+### #global
+```JS
+"member": "#global:game_settings/controller_settings"
+```
+References a global variable, like "#global:game_settings/controller_settings".
+
+### #join
+```JS
+"member": "#join:A, B"
+```
+A comma-separated list of elements in the same file (refs) that is going to be joined together.
+
 ### #ref
+```JS
+"member": "#ref:global/strings/hello"
+```
+References another key in the same file, like "#ref:global/strings/hello".
+
+### #asset
+```JS
+"member": "#asset:sprBackgroundForest"
+```
+References an ingame asset, like "#asset:sprBackgroundForest".
+
+### #rgb
+```JS
+"member": "#rgb:FF0000"
+```
+Makes a rgb color given in hex- or numberic format, like "#rgb:FF0000" or "#rgb:255, 0, 0".
+
+### #bgr
+```JS
+"member": "#bgr:0000FF"
+```
+Makes a bgr color given in hex- or numberic format, like "#bgr:0000FF" or "#bgr:0, 0, 255".
+
+### #hsv
+```JS
+"member": "#hsv:0, 255, 255"
+```
+Makes a hsv color given in numberic format, like "#hsv:0, 255, 255".
+
+### #color
+```JS
+"member": "#color:c_red"
+```
+References an scribble color, like "#color:c_red".
