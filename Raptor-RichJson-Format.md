@@ -31,7 +31,7 @@ Note the `::` in the key of `"C::A, #global:my_global_struct/G, B/inner_struct"`
           "memberA": "content",
           "memberB": "content",
           "memberC": "content",
-          "memberG": "content"
+          "memberG": "content"       // <-- member is from my_global_struct/G
      }
 }
 ```
