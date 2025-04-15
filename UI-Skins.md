@@ -153,4 +153,4 @@ It's as easy as adding the object's name as key and the struct to use to the str
 Just add it.<br/>
 When you activate a skin, raptor loops through the keys and applies all struct elements on them!
 
-This also includes inheritance on all levels. To change the look of all Buttons in your game, simply set a skin for the `TextButton` object, and every child of it will also inherit the skin. It works like CSS, just better. 
+This also includes inheritance on all levels. To change the look of all Buttons in your game, simply set a skin for the `TextButton` object, and every child of it will also inherit the skin. It works like CSS. 
