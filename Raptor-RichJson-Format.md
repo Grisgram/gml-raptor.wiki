@@ -15,7 +15,8 @@ The so called RichJSON Format acts as an extension to the standard JSON Format a
      }
 }
 ```
-Note the `::` in the key of `“C::A, B”`, this character is interpreted as an inheritance character, everything after the inheritance character is interpreted as a reference.
+Note the `::` in the key of `“C::A, B”`, this character is interpreted as an inheritance character, everything after the inheritance character is interpreted as a reference. In this case we have two references `A` and `B`.
 
 ## String Commands
 ``
+### #ref
