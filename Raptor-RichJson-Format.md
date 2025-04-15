@@ -1,7 +1,7 @@
 # Raptor RichJSON Format
 The so called RichJSON Format acts as an extension to the standard JSON Format and brings many new commands and allows you to have struct inheritance!
 
-## Struct Inheritance `{}`
+## Struct Inheritance
 ```JS
 {
      "A": {
@@ -32,7 +32,7 @@ Note the `::` in the key of `"C::A, #global:__ui_theme/active_theme, B"`, this c
 }
 ```
 
-## String Commands
+## Commands
 ### #file
 ```JS
 "member": "#file:game_files/mycontent.json"
