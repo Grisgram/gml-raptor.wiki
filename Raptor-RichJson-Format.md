@@ -1,7 +1,7 @@
 # Raptor RichJSON Format
 The so called RichJSON Format acts as an extension to the standard JSON Format and brings many new commands and features. But see for yourselfe.
 
-## Struct Inheritance (`{}`) 
+## Struct Inheritance `{}`
 ```JS
 {
      "A": {
@@ -15,5 +15,7 @@ The so called RichJSON Format acts as an extension to the standard JSON Format a
      }
 }
 ```
+Note the `::` in the key of `“C::A, B”`, this character is interpreted as an inheritance character, everything after the inheritance character is interpreted as a reference.
 
 ## String Commands
+``
