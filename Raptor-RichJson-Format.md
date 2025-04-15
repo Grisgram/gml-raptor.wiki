@@ -31,7 +31,6 @@ Note the `::` in the key of `“C::A, B”`, this character is interpreted as an
           "memberC": "content"
      }
 }
-```
 
 ## String Commands
 ``
