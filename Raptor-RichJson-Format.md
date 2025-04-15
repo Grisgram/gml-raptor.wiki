@@ -16,7 +16,7 @@ The so called `RichJson Format` acts as an extension to the standard Json Format
      }
 }
 ```
-Note the `::` in the key of `"C::A, #global:my_global_struct/G, B"`, this character is interpreted as an inheritance character, everything after `::` is interpreted as a reference. In this case we have three references `A`, `B` and a global variable `my_global_struct/G`.
+Note the `::` in the key of `"C::A, #global:my_global_struct/G, B/inner_struct"`, this character is interpreted as an inheritance character, everything after `::` is interpreted as a reference. In this case we have three references `A`, `B/inner_struct` and a global variable `my_global_struct/G`.
 ```JS
 {
      "A": {
