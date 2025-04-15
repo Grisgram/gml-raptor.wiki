@@ -1,5 +1,5 @@
 # Raptor RichJSON Format
-The so called RichJSON Format acts as an extension to the standard JSON Format and brings many new commands and features. But see for yourselfe.
+The so called RichJSON Format acts as an extension to the standard JSON Format and brings many new commands and features.
 
 ## Struct Inheritance `{}`
 ```JS
