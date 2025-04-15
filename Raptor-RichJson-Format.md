@@ -7,9 +7,11 @@ The so called `RichJson Format` acts as an extension to the standard Json Format
           "memberA": "content"
      },
      "B": {
-          "memberB": "content"
+          "inner_struct": {
+               "memberB": "content"
+          }
      },
-     "C::A, #global:my_global_struct/G, B": {
+     "C::A, #global:my_global_struct/G, B/inner_struct": {
           "memberC": "content"
      }
 }
@@ -21,7 +23,9 @@ Note the `::` in the key of `"C::A, #global:my_global_struct/G, B"`, this charac
           "memberA": "content"
      },
      "B": {
-          "memberB": "content"
+          "inner_struct": {
+               "memberB": "content"
+          }
      },
      "C": {
           "memberA": "content",
