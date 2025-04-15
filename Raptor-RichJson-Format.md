@@ -10,13 +10,12 @@ The so called RichJSON Format acts as an extension to the standard JSON Format a
      "B": {
           "memberB": "content"
      },
-     "C::A, B": {
+     "C::A, #global:__ui_theme/active_theme, B": {
           "memberC": "content"
      }
 }
 ```
-Note the `::` in the key of `“C::A, B”`, this character is interpreted as an inheritance character, everything after the inheritance character is interpreted as a reference. In this case we have two references `A` and `B`.
-**Result:**
+Note the `::` in the key of `“C::A, B”`, this character is interpreted as an inheritance character, everything after the inheritance character is interpreted as a reference. In this case we have three references `A`, `B` and a global variable `__ui_theme/active_theme`.
 ```JS
 {
      "A": {
