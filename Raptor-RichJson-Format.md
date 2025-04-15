@@ -1,4 +1,4 @@
-The so called RichJson Format acts as an extension to the standard Json Format and brings many new commands and allows you to have struct inheritance!
+The so called `RichJson Format` acts as an extension to the standard Json Format and brings many new commands and allows you to have struct inheritance!
 
 ## Struct Inheritance
 ```JS
@@ -84,4 +84,4 @@ Makes a hsv color given in numberic format, like "#hsv:0, 255, 255".
 ```JS
 "member": "#color:c_red"
 ```
-References an scribble color, like "#color:c_red".
+References a scribble color, like "#color:c_red".
