@@ -20,6 +20,8 @@ If you set up multiple skins for your game, you may switch between them at will.
 
 Use skins, create a [SPOT](https://en.wikipedia.org/wiki/Single_source_of_truth) (Single Point of Truth), also called `SSOT` (Single Source of Truth) for your UI appearance!
 
+You may also create your skins as json files, as they are fully [[Raptor RichJson Format]] compatible. They can be loaded through `UI_SKINS.load_skin_async(...)`
+
 # The UiSkinManager
 One instance of this class is created at game startup for you. You can reach it through the global `UI_SKINS` macro.<br/>
 It is used to manage all known skins and offers methods to switch, add, remove or get a skin reference.
@@ -152,6 +154,3 @@ Just add it.<br/>
 When you activate a skin, raptor loops through the keys and applies all struct elements on them!
 
 This also includes inheritance on all levels. To change the look of all Buttons in your game, simply set a skin for the `TextButton` object, and every child of it will also inherit the skin. It works like CSS, just better. 
-
-You may also create your skins as json files, as skins are fully [[Raptor RichJson Format]] compatible.
-
