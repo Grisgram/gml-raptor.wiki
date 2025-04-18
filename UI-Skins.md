@@ -10,8 +10,6 @@ A set of sprites that define the look of all UI Elements throughout your game. Y
 >
 > When `raptor` applies a skin to an object, it takes care of different sprite sizes and scalings and will scale the new sprite to the exact same size, the former sprite had. It also takes the `sprite_xoffset/yoffset` into account, so even if they differ, the object will appear at the exact same position, after the skin is applied!<br/>
 > You literally throw "anything" on "any object"... `raptor` will do its best, to make it look good.<br/>
->
-> To exclude an object from being skinnable, [[_raptorBase]] has a bool variable definition `skinnable`, where you can turn off skinning for specific instances or entire object types. By default, `skinnable` is true for all objects.
 
 ### Why should I use it?
 Because this is the most easy way to create a flavored look for the elements of your game.
