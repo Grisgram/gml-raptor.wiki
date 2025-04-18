@@ -5,7 +5,7 @@ As mentioned in [[raptor's object model]], it covers a very powerful feature, I 
 Let's find out, what this means.\
 `_raptorBase` delivers only a handful of variable definitions:
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/952817ad-0ae3-4b10-8402-5c778ec133a8)
+![image](https://github.com/user-attachments/assets/1dfe4abd-93b9-4784-abc9-162a61a6c8d0)
 
 ## log_create_destroy
 This boolean is by default disabled and I created it, to allow log output for specific object types, mostly in highly-active and dynamic scenarios, so you can write create- and destroy- events to the log, to track, whether all created objects are correctly destroyed.
