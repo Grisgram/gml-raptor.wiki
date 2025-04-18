@@ -26,7 +26,6 @@
 * [[Controllers]]
     * [[GameStarter]]
     * [[GameController]]
-        * [[BrowserGameController]]
     * [[RoomController]]
         * [[Room Transitions]]
         * [[Transition Example]]
