@@ -1,6 +1,6 @@
 This is the "mother of all objects" in the `raptor` platform.
 
-As mentioned in [[raptor's object model]], it covers a very powerful feature, I call _click-through_, and it also is the base for [[UI Skins]].
+As mentioned in [[raptor's object model]], it covers a very powerful feature, I call _click-through_, and it also is the base for [[UI Skins]] as those are applied on this mother-of-all raptor-objects.
 
 Let's find out, what this means.\
 `_raptorBase` delivers only a handful of variable definitions:
@@ -27,10 +27,6 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 > [!NOTE]
 > To ensure, the callback is launched, when you change the `is_enabled` value, **do NOT simply change the bool value in code**, instead invoke the method `set_enabled(...)` on the object!
 > This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
-
-## skinnable
-This is the base setting for one of the most powerful features, `raptor` has to offer!<br/>
-You can skin _everything_ in `raptor`, as long as it is a child object of `_raptorBase`. Read all about the power of [[UI Skins]], to get most out of `raptor`!
 
 # The function `is_topmost(...)` in _raptorBase
 This function in `_raptorBase` is another good reason, to use it as base for your objects.
