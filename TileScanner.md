@@ -14,12 +14,20 @@ The TileScanner reads the entire map into an array of _TileInfo_ elements. When 
 
 ## TileInfo Functions
 
-All functions of the _TileInfo_ class are chainable, so you can settle multiple changes in one go.
+All `set_...` functions of the _TileInfo_ class are chainable, so you can settle multiple changes in one go.
 
+```js
+/// @func	is_empty()
+static is_empty = function() {
+```
 ```js
 /// @function set_empty()
 /// @description Clears this tile
 static set_empty = function() {
+```
+```js
+/// @func	get_index()
+static get_index = function() {
 ```
 ```js
 /// @function set_index(_tile_index)
@@ -32,9 +40,9 @@ static set_index = function(_tile_index) {
 static set_flags = function(_flip = undefined, _rotate = undefined, _mirror = undefined) {
 ```
 ```js
-/// @function set_orientation(_tile_orientation)
-/// @description Rotate a tile to a specified orientation
-///		 You supply a tile_orientation enum member here:
+/// @func	set_orientation(_tile_orientation)
+/// @desc	Rotate a tile to a specified orientation
+///		You supply a tile_orientation enum member here:
 static set_orientation = function(_tile_orientation) {
 ```
 ```js
@@ -44,6 +52,22 @@ enum tile_orientation {
 	left	= 2, // rotation 180° ccw
 	down	= 3, // rotation 270° ccw
 }
+```
+
+```js
+/// @func	is_flipped()
+/// @desc	Returns whether this tile has the "flip" flag set
+static is_flipped = function() {
+```
+```js
+/// @func	is_mirrored()
+/// @desc	Returns whether this tile has the "mirror" flag set
+static is_mirrored = function() {
+```
+```js
+/// @func	is_rotated()
+/// @desc	Returns whether this tile has the "rotate" flag set
+static is_rotated = function() {
 ```
 
 ## Properties of the TileInfo
