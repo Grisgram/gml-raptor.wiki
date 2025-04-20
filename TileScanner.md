@@ -21,8 +21,8 @@ All `set_...` functions of the _TileInfo_ class are chainable, so you can settle
 static is_empty = function() {
 ```
 ```js
-/// @function set_empty()
-/// @description Clears this tile
+/// @func	set_empty()
+/// @desc	Clears this tile
 static set_empty = function() {
 ```
 ```js
@@ -30,13 +30,13 @@ static set_empty = function() {
 static get_index = function() {
 ```
 ```js
-/// @function set_index(_tile_index)
-/// @description Assign a new index to the tile
+/// @func	set_index(_tile_index)
+/// @desc	Assign a new index to the tile
 static set_index = function(_tile_index) {
 ```
 ```js
-/// @function set_flags(_flip = undefined, _rotate = undefined, _mirror = undefined)
-/// @description Modify the flags of a tile (flip, rotate, mirror)
+/// @func	set_flags(_flip = undefined, _rotate = undefined, _mirror = undefined)
+/// @desc	Modify the flags of a tile (flip, rotate, mirror)
 static set_flags = function(_flip = undefined, _rotate = undefined, _mirror = undefined) {
 ```
 ```js
