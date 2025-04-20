@@ -8,7 +8,117 @@ The TileScanner offers some critical functionality for working with tile layers:
 * Converts the bitflag of the tile data to human-understandable _rotation_ values instead of a bit-combination of flip, mirror and rotate
 * Retrieve and restore a _delta_ set of tiles, which contains only those, which were modified at runtime (through the TileScanner), to have a more compact save game file
 
-# The TileInfo class
+# Creating a TileScanner
+The constructor is straightforward.\
+You set the layer (name or id) and tell the scanner, whether to scan immediately or not.
+
+> [!NOTE]
+> If you don't scan on create, you have to call `scan_layer` manually, whenever you are done with room setup (or whatever the reason was, why you didn't scan on create).
+
+The final argument of the constructor lets you change the default data type to use to store tile information. You may supply any class here, but keep in mind, that it _must be a child of `TypeInfo`_. Otherwise, your game will crash.
+
+```js
+/// @func	TileScanner(_layername_or_id, _scan_on_create = true, _tileinfo_type = TileInfo)
+/// @desc	Creates a TileScanner for the specified layer.
+///		if _scan_on_create is true, the constructor will immediately scan the layer
+///		and fill the "tiles" array with data. 
+///		If you set it to false, tiles is an empty array of undefined's until you invoke "scan_layer()"
+///		You may derive a class from TileInfo() and supply it as final argument.
+///		TileScanner will use this to instantiate the TileInfo members when scanning.
+///		NOTE: Supplying a type that is not a child of TileInfo will crash the game!
+function TileScanner(_layername_or_id = undefined, _scan_on_create = true, _tileinfo_type = TileInfo) constructor {
+```
+
+## TileScanner Functions
+
+### Layer and Scanning
+```js
+/// @func	set_layer(_layername_or_id, scan_now = true)
+/// @desc	Sets or changes the layer used. 
+///		NOTE: This will delete all currently stored TileInfos!
+static set_layer = function(_layername_or_id, scan_now = true) {
+```
+
+```js
+/// @func	scan_layer()
+/// @desc	Returns (and fills) the "tiles" array of this TileScanner
+static scan_layer = function() {
+```
+
+### Savegame Management
+```js
+/// @func	get_modified_tiles()
+/// @desc	Gets an array of tiles that have been modified during runtime.
+///		ATTENTION! This is only for saving them to the savegame.
+///		Upon game load, invoke "restore_modified_tiles" with this array to
+///		recover all changes
+static get_modified_tiles = function() {
+```
+
+```js
+/// @func	restore_modified_tiles(_modified_tiles)
+/// @desc	Recovers all changed tiles from a savegame.
+///		ATTENTION! This can only be used with the return value of "get_modified_tiles"!
+static restore_modified_tiles = function(_modified_tiles) {
+```
+
+### Finding Tiles
+```js
+/// @func	find_tiles(indices...)
+/// @desc	Scans the layer for tiles. Specify up to 16 tile indices you want to find
+///		either directly as arguments or specify an array, containing the indices, if
+///		you are looking for more than 16 tiles.
+///		NOTE: If you supply an array, this must be the ONLY argument!
+/// @returns {array}	Returns an array of TileInfo structs.
+static find_tiles = function() {
+```
+
+```js
+/// @func	find_tiles_in_view(_tiles_array = undefined, _camera_index = 0, _viewport_index = 0)
+/// @desc	Returns only the tiles from the specified _tiles_array, that are currently in view
+///		of the specified camera.
+///		NOTE: if you do not specify a _tiles_array, the internal tiles array of the scanner is used,
+///		which contains all tiles of the level.
+///		But you may also supply a pre-filtered array, like a return value of find_tiles(...)
+/// @returns {array}	Returns an array of TileInfo structs.
+static find_tiles_in_view = function(_tiles_array = undefined, _camera_index = 0) {
+```
+
+```js
+/// @func 	get_tile_at(map_x, map_y)
+/// @desc 	Gets the TileInfo object at the specified map coordinates.
+///		To get a tile from pixel coordinates, use get_tile_at_px(...)
+static get_tile_at = function(map_x, map_y) {
+```
+
+```js
+/// @func 	get_tile_at_px(_x, _y)
+/// @desc 	Gets the TileInfo object at the specified pixel coordinates.
+///		To get a tile from map coordinates, use get_tile_at(...)
+static get_tile_at_px = function(_x, _y) {
+```
+
+### Manipulating Maps
+```js
+/// @func	fill_map(_index = 0) 
+/// @desc	Clears the entire layer, all tiles get the specified _index
+static fill_map = function(_index = 0) {
+```
+
+```js
+/// @func	fill_area(_index, _left, _top, _width, _height) 
+/// @desc	Fills an area in map coordinates in the layer with a specified tile index
+static fill_area = function(_index, _left, _top, _width, _height) {
+```
+
+```js
+/// @func	fill_area_px(_index, _left, _top, _width, _height) 
+/// @desc	Fills an area in pixel coordinates in the layer with a specified tile index
+static fill_area_px = function(_index, _left, _top, _width, _height) {
+```
+
+
+# The TileInfo Class
 Before going into details about the TileScanner itself, lets take a look at the _TileInfo_ class.\
 The TileScanner reads the entire map into an array of _TileInfo_ elements. When you access a tile through the _TileScanner_, you will always get a TileInfo (or an array of them) in return.
 
