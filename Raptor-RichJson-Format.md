@@ -37,6 +37,12 @@ Note the `::` in the key of `"C::A, #global:my_global_struct/G, B/inner_struct"`
 ```
 
 ## Commands
+### #folder
+```JS
+"member": "#folder:game_files/settings"
+```
+Loads a folder into this member, like "#folder:game_files/settings".
+
 ### #file
 ```JS
 "member": "#file:game_files/mycontent.json"
