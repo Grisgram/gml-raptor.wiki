@@ -14,6 +14,8 @@ This system provides functions for creating, managing, and navigating "virtual r
 
 # Virtual Room functions
 
+Access these functions through the `ROOMCONTROLLER`.
+
 ## virtual_room_get
 ```JS
 /// @function		virtual_room_get(_name)
