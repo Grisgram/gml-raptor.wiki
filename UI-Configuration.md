@@ -2,7 +2,7 @@
 This file can be found in the `__GAME_SETUP__` folder of the raptor project template.
 
 
-### UI Settings
+## UI Settings
 |Setting|Default|Description|
 |---|:-:|---|
 |**Tooltip timing**|||
@@ -15,7 +15,7 @@ This file can be found in the `__GAME_SETUP__` folder of the raptor project temp
 |**Mouse double click configuration<br/>(MS = milliseconds)**|||
 |`MOUSE_DBL_CLICK_SPEED_MS`|500|Two clicks within 500ms are a double click (Windows default)|
 
-### Keyboard Settings
+## Keyboard Settings
 These macros define, how the keytranslator for key press events
 handles the left and right modifier keys.
 If set to false, no difference is made between "left" and "right" key
@@ -29,7 +29,7 @@ If set to true, each key has its own event
 |`SEPARATE_LSHIFT_RSHIFT_KEYS`|false|Distinguish between the two `Shift` keys|
 |`SEPARATE_LCONTROL_RCONTROL_KEYS`|false|Distinguish between the two `Controls` keys|
 
-### Flavored Skins Settings (raptorPRO)
+## Flavored Skins Settings (raptorPRO)
 > [!NOTE]
 > These settings are available only in the paid raptorPRO version.
 
