@@ -28,17 +28,3 @@ If set to true, each key has its own event
 |`SEPARATE_LALT_RALT_KEYS`|false|Distinguish between the two `Alt` keys|
 |`SEPARATE_LSHIFT_RSHIFT_KEYS`|false|Distinguish between the two `Shift` keys|
 |`SEPARATE_LCONTROL_RCONTROL_KEYS`|false|Distinguish between the two `Controls` keys|
-
-## Flavored Skins Settings (raptorPRO)
-> [!NOTE]
-> These settings are available only in the paid raptorPRO version.
-
-By default, you should use the .json files for themes and skins
-as this offers great flexibility for dynamic content, when the
-values aren't hardcoded in your game's source code.
-However, if you do not want this, set this flag to false, then
-raptor will use the classic files (code classes) at startup.
-|Setting|Default|Description|
-|---|:-:|---|
-|`USE_JSON_FILE_FOR_SKINS`|true|Use a flavorable RichJson skin file instead of coded skins|
-|`USE_JSON_FILE_FOR_THEMES`|true|Use a flavorable RichJson skin file instead of coded skins|
