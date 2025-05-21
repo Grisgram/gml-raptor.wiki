@@ -119,7 +119,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 ```JS
 /// @function		msg_show_yes_no_cancel(title, text, 
 ///                        yes_callback = undefined, no_callback = undefined, cancel_callback = undefined)
-/// @description	Show a MessageBox with Yes and No buttons
+/// @description	Show a MessageBox with Yes, No and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
 /// @param {func}   yes_callback    Optional. Callback when Yes is clicked
@@ -132,7 +132,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 ```JS
 /// @function		msg_show_retry_ignore(title, text, 
 ///                         retry_callback = undefined, ignore_callback = undefined)
-/// @description	Show a MessageBox with Yes and No buttons
+/// @description	Show a MessageBox with Retry and Ignore buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
 /// @param {func}   retry_callback  Optional. Callback when Yes is clicked
@@ -144,7 +144,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 ```JS
 /// @function		msg_show_save_cancel(title, text, 
 ///                         save_callback = undefined, cancel_callback= undefined)
-/// @description	Show a MessageBox with Yes and No buttons
+/// @description	Show a MessageBox with Save and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
 /// @param {func}   save_callback   Optional. Callback when Yes is clicked
