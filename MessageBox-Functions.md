@@ -135,8 +135,8 @@ The second way to use the MessageBox functions is through the premade wrappers f
 /// @description	Show a MessageBox with Retry and Ignore buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
-/// @param {func}   retry_callback  Optional. Callback when Yes is clicked
-/// @param {func}   ignore_callback Optional. Callback when No is clicked
+/// @param {func}   retry_callback  Optional. Callback when Retry is clicked
+/// @param {func}   ignore_callback Optional. Callback when Ignore is clicked
 /// @returns {struct}		 The MessageBox struct
 ```
 
@@ -147,7 +147,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 /// @description	Show a MessageBox with Save and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
-/// @param {func}   save_callback   Optional. Callback when Yes is clicked
-/// @param {func}   cancel_callback Optional. Callback when No is clicked
+/// @param {func}   save_callback   Optional. Callback when Save is clicked
+/// @param {func}   cancel_callback Optional. Callback when Cancel is clicked
 /// @returns {struct}		 The MessageBox struct
 ```
