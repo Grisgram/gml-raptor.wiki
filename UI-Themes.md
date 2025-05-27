@@ -133,9 +133,10 @@ function YourTheme(_name = "yourname") : UiTheme(_name) constructor {
 	// The colors in the "scribble_colors" struct will be added to
 	// the scribble libraries' known colors when this theme gets
 	// activated
+	// In scribble this can be used as "This text is [positive]a positive one[/]"
 	scribble_colors = {
-		positive_text = c_green,
-		negative_text = c_red
+		positive = c_green,
+		negative = c_red
 	}
 }
 ```
