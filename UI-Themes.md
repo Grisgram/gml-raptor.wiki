@@ -12,7 +12,9 @@ Use themes, create a [SPOT](https://en.wikipedia.org/wiki/Single_source_of_truth
 
 This also includes inheritance on all levels. To change the look of all Buttons in your game, simply set a skin for the `TextButton` object, and every child of it will also inherit the skin. It works like CSS, just better. 
 
-You may also create your themes as json files, as they are fully [[Raptor RichJson Format]] compatible. They can be loaded through `UI_THEMES.load_theme_async(...)`
+> [!NOTE]
+> For `raptor-pro` users:\
+> You may also create your themes as json files, as they are fully compatible to raptor's [[RichJson|raptor RichJson Format]] format. They can be loaded through `UI_THEMES.load_theme_async(...)`
 
 ## Colors of a Theme
 You can access each color of the active theme through global `#macros` (the very left column in the table below). Due to the fact, that behind these macros, global variables are defined, you can even use these names in the `variable definitions` of your objects (in fact, all the raptor UI controls do exactly that to align with the current theme).
