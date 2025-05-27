@@ -95,7 +95,6 @@ function DefaultTheme(_name = "default") : UiTheme(_name) constructor {
 	control_text	= CI_GLOBAL_CONTROL_TEXT;
 	window_back	= CI_GLOBAL_WINDOW_BACK;
 	window_focus	= CI_GLOBAL_WINDOW_FOCUS;
-
 }
 ```
 
@@ -126,7 +125,6 @@ The `UiTheme` class holds two reserved words, which you may not use for _color n
 ### scribble_colors Example
 ```js
 function YourTheme(_name = "yourname") : UiTheme(_name) constructor {
-
 	// "Your" colors
 	// ... your colors ...
 
