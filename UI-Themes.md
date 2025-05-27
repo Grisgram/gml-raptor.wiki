@@ -3,7 +3,7 @@ A set of colors with standard names that you can use throughout your game to hav
 
 If you set up a theme for your game, you have those colors available through predefined named `macros` _and_ as `scribble colors` with the same name.
 
-### Why should I use it?
+### Why Should I Use It?
 Because this is the most easy way to ensure a consistent set of colors through your entire game, for all dialogs.
 
 Instead of using RGB (or BGR) values in your scribble texts, just use named colors, so you can change a color in the entire game by simply adapting _one single rgb value in the theme_. I have seen so many developers struggle with text colors, where they had epic "search & replace" sessions in .json files, the source code, even in the serverside database of their game, just to get one single color exchanged.
@@ -14,7 +14,7 @@ This also includes inheritance on all levels. To change the look of all Buttons 
 
 You may also create your themes as json files, as they are fully [[Raptor RichJson Format]] compatible. They can be loaded through `UI_THEMES.load_theme_async(...)`
 
-## Colors of a theme
+## Colors of a Theme
 You can access each color of the active theme through global `#macros` (the very left column in the table below). Due to the fact, that behind these macros, global variables are defined, you can even use these names in the `variable definitions` of your objects (in fact, all the raptor UI controls do exactly that to align with the current theme).
 
 If you do not set any theme, there's always the `default` theme (or _global_ theme, if you prefer) active in your game. In the [[Example Project]], theming is demonstrated. You can switch there between several themes in the demo.
@@ -44,7 +44,7 @@ These colors define your theme, the default RGB values shown are raptor's defaul
 One instance of this class is created at game startup for you. You can reach it through the global `UI_THEMES` macro.<br/>
 It is used to manage all known themes and offers methods to switch, add, remove or get a theme reference.
 
-### UiThemeManager functions
+### UiThemeManager Functions
 ```js
 /// @function add_theme(_theme, _activate_now = false)
 /// @description Add a theme to the manager. If a theme with the same name already exists,
@@ -67,12 +67,12 @@ static remove_theme = function(_theme_name) {
 static get_theme = function(_theme_name) {
 ```
 
-### Access the currently active theme
+### Access The Currently Active Theme
 You have seen the `THEME_*` macros above, which let you access the predefined colors directly.<br/>
 In addition to them, there is also an `THEME` macro available, which points to the _instance_ of the active theme. So you can access any custom added colors of the active theme through `THEME.your_color`. This also _works in variable definitions_ of your objects (see the last chapter at the bottom of this page).
 
 
-## The UiTheme class
+## The UiTheme Class
 As you can see in the `DefaultTheme` you received with the project template in the `_gml_raptor_ui_/themes` folder, this is a simple, straightforward class, which just holds some color values:
 ```js
 function DefaultTheme(_name = "default") : UiTheme(_name) constructor {
@@ -114,6 +114,30 @@ static set_grayscales = function(_white, _black, _shadow) {
 /// @function set_control_colors(_control_back, _dark, _bright, _text, _window_back, _window_focus)
 /// @description Set the "ui controls" values of a theme in one go.
 static set_control_colors = function(_control_back, _dark, _bright, _text, _window_back, _window_focus) {
+```
+
+## UiTheme Class Reserved Words
+The `UiTheme` class holds two reserved words, which you may not use for _color names_:
+|Reserved|Used for|
+|---|---|
+|`name`|This variable holds the name of the theme and must contain a string, not a color|
+|`scribble_colors`|This variable may be assigned by you as a `struct`, containing all colors of this theme, that shall be available in _scribble_ to colorize your text|
+
+### scribble_colors Example
+```js
+function YourTheme(_name = "yourname") : UiTheme(_name) constructor {
+
+	// "Your" colors
+	// ... your colors ...
+
+	// The colors in the "scribble_colors" struct will be added to
+	// the scribble libraries' known colors when this theme gets
+	// activated
+	scribble_colors = {
+		positive_text = c_green,
+		negative_text = c_red
+	}
+}
 ```
 
 ### The DefaultTheme
