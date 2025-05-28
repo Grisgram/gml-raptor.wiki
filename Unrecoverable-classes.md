@@ -74,7 +74,7 @@ setup_animation = function() {
     // from the savegame
     if (variable_struct_exists(data, "idle_anim") {
         // We have a loaded version, now copy the data from the loaded version into our real animation
-        struct_integrate(tmpanim, data.idle_anim); // this copies all fields, delays, frames, angles etc
+        struct_join_into(tmpanim, data.idle_anim); // this copies all fields, delays, frames, angles etc
         data.idle_anim = tmpanim; // now overwrite the restored version with our newly created one
     }
 };
