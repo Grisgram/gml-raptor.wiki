@@ -5,7 +5,7 @@ In the [[Savegame functions]] you will find two functions, that might look confu
 Those save a game in "data-only" mode.
 
 ### So, what does that mean?
-While the normal way to save your game is for sure to just persist the current room, so you can restore it later, there are some games, which are mainly data-driven. Where all instances are created dynamically anyways based on some data files and world maps, things like that.
+While the normal way to save your game is for sure to just persist the current room, so you can restore it later, there are some games, which are mainly data-driven. Where all instances are created dynamically anyways, based on some data files and world maps, things like that.
 
 You can save _tons_ of data and get incredible save/load performance, if you don't persist your objects at all! If your game is designed in such a way, it is enough to store the _data of the world_, not the world itself.
 
