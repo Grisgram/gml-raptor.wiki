@@ -28,7 +28,7 @@ animation_run(self, 0, 30, acMyCurve)
 See those connected function calls? `animation_run().set().set().set().add_finished_trigger(...)`?
 This is the builder pattern! You may connect your calls in one go.
 
-### The `DataBuilder`
+## The `DataBuilder`
 It is a very simple base class, containing a `data` variable and offering a `.set_data(...)` function, which follows the builder pattern.
 
 So, with a `DataBuilder`, you can write code like:
@@ -67,7 +67,7 @@ You set any variable in the data member of the worker class for the savegame and
 
 Used smart, this is a great concept of forwarding data to anonymous functions, which might not be available there otherwise.
 
-### The `BindableDataBuilder`
+## The `BindableDataBuilder`
 This child class of the `DataBuilder` combines the DataBuilder-concept with the [[Property Binding]] concept, by offering a `.binder()` function and allowing you to create a DataBuilder with bindable properties, so you can pull/push/watch the properties of this class.
 
 It works identical to the DataBuilder, and allows in addition:
