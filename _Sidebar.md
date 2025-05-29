@@ -45,6 +45,7 @@
     * [[Workflow and User Events]]
     * [[Invoking Constructors]]
     * [[Unrecoverable classes]]
+    * [[Savegame data-only mode]]
     * [[Savegame functions]]
 * [[LG Localization]]
     * [[The LG(...) Function]]
