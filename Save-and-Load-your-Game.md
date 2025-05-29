@@ -4,7 +4,7 @@ Before we dive deeper into the details of the save and load process, I want to a
 
 All functions of the `savegame` system are prefixed with `savegame_`. This leads to some funny names like `savegame_save_game`, but I still prefer a good and readable prefix, so intellisense can show me all functions for a specific topic. GameMaker does the same. Type `string` or `room` or `instance` to see all functions belonging to that.
 
-# savegame_save_game
+# Save Your Game
 Let's start with saving your game.
 
 It is as easy as calling this function!
@@ -18,7 +18,7 @@ savegame_save_game_async(filename, FILE_CRYPT_KEY)
 
 It is recommended, that you use the `FILE_CRYPT_KEY` macro as the second parameter. It can be found in the `Game_Configuration` script.
 
-# savegame_load_game
+# Load Your Game
 
 This is the mirror function to saving the game. It will load a previously saved game and restore all instances at their locations, depth, frame, etc. 
 
