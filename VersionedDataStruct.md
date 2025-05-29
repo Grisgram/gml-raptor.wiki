@@ -14,3 +14,5 @@ function MyDataClass : VersionedDataStruct {
     }
 }
 ```
+
+This class is also the base class for the _Versioned DataBuilders_, as describen in [[DataBuilder]].
