@@ -11,6 +11,8 @@ A brief overview of all the public `savegame_*` functions in one place.
 /// @desc	Saves the entire game state to a file.
 function savegame_save_game_async(_filename, _cryptkey = "") {
 ```
+> [!NOTE]
+> The `.on_finished(...)` and the `.on_failed(...)` receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_save_game_async` call (see [[DataBuilder]]).
 
 ## savegame_save_struct_async
 ```JS
@@ -23,6 +25,8 @@ function savegame_save_game_async(_filename, _cryptkey = "") {
 ///		constructors being called and references being restored when loaded.
 function savegame_save_struct_async(_filename, _cryptkey, _data) {
 ```
+> [!NOTE]
+> The `.on_finished(...)` and the `.on_failed(...)` receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_save_struct_async` call (see [[DataBuilder]]).
 
 ## savegame_load_game_async
 ```JS
@@ -30,6 +34,8 @@ function savegame_save_struct_async(_filename, _cryptkey, _data) {
 /// @desc	Loads a previously saved game state (see savegame_save_game_async).
 function savegame_load_game_async(_filename, cryptkey = "", _room_transition = undefined) {
 ```
+> [!NOTE]
+> The `.on_finished(...)` and the `.on_failed(...)` receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_load_game_async` call (see [[DataBuilder]]).
 
 ## savegame_load_struct_async
 ```JS
@@ -39,6 +45,9 @@ function savegame_load_game_async(_filename, cryptkey = "", _room_transition = u
 ///		which holds the loaded data struct.
 function savegame_load_struct_async(_filename, cryptkey = "") {
 ```
+> [!WARNING]
+> This function is the only exception for the `.on_finished(...)` and the `.on_failed(...)` callbacks! It receives two arguments: `(_loaded_data, _data)`!\
+> The first argument is the loaded data from the file and the _second argument_ is the `_data` you might have set through `.set_data(...)` in your `savegame_load_struct_async` call (see [[DataBuilder]]).
 
 ## savegame_ignore
 ```JS
