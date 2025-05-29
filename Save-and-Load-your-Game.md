@@ -9,51 +9,39 @@ Let's start with saving your game.
 
 It is as easy as calling this function!
 
-`savegame_save_game(filename, cryptkey);`
+```js
+savegame_save_game_async(filename, FILE_CRYPT_KEY)
+.on_finished(function() {
+    ilog("Game saved successfully");
+});
+```
 
-If you want the file to be encrypted, provide any (long, complicated, random characters) string as the `cryptkey` parameter, or simply omit that parameter to have the file saved as plain text in `json` format.
-
----
-
-> [!TIP]
-> If you are not familiar with *Configurations* in GameMaker, take a look at the manual here: [GameMaker Configurations](https://manual.yoyogames.com/Settings/Configurations.htm).<br/>
-> It's a powerful tool that can provide dynamically set `#macro` values based on the active configuration.
-
-So, if you want your savegame to be encrypted in a release compile but always be plain text while you develop and debug it, you could do a setup like this:
-
-In the active default configuration define a macro as an empty string like this:<br/>
-`#macro SAVEGAME_CRYPT_KEY     ""`
-
-Now create a configuration called "release" and add this line right beneath of your definition of the macro:<br/>
-`#macro release:SAVEGAME_CRYPT_KEY    "fjdif(98/F8>f8u0q03874=(ZSOFIHA?§§%.,aoufpaÖKPPOJM"`
-
-Having done that, you can simply save your game with
-
-`savegame_save_game(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
-
-Depending on your active configuration (`default` or `release`) when you compile, the file will be encrypted or not.
-
----
+It is recommended, that you use the `FILE_CRYPT_KEY` macro as the second parameter. It can be found in the `Game_Configuration` script.
 
 # savegame_load_game
 
 This is the mirror function to saving the game. It will load a previously saved game and restore all instances at their locations, depth, frame, etc. 
 
-`savegame_load_game(SAVEGAME_FILE_NAME, SAVEGAME_CRYPT_KEY);`
+```js
+savegame_load_game_async(filename, FILE_CRYPT_KEY, <optional room transition>)
+.on_finished(function() {
+    ilog("Game loaded successfully");
+});
+```
 
 You must provide the exact same crypt key that was used when saving the game.
 
 ---
 
 > [!IMPORTANT]
-> Loading a game does _not restart or reset the room!_ But it will perform a `room_goto`, if the current room is not the same as the room stored in the savegame!
+> Loading a game does _not restart or reset the room!_ But it will perform a `room_goto` (or launch the specified transition), if the current room is not the same as the room stored in the savegame!
 
 Loading works like this:
 * All `Saveable` objects are destroyed.
 * The file is loaded, and all objects contained in it are created.
 * All object references are restored.
 * The _User Event 15_ (`onGameLoaded`) is invoked on each of the created objects.
-* The `savegame_load_game` function returns and your code continues in the line after.
+* The `.on_finished` is invoked.
 
 ---
 
@@ -61,3 +49,5 @@ Saving and loading the game has many aspects, and it is simply impossible to get
 
 I _highly recommend_ that you read the other parts of the `Savegame` documentation as well to avoid surprises!<br/>
 Continue with [[The Saveable Object]].
+
+To understand the `.on_finished` callback and other possible callbacks, look at the raptor [[File Access (Sync/Async)]] page, as the savegame system is based on these.
