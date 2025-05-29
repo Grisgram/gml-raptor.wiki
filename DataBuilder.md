@@ -80,6 +80,6 @@ var foo = new MyDataClass()
 .set_data("var2", true)
 .set_data(...)
 .binder()
-    .add_push_binding("var1", mygameobject, "x");
+    .bind_push("var1", mygameobject, "x");
 ```
 Now the content of your "var1" will be pushed to the `mygameobject` instances' `x` coordinate whenever the value changes.
