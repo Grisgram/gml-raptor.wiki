@@ -28,5 +28,6 @@ With this introduction, let's step ahead and take a look at how Savegame works.
 |[[Savegame Versioning]]|*How to work with game patches and updates*|
 |[[Workflow and User Events]]|*Why User Events are used and why they are needed*|
 |[[Savegame functions]]|*What else is available to support saving and loading data?*|
+|[[Savegame data-only mode]]|*Save any data in data mode*|
 
 
