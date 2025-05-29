@@ -7,7 +7,7 @@ Just just have to call `construct(classname)` in the constructor of your class. 
 ```js
 function MyInventoryItem() constructor {
     
-    construct("MyInventoryItem");  // This registers the class with the Savegame System
+    construct(MyInventoryItem);  // This registers the class with the Savegame System
 
     // define your class, (static) methods, and everything as you did before.
     // just add that savegame_construct call at the beginning of your constructor and you're done.
