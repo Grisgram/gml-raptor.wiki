@@ -33,8 +33,9 @@ If your object holds pointers to other objects in the `data` member, or if it pu
 ### Final words
 * Plan your `data` for each object.
 * Take care, that you always keep control over the contents of `data`.
-* `Savegame` cannot recreate your objects with [instance_create-structs](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Instances/instance_create_layer.htm). This new parameter from Version 2022.5 and onwards is currently not supported. When loading the game, your objects will be created without that struct parameter.
-
+* Use `User Event 14` and `User Event 15` to store/recover your instance-specific data upon save/load.
+* Use the `GLOBALDATA` macro to store any global variables or structs in your savegame.
+* In the `Create` event of your saveable objects, use the `if (!SAVEGAME_LOAD_IN_PROGRESS)` macro to initialize things only, when there's not a restore currently running.
 ---
 
 Continue reading in [[Savegame Versioning]].
