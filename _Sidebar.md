@@ -89,6 +89,7 @@
         * [[Raptor-internal broadcasts]]
     * [[CanvasDrawer]]
     * [[Coordinate Helpers]]
+    * [[DataBuilder]]
     * [[Eye]]
     * [[File Access (Sync/Async)]]
     * [[ListPool]]
@@ -97,3 +98,4 @@
     * [[Raptor RichJson Format]]
     * [[TileScanner]]
     * [[Unit Testing]]
+    * [[VersionedDataStruct]]
