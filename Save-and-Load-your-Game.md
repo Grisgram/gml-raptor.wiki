@@ -23,7 +23,7 @@ It is recommended, that you use the `FILE_CRYPT_KEY` macro as the second paramet
 This is the mirror function to saving the game. It will load a previously saved game and restore all instances at their locations, depth, frame, etc. 
 
 ```js
-savegame_load_game_async(filename, FILE_CRYPT_KEY, <optional room transition>)
+savegame_load_game_async(filename, FILE_CRYPT_KEY, <optional_room_transition>)
 .on_finished(function() {
     ilog("Game loaded successfully");
 });
@@ -34,7 +34,7 @@ You must provide the exact same crypt key that was used when saving the game.
 ---
 
 > [!IMPORTANT]
-> Loading a game does _not restart or reset the room!_ But it will perform a `room_goto` (or launch the specified transition), if the current room is not the same as the room stored in the savegame!
+> Loading a game does _not restart or reset the room!_ But it will perform a `room_goto` (or launch the specified _transition_), if the current room is not the same as the room stored in the savegame!
 
 Loading works like this:
 * All `Saveable` objects are destroyed.
