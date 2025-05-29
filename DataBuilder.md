@@ -83,3 +83,6 @@ var foo = new MyDataClass()
     .bind_push("var1", mygameobject, "x");
 ```
 Now the content of your "var1" will be pushed to the `mygameobject` instances' `x` coordinate whenever the value changes.
+
+## VersionedDataBuilder<br/>VersionedBindableDataBuilder
+Those two classes combine the functionality of the [[VersionedDataStruct]] with a [[DataBuilder]] and allow you even savegame-aware DataBuilders to be created.
