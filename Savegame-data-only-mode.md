@@ -1,6 +1,6 @@
 In the [[Savegame functions]] you will find two functions, that might look confusing at first glance:
-* savegame_save_struct_async
-* savegame_load_struct_async
+* `savegame_save_struct_async`
+* `savegame_load_struct_async`
 
 Those save a game in "data-only" mode.
 
