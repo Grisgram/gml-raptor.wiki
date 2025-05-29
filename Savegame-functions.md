@@ -12,7 +12,7 @@ A brief overview of all the public `savegame_*` functions in one place.
 function savegame_save_game_async(_filename, _cryptkey = "") {
 ```
 > [!NOTE]
-> The `.on_finished(...)` and the `.on_failed(...)` receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_save_game_async` call (see [[DataBuilder]]).
+> The `.on_finished(...)` and the `.on_failed(...)` callbacks receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_save_game_async` call (see [[DataBuilder]]).
 
 ## savegame_save_struct_async
 ```JS
@@ -26,7 +26,7 @@ function savegame_save_game_async(_filename, _cryptkey = "") {
 function savegame_save_struct_async(_filename, _cryptkey, _data) {
 ```
 > [!NOTE]
-> The `.on_finished(...)` and the `.on_failed(...)` receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_save_struct_async` call (see [[DataBuilder]]).
+> The `.on_finished(...)` and the `.on_failed(...)` callbacks receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_save_struct_async` call (see [[DataBuilder]]).
 
 ## savegame_load_game_async
 ```JS
@@ -35,7 +35,7 @@ function savegame_save_struct_async(_filename, _cryptkey, _data) {
 function savegame_load_game_async(_filename, cryptkey = "", _room_transition = undefined) {
 ```
 > [!NOTE]
-> The `.on_finished(...)` and the `.on_failed(...)` receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_load_game_async` call (see [[DataBuilder]]).
+> The `.on_finished(...)` and the `.on_failed(...)` callbacks receive one argument: The `_data` you might have set through `.set_data(...)` in your `savegame_load_game_async` call (see [[DataBuilder]]).
 
 ## savegame_load_struct_async
 ```JS
