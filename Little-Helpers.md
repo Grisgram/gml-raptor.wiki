@@ -250,7 +250,9 @@ function struct_join(structs) {
 function struct_join_into(target, sources) {
 ```
 ## struct_move
-Move multiple members from one struct to another.
+Move multiple members from one struct to another. If you move methods, they will be rebound.
+> [!CAUTION]
+> You can not move `static` members!
 
 ```js
 /// @func	struct_move(_source, _target, _members...)
