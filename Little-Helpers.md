@@ -249,6 +249,17 @@ function struct_join(structs) {
 ///			ATTENTION! No static members can be transferred! Best use this for data structs only!
 function struct_join_into(target, sources) {
 ```
+## struct_move
+Move multiple members from one struct to another.
+
+```js
+/// @func	struct_move(_source, _target, _members...)
+/// @desc	Moves members from the _source struct to the _target struct.
+///		member existance is checked before move, only existing will be created in _target.
+///		If the first _member argument is an array, it is considered, that this array contains
+///		the names of the members to move.
+function struct_move(_source, _target, _members) {
+```
 
 ## string_match
 A comfortable wildcard engine, allowing you to create mask- oder filter-expressions.
