@@ -226,6 +226,20 @@ static state_exists = function(name) {
 static set_allow_re_enter_state = function(allow) {
 ```
 
+## set_require_event_state_exists
+> [!NOTE]
+> This method only works in `raptor-pro`
+
+```js
+/// @func	set_require_event_state_exists(_require)
+/// @desc	By default, a state must not exist in this StateMachine to
+///		automatically set an event-skin-flavor.
+///		If you set this to true, you must create all states, even if empty,
+///		to make the StateMachine activate a new skin flavor, when an event
+///		arrives
+static set_require_event_state_exists = function(_require) {
+```
+
 ## set_on_destroy
 ```JS
 /// @function set_on_destroy(func)
