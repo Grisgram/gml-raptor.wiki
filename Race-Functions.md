@@ -93,6 +93,13 @@ static table_exists = function(_name) {
 ```
 
 ```js
+/// @func on_load_finished(_callback)
+/// @desc Register a function to be invoked when the async loading of this instance
+///	  is finished.
+static on_load_finished = function(_callback) {
+```
+
+```js
 /// @func	query_table(_name, _layer_name_or_depth = undefined, _pool_name = "")
 /// @desc	Perform a loot query on the specified table
 /// @returns {array}	Returns the "loot". This is an array of RaceItem instances.
