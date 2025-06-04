@@ -5,17 +5,47 @@
 
 # Creating a Race instance
 ```js
-/// @func Race(_filename_without_extension, _add_file_to_cache = false)
-/// @desc Create a new random content engine
-function Race(_filename = "", _add_file_to_cache = false) constructor {
+/// @func	Race(_filename, _load_async = true, _add_file_to_cache = RACE_CACHE_FILE_DEFAULT)
+/// @desc	Create a new random content engine, optionally loading the file async
+///		NOTE: When you load the file async, you may NOT use this race instance immediately after
+///		creating it! Instead, you should add a callback through the on_load_finished(...) function
+///		of this Race instance
+///		Async loading should be the default and it should be done during game-startup
+///		in the onLoadingScreen callback of the Game_Configuration script.
+///		This callback handles all waiting and async management for you.
+///		Recommendation: Load _all_ your Race files at startup async.
+function Race(_filename = "", _load_async = true, _add_file_to_cache = RACE_CACHE_FILE_DEFAULT) constructor {
 ```
 ### Instantiate by loading a file
 * Supply the filename, _without extension_ as first argument.
-* The second argument tells _raptor_, whether it shall keep the file in the local cache
+* You may choose to not load it async by setting the second argument to false.\
+  **NOTE:** In this case, you will not receive the `.on_load_finished` callback!
+* The third and final argument tells _raptor_, whether it shall keep the file in the local cache
 * If the file is not found, an error is written to the log
 
 ### Instantiate for building the table manually in code
 * Do not supply any arguments, just use `var race = new Race();` to instantiate it
+
+# Read an Entire Tree of Race Files
+In the `Race_Configuration` file, you set a `RACE_ROOT_FOLDER` (by default `race/` in your _included files_ directory).
+
+Race offers a helper function to read this entire tree of files at startup into memory and create `Race` instances for each of them. This is, what most games do in their `onLoadingScreenStarting()` callback in the `Game_Configuration` of their game.
+
+```js
+/// @func	race_read_tree_async(_file_task_callback = undefined, _folder = RACE_ROOT_FOLDER)
+/// @desc	Reads an entire tree of race files recursively.
+///		The folder read by default is the RACE_ROOT_FOLDER you set in the Race_Configuration file.
+///		You receive a struct as return value but keep in mind, that this struct will
+///		be filled async across several frames until all files are loaded and compiled,
+///		but you should use it to store it in some global variable to gain access to all
+///		race tables in one place.
+function race_read_tree_async(_file_task_callback = undefined, _folder = RACE_ROOT_FOLDER) {
+```
+
+The `file_task_callback` will be invoked after every file loaded and it receives one argument: The `Race` instance created.
+> [!NOTE]
+> As the name of the function tells, this is an `async` function. You can not access any `Race` instances in the code line after this one!\
+> You must wait for the `_file_task_callback` to access the loaded race tables.
 
 # Race Functions
 ```js
