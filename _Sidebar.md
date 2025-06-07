@@ -62,7 +62,8 @@
     * [[Little Helpers]]
     * [[ObjectPool]]
     * [[TileScanner]]
-## Raptor Pro Modules
+
+## ![Image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png) Raptor Pro Modules
 * [[Shaders]]
     * [[GrayScaleShader]]
 * [[Savegame System]]
