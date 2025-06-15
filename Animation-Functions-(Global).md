@@ -13,6 +13,14 @@ These functions will help you organize your `Animations` and provide some shortc
 /// @param {instance} owner  The owner whose animations you want to retrieve.
 ```
 
+## animation_get
+```JS
+/// @func animation_get(owner, name)
+/// @desc Gets an animation by name.
+/// @returns {Animation} undefined if missing
+function animation_get(owner, name) {
+```
+
 ## animation_abort_all
 ```JS
 /// @function		animation_abort_all(owner = self, _run_finished_triggers = true)
