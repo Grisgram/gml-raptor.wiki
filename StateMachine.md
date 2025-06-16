@@ -58,8 +58,8 @@ If you do not return a `string` from this method, the object will stay in this s
 
 ## step
 ```JS
-/// @function 		step(state_data, frame, previous_result)
-/// @description	Invoked onve per frame.
+/// @func	step(state_data, frame, previous_result)
+/// @desc	Invoked onve per frame.
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {int}    frame		The number of frames this state has been active. First frame receives 0.
 /// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
@@ -71,8 +71,8 @@ This method also allows you to return a `string` the same way the `on_enter` met
 
 ## on_leave
 ```JS
-/// @function 		on_leave(state_data, new_state, previous_result)
-/// @description	The object is about to leave its current state.
+/// @func	on_leave(state_data, new_state, previous_result)
+/// @desc	The object is about to leave its current state.
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {string} new_state 		The state the object wants to go to.
 /// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
