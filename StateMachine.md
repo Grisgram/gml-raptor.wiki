@@ -17,11 +17,12 @@ You can change an object’s state by calling the `.set_state(...)` method.
 
 ## set_state
 ```JS
-/// @function 		set_state(name, enter_override = undefined, leave_override = undefined)
-/// @description	Set a new state in the object. You may override the defined state events
+/// @func	set_state(name, enter_override = undefined, leave_override = undefined)
+/// @desc	Set a new state in the object. You may override the defined state events
 ///			for this one state change if you need to.
 /// @param {func} enter_override Override the on_enter of the new state for this change.
 /// @param {func} leave_override Override the on_leave of the current state for this change.
+static set_state = function(name, enter_override = undefined, leave_override = undefined) {
 ```
 It allows you to override the `on_enter` and `on_leave` events for this one particular state change.
 There are several scenarios where this is useful. An example would be that you want to _force_ the state change to the new state and therefore need to disable the rules you have defined in the `on_leave` of the current state. In this case, you would provide an empty `function() {}` as `leave_override`, causing the rules to not be executed. Another example would be if the new state will begin some `Animation` or particle effects when entered, but in this case, the state change will be animated differently. You can provide this special implementation as the `enter_override`, and it will get a new look.
@@ -44,11 +45,12 @@ Like most methods in `StateMachine`, this is chainable.
 
 ## on_enter
 ```JS
-/// @function 		on_enter(state_data, previous_state, previous_result)
-/// @description	The object enters a new state.
+/// @func	on_enter(state_data, previous_state, previous_result)
+/// @desc	The object enters a new state.
 /// @param {struct} state_data		The data object of the state machine. Shared between all states.
 /// @param {string} previous_state 	The state the object had before.
 /// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
+on_enter = function(state_data, previous_state, previous_result) {
 ```
 Invoked when the object _enters_ a state.<br/>
 You may return a `string` from this function which must be the name of another state. If you do, the object will immediately `leave` the current state and `enter` the state you returned.<br/>
@@ -61,6 +63,7 @@ If you do not return a `string` from this method, the object will stay in this s
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {int}    frame		The number of frames this state has been active. First frame receives 0.
 /// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
+step = function(state_data, frame, previous_result) {
 ```
 Invoked every frame.<br/>
 In most cases, you will leave this function `undefined`, but there are states (like Monsters looking for a player or wandering around randomly) where a new decision might be available each frame.
@@ -73,7 +76,9 @@ This method also allows you to return a `string` the same way the `on_enter` met
 /// @param {struct} state_data		The data object of the state machine. Shared amongst all states.
 /// @param {string} new_state 		The state the object wants to go to.
 /// @param {string} previous_result 	The return value of the base- (parent-) on_enter function.
+on_leave = function(state_data, frame, previous_result) {
 ```
+
 Invoked when the object _wants to leave_ a state.<br/>
 This method allows you to return a `boolean` value (or nothing - if you don't return anything, `true` is assumed) indicating whether it is ok to leave the state. If you want to forbid the state change, return `false`, otherwise return `true` or don't return anything.
 
@@ -103,7 +108,7 @@ Instead of
 ```js
 states
     .add_state("yourstate",
-        function(sdata, prev_state) { ... do your thing ...}
+        function(sdata, prev_state, prev_result) { ... do your thing ...}
     );
 ```
 simply write
@@ -111,7 +116,7 @@ simply write
 states
     .delete_state("yourstate")
     .add_state("yourstate",
-        function(sdata, prev_state) { ... do your thing ...}
+        function(sdata, prev_state, prev_result) { ... do your thing ...}
     );
 ```
 and delete the existing before you create yours. Your state will then be the first in an entirely new chain.
@@ -124,17 +129,17 @@ Theory is good, but hands-on is better, so let's look at how such a `StateMachin
 
 states
 .add_state("idle",
-    function(sdata, prev_state) {
+    function(sdata, prev_state, prev_result) {
         // The first function is "on_enter"
         // Do things, when this state starts. Mostly this is some Animation
         // and/or sound effect or a sprite change...
     },
-    function(sdata, frame) {
+    function(sdata, frame, prev_result) {
         // The second function is "step"
         // IMPLEMENT ONLY WHEN YOU REALLY NEED IT
         // This runs every frame
     },
-    function(sdata, new_state) {
+    function(sdata, new_state, prev_result) {
         // The third function is "on_leave"
         // Is it ok to leave the state now?
         // return false, if not.
