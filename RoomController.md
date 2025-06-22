@@ -230,3 +230,15 @@ onTransitFinished = function(_data) {
     }
 }
 ```
+
+## Fade Out a Room
+Sometimes you want the scene to go black animated (fading out), but need to do something before you leave the room.
+
+An example would be, that you need to save your game before leaving the room, but you want to remove all dynamically created objects and all objects that do not need to be saved/persisted (like critters, particle emitters and other things you will create anyways when loading). The player shall not see, that you remove those objects, so you "silently" destroy them while the screen is black.
+
+For this, and similar, scenarios, `ROOMCONTROLLER` offers a convenience method `fade_out`. You will receive a callback, as soon as the scene is black. That's the moment, where you can do your hidden things, before moving to another room, saving your game, or whatever you need to do, what the user shall not see.
+
+```js
+/// @func	fade_out(_fade_out_frames, _finished_callback)
+fade_out = function(_fade_out_frames, _finished_callback) {
+```
