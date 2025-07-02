@@ -383,14 +383,14 @@ function scale_sprite_to(target_width, target_height) {
 ```js
 /// @func	scale_sprite_aspect_width(new_width)
 /// @desc	Scale an instances' sprite to a new width by keeping the aspect ratio
-///			(this means, the yscale will be calculated based on the new xscale)
+///		(this means, the yscale will be calculated based on the new xscale)
 function scale_sprite_aspect_width(new_width) {
 ```
 
 ```js
 /// @func	scale_sprite_aspect_height(new_height)
 /// @desc	Scale an instances' sprite to a new height by keeping the aspect ratio
-///			(this means, the xscale will be calculated based on the new yscale)
+///		(this means, the xscale will be calculated based on the new yscale)
 function scale_sprite_aspect_height(new_height) {
 ```
 
