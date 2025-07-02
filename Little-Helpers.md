@@ -364,3 +364,33 @@ function color_from_array(_rgb_array) {
 /// @desc	Converts any color to a 3-element-array, which can be stored in a json
 function color_to_array(_color) {
 ```
+
+## get_sprite_scale_for<br/>scale_sprite_to<br/>scale_sprite_aspect_width<br/>scale_sprite_aspect_height
+```js
+/// @func	get_sprite_scale_for(_target_width, _target_height, _into = undefined)
+/// @desc	Calculates the required x/y scale for the sprite 
+///		to reach the desired width/height.
+///		Result is written to _into_coord2 (if supplied) and returned as Coord2.
+function get_sprite_scale_for(_target_width, _target_height, _into = undefined) {
+```
+
+```js
+/// @func	scale_sprite_to(target_width, target_height)
+/// @desc	Scale an instances' sprite so that it has the desired dimensions.
+function scale_sprite_to(target_width, target_height) {
+```
+
+```js
+/// @func	scale_sprite_aspect_width(new_width)
+/// @desc	Scale an instances' sprite to a new width by keeping the aspect ratio
+///			(this means, the yscale will be calculated based on the new xscale)
+function scale_sprite_aspect_width(new_width) {
+```
+
+```js
+/// @func	scale_sprite_aspect_height(new_height)
+/// @desc	Scale an instances' sprite to a new height by keeping the aspect ratio
+///			(this means, the xscale will be calculated based on the new yscale)
+function scale_sprite_aspect_height(new_height) {
+```
+
