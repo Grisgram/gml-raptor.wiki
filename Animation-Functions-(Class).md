@@ -17,7 +17,7 @@ Aside from these functions, there are also helper functions outside of the `Anim
 ///			 you can supply the name of a state here to set when this animation
 ///			 finishes (A finished_trigger will be added for you).
 /// @param {struct}	_data	     A user defined data struct that will be delivered to all trigger functions
-function Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined, _data = {}) 
+function Animation(_obj_owner, _delay, _duration, _animcurve, _repeats=1, _finished_state=undefined, _data={}) 
 	 : DataBuilder() constructor {
 ```
 
