@@ -5,7 +5,8 @@ Aside from these functions, there are also helper functions outside of the `Anim
 **NOTE:** For better readable code, instead of specifying `-1` to have an `Animation` repeat forever, you may use the `LOOP_INFINITE` macro (which resolves to `-1`).
 
 ```JS
-/// @func	Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined, _data = {})
+/// @func	Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1, 
+///			  _finished_state = undefined, _data = {})
 /// @desc	Holds an animation. set repeats to -1 to loop forever until you call abort()
 /// @param {instance}	_obj_owner  The object to be animated
 /// @param {int}	_delay      How many frames to wait until animation starts
@@ -13,10 +14,11 @@ Aside from these functions, there are also helper functions outside of the `Anim
 /// @param {AnimCurve}	_animcurve  The AnimCurve providing the animated values
 /// @param {int}	_repeats    Number of loops to perform. Default = 1, set to -1 for infinite repeats.
 /// @param {string}	_finished_state	If the owner is stateful (or owns a StateMachine named "states"),
-///			   you can supply the name of a state here to set when this animation
-///			   finishes (A finished_trigger will be added for you).
+///			 you can supply the name of a state here to set when this animation
+///			 finishes (A finished_trigger will be added for you).
 /// @param {struct}	_data	     A user defined data struct that will be delivered to all trigger functions
-function Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined, _data = {}) : DataBuilder() constructor {
+function Animation(_obj_owner, _delay, _duration, _animcurve, _repeats = 1, _finished_state = undefined, _data = {}) 
+	 : DataBuilder() constructor {
 ```
 
 ## add_started_trigger
@@ -32,8 +34,8 @@ static add_started_trigger = function(trigger) {
 ```JS
 /// @func	add_frame_trigger(trigger)
 /// @desc	Add a trigger to run on frame X.
-///		  If you set is_interval to 'true', it will run EVERY x frames.
-///		  The callback will receive 2 parameters: data,frame
+///		If you set is_interval to 'true', it will run EVERY x frames.
+///		The callback will receive 2 parameters: data,frame
 /// @param {int}	frame    The frame number, when to do the callback
 /// @param {func}	trigger  The callback to invoke.
 /// @param {bool=false}	is_interval  If true, runs every x frames.
@@ -44,8 +46,8 @@ static add_frame_trigger = function(frame, trigger, is_interval = false) {
 ```JS
 /// @func	add_loop_trigger(trigger)
 /// @desc	Add a trigger to run when the animation finished one loop.
-///		   A loop ends at the last frame of an animation.
-///		   The callback will receive 1 parameter: data
+///		A loop ends at the last frame of an animation.
+///		The callback will receive 1 parameter: data
 /// @param {func}	trigger  The callback to invoke.
 static add_loop_trigger = function(trigger) {
 ```
@@ -54,7 +56,7 @@ static add_loop_trigger = function(trigger) {
 ```JS
 /// @func	add_finished_trigger(trigger)
 /// @desc	Add a trigger to run when animation finishes.
-///		    The callback will receive 1 parameter: data
+///		The callback will receive 1 parameter: data
 /// @param {func}	trigger  The callback to invoke.
 static add_finished_trigger = function(trigger) {
 ```
@@ -71,9 +73,9 @@ static reset_triggers = function() {
 ```JS
 /// @func	set_name(_name)
 /// @desc	Gives this animation a specific name. Usage of names is totally optional,
-///		   but this allows you to set a unique marker to an animation, which can be
-///		   used as criteria in the is_in_animation(...) function.
-///		   You can access the name of an animation with .name
+///		but this allows you to set a unique marker to an animation, which can be
+///		used as criteria in the is_in_animation(...) function.
+///		You can access the name of an animation with .name
 /// @param {string}	_name  The name this animation shall use.
 static set_name = function(_name) {
 ```
@@ -82,9 +84,9 @@ static set_name = function(_name) {
 ```JS
 /// @func	set_move_distance(xdistance, ydistance)
 /// @desc	use this function if the animcurve holds a standard 0..1 value
-///		    for x/y and the curve value shall be a multiplier for the total
-///		    distance you supply here (a "move by" curve).
-///		    Both default move functions for x and y respect this setting.
+///		for x/y and the curve value shall be a multiplier for the total
+///		distance you supply here (a "move by" curve).
+///		Both default move functions for x and y respect this setting.
 /// @param {real}	xdistance  Horizontal distance
 /// @param {real}	ydistance  Vertical distance
 static set_move_distance = function(xdistance, ydistance) {
@@ -94,9 +96,9 @@ static set_move_distance = function(xdistance, ydistance) {
 ```JS
 /// @func	set_move_target(xtarget, ytarget)
 /// @desc	use this function if the animcurve holds a standard 0..1 value
-///		   for x/y and the curve value shall be a multiplier from the current
-///		   to the target coordinates you supply here (a "move to" curve).
-///		   Both default move functions for x and y respect this setting.
+///		for x/y and the curve value shall be a multiplier from the current
+///		to the target coordinates you supply here (a "move to" curve).
+///		Both default move functions for x and y respect this setting.
 /// @param {real}	xtarget  Horizontal target position
 /// @param {real}	ytarget  Vertical target position
 static set_move_target = function(xtarget, ytarget) {
@@ -106,9 +108,9 @@ static set_move_target = function(xtarget, ytarget) {
 ```JS
 /// @func	set_scale_distance(xdistance, ydistance)
 /// @desc	use this function if the animcurve holds a standard 0..1 value
-///		   for x/y and the curve value shall be a multiplier for the total
-///		   distance you supply here (a "scale by" curve).
-///		   Both default scale functions for x and y respect this setting.
+///		for x/y and the curve value shall be a multiplier for the total
+///		distance you supply here (a "scale by" curve).
+///		Both default scale functions for x and y respect this setting.
 /// @param {real}	xdistance  Horizontal scale delta
 /// @param {real}	ydistance  Vertical scale delta
 static set_scale_distance = function(xdistance, ydistance) {
@@ -118,9 +120,9 @@ static set_scale_distance = function(xdistance, ydistance) {
 ```JS
 /// @func	set_scale_target(xtarget, ytarget)
 /// @desc	use this function if the animcurve holds a standard 0..1 value
-///		   for x/y and the curve value shall be a multiplier for the total
-///		   distance you supply here (a "scale to" curve).
-///		   Both default scale functions for x and y respect this setting.
+///		for x/y and the curve value shall be a multiplier for the total
+///		distance you supply here (a "scale to" curve).
+///		Both default scale functions for x and y respect this setting.
 /// @param {real}	xtarget  Horizontal scale target
 /// @param {real}	ytarget  Vertical scale target
 static set_scale_target = function(xtarget, ytarget) {
@@ -130,8 +132,8 @@ static set_scale_target = function(xtarget, ytarget) {
 ```JS
 /// @func	set_rotation_distance(degrees)
 /// @desc	use this function if the animcurve holds a standard 0..1 value
-///		   for image_angle and the curve value shall be a multiplier for the total
-///		   distance you supply here (a "rotate by" curve).
+///		for image_angle and the curve value shall be a multiplier for the total
+///		distance you supply here (a "rotate by" curve).
 /// @param {real}	degrees  The number of degrees to rotate
 static set_rotation_distance = function(degrees) {
 ```
@@ -140,9 +142,9 @@ static set_rotation_distance = function(degrees) {
 ```JS
 /// @func	set_rotation_target(degrees)
 /// @desc	use this function if the animcurve holds a standard 0..1 value
-///		   for x/y and the curve value shall be a multiplier from the current
-///		   to the target angle you supply here (a "rotate to" curve).
-///		   Both default move functions for x and y respect this setting.
+///		for x/y and the curve value shall be a multiplier from the current
+///		to the target angle you supply here (a "rotate to" curve).
+///		Both default move functions for x and y respect this setting.
 /// @param {real}	degrees  The angle to rotate to
 static set_rotation_target = function(degrees) {
 ```
@@ -174,14 +176,22 @@ static set_duration = function(_duration) {
 ```
 
 ## set_function
-```JS
-/// @function		set_function(channel_name, _function)
-/// @description	Assign a custom function that takes 1 argument (the value) for a channel.
-///			You can override (replace) existing functions of Animation or you can add
-///			your own custome channel name processors while the animation runs.
+```js
+/// @func	set_function(channel_name, _function)
+/// @desc	Assign a custom function that takes 1 argument (the value) for a channel.
+///		You can override (replace) existing functions of Animation or you can add
+///		your own custome channel name processors while the animation runs.
 /// @param {string}	channel_name	The name of the channel this function processes
 /// @param {func}	function	The function that processes the channel
 static set_function = function(channel_name, _function) {
+```
+
+## persist
+```js
+/// @func	persist(_persistent = true)
+/// @desc	Flags this animation as being persistent, which means,
+///		it will be ignored by any _abort_all/_finish_all and _run_ex functions.
+static persist = function(_persistent = true) {
 ```
 
 ## play_forward
@@ -256,12 +266,12 @@ static get_frame_counter = function() {
 ```JS
 /// @func	get_remaining_frames()
 /// @desc	Returns the amount of frames left for this animation iteration
-///			In a looping animation with more than one repeat, this returns
-///			the number of frames remaining in the current loop.
-///			NOTE: 
-///			On the LAST FRAME of an iteration, this returns 1 (this one frame remaining)
-///			Before the animations started (delay) 
-///			this returns duration + remaining_delay_frames
+///		In a looping animation with more than one repeat, this returns
+///		the number of frames remaining in the current loop.
+///		NOTE: 
+///		On the LAST FRAME of an iteration, this returns 1 (this one frame remaining)
+///		Before the animations started (delay) 
+///		this returns duration + remaining_delay_frames
 /// @returns {int}	The remaining frames for this animation iteration
 static get_remaining_frames = function() {
 ```
@@ -277,15 +287,15 @@ static abort = function(_run_finished_triggers = true) {
 ```JS
 /// @func	finish()
 /// @desc	Fast forward until the end of the animation, invoking all triggers on the way.
-///			The function uses the current delta_time as time step until the end of the animation is reached.
-///			If the animation is paused, the paused state is lifted for the operation.
-///			Repeats will be set to 1, so only the current iteration will be finished.
-///			Both variables (paused and repeats) are set back to their original values when the end of the
-///			sequence is reached.
-///			ATTENTION! This function uses a "while" loop to process frame-by-frame as fast as possible
-///			Use with care in animation sequences (followed_by... etc) as this function will only
-///			fast-forward the _current_ animation, not the entire sequence, so with the next frame, a sequence
-///			will continue with the next animation in the sequence at normal speed.
+///		The function uses the current delta_time as time step until the end of the animation is reached.
+///		If the animation is paused, the paused state is lifted for the operation.
+///		Repeats will be set to 1, so only the current iteration will be finished.
+///		Both variables (paused and repeats) are set back to their original values when the end of the
+///		sequence is reached.
+///		ATTENTION! This function uses a "while" loop to process frame-by-frame as fast as possible
+///		Use with care in animation sequences (followed_by... etc) as this function will only
+///		fast-forward the _current_ animation, not the entire sequence, so with the next frame, a sequence
+///		will continue with the next animation in the sequence at normal speed.
 static finish = function() {
 ```
 
@@ -293,8 +303,8 @@ static finish = function() {
 ```JS
 /// @func	reset()
 /// @desc	All back to start. Animation will RUN now (but respect the delay)!
-///			NOTE: The animation direction (forward/backward) will NOT change 
-///			with a reset!
+///		NOTE: The animation direction (forward/backward) will NOT change 
+///		with a reset!
 static reset = function(_incl_triggers = false) {
 ```
 
