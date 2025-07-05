@@ -18,3 +18,4 @@ Here is a list of the internal messages sent by `raptor`.
 |`__RAPTOR_BROADCAST_GAME_SAVING`|When the `savegame_save_game` function started saving a savegame|- none -|
 |`__RAPTOR_BROADCAST_GAME_SAVED`|When the `savegame_save_game` function finished saving a savegame|- none -|
 |`__RAPTOR_BROADCAST_DATA_GAME_SAVED`|When the `savegame_save_struct_async` function finished saving a data-only savegame file|- none -|
+|`__RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`|When the application window size has changed.<br/>`NOTE:` This broadcast only occurs, when you have set `WATCH_FOR_WINDOW_SIZE_CHANGE` to `true` in the `Game_Configuration` script, or when running HTML5.|- none -|
