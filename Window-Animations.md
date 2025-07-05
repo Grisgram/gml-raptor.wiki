@@ -44,3 +44,5 @@ get_minimized_position_dimensions = function() {
 ///		Perform any additional tasks on the window after the animation
 on_minimize_completed = function() {
 ```
+
+To fully customize the process of minimizing a window, provide coordinates and dimensions through the first two methods. The minimize Animation will follow them. Finally, in the _completed_ callback, you may even change the sprite (let the window look like an icon only, for instance), or perform any other task, when the window arrived at its final position.
