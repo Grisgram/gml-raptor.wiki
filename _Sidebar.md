@@ -87,6 +87,8 @@
     * [[UI Configuration]]
     * [[UI Themes]]
     * [[UI Skins]]
+    * [[Windows]]
+        * [[Window Animations]]
     * [[Base Controls]]
     * [[Containers]]
         * [[MessageBox Functions]]
