@@ -14,7 +14,6 @@ Of course, you are not forced to work in this structure, but the way it is set u
 |------------|-------------|
 |[[Project Setup]]|*Read how to start a raptor project by using the template repository or forking `gml-raptor`*|
 |[[Project Template Overview]]|*All details about the contents of the template and how to start developing your game*|
-|[[Starting a new game]]|*Please read [[Project Template Overview]] first!*|
 
 # Macros
 | | |
