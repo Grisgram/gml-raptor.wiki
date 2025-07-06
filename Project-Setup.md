@@ -15,7 +15,7 @@ After cloning the repository, **as your first action**, run the `RaptorSetup` Ut
 In the Setup Utility, make sure, you select `gml-raptor` as the _Upstream_ for your fork.
 
 > [!NOTE]
-> To run the setup utility, you need the [Microsoft .net framework 9+](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-9.0.301-windows-x64-installer) installed on your machine.
+> To run the setup utility, you need the [Microsoft .net framework 9 or higher](https://dotnet.microsoft.com/en-us/download/dotnet) installed on your machine.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/6b284bb4-742c-49c5-aa1d-8254a91dc7d3" style="display:block; margin:auto; width:600px"></p>
 
