@@ -13,6 +13,10 @@ You have several choices, when setting up a raptor project:
 ### Did you fork? Important: Set your upstream!
 After cloning the repository, **as your first action**, run the `RaptorSetup` Utility, if you are on Windows or execute the `ux-set-upstream.sh` script, when on Linux or MacOS.!\
 In the Setup Utility, make sure, you select `gml-raptor` as the _Upstream_ for your fork.
+
+> [!NOTE]
+> To run the setup utility, you need the [Microsoft .net framework 9+](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-9.0.301-windows-x64-installer) installed on your machine.
+
 <p align="center"><img src="https://github.com/user-attachments/assets/6b284bb4-742c-49c5-aa1d-8254a91dc7d3" style="display:block; margin:auto; width:600px"></p>
 
 This will configure your fork to have the `gml-raptor` repository as upstream, thus allowing you to update your fork anytime.
