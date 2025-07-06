@@ -9,7 +9,6 @@ In this section, you confiure your project. Take your time to look into all the 
 
 They all are very well documented, most of them contain examples and explain every setting available.
 
-Comparison of configuration files between raptor free and raptor pro:
 |raptor free| raptor ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)|
 |---|---|
 |![image](https://github.com/user-attachments/assets/a13b94a8-665a-4b96-bd08-0426ebc9dd5b)|![image](https://github.com/user-attachments/assets/70a4d49a-d976-4240-be43-c6cbe3c69870)|
