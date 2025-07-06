@@ -5,9 +5,7 @@
   * [[Example Project]]
 * Create a Game
     * [[Project Setup]]
-    * [[Installing the Template]]
     * [[Project Template Overview]]
-    * [[Starting a new game]]
 ## Raptor Free Modules
 * [[raptor's object model]]
     * [[_raptorBase]]
