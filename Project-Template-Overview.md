@@ -4,7 +4,7 @@ When you create a new game from the template, it contains several folders and tw
 * The `rmStartup` (hidden in the `_startup_` folder in `Core` of raptor)
 * The `rmMain`, which is the room, you will see when you hit `F5`
 
-## The \_\_GAME\_SETUP\_\_ section
+## \_\_GAME\_SETUP\_\_
 In this section, you confiure your project. Take your time to look into all the files.
 
 They all are very well documented, most of them contain examples and explain every setting available.
