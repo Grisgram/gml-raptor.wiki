@@ -4,6 +4,7 @@
 * Working with raptor
   * [[Example Project]]
 * Create a Game
+    * [[Project Setup]]
     * [[Installing the Template]]
     * [[Project Template Overview]]
     * [[Starting a new game]]
