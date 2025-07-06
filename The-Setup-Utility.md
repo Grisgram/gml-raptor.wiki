@@ -33,7 +33,7 @@ Check all the languages, you want to support in your game. The list contains the
 These are the default strings from the LG system, that identify your game. You can change them here or simply adapt the locale.json files for each language directly.
 
 ## HTML/Browser Settings
-![image](https://github.com/user-attachments/assets/e433c188-4148-464a-a339-cbe4ceb27e2d)
+![image](https://github.com/user-attachments/assets/6aa57e82-0b6d-4b8c-8ede-3751d1453c9f)
 
 If you plan to run your game on the HTML target, you can tell the setup utility to prepare the `index.html` file to contain the correct javascript file name, as well as resizing your room to the default browser aspect ratio (which is _not_ 1080p 16:9! because the browser has a toolbar and a favorites bar).
 
