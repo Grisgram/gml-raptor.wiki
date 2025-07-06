@@ -47,7 +47,7 @@ This object is here _for you_, to adapt it to your needs. It shall hold and mana
 ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) Alternatively, you can use the `GLOBALDATA` macro to store your global values, that shall be part of the Savegame. See there, to get more information.
 
 ## Add more rooms
-I strongly recommend to use the [[Raptor Setup Utility|Project Setup]] to add new rooms to the game. However, this tool is only available for windows. If you develop on (not for!) a different platform, I recommand, that you use the `RoomTemplates`, that are available at the [Releases Page](https://github.com/Grisgram/gml-raptor/releases/#latest) and will be updated with every `raptor` release.<br/>
+I strongly recommend to use [[The Setup Utility]] to add new rooms to the game. However, this tool is only available for windows. If you develop on (not for!) a different platform, I recommand, that you use the `RoomTemplates`, that are available at the [Releases Page](https://github.com/Grisgram/gml-raptor/releases/#latest) and will be updated with every `raptor` release.<br/>
 Those templates contain an empty room, together with a [[RoomController]] and all layers for raptor set up, so you can start designing immediately.<br/>
 Rename the room, rename the controller, and go!
 
