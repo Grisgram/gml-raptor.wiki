@@ -156,6 +156,7 @@ That totally depends on the function you called, but is considered to be intuiti
 |`read_lines`|A `string[]` containing all the file lines or `undefined`, if a file could not be read|
 |`read_file`|A `string` holding the entire contents of the file or `undefined`, if a file could not be read|
 |`read_struct`|A `struct` that has been parsed out of the file. If the struct contained a `construct` marker, it even has its original type, as the constructor has been invoked|
+|`read_binary`| A `buffer` containing the contents of the file. Its reading position has already been reset to `0` for you, so it's reading from the start|
 
 ### What does the `_data` contain?
 Whatever you like! Use the `.set_data("property", value)` function to fill an internal struct of the async worker. This is the content of your `_data` parameter. Use it, to transport any local variables, that might exist only in your local function to the callback.
