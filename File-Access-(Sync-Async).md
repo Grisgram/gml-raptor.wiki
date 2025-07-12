@@ -129,9 +129,6 @@ In case, you want to look deeper into the source code: The `Async Save/Load` eve
 > The `on_failed` callback only gets invoked, if an **Exception** occurred (or the file does not exist in a `read_*_async` call) during the async operation! That's why it has been marked as _optional_ in the code scheme above.\
 > Content/parsing fails end up in normal calls to `.on_finished`, but the `_result` argument will contain `undefined`
 
-> [!TIP]
-> One common mistake, when using the `_async` functions, is, that you forget, that you are working with a _builder pattern_ and therefore forget to call `.start()` as last action!
-
 ## Multiple Callbacks
 As the async functions follow the builder pattern, every method (including `.start()`!) return `self`, so you can build chains of calls.
 
