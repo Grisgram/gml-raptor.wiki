@@ -105,7 +105,7 @@ Just by putting this one line in your class, it gets serializable and will be re
 Keep this in mind, when you create your classes.\
 You can see many many applications of this throughout the raptor source code. Almost all script classes are reconstructible.
 
-# Invoking The Async Functions
+# ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) Invoking The Async Functions
 While invoking the Sync functions is a simple, straightforward function call and needs no explanation, the async mechanism depends on a callback to be invoked, when the async operation finished.
 
 All async functions follow this scheme:\
