@@ -28,7 +28,7 @@ COLLAGE
 	.add_surface("surf1", application_surface)
 	.add_surface_part("surf2", application_surface, 950, 200, 64, 64)
 	.add_surface_strip("surf3", surfstriptest, 4, 8)
-	.add_file("url", "https://www.coldrock.games/assets/get.php?file=www/coldrock-games-trans-shadow.png")
+	.add_file("url", "https://www.coldrock.games/assets/coldrock-games-trans-shadow.png")
 .build();
 ```
 
