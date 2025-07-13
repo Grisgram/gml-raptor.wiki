@@ -47,7 +47,11 @@ static for_collage = function(_name) {
 ### create
 Creates a new collage instance. This method is "safe" to call. If the selected collage already exists, this function does not destroy or overwrite it, it just returns in this case. So you may run through your builder tree multiple times without creating zombie instances.
 ```js
-/// @func	create(_width = 4096, _height = 4096, _crop = __COLLAGE_DEFAULT_CROP, _margin = 0, _optimize = __COLLAGE_DEFAULT_OPTIMIZE)
+/// @func	create(
+///			_width = 4096, _height = 4096, 
+///			_crop = __COLLAGE_DEFAULT_CROP, 
+///			_margin = 0, 
+///			_optimize = __COLLAGE_DEFAULT_OPTIMIZE)
 /// @desc	Create a new collage with the specified data,
 ///		ONLY IF IT DOES NOT ALREADY EXIST!
 ///		To recreate a collage, use .destroy().create()
@@ -145,17 +149,125 @@ static is_in_batch_mode = function() {
 ```
 
 ## Content Management Methods
+> [!NOTE]
+> As a general note: You will find a `_tolerance` parameter on many of the functions below. This means the _alpha channel tolerance_ for the collision mask to be calculated and ranges from `0..1`.\
 
+### add_spritesheet
+Calling this function creates a new builder pattern to set up your sprite sheet. The pattern ends by adding `.build()` to the chain.\
+For details about sprite sheets see [[CollageSpriteSheet]].
 ```js
+/// @func	add_spritesheet(_name, _filename)
+/// @desc	Add a new SpriteSheet to the collage
+static add_spritesheet = function(_name, _filename) {
 ```
 
+### add_sprite
 ```js
+/// @func	add_sprite(_name, _index, _tolerance = 0, _separate_texture = false)
+/// @desc	Add an existing sprite to the collage
+///		The _index parameter must be a valid sprite_index known to the game, not a filename!
+static add_sprite = function(_name, _index, _tolerance = 0, _separate_texture = false) {
 ```
 
+### add_file
 ```js
+/// @func	add_file(
+///			_name, _filename, 
+///			_xorigin = 0, _yorigin = 0, 
+///			_tolerance = 0, _remove_back = false, 
+///			_smooth = false, _separate_texture = false)
+/// @desc	Add a new single frame sprite from an external image file to the collage 
+static add_file = function(
 ```
 
+### add_file_strip
 ```js
+/// @func	add_file_strip(
+///			_name, _filename, 
+///			_frame_count = 1, _fps = 0, 
+///			_xorigin = 0, _yorigin = 0, 
+///			_tolerance = 0, _remove_back = false, 
+///			_smooth = false, _separate_texture = false)
+/// @desc	Add a new sprite to the collage from a filestrip image file
+static add_file_strip = function(_name, _filename, _frame_count = 1, _fps = 0,
+```
+
+### add_surface
+```js
+/// @func	add_surface(
+///			_name, _filename, 
+///			_xorigin = 0, _yorigin = 0, 
+///			_tolerance = 0, _remove_back = false, 
+///			_smooth = false, _separate_texture = false)
+/// @desc	Add a new single frame sprite to the collage from a surface
+static add_surface = function(
+```
+
+### add_surface_part
+```js
+/// @func	add_surface_part(
+///			_name, _surface, 
+///			_x, _y, _w, _h, 
+///			_xorigin = 0, _yorigin = 0, 
+///			_tolerance = 0, _remove_back = false, 
+///			_smooth = false, _separate_texture = false)
+/// @desc	Add a new single frame sprite to the collage from a part of a surface
+static add_surface_part = function(
+```
+
+### add_surface_strip
+```js
+/// @func	add_surface_strip(
+///			_name, _surface, 
+///			_frame_count = 1, _fps = 0, 
+///			_xorigin = 0, _yorigin = 0, 
+///			_tolerance = 0, _remove_back = false, 
+///			_smooth = false, _separate_texture = false)
+/// @desc	Add a new single frame sprite to the collage from a surface
+static add_surface_strip = function(
+```
+
+## Texture Information Methods
+### get_texture_page
+```js
+/// @func	get_texture_page(_index)
+/// @desc	Return the texture page at the given index from the current collage
+static get_texture_page = function(_index) {
+```
+
+### get_texture
+```js
+/// @func	get_texture(_index)
+/// @desc	Return the texture (surface) of the page at the given index
+static get_texture = function(_index) {
+```
+
+### get_page_count
+```js
+/// @func	get_page_count()
+/// @desc	Return the number of texture pages in the current collage
+static get_page_count = function() {
+```
+
+### get_image_array
+```js
+/// @func	get_image_array(_sorted = false)
+/// @desc	Return an array of all image objects in the collage; optionally sorted
+static get_image_array = function(_sorted = false) {
+```
+
+### get_sprite_names
+```js
+/// @func	get_sprite_names()
+/// @desc	Return an array of all sprite names in the collage
+static get_sprite_names = function() {
+```
+
+### get_sprite_sheet_names
+```js
+/// @func	get_sprite_sheet_names()
+/// @desc	Return the names of all sprite sheets known to the manager
+static get_sprite_sheet_names = function() {
 ```
 
 ```js
