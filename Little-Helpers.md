@@ -423,3 +423,44 @@ The first one, the `_item_callback` will be invoked for every item from the loop
 The second one gets invoked only once, when the entire loop has completed.
 
 ### `_item_callback`
+For every item in the array or struct, this callback gets invoked.
+
+It receives 3 or 4 arguments, depending on the type:
+|\#|Argument|Description|
+|---|---|---|
+||**Array Mode: 3 Arguments**||
+|0|`_item`|The currently processed item. This is equal to `array[i]`|
+|1|`_i`|The index in the array, which is currently processed|
+|2|`_array`|The array, which is currently processed|
+||||
+||**Struct Mode: 4 Arguments**||
+|0|`_item`|The currently processed item. This is equal to `struct[$ name[i]]`|
+|1|`_name`|The member name of the currently processed struct item|
+|2|`_i`|The index in the names-array, which is currently processed|
+|3|`_struct`|The struct, which is currently processed|
+
+**Here is an example:**
+```js
+// Processing an array
+foreach_async(myarray, 500, 
+    function(_item, _i, _array) {
+        _array[_i] = _item + 1;
+    },
+    function(_array) {
+        ilog("Processing finished.");
+    }
+}
+
+// Processing a struct
+foreach_async(mystruct, 500, 
+    function(_item, _name _i, _struct) {
+        _struct[$ _name] = _item + 1;
+    },
+    function(_struct) {
+        ilog("Processing finished.");
+    }
+}
+```
+
+### `_finished_callback`
+As you could see in the example above, the `_finished_callback` receives 1 argument: The entire array (or struct), when processing is finished.
