@@ -56,6 +56,7 @@
     * [[CanvasDrawer]]
     * [[CollageDrawer]]
         * [[CollageSpriteSheet]]
+        * [[Collage Builder Example]]
     * [[Coordinate Helpers]]
     * [[DataBuilder]]
     * [[Eye]]
