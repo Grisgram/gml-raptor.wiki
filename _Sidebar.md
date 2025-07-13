@@ -54,6 +54,7 @@
     * [[Broadcasting]]
         * [[Raptor-internal broadcasts]]
     * [[CanvasDrawer]]
+    * [[CollageDrawer]]
     * [[Coordinate Helpers]]
     * [[DataBuilder]]
     * [[Eye]]
