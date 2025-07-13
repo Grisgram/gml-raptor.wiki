@@ -1,7 +1,7 @@
 Similar to the [[CanvasDrawer]], this object draws surfaces, but it does it in a smart way.
 
 ## What is a Collage?
-The base for this object is the [Collage Library](https://github.com/tabularelf/Collage) by [tabularElf](https://github.com/tabularelf).\
+The base for this object is the MIT licensed [Collage Library](https://github.com/tabularelf/Collage) by [tabularElf](https://github.com/tabularelf).\
 He created a library with a great idea: Build entire texture pages at runtime. It is a good concept, and while we had to change lots of code in the library and fix many bugs, the core idea and the GPU- and render-mechanics of the library are great. At the time of writing this, we used a code base with version number 0.5, more or less a prototype, but it was all that was available, so we adapted it and integrated it into raptor.
 
 In GameMaker, using `sprite_add` always creates a new texture page for the sprite. So, in a dynamic game, where you maybe load hundred sprites or more, you will have a hundred texture swaps per frame. This is going to kill your performance sooner or later and Collage targets exactly this problem: Put all those together on _one_ texture page, thus removing dozens of texture swaps.
