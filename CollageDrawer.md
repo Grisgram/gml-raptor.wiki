@@ -122,6 +122,19 @@ static remove_from_vram = function() {
 static is_waiting_for_async_images = function() {
 ```
 
+## Building The Collage
+As every builder pattern, you close your command chain by invoking the `.build()` method.
+
+> [!NOTE]
+> As the Manager is capable of downloading images from the internet and also works on HTML5, where every image access is asynchronous by definition, the build() method may block until all images arrived from their content source.
+
+### build
+```js
+/// @func	build()
+/// @desc	build all the data into texture pages
+static build = function() {
+```
+
 ## Batch Methods
 While we expose access to collage's batch methods, we recommend, that you let the CollageManager do the hard work and manage batching for you. The raptor version of the library is designed to provide you a transparent way to "just add your images to the collage" without having to think too deep about the details. Batch mode is activated and deactivated for you, but you are allowed to override the behavior if needed.
 
@@ -150,7 +163,7 @@ static is_in_batch_mode = function() {
 
 ## Content Management Methods
 > [!NOTE]
-> As a general note: You will find a `_tolerance` parameter on many of the functions below. This means the _alpha channel tolerance_ for the collision mask to be calculated and ranges from `0..1`.\
+> As a general note: You will find a `_tolerance` parameter on many of the functions below. This means the _alpha channel tolerance_ for the collision mask to be calculated and ranges from `0..1`.
 
 ### add_spritesheet
 Calling this function creates a new builder pattern to set up your sprite sheet. The pattern ends by adding `.build()` to the chain.\
@@ -269,27 +282,4 @@ static get_sprite_names = function() {
 /// @desc	Return the names of all sprite sheets known to the manager
 static get_sprite_sheet_names = function() {
 ```
-
-```js
-```
-
-```js
-```
-
-```js
-```
-
-```js
-```
-
-```js
-```
-
-```js
-```
-
-```js
-```
-
-
 
