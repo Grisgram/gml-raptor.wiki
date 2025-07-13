@@ -1,5 +1,7 @@
 Similar to the [[CanvasDrawer]], this object draws surfaces, but it does it in a smart way.
 
+You can see a full example of the builder chain for the collage subsystem at [[Collage Builder Example]].
+
 ## What is a Collage?
 The base for this object is the MIT licensed [Collage Library](https://github.com/tabularelf/Collage) by [tabularElf](https://github.com/tabularelf).\
 He created a library with a great idea: Build entire texture pages at runtime. It is a good concept, and while we had to change lots of code in the library and fix many bugs, the core idea and the GPU- and render-mechanics of the library are great. At the time of writing this, we used a code base with version number 0.5, more or less a prototype, but it was all that was available, so we adapted it and integrated it into raptor.
