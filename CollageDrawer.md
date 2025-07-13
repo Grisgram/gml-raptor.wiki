@@ -103,7 +103,7 @@ static sprite_sheet_exists = function(_name) {
 ```
 
 ### push_to_vram<br/>remove_from_vram
-Pushes or removes a collage from graphics card's memory.
+Pushes to or removes a collage from graphics card's memory.
 ```js
 /// @func	push_to_vram()
 /// @desc	Preload all texture pages of the current collage into graphics card memory
