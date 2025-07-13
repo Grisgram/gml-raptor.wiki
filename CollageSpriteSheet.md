@@ -99,3 +99,5 @@ Similar to the entire collage, you finish your builder chain with this method. I
 static build = function() {
 ```
 
+---
+Take a look at the full example at [[Collage Builder Example]].
