@@ -47,13 +47,13 @@ var sheet = {
 	sheet_start_x		: 10,
 	sheet_start_y		: 15,
 	sprites: [
-		{ name: "spr_{{name}}_dead_down" ,	frames: 1, sfps: 0},
-		{ name: "spr_{{name}}_fly_down"  ,	frames: 4, sfps: 4},
-		{ name: "spr_{{name}}_fly_right" ,	frames: 5, sfps: 8},
-		{ name: "spr_{{name}}_dead_right",	frames: 1, sfps: 0},
-		{ name: "spr_{{name}}_dead_up"   ,	frames: 1, sfps: 0},
-		{ name: "spr_{{name}}_dead_left" ,	frames: 1, sfps: 0},
-		{ name: "spr_{{name}}_fly_left"  ,	frames: 3, sfps: 4},
+		{ name: "spr_bat_dead_down" ,	frames: 1, sfps: 0},
+		{ name: "spr_bat_fly_down"  ,	frames: 4, sfps: 4},
+		{ name: "spr_bat_fly_right" ,	frames: 5, sfps: 8},
+		{ name: "spr_bat_dead_right",	frames: 1, sfps: 0},
+		{ name: "spr_bat_dead_up"   ,	frames: 1, sfps: 0},
+		{ name: "spr_bat_dead_left" ,	frames: 1, sfps: 0},
+		{ name: "spr_bat_fly_left"  ,	frames: 3, sfps: 4},
 	],
 };	
 
