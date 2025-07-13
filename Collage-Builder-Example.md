@@ -12,7 +12,7 @@ COLLAGE
 		.set_alignment(sheet.horizontal_alignment)
 		.set_remove_back(false)
 		.set_smooth(false)
-		.set_is3D(false)
+		.set_separate_texture(false)
 		.add_sprite(sheet.sprites[0].name, sheet.sprites[0].frames, sheet.sprites[0].sfps)
 		.add_sprite(sheet.sprites[1].name, sheet.sprites[1].frames, sheet.sprites[1].sfps)
 		.add_sprite(sheet.sprites[2].name, sheet.sprites[2].frames, sheet.sprites[2].sfps)
