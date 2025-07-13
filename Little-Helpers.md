@@ -394,3 +394,32 @@ function scale_sprite_aspect_width(new_width) {
 function scale_sprite_aspect_height(new_height) {
 ```
 
+## ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) foreach_async
+This pro-only feature gives you a very powerful tool to run loops through large data lists (or complicated, expensive calculations), without freezing/stalling the render loop of gamemaker.
+
+You tell the function the maximum amount of microseconds for each iteration, and it will interrupt the loop, let a frame render, and continue processing in the next frame. This is as-close-as-you-can-get to multitasking in GameMaker.
+
+```js
+/// @func	foreach_async(
+///			_struct_or_array, 
+///			_micros_per_frame = 500, 
+///			_item_callback, 
+///			_finished_callback = undefined)
+/// @desc	Run through a struct or an array with interrupts 
+///		every _micros_per_frame microseconds, rendering the next frame. 
+///		This is especially useful on animated loading screens and for all
+///		long running operations that shall keep the render loop alive 
+///		without stalling the game.
+function foreach_async(
+	_struct_or_array, 
+	_micros_per_frame = 500, 
+	_item_callback, 
+	_finished_callback = undefined) {
+```
+
+You supply an array or struct to process, the number of microseconds (_not millis!_) for each iteration, and two callbacks.
+
+The first one, the `_item_callback` will be invoked for every item from the loop and you can do your calculations with it.\
+The second one gets invoked only once, when the entire loop has completed.
+
+### `_item_callback`
