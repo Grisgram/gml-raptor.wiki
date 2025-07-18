@@ -163,9 +163,6 @@ static is_in_batch_mode = function() {
 ```
 
 ## Content Management Methods
-> [!NOTE]
-> As a general note: You will find a `_tolerance` parameter on many of the functions below. This means the _alpha channel tolerance_ for the collision mask to be calculated and ranges from `0..1`.
-
 ### add_spritesheet
 Calling this function creates a new builder pattern to set up your sprite sheet. The pattern ends by adding `.build()` to the chain.\
 For details about sprite sheets see [[CollageSpriteSheet]].
@@ -177,10 +174,10 @@ static add_spritesheet = function(_name, _filename) {
 
 ### add_sprite
 ```js
-/// @func	add_sprite(_name, _index, _tolerance = 0, _separate_texture = false)
+/// @func	add_sprite(_name, _index, _separate_texture = false)
 /// @desc	Add an existing sprite to the collage
 ///		The _index parameter must be a valid sprite_index known to the game, not a filename!
-static add_sprite = function(_name, _index, _tolerance = 0, _separate_texture = false) {
+static add_sprite = function(_name, _index, _separate_texture = false) {
 ```
 
 ### add_file
@@ -188,7 +185,7 @@ static add_sprite = function(_name, _index, _tolerance = 0, _separate_texture = 
 /// @func	add_file(
 ///			_name, _filename, 
 ///			_xorigin = 0, _yorigin = 0, 
-///			_tolerance = 0, _remove_back = false, 
+///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite from an external image file to the collage 
 static add_file = function(
@@ -200,7 +197,7 @@ static add_file = function(
 ///			_name, _filename, 
 ///			_frame_count = 1, _fps = 0, 
 ///			_xorigin = 0, _yorigin = 0, 
-///			_tolerance = 0, _remove_back = false, 
+///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new sprite to the collage from a filestrip image file
 static add_file_strip = function(_name, _filename, _frame_count = 1, _fps = 0,
@@ -211,7 +208,7 @@ static add_file_strip = function(_name, _filename, _frame_count = 1, _fps = 0,
 /// @func	add_surface(
 ///			_name, _filename, 
 ///			_xorigin = 0, _yorigin = 0, 
-///			_tolerance = 0, _remove_back = false, 
+///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite to the collage from a surface
 static add_surface = function(
@@ -223,7 +220,7 @@ static add_surface = function(
 ///			_name, _surface, 
 ///			_x, _y, _w, _h, 
 ///			_xorigin = 0, _yorigin = 0, 
-///			_tolerance = 0, _remove_back = false, 
+///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite to the collage from a part of a surface
 static add_surface_part = function(
@@ -235,7 +232,7 @@ static add_surface_part = function(
 ///			_name, _surface, 
 ///			_frame_count = 1, _fps = 0, 
 ///			_xorigin = 0, _yorigin = 0, 
-///			_tolerance = 0, _remove_back = false, 
+///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite to the collage from a surface
 static add_surface_strip = function(
@@ -284,3 +281,22 @@ static get_sprite_names = function() {
 static get_sprite_sheet_names = function() {
 ```
 
+### get_sprite 
+```js
+/// @func	get_sprite(_sprite_name)
+/// @desc	Retrieve the sprite with the specified name
+///		or undefined, if not found
+static get_sprite = function(_sprite_name) {
+	return vsget(__sprites, _sprite_name);
+}
+```
+
+### get_sprite_sheet
+```js
+/// @func	get_sprite_sheet(_spritesheet_name)
+/// @desc	Retrieve the sprite with the specified name
+///		or undefined, if not found
+static get_sprite_sheet = function(_spritesheet_name) {
+	return vsget(__spritesheets, _spritesheet_name);
+}
+```
