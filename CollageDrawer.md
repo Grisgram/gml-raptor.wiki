@@ -13,11 +13,10 @@ You create a compilation, a series of images, sprites, files, file strips, surfa
 ## What is the CollageDrawer?
 This is the game object that brings your collages to life. It renders any sprite contained in any collage with only three variable definitions:
 
-<img width="554" height="79" alt="image" src="https://github.com/user-attachments/assets/ac99d2b6-e552-45c6-a477-bb4c079b99ed" />
+<img width="554" height="52" alt="image" src="https://github.com/user-attachments/assets/3a77fcb2-b478-4fbf-bcc9-1d2a972f6572" />
 
 |Variable|Description|
 |---|---|
-|`draw_on_gui`|This variable should be well known to you from many other raptor objects. Of course, this objects lets you also select, whether it shall draw on the GUI event or in the world space|
 |`collage_name`|The name of the collage to use|
 |`sprite_name`|The name of the sprite in the named collage to render|
 
