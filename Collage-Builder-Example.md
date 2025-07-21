@@ -59,3 +59,20 @@ var sheet = {
 
 var surfstriptest = sprite_to_canvas(sprTestBat).canvas.GetSurfaceID();
 ```
+
+## Adding Collision Masks to Sprites
+For some of your CollageSprites you might want to have collision masks active, so they can behave like real internal sprites.
+
+raptor's collage implementation supports all available types of masks, and each sprite receives the default GameMaker collision mask setting: `Automatic` `Rectangle`.
+
+If you want a different mask, you may do this through the _sprite class_ of your collage. The example below shows all types of masks. This is of course also a builder pattern, where the `.build()` method returns the _CollageManager_ (`COLLAGE`), so may even chain all build calls.
+
+```js
+COLLAGE
+    .get_sprite("my_sprite1").set_mask_automatic (bboxkind_rectangular).build()
+    .get_sprite("my_sprite2").set_mask_full_image(bboxkind_rectangular).build()
+    // coordinates are left, top, right, bottom, 
+    .get_sprite("my_sprite3").set_mask_manual(4, 4, 18, 18, bboxkind_rectangular).build()
+    // first argument is "per_frame", the second is the tolerance from 0..1
+    .get_sprite("my_sprite4").set_mask_precise(true, 0.15).build()
+```
