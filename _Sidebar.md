@@ -96,6 +96,7 @@
     * [[Base Controls]]
     * [[Containers]]
         * [[MessageBox Functions]]
+    * [[Popups]]
     * [[Tooltips]]
     * [[Clickables]]
     * [[Checkables]]
