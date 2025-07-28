@@ -6,14 +6,14 @@ There's only a handful of settings, you can adapt, and for many games, the prede
 
 |Setting|Default|Description|
 |---|---|---|
-|`MESSAGEBOX_LAYER`|"MessageBox"|The layer, where the MessageBox shall appear|
+|`MESSAGEBOX_EFFECT_LAYER`|false|Set to true, if you want a fx_layer to be created with a MessageBox.<br/>You can access the fx layer after showing a messagebox through `popup_get_topmost().fx_layer`, to bind any _fx_struct_ to it, even animate it.|
 |`MESSAGEBOX_WINDOW`|MessageBoxWindow|The Window object to use|
 |`MESSAGEBOX_BUTTON`|TextButton|Object type to use for buttons|
 |`MESSAGEBOX_TEXT_LABEL`|Label|Object type to use for text|
 |`MESSAGEBOX_INNER_MARGIN`|32|The inner space from the window border to the text at all four sides|
 |`MESSAGEBOX_BUTTON_SPACE`|12|The space between two buttons of the MessageBox|
 |`MESSAGEBOX_BUTTON_MIN_WIDTH`<br/>`MESSAGEBOX_BUTTON_MIN_HEIGHT`|128<br/>40|Set the minimum size of buttons in the MessageBox|
-|`MESSAGEBOX_FONT`|undefined|If left undefined, the `scribble_default_font` will be used, which should have been set in the `onGameStart` function. You may enter any font name here as a string, even dynamically baked fonts at runtime. It is also ok, to name a Font Asset here|
+|`MESSAGEBOX_FONT`|undefined|If left undefined, the `scribble_default_font` will be used, which should have been set in the `onGameStart` function. You may enter any **font name here as a string**, even dynamically baked fonts at runtime. It is also ok, to name a Font Asset here, as long as you supply it as a string, use `"fntArial"`, not `fntArial`.|
 
 ## The MessageBox Class
 This struct class creates a `MESSAGEBOX_WINDOW` and adds text and buttons to it.<br/>
@@ -23,9 +23,14 @@ There are two ways, how you can create a `MessageBox`:
 * [Option 2](https://github.com/Grisgram/gml-raptor/wiki/MessageBox-Functions#option-2-the-msg_-functions): Using any of the predefined `msg_show_*` functions
 
 ### Option 1 - The MessageBox constructor
-```JS
-// Create a MessageBox of type MESSAGEBOX_WINDOW on the layer "popup_instances", with the specified title and text
-msgbox = new MessageBox(MESSAGEBOX_WINDOW, MESSAGEBOX_LAYER, "=warnings/title", "=warnings/server_error_retry_yn")
+```js
+/// @func	MessageBox(window_object, popup_group_name, message_title, message_text)
+/// @desc	Create a new messagebox window with a specified window object
+function MessageBox(window_object, popup_group_name, message_title, message_text) constructor {
+```
+```js
+// Create a MessageBox of type MESSAGEBOX_WINDOW on a popup layer group, with the specified title and text
+msgbox = new MessageBox(MESSAGEBOX_WINDOW, "my_msgbox", "=warnings/title", "=warnings/server_error_retry_yn")
     .add_yes(function() {
         network_connect_to_server();
      }, "vk_enter")
