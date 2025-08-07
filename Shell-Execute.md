@@ -19,7 +19,7 @@ function shell_run(_commandline, _hidden = true) {
 ### shell_run_wait
 ```js
 /// @func	shell_run_wait(_commandline, _finished_callback = undefined)
-/// @desc	Executs a command line and waits until it is finished.
+/// @desc	Executes a command line and waits until it is finished.
 ///		NOTE: Due to the nature of a temp batch file created to allow this, you can not
 ///		run this hidden (the temp batch is executed hidden, though, but not your
 ///		command unless it is just a shell command).
@@ -28,4 +28,20 @@ function shell_run(_commandline, _hidden = true) {
 ///		to this function, with arguments and all. It is inserted into the batch file
 ///		1:1.
 function shell_run_wait(_commandline, _finished_callback = undefined) {
+```
+
+## Examples
+Here are some short examples, how to use the functions:
+```js
+// Open any website in your browser
+shell_run("start https://www.coldrock.games");
+
+// Run any program and continue the game
+shell_run("notepad.exe");
+
+// Run any program and receive a callback, when it
+// is finished or closed
+shell_run_wait("notepad.exe", function() {
+    ilog("Notepad has been closed");
+});
 ```
