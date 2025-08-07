@@ -3,7 +3,7 @@ Sometimes, you want to execute a shell command from your game, like opening a UR
 In a more sophisticated game you might even want to execute some scripts or utility programs to patch your game files. Whatever the need is, when you need to communicate with the OS, things can get complicated, especially from within a game engine like GameMaker. While it supports opening of a URL, it does not support executing other things.
 
 ## shell_run<br/>shell_run_wait
-For these scenarios, raptor comes with a slightly modified version of `execute_shell_simple` by [YellowAfterLife](https://marketplace.gamemaker.io/assets/9490/execute_shell_simple). This extension allows you (_Windows only!) to execute _any_ command on the windows shell.
+For these scenarios, raptor comes with a slightly modified version of `execute_shell_simple` by [YellowAfterLife](https://marketplace.gamemaker.io/assets/9490/execute_shell_simple). This extension allows you (_Windows only!_) to execute _any_ command on the windows shell.
 
 Raptor modified it a bit an gave it a more intuitive and simpler interface (you shall not have to deal with Microsoft's MSDN page and read through C++ constant declarations just run a batch script), and offers you two easy-to-use functions to execute something in the operating system.
 
