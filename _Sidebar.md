@@ -65,6 +65,7 @@
     * [[ListPool]]
     * [[Little Helpers]]
     * [[ObjectPool]]
+    * [[Shell Execute]]
     * [[TileScanner]]
 
 ## ![Image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png) Raptor Pro Modules
