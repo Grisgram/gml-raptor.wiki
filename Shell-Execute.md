@@ -24,9 +24,6 @@ function shell_run(_commandline, _hidden = true) {
 ///		run this hidden (the temp batch is executed hidden, though, but not your
 ///		command unless it is just a shell command).
 ///		The finished callback is invoked when the task is finished.
-///		NOTE: In contrast to shell_run, you supply the fully qualified commandline
-///		to this function, with arguments and all. It is inserted into the batch file
-///		1:1.
 function shell_run_wait(_commandline, _finished_callback = undefined) {
 ```
 
