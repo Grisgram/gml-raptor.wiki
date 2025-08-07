@@ -1,3 +1,8 @@
+> [!NOTE]
+> Due to our efforts in making raptor fully HTML compatible, this extension is not part of the raptor project by default.\
+> You find a folder `extensions` in the root of the raptor repository.\
+> The shell-execute extension is there as a local package, ready to be included in your project, but keep in mind, that this extension works for the `windows-target` only!
+
 Sometimes, you want to execute a shell command from your game, like opening a URL in the browser or any other website (maybe a feedback form, bug reports, something like that).
 
 In a more sophisticated game you might even want to execute some scripts or utility programs to patch your game files. Whatever the need is, when you need to communicate with the OS, things can get complicated, especially from within a game engine like GameMaker. While it supports opening of a URL, it does not support executing other things.
