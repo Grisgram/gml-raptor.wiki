@@ -272,11 +272,13 @@ function struct_enrich_into(target, sources) {
 ## struct_clear
 This function clears all members of a struct, but keeps the reference itself intact, which makes a huge difference to everything pointing to that struct. In addition, the raptor internal members (constructor information and inheritance meta data) is not touched when cleaning the struct, so it is (from raptor's point of view) still the same class type.
 ```js
-/// @func	struct_clear(_struct)
+/// @func	struct_clear(_struct, _members_to_keep = [])
 /// @desc	Removes all members from a struct, except the
 ///		##raptor## internal members (constructors and inheritance meta data)
 ///		but keeps the struct reference intact.
-function struct_clear(_struct) {
+///		The optional second argument may contain a string array of member names
+///		to keep when clearing the struct.
+function struct_clear(_struct, _members_to_keep = []) {
 ```
 
 ## struct_move
