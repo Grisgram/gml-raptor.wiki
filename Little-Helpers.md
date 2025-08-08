@@ -240,6 +240,36 @@ Using the functions ending with `_no_rebind` will not rebind methods in the stru
 function struct_join(structs) {
 ```
 
+## struct_enrich<br/>struct_enrich_into
+Similar to `struct_join`, but these functions only _add new members_ to the struct, leaving the rest untouched, that's why they are called `_enrich`. It's kind of a merge-without-overwrite.\
+Of course, circular references are handled the same way, as they are handled in `struct_join`.
+```js
+/// @func	struct_enrich(structs...)
+/// @desc	Enriches two or more structs together into a new struct.
+///		Methods in the structs will be rebound to the new struct
+///		ATTENTION! No static members can be transferred! Best use this for data structs only!
+function struct_enrich(structs) {
+```
+```js
+/// @func	struct_enrich_into(target, sources...)
+/// @desc	Integrate all source structs into the target struct by copying
+///		all members from source to target but only non-existing members.
+///		Circular references are handled. It is safe to join child-parent-child references.
+///		Methods in the structs will be rebound to the new struct
+///		ATTENTION! No static members can be transferred! Best use this for data structs only!
+function struct_enrich_into(target, sources) {
+```
+
+## struct_clear
+This function clears all members of a struct, but keeps the reference itself intact, which makes a huge difference to everything pointing to that struct. In addition, the raptor internal members (constructor information and inheritance meta data) is not touched when cleaning the struct, so it is (from raptor's point of view) still the same class type.
+```js
+/// @func	struct_clear(_struct)
+/// @desc	Removes all members from a struct, except the
+///		##raptor## internal members (constructors and inheritance meta data)
+///		but keeps the struct reference intact.
+function struct_clear(_struct) {
+```
+
 ```js
 /// @function		struct_join_into(target, sources...)
 /// @description	Integrate all source structs into the target struct by copying
