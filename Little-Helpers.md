@@ -239,6 +239,15 @@ Using the functions ending with `_no_rebind` will not rebind methods in the stru
 /// @param {struct...} any number of structs to be joined together
 function struct_join(structs) {
 ```
+```js
+/// @function		struct_join_into(target, sources...)
+/// @description	Integrate all source structs into the target struct by copying
+///			all members from source to target.
+///			NOTE: This is NOT a deep copy! If source contains other struct
+///			references, they are simply copied, not recursively converted to new references!
+///			ATTENTION! No static members can be transferred! Best use this for data structs only!
+function struct_join_into(target, sources) {
+```
 
 ## struct_enrich<br/>struct_enrich_into
 Similar to `struct_join`, but these functions only _add new members_ to the struct, leaving the rest untouched, that's why they are called `_enrich`. It's kind of a merge-without-overwrite.\
@@ -270,15 +279,6 @@ This function clears all members of a struct, but keeps the reference itself int
 function struct_clear(_struct) {
 ```
 
-```js
-/// @function		struct_join_into(target, sources...)
-/// @description	Integrate all source structs into the target struct by copying
-///			all members from source to target.
-///			NOTE: This is NOT a deep copy! If source contains other struct
-///			references, they are simply copied, not recursively converted to new references!
-///			ATTENTION! No static members can be transferred! Best use this for data structs only!
-function struct_join_into(target, sources) {
-```
 ## struct_move
 Move multiple members from one struct to another. If you move methods, they will be rebound.
 > [!CAUTION]
