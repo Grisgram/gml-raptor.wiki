@@ -90,14 +90,14 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 
 ## screen_shake
 ```JS
-/// @function		screen_shake(frames, xinstensity, yintensity, camera_index = 0)
+/// @function		screen_shake(frames, xintensity, yintensity, camera_index = 0)
 /// @description	Lets rumble! This function shakes the screen in a decreasing intensity over time.
 /// @param {int} frames 	Duration of the effect in frames.
 /// @param {real} xintensity	Horizontal intensity (in pixels).
 /// @param {real} yintensity	Vertical intensity (in pixels).
 /// @param {int=0} camera_index	Index of the camera to shake.
 /// @returns {camera_action_data} struct The runtime struct for the effect.
-screen_shake = function(frames, xinstensity, yintensity, camera_index = 0) {
+screen_shake = function(frames, xintensity, yintensity, camera_index = 0) {
 ```
 
 ## camera_zoom_to
