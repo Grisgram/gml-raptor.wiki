@@ -27,6 +27,35 @@ What if you had an `ICloseCombat`, `IRangedCombat`, `IPassiveSkill`, `IActiveSki
 ## Define an interface
 To define an interface, you simply write a constructor function. That's it. Just make sure your functions are not static. If you need to execute code when constructing (and not only declare things), the `ctor` function will help you. More on this a bit below.
 
+### Base Class
+To get this object model to work with interfaces, you should declare one common base class for all the Skills. Lets call it `Skill` (it could also be a game object, there's no difference, interfaces work with both types of instances).
+
+```js
+// Skill Base Class (if this is an object, see this as the "Create" event
+
+// For simplicity, we declare empty base methods
+// You will understand shortly, why, just read on!
+function Skill() constructor {
+    select_target   = function() {}
+    passive_trigger = function() {}
+    run_skill       = function(_target) {}
+
+    // A generic function will perform the run_skill for every target
+    execute = function(_target) {
+        with(_target)
+            other.run_skill(self);
+    }
+
+    // Just as an example: A BROADCAST receiver could trigger
+    // the passive skill. It's up to you, this is just an example
+    BROADCASTER.add_receiver(..., function() {
+        passive_trigger();
+    });
+}
+```
+
+### Declare the Interfaces
+Now that we have a base class, we can create some interfaces to reflect the skill's structure
 ```js
 
 ```
