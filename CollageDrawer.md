@@ -188,7 +188,7 @@ static add_sprite = function(_name, _index, _separate_texture = false) {
 ///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite from an external image file to the collage 
-static add_file = function(
+static add_file = function() {
 ```
 
 ### add_file_strip
@@ -211,7 +211,7 @@ static add_file_strip = function(_name, _filename, _frame_count = 1, _fps = 0,
 ///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite to the collage from a surface
-static add_surface = function(
+static add_surface = function() {
 ```
 
 ### add_surface_part
@@ -223,7 +223,7 @@ static add_surface = function(
 ///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite to the collage from a part of a surface
-static add_surface_part = function(
+static add_surface_part = function() {
 ```
 
 ### add_surface_strip
@@ -235,7 +235,7 @@ static add_surface_part = function(
 ///			_remove_back = false, 
 ///			_smooth = false, _separate_texture = false)
 /// @desc	Add a new single frame sprite to the collage from a surface
-static add_surface_strip = function(
+static add_surface_strip = function() {
 ```
 
 ## Texture Information Methods
