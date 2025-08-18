@@ -5,17 +5,15 @@ As mentioned in [[raptor's object model]], it covers a very powerful feature, I 
 Let's find out, what this means.\
 `_raptorBase` delivers only a handful of variable definitions:
 
-![image](https://github.com/user-attachments/assets/1dfe4abd-93b9-4784-abc9-162a61a6c8d0)
+<img width="640" height="172" alt="image" src="https://github.com/user-attachments/assets/3853ae83-723e-45df-a8ff-8b268d9b11ab" />
 
-## log_create_destroy
-This boolean is by default disabled and I created it, to allow log output for specific object types, mostly in highly-active and dynamic scenarios, so you can write create- and destroy- events to the log, to track, whether all created objects are correctly destroyed.
-
-It is not meant to log _everything_. Just turn it on for specific object types, that you want to watch closer, and turn it off again, when you are confident, that's there's no leak going on.
-
-## is_enabled (click-through)
+## `is_touchable` and `is_enabled` (click-through)
 You may be familiar with the concept of _enabled/disabled controls_ from web- or desktop-development. Those controls are normally greyed out, when disabled, and don't react on clicks.
 
-`raptor` takes this concept one step further, you can enable/disable _any object_, that is a child of `_raptorBase`!
+These two variables are similar. 
+* `is_enabled` is the "master switch". If you turn this off, the object will not receive any mouse events or clicks. In case you own the raptor-pro edition and you disable a control object, like a Button, it will be rendered through a gray scale shader as soon as it is disabled.
+* `is_touchable` has no impact on the rendering of an object. As long as it `is_enabled`, it will still receive mouse events (enter/leave/click/etc..) but _it can never be the topmost item in the scene_. `is_touchable` influences what raptor considers the "top item" (the one closest to the viewer) at any specific coordinate. This is useful for instance in any drag&drop scenario, where such an item can not be the target of a drop, like a Healthbar, the Mouse Cursor or any invisible control you might have on screen. Raptor will just never return "true" on the question "is this the topmost item at position x/y" if it is not _touchable_.
+
 There is a group of `#macros` available in raptor, which let you react on this (and many other) flags, to decide, whether a mouse-event or any other event shall be processed or not.
 
 Read more about those macros in [[Utility-and-Helper-#macros]].
@@ -31,7 +29,7 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 # The function `is_topmost(...)` in _raptorBase
 This function in `_raptorBase` is another good reason, to use it as base for your objects.
 
-By invoking `is_topmost(x,y)`, you can check any position, whether the object is _closest to the user_ (has the smallest `depth`), but it does not simply use any of the `*_meeting` functions alone, it _also checks the `is_enabled` state_ of all objects at that position and it checks, whether there's a popup open, the layer is visible at all and other things.
+By invoking `is_topmost(x,y)`, you can check any position, whether the object is _closest to the user_ (has the smallest `depth`), but it does not simply use any of the `*_meeting` functions alone, it _also checks the `is_enabled` and `is_touchable` state_ of all objects at that position and it checks, whether there's a popup open, the layer is visible at all and other things.
 
 > [!TIP]
 > Long story short: This function checks, whether the object is the _**topmost clickable, reachable, visible and enabled object**_ at this position!
