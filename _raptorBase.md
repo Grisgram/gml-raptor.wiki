@@ -26,7 +26,10 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 > To ensure, the callback is launched, when you change the `is_enabled` value, **do NOT simply change the bool value in code**, instead invoke the method `set_enabled(...)` on the object!
 > This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
 
-# The `is_topmost(...)` Function in _raptorBase
+## skin_flavor
+The [[UI Subsystem]] and the [[Skin|UI Skins]]/[[Theme|UI Themes]] system of raptor pro allow you styling of _all objects_ in raptor. UI, Bullets, Heroes, everything can be skinned and together with the [[RichJson|Raptor RichJson Format]] system, this is one of the most powerful abilities in this framework,
+
+## The `is_topmost(...)` Function in _raptorBase
 This function in `_raptorBase` is another good reason, to use it as base for your objects.
 
 By invoking `is_topmost(x,y)`, you can check any position, whether the object is _closest to the user_ (has the smallest `depth`), but it does not simply use any of the `*_meeting` functions alone, it _also checks the `is_enabled` and `is_touchable` state_ of all objects at that position and it checks, whether there's a popup open, the layer is visible at all and other things.
