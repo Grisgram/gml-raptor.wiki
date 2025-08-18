@@ -11,14 +11,12 @@ Let's find out, what this means.\
 You may be familiar with the concept of _enabled/disabled controls_ from web- or desktop-development. Those controls are normally greyed out, when disabled, and don't react on clicks.
 
 These two variables are similar. 
-* `is_enabled` is the "master switch". If you turn this off, the object will not receive any mouse events or clicks. In case you own the raptor-pro edition and you disable a control object, like a Button, it will be rendered through a gray scale shader as soon as it is disabled.
+* `is_enabled` is the "master switch". If you turn this off, the object will not receive any mouse events or clicks. In case you own the raptor-pro edition and you disable a control object, like a Button, it will be rendered through a [[GrayScaleShader]] as soon as it is disabled.
 * `is_touchable` has no impact on the rendering of an object. As long as it `is_enabled`, it will still receive mouse events (enter/leave/click/etc..) but _it can never be the topmost item in the scene_. `is_touchable` influences what raptor considers the "top item" (the one closest to the viewer) at any specific coordinate. This is useful for instance in any drag&drop scenario, where such an item can not be the target of a drop, like a Healthbar, the Mouse Cursor or any invisible control you might have on screen. Raptor will just never return "true" on the question "is this the topmost item at position x/y" if it is not _touchable_.
 
-There is a group of `#macros` available in raptor, which let you react on this (and many other) flags, to decide, whether a mouse-event or any other event shall be processed or not.
+There is a group of `#macros` available in raptor, which let you react on these (and many other) flags, to decide, whether a mouse-event or any other event shall be processed or not.
 
 Read more about those macros in [[Utility-and-Helper-#macros]].
-
-The [[UI Subsystem]] builds upon this feature and enriches it with a [[GrayScaleShader]] for disabled controls.
 
 ## on_enabled_changed
 Set this to any function to receive a callback, when the `is_enabled` state of an object changes.
