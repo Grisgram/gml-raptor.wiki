@@ -7,14 +7,18 @@ This object is also used by the `ParticleManager` when you _create_ or _clone_ a
 The object offers a range of variables to set at design time in the room editor or at runtime.<br/>
 When you _create_ or _clone_ an emitter, the methods of the `ParticleManager` take care about the details here.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/221fb216-6694-4af4-b0b5-6fb1d2993e35)
+<img width="622" height="417" alt="image" src="https://github.com/user-attachments/assets/64de68d4-0fe4-4a86-9060-8ff57172f262" />
 
 |Variable|Type|Description|
 |---|---|---|
+|`draw_on_gui`|bool|Activate this to launch particles on the gui layer instead of the room space|
+|`emitter_mode`|enum|Choose the render mode:<br/>- `emitter_render.global` (default) renders through the `PARTSYS` macro and the particle layers you set in the [[RoomController]]<br/>- `emitter_render.local` is used when attached to an instance to render the particles at the depth of the instance and not on a static layer. This feature is very useful for isometric or 2,5D games. See also `follow_depth` and `depth_offset` below|
 |`partsys_index`|integer|If you read the documentation to this point, you very likely already know, that this is either `undefined` if you have only one layer to render particles, or that this is the index for the `PARTSYS` macro and the index you set in the _Particle Editor_ when you created your particle effect|
 |`follow_instance`|object instance|Set this pointer to any instance in your room, to make the emitter follow that instance|
 |`follow_offset`|Coord2|Set the offset (x and y) the emitter shall keep to the instance it follows|
 |`scale_with_instance`|bool|More often than not your instances might change their size/scaling during their lifetime. Set this to true to have the emitter also scale with the instance in the scene|
+|`follow_depth`|bool|Set to true to have this emitter align its depth with the attached parent|
+|`depth_offset`|integer|Add a modifier to the depth-binding to control whether your particles shall be rendered like 1 depth above or below the parent. You may set any offset though, not just 0-1|
 |`emitter_name`|string|The unique name of the emitter|
 |`stream_on_create`|bool|True, if this emitter shall start streaming particles immediately when created. Default = false|
 |`stream_start_delay`|real|The number of frames to wait, before actually streaming|
