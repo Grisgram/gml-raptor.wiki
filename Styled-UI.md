@@ -58,7 +58,7 @@ In short terms, every `set_*` function in ControlTree can be used as a property 
 **Available commands in a standard `ControlTree`**
 |Command|Arguments|Description|
 |---|---|---|
-|`margin`|left_or_all,<br/>top = undefined,<br/>right = undefined,<br/>bottom = undefined|Define the margin (outer distance) between controls. If you supply only one argument, it is applied to all four directions.|
+|`margin`|left_or_all,<br/>top=undefined,<br/>right=undefined,<br/>bottom=undefined|Define the margin (outer distance) between controls. If you supply only one argument, it is applied to all four directions.|
 |`margin_left`|margin|Set the left margin.|
 |`margin_top`|margin|Set the top margin.|
 |`margin_right`|margin|Set the right margin.|
