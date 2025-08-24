@@ -203,69 +203,121 @@ static set_reorder_docks = function(_reorder) {
 /// @description Binds this tree to its Container's object instance. 
 ///              Normally, you do never invoke this function, 
 ///              it is done by the container container control, when it creates its own tree.
+static bind_to = function(_control) {
 ```
 
 ### get_root_control
 ```js
 /// @function get_root_control()
 /// @description Gets the container control of the root tree of this hierarchy
+static get_root_control = function() {
 ```
 
 ### get_root_tree
 ```js
 /// @function get_root_tree()
 /// @description Gets the root ControlTree of this hierarchy
+static get_root_tree = function() {
 ```
 
 ### is_root_tree
 ```js
 /// @function is_root_tree()
 /// @description True, if this instance of ControlTree is the root tree, otherwise false
+static is_root_tree = function() {
+```
+
+### get_parent
+```js
+/// @func	get_parent() 
+/// @desc	Get the parent tree of this tree (or self, if this is the root)
+static get_parent = function() {
+```
+
+### get_instance
+```js
+/// @func	get_instance()
+/// @desc	Returns the last added instance of the control tree or a named
+///		instance, if you specify a name or undefined, if not found.
+static get_instance = function(_name = undefined) {
+```
+
+### get_control
+```js
+/// @func	get_control() 
+/// @desc	Gets the control that holds this control_tree.
+///		In contrast to get_instance(...), which returns any named
+///		instance or the last instance ADDED to this tree, this
+///		function returns the owner of the tree 
+///		(which is always a _baseContainerControl)
+static get_control = function() {
+```
+
+### set_visible
+```js
+/// @func	set_visible(_visible)
+/// @desc	Sets the visible state for this and all children
+static set_visible = function(_visible) {
+```
+
+### set_enabled
+```js
+/// @func	set_enabled(_enabled)
+/// @desc	Sets the enabled state for this and all children
+static set_enabled = function(_enabled) {
 ```
 
 ### set_name
 ```js
 /// @function set_name(_name)
 /// @description Give a child control a name to retrieve it later through get_element(_name)
+static set_name = function(_name) {
 ```
 
 ### select_element
 ```js
-/// @function select_element(_control_or_name)
+/// @function 	 select_element(_control_or_name)
 /// @description Searches through the tree for the specified control
 ///		 and sets it as the active element, if found.
 ///		 "Active element" means, all ".set_*" function will apply to it
 ///		 NOTE: This function throws an exception if the control is not in the tree!
+static select_element = function(_control_or_name) {
 ```
 
 ### get_element
 ```js
-/// @function get_element(_name)
+/// @function	 get_element(_name)
 /// @description Retrieve a child control by its name. Returns the instance or undefined
+static get_element = function(_name) {
 ```
 
-### step_out
+### build
 ```js
-/// @function step_out()
-/// @description Think of this like a closing bracket in code. Outdents current flow by 1 level
+/// @func	 build()
+/// @description Performs layout building of this container.
+///		 Must be the final call for each container.
+static build = function() {
 ```
 
 ### on_window_opened
 ```js
 /// @function on_window_opened(_callback)
 /// @description Callback to invoke when the root container gets rendered the first time
+static on_window_opened = function(_callback) {
 ```
 
 ### on_window_closed
 ```js
 /// @function on_window_closed(_callback)
 /// @description Callback to invoke when the root container gets destroyed
+static on_window_closed = function(_callback) {
 ```
 
 ### on_shown
 ```js
 /// @function on_shown(_callback)
 /// @description Invoked once after the first draw of the tree
+static on_shown = function(_callback) {
 ```
 
 ### UI_ROOT
