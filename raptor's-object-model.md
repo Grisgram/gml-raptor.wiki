@@ -31,4 +31,4 @@ Together with the new [[ControlTree]] in `raptor3`, they form a powerful base fo
 In addition, [[RACE (The Random Content Engine)]] will spice your game up with an easy-to-use way to randomize the content in your game.
 
 ## Object Hierarchy
-![raptor-objects](https://github.com/user-attachments/assets/e44a8efb-472b-479d-9df5-5762f372218e)
+<img width="854" height="937" alt="raptor-objects drawio" src="https://github.com/user-attachments/assets/40e20655-8808-489e-af02-42963efb8ecf" />
