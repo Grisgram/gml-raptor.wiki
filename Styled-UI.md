@@ -69,6 +69,7 @@ function styled_ui_create_room(_style_array) {
 /// @desc	Submit a style_array to any styleable control (i.e. any _baseContainerControl).
 ///			You can create panels or windows or any other container.
 ///			instance_create(...) is called for you and the created control will be returned.
+function styled_ui_create(_container_or_tree, _layer_or_depth, _init_struct, _style_array) {
 ```
 
 ## Style-Struct Functions
