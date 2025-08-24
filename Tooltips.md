@@ -4,9 +4,7 @@
 ---
 
 ## Controls With Tooltip
-This is another major child object, directly derived from _baseControl, and all controls are also a child of this.
-The `Label`, `TextButton`, `ImageButton` and the `InputBox` can show a tooltip when the mouse hovers over them.<br/>
-They extend the variables by these entries:
+Every raptor object, that is a child of `_raptorTooltipBase` (so are all UI-controls), can show a tooltip.
 
 ![image](https://github.com/Grisgram/gml-raptor/assets/19487451/d178829f-09d2-4f91-bfa2-2bce969b10b1)
 
