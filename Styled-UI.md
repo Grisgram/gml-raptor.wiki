@@ -58,29 +58,29 @@ In short terms, every `set_*` function in ControlTree can be used as a property 
 **Available commands in a standard `ControlTree`**
 |Command|Arguments|Description|
 |---|---|---|
-|`margin`|`(left_or_all, top = undefined, right = undefined, bottom = undefined)`|Define the margin (outer distance) between controls. If you supply only one argument, it is applied to all four directions.|
-|`margin_left`|`(margin)`|Set the left margin.|
-|`margin_top`|`(margin)`|Set the top margin.|
-|`margin_right`|`(margin)`|Set the right margin.|
-|`margin_bottom`|`(margin)`|Set the bottom margin.|
-|`padding`|`(left_or_all, top = undefined, right = undefined, bottom = undefined)`|Define the padding (inner distance) between a control and the border of its render area. If you supply only one argument, it is applied to all four directions.|
-|`padding_left`|`(padding)`|Set the left padding.|
-|`padding_top`|`(padding)`|Set the top padding.|
-|`padding_right`|`(padding)`|Set the right padding.|
-|`padding_bottom`|`(padding)`|Set the bottom padding.|
-|`position`|`(xpos, ypos, relative = false)`|Set a fixed position.<br/>**NOTE:** Padding and Margin are ignored when using static coordinates!|
-|`position_from_align`|`(valign, halign, xoffset = 0, yoffset = 0)`|Sets the position, a control _would have if aligned as specified_ as static coordinates.<br/>**NOTE:** Padding and Margin are ignored when using static coordinates!|
-|`spread`|`(spreadx = -1, spready = -1)`|Both arguments range from `0..1` meaning percent of the total width/height. If you set spreadx to 0.5 this means "50% of the width of my container".|
-|`dock`|`(dock)`|Apply docking to the control. Docking on a side means (let's take "left" as an example): "Take the full _height_ of my container and set my x-position to zero." So it's positioned on the left edge of the container and takes the full height.<br/>`dock.fill` uses the entire remaining space of a container in all four directions.|
-|`reorder_docks`|`(reorder)`||
-|`align`|`(valign = fa_top, halign = fa_left, xoffset = 0, yoffset = 0)`|Align the control in its container in the same way you would align text in a Button or Label. `fa_top/fa_middle/fa_bottom` are used for vertical alignment and `fa_left/fa_center/fa_right` for horizontal alignment.|
-|`anchor`|`(anchor)`|Perform anchoring on a control in its container. An anchor means, the distance from the edge of the container to the control will stay constant. So if the container changes its size, the control will change its size too, but will keep the distance to edge constant.<br/>**NOTE:** This is a bit-flag. You may use binary `or` operator to set multiple anchors, like `anchor.top or anchor.bottom`|
-|`name`|`(name)`|Set the name of the control. It can be accessed later on through the ControlTree by calling `get_element(name)`.|
-|`visible`|`(visible)`|Set the `visible` flag.<br/>**NOTE:** This will set `visible` recursively on all child controls too!|
-|`enabled`|`(enabled)`|Set the `enabled` flag.<br/>**NOTE:** This will set `enabled` recursively on all child controls too!|
+|`margin`|left_or_all,<br/>top = undefined,<br/>right = undefined,<br/>bottom = undefined|Define the margin (outer distance) between controls. If you supply only one argument, it is applied to all four directions.|
+|`margin_left`|margin|Set the left margin.|
+|`margin_top`|margin|Set the top margin.|
+|`margin_right`|margin|Set the right margin.|
+|`margin_bottom`|margin|Set the bottom margin.|
+|`padding`|left_or_all,<br/>top = undefined,<br/>right = undefined,<br/>bottom = undefined|Define the padding (inner distance) between a control and the border of its render area. If you supply only one argument, it is applied to all four directions.|
+|`padding_left`|padding|Set the left padding.|
+|`padding_top`|padding|Set the top padding.|
+|`padding_right`|padding|Set the right padding.|
+|`padding_bottom`|padding|Set the bottom padding.|
+|`position`|xpos,<br/>ypos,<br/>relative = false|Set a fixed position.<br/>**NOTE:** Padding and Margin are ignored when using static coordinates!|
+|`position_from_align`|valign,<br/>halign,<br/>xoffset = 0,<br/>yoffset = 0|Sets the position, a control _would have if aligned as specified_ as static coordinates.<br/>**NOTE:** Padding and Margin are ignored when using static coordinates!|
+|`spread`|spreadx = -1,<br/>spready = -1|Both arguments range from `0..1` meaning percent of the total width/height. If you set spreadx to 0.5 this means "50% of the width of my container".|
+|`dock`|dock|Apply docking to the control. Docking on a side means (let's take "left" as an example): "Take the full _height_ of my container and set my x-position to zero." So it's positioned on the left edge of the container and takes the full height.<br/>`dock.fill` uses the entire remaining space of a container in all four directions.|
+|`reorder_docks`|reorder||
+|`align`|valign = fa_top,<br/>halign = fa_left,<br/>xoffset = 0,<br/>yoffset = 0|Align the control in its container in the same way you would align text in a Button or Label. `fa_top/fa_middle/fa_bottom` are used for vertical alignment and `fa_left/fa_center/fa_right` for horizontal alignment.|
+|`anchor`|anchor|Perform anchoring on a control in its container. An anchor means, the distance from the edge of the container to the control will stay constant. So if the container changes its size, the control will change its size too, but will keep the distance to edge constant.<br/>**NOTE:** This is a bit-flag. You may use binary `or` operator to set multiple anchors, like `anchor.top or anchor.bottom`|
+|`name`|name|Set the name of the control. It can be accessed later on through the ControlTree by calling `get_element(name)`.|
+|`visible`|visible|Set the `visible` flag.<br/>**NOTE:** This will set `visible` recursively on all child controls too!|
+|`enabled`|enabled|Set the `enabled` flag.<br/>**NOTE:** This will set `enabled` recursively on all child controls too!|
 
 **Additional Commands available in a `ScrollPanelControlTree`**
 |Command|Arguments|Description|
 |---|---|---|
-|`content_object`|`(object_type, init_struct = undefined, custom_draw_method = undefined)`|Define the content object of a ScrollPanel. The `custom_draw_method` may be a string (the name of the function), if the control shall use something else than `draw_self` to draw its contents. This function must exist in the control and is invoked when the `gpu_scissor` is active to draw parts of the content.|
-|`content_autofill`|`(autofill, inner_padding)`|By default, `autofill` is true for content objects. This flag means, that the ScrollPanel will resize the content object to take up all the available visible space of the panel, if its size is smaller than the panel size.|
+|`content_object`|object_type,<br/>init_struct = undefined,<br/>custom_draw_method = undefined|Define the content object of a ScrollPanel. The `custom_draw_method` may be a string (the name of the function), if the control shall use something else than `draw_self` to draw its contents. This function must exist in the control and is invoked when the `gpu_scissor` is active to draw parts of the content.|
+|`content_autofill`|autofill,<br/>inner_padding|By default, `autofill` is true for content objects. This flag means, that the ScrollPanel will resize the content object to take up all the available visible space of the panel, if its size is smaller than the panel size.|
