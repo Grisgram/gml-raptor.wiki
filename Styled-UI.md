@@ -57,7 +57,7 @@ With this feature, you can create UIs without any knowledge about the [[ControlT
 ## Style-Struct Functions
 In short terms, every `set_*` function in ControlTree can be used as a property in the style-struct. You do not have to write "set_". When you write `dock: dock.fill`, raptor translates this into a call to `set_dock(dock.fill)`.
 
-These are the available commands in a style-struct:
+**Available commands in a standard `ControlTree`**
 |Command|Arguments|Description|
 |---|---|---|
 |`margin`|`(left_or_all, top = undefined, right = undefined, bottom = undefined)`|Define the margin (outer distance) between controls. If you supply only one argument, it is applied to all four directions.|
@@ -78,7 +78,11 @@ These are the available commands in a style-struct:
 |`align`|`(valign = fa_top, halign = fa_left, xoffset = 0, yoffset = 0)`|Align the control in its container in the same way you would align text in a Button or Label. `fa_top/fa_middle/fa_bottom` are used for vertical alignment and `fa_left/fa_center/fa_right` for horizontal alignment.|
 |`anchor`|`(anchor)`|Perform anchoring on a control in its container. An anchor means, the distance from the edge of the container to the control will stay constant. So if the container changes its size, the control will change its size too, but will keep the distance to edge constant.<br/>**NOTE:** This is a bit-flag. You may use binary `or` operator to set multiple anchors, like `anchor.top or anchor.bottom`|
 |`name`|`(name)`|Set the name of the control. It can be accessed later on through the ControlTree by calling `get_element(name)`.|
-|`visible`|`(visible)`|Set the `visible` flag|
-|`enabled`|`(enabled)`|Set the `enabled` flag|
-|`touchable`|`(touchable)`|Set the `touchable` flag|
+|`visible`|`(visible)`|Set the `visible` flag.<br/>**NOTE:** This will set `visible` recursively on all child controls too!|
+|`enabled`|`(enabled)`|Set the `enabled` flag.<br/>**NOTE:** This will set `enabled` recursively on all child controls too!|
 
+**Additional Commands available in a `ScrollPanelControlTree`**
+|Command|Arguments|Description|
+|---|---|---|
+|`content_object`|`(object_type, init_struct = undefined, custom_draw_method = undefined)`|Define the content object of a ScrollPanel. The `custom_draw_method` may be a string (the name of the function), if the control shall use something else than `draw_self` to draw its contents. This function must exist in the control and is invoked when the `gpu_scissor` is active to draw parts of the content.|
+|`content_autofill`|`(autofill, inner_padding)`|By default, `autofill` is true for content objects. This flag means, that the ScrollPanel will resize the content object to take up all the available visible space of the panel, if its size is smaller than the panel size.|
