@@ -95,6 +95,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 /// @param {string} title	title bar text
 /// @param {string} text	text to show
 /// @param {func}   ok_callback	Optional. Callback when OK is clicked
+/// @param {string} flavor	The skin flavor to apply
 /// @returns {struct}		The MessageBox struct
 ```
 
@@ -106,31 +107,36 @@ The second way to use the MessageBox functions is through the premade wrappers f
 /// @param {string} text	    text to show
 /// @param {func}   ok_callback	    Optional. Callback when OK is clicked
 /// @param {func}   cancel_callback Optional. Callback when Cancel is clicked
+/// @param {string} flavor	    The skin flavor to apply
 /// @returns {struct}		    The MessageBox struct
 ```
 
 ## msg\_show\_yes\_no
 ```JS
-/// @function		msg_show_yes_no(title, text, yes_callback = undefined, no_callback = undefined, flavor = "")
+/// @function		msg_show_yes_no(title, text, 
+///                        yes_callback = undefined, no_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with Yes and No buttons
 /// @param {string} title	 title bar text
 /// @param {string} text	 text to show
 /// @param {func}   yes_callback Optional. Callback when Yes is clicked
 /// @param {func}   no_callback	 Optional. Callback when No is clicked
+/// @param {string} flavor	 The skin flavor to apply
 /// @returns {struct}		 The MessageBox struct
 ```
 
 ## msg\_show\_yes\_no\_cancel
 ```JS
 /// @function		msg_show_yes_no_cancel(title, text, 
-///                        yes_callback = undefined, no_callback = undefined, cancel_callback = undefined, flavor = "")
+///                        yes_callback = undefined, no_callback = undefined, 
+///                        cancel_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with Yes, No and Cancel buttons
-/// @param {string} title	    title bar text
-/// @param {string} text	    text to show
-/// @param {func}   yes_callback    Optional. Callback when Yes is clicked
-/// @param {func}   no_callback	    Optional. Callback when No is clicked
-/// @param {func}   cancel_callback Optional. Callback when Cancel is clicked
-/// @returns {struct}		 The MessageBox struct
+/// @param {string} title	    	title bar text
+/// @param {string} text	    	text to show
+/// @param {func}   yes_callback    	Optional. Callback when Yes is clicked
+/// @param {func}   no_callback	    	Optional. Callback when No is clicked
+/// @param {func}   cancel_callback 	Optional. Callback when Cancel is clicked
+/// @param {string} flavor		The skin flavor to apply
+/// @returns {struct}		 	The MessageBox struct
 ```
 
 ## msg\_show\_retry\_ignore
@@ -138,11 +144,12 @@ The second way to use the MessageBox functions is through the premade wrappers f
 /// @function		msg_show_retry_ignore(title, text, 
 ///                         retry_callback = undefined, ignore_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with Retry and Ignore buttons
-/// @param {string} title	    title bar text
-/// @param {string} text	    text to show
-/// @param {func}   retry_callback  Optional. Callback when Retry is clicked
-/// @param {func}   ignore_callback Optional. Callback when Ignore is clicked
-/// @returns {struct}		 The MessageBox struct
+/// @param {string} title	    	title bar text
+/// @param {string} text	    	text to show
+/// @param {func}   retry_callback  	Optional. Callback when Retry is clicked
+/// @param {func}   ignore_callback 	Optional. Callback when Ignore is clicked
+/// @param {string} flavor		The skin flavor to apply
+/// @returns {struct}		 	The MessageBox struct
 ```
 
 ## msg\_show\_save\_cancel
@@ -150,9 +157,10 @@ The second way to use the MessageBox functions is through the premade wrappers f
 /// @function		msg_show_save_cancel(title, text, 
 ///                         save_callback = undefined, cancel_callback= undefined, flavor = "")
 /// @description	Show a MessageBox with Save and Cancel buttons
-/// @param {string} title	    title bar text
-/// @param {string} text	    text to show
-/// @param {func}   save_callback   Optional. Callback when Save is clicked
-/// @param {func}   cancel_callback Optional. Callback when Cancel is clicked
-/// @returns {struct}		 The MessageBox struct
+/// @param {string} title	    	title bar text
+/// @param {string} text	    	text to show
+/// @param {func}   save_callback   	Optional. Callback when Save is clicked
+/// @param {func}   cancel_callback 	Optional. Callback when Cancel is clicked
+/// @param {string} flavor		The skin flavor to apply
+/// @returns {struct}		 	The MessageBox struct
 ```
