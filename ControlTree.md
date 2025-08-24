@@ -2,11 +2,6 @@
 [[Base Controls]] - [[Containers]] - [[Tooltips]] - [[Clickables]] - [[Checkables]] - [[ListBox]] - [[InputBox]] - [[Mouse Cursor]] - ✔`ControlTree`
 
 ---
-> [!IMPORTANT]
-> Before reading to deep into the theory of the control tree, I _strongly recommend_, that you watch this 2-minute video from the release preview, which will show you the effects of anchoring, docking, spreading, alignment and UI design. Those two minutes will answer many questions, that might arise, when reading through this page!
-
-<p align="center"><br/><a href="http://www.youtube.com/watch?v=yXcrEtzk1jM"><img src="http://img.youtube.com/vi/yXcrEtzk1jM/0.jpg" style="display:block; margin:auto; width:438px"/></a></p>
-
 ## ControlTree
 This class has been added with `Release 3.0` and is the new recommended way to create your UI since then.
 
@@ -14,37 +9,40 @@ It will be created by [[Containers]] in the `variable definitions` and contains 
 
 Before we go deeper in the details, let's take a look at a simple code sample, that is used to create the layout for the [[MessageBox Functions]] in `raptor` (I adapted the code a bit to fit better on the documentation page here).
 ```js
-control_tree
-.add_control(Panel, { startup_height: /*...some calculation */ })
-	.set_margin(MESSAGEBOX_INNER_MARGIN, 0, MESSAGEBOX_INNER_MARGIN, MESSAGEBOX_INNER_MARGIN)
-	.set_dock(dock.bottom)
-	.add_control(Panel, { startup_height: ACTIVE_MESSAGE_BOX.__get_max_button_height() })
-		.set_name("panButtons")
-		.set_align(fa_middle, fa_center)
-		.step_out()
-	.step_out()
+add_control(Panel, {
+    min_height: ACTIVE_MESSAGE_BOX.__get_max_button_height() + MESSAGEBOX_INNER_MARGIN
+  })
+  .set_margin(MESSAGEBOX_INNER_MARGIN, 0, MESSAGEBOX_INNER_MARGIN, MESSAGEBOX_INNER_MARGIN)
+  .set_dock(dock.bottom)
+  .add_control(Panel, {
+      min_height: ACTIVE_MESSAGE_BOX.__get_max_button_height()
+    })
+    .set_name("panButtons")
+    .set_align(fa_middle, fa_center)
+  .build()
+.build()
 .add_control(Panel)
-	.set_dock(dock.fill)
-	.set_name("panContent")
-	.set_padding_all(MESSAGEBOX_INNER_MARGIN)
-	.add_control(MESSAGEBOX_TEXT_LABEL, { 
-			text: ACTIVE_MESSAGE_BOX.text,
-			font_to_use: MESSAGEBOX_FONT,
-			scribble_text_align: "[fa_top][fa_center]"
-		})
-		.set_dock(dock.fill)
-		.set_name("lblText")
-		.step_out()
-	.step_out()
-;
+  .set_dock(dock.fill)
+  .set_name("panContent")
+  .set_margin(16, 0, 16, 0)
+  .add_control(MESSAGEBOX_TEXT_LABEL, { 
+      skin_flavor: control.skin_flavor,
+      text: ACTIVE_MESSAGE_BOX.text,
+      font_to_use: MESSAGEBOX_FONT,
+      scribble_text_align: "[fa_middle][fa_center]"
+    })
+    .set_dock(dock.fill)
+    .set_name("lblText")
+.build();
 ```
 Let us analyze, what you see here:
 * All functions are chain-able,
   * So you simply build your UI as a series of `.add_control` calls,
   * And each of them is followed by a series of `.set_*` setter functions for the details of the control.
 * You can also see, that _initializer structs_ (`{ startup_height: ... }`) are supported
+* (Not in this example) [[Styled UI]] style-structs are also supported
 * There are Panels added, and in the Panels there is a Label and other things, so this structure is _recursive_ and can be nested freely.
-* To tell the control_tree, at which level something is added, you need also a `.step_out()` function. This works like closing brackets `}` in code, telling the tree, that the next command is one level outdent.
+* To tell the control_tree, at which level something is added, you need also a `.build()` function. This works like closing brackets `}` in code, telling the tree, that the current container is finished.
 * A closer look at the first added panel lets you see, that there are no Buttons added at the moment, but the inner panel has a `name` ("panButtons")
   * You can refer a control at any time at runtime in the tree by getting it through its name.
   * For the MessageBox, the Buttons get added, when the `.show()` method is invoked, as this is the moment, where the MessageBox knows, that there won't be any more buttons added, so it can do its final calculations and add the buttons.
@@ -56,39 +54,36 @@ Those two properties always affect the `Container`, never a `Control`.
 |---|---|
 |![image](https://github.com/Grisgram/gml-raptor/assets/19487451/96baa305-80d3-4784-bfda-aca8f97c205f)|The white rectangle represents the `Container`.<br/>The `Margin` is the outer space, the distance to neighbor controls this container shall keep,<br/>and the `Padding` is the inner space, how much distance to the border of the container a control shall keep|
 
-### set_margin and set_margin_all
-Set the margin for each side, or all at once with the `_all` function.
+### set_margin
+Set the margin for each side.
 ```js
-/// @function set_margin(_margin_left, _margin_top, _margin_right, _margin_bottom)
-/// @function set_margin_all(_margin)
+static set_margin = function(_left_or_all, _top = undefined, _right = undefined, _bottom = undefined) {
+static set_margin_left		= function(_margin) {
+static set_margin_top		= function(_margin) {
+static set_margin_right		= function(_margin) {
+static set_margin_bottom	= function(_margin) {
 ```
 
-### set_padding and set_padding_all
-Set the padding for each side, or all at once with the `_all` function.
+### set_padding
+Set the padding for each side.
 ```js
-/// @function set_padding(_padding_left, _padding_top, _padding_right, _padding_bottom)
-/// @function set_padding_all(_padding)
+static set_padding = function(_left_or_all, _top = undefined, _right = undefined, _bottom = undefined) {
+static set_padding_left		= function(_padding) {
+static set_padding_top		= function(_padding) {
+static set_padding_right	= function(_padding) {
+static set_padding_bottom	= function(_padding) {
 ```
 
-## The add_control / add_sprite functions
+## The add_control function
 
 ```js
-/// @function add_control(_objtype, _init_struct = undefined)
+/// @func	add_control(_objtype, _init_struct = undefined, _style_struct = undefined)
+static add_control = function(_objtype, _init_struct = undefined, _style_struct = undefined) {
 ```
-You simply tell the tree the object type and an optional initialization struct, and the control will be added.
+You simply tell the tree the object type and an optional initialization/style struct, and the control will be added.
 
-```js
-/// @function add_sprite(_sprite_asset, _init_struct = undefined)
-/// @description Adds a sprite to the tree. Internally this is wrappend
-///		 in a ControlTreeSprite object, which is a _baseControl,
-///		 so you can use the _init_struct freely to assign all
-///		 variables, you'd like to change, from image_angle, scale,
-///		 blend_color, plus everything a _baseControl has in stock!
-///		 In addition, you can align, anchor, dock it as you would 
-///		 with any other control.
-```
 > [!NOTE]
-> These functions also _immediately_ invoke `create_instance` and the object will exist from the moment, you call `add_control` or `add_sprite`!
+> These function also _immediately_ invokes `create_instance` and the object will exist from the moment, you call `add_control`!
 
 After adding a control, you tell the tree, what it shall do with it, how it shall be placed in the client area of the container, by invoking the `set_*` functions.
 
@@ -96,6 +91,7 @@ After adding a control, you tell the tree, what it shall do with it, how it shal
 Sometimes you will need to remove controls from the tree, if the layout shall change dynamically.
 ```js
 /// @function remove_control(_control_or_name)
+static remove_control = function(_control_or_name) {
 ```
 You will need to supply the _object instance_ to this function, or its name set through `set_name`, to remove it. So make sure, all dynamic controls, that are subject to be removed, have a `name` set, so you can access them later on.
 
@@ -104,12 +100,16 @@ These functions apply to the `Controls` and will define, where on the layout the
 
 ### Alignment
 ```js
-/// @function set_align(_valign = fa_top, _halign = fa_left, _xoffset = 0, _yoffset = 0)
-/// @function remove_align()
+/// @func	set_align(_valign = fa_top, _halign = fa_left, _xoffset = 0, _yoffset = 0)
+static set_align = function(_valign = fa_top, _halign = fa_left, _xoffset = 0, _yoffset = 0) {
+```
+```js
+/// @func	remove_align()
+static remove_align = function() {
 ```
 You align a control vertically and horizontally, by using the constants, GameMaker offers:
-* fa_top, fa_middle, fa_bottom for vertical alignment and
-* fa_left, fa_center, fa_right for horizontal alignment
+* `fa_top`, `fa_middle`, `fa_bottom` for vertical alignment and
+* `fa_left`, `fa_center`, `fa_right` for horizontal alignment
 * They work the same as the `halign/valign` functions you know from GameMaker
 
 In addition, you may apply an offset in both dimensions, if the control shall not be _exact_ at the aligned position, but a little off. This can make sense for instance, if you want to negotiate a padding set on the container, when this one control shall be touching the border, shall be a bit outside. There are several scenarios imaginable, where this makes sense.
@@ -119,6 +119,7 @@ In addition, you may apply an offset in both dimensions, if the control shall no
 ### Anchoring
 ```js
 /// @function set_anchor(_anchor)
+static set_anchor = function(_anchor) {
 
 /// The _anchor is an enum:
 enum anchor {
@@ -144,9 +145,13 @@ As an example, if you want to anchor a control to the left and to the right, you
 /// @description Sets an absolute position in the client area of the parent control,
 ///              unless you set _relative to true, then the values are just added to the
 ///		 currently set xpos and ypos
-
-/// @function set_position_from_align(_valign, _halign, _xoffset = 0, _yoffset = 0)
+static set_position = function(_xpos, _ypos, _relative = false) {
 ```
+```js
+/// @function set_position_from_align(_valign, _halign, _xoffset = 0, _yoffset = 0)
+static set_position_from_align = function(_valign, _halign, _xoffset = 0, _yoffset = 0) {
+```
+
 You have two functions available to do a coordinate based positioning.
 * `set_position` will simply render the control at the specified coordinates. It will not move or resize or react in any way, when the container changes size. The `_relative` argument allows you to just "increase/decrease" the current position by the specified values. This is handy, if you combine positioning with other functions, like alignment or anchoring and can be seen as another way to supply an _offset_.
 * `set_position_from_align` is kind of a cheat-function. It will _simulate_ the supplied alignment, but will not activate it on the control, instead it just measures the final position and sets it as xpos/ypos on the control. This is useful, when you have a static (non-sizeable) window and, for instance, want a control, like the minimap or a quest tracker, to be "in the top right corner of the screen", no matter, what resolution the game currently has.
@@ -154,6 +159,7 @@ You have two functions available to do a coordinate based positioning.
 ### Spreading
 ```js
 /// @function set_spread(_spreadx = -1, _spready = -1)
+static set_spread = function(_spreadx = -1, _spready = -1) {
 ```
 Spreading is something in-between of anchoring and docking. You define the _spread_ of a control as a normalized percentage (ranging from 0..1), which tells the tree "how many percent of the width or height of the container" this control shall occupy.
 
@@ -163,6 +169,7 @@ A value of `0.1` means `10%`, `0.5` means `50%` and `1.0` means `100%` of the wi
 ### Docking
 ```js
 /// @function set_dock(_dock)
+static set_dock = function(_dock) {
 
 /// dock is also an enum value, but not a bit field
 enum dock {
@@ -185,7 +192,9 @@ The right and bottom docks have a bit a different default behavior due to the wa
 ///		 When you design a form, you think "left-to-right" and "top-to-bottom",
 ///		 so you likely want to have the second bottom added to appear BENEATH the first bottom!
 ///		 If you do not want that, just turn reorder off.
+static set_reorder_docks = function(_reorder) {
 ```
+
 ## Other Functions
 
 ### bind_to
