@@ -22,13 +22,13 @@ Experiment with the tool, get used to it, and when you have your particle set up
 ## 2. Import to `raptor`
 I will not do a complete documentation of the editor here, but I will write a short guide, on how to export to `raptor`.
 
-![image](https://github.com/Grisgram/gml-raptor/assets/19487451/dcec9f01-0959-4568-9382-62732eb28aa5)
+<img width="395" height="369" alt="image" src="https://github.com/user-attachments/assets/a364a9fd-3828-4458-afd1-344d64302de1" />
 
-On the `Export` tab, choose `GML Raptor` from the dropdown box, where you will see three options:
+On the `Information` tab, choose `GML Raptor` from the "Particle Type" dropdown box, and you will see these options:
 |Option|Type|Description|
 |--|--|--|
-|`Emitter`|string|The name of the emitter in your GML code.<br/>I normally prefix them with `em`, something like `emExplosion_Big`|
 |`Particle`|string|The name of the particle type in your GML code.<br/>I normally name them equal to their emitter, but prefixed with `pt`. So, for the `emExplosion_Big`, I'd name the particles `ptExplosion_Big`|
+|`Emitter`|string|The name of the emitter in your GML code.<br/>I normally prefix them with `em`, something like `emExplosion_Big`|
 |`PARTSYS_Index`|int|This very important value needs a bit more explanation, read on below<br/>in the _RoomController Setup_|
 
 ## 3. Setup in the `RoomController`
