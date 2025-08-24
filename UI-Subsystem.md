@@ -76,9 +76,10 @@ UI_ROOT
 .build();
 ```
 
-### 3. Use RichJson and the `style-array` feature
+### 4. Use RichJson and the `style-array` feature
 The style-array feature is the most sophisticated way to create your UI. You can do this in a json struct or directly in code by creating an array for the control hierarchy, as shown here (again: It doesn't matter how you build this array. Dynamically in your game, through rich json or by simply coding the array).
 
+Again, the code shown here produces the exact same result for the UI of the _Unit Test Room_ as the examples above:
 ```js
 [
   [ Panel, { min_height: 144 }, { dock: dock.top, padding: 12 } ,
