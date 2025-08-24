@@ -8,12 +8,11 @@ A style-array looks like this:
 [
   [ Panel, { min_height: 144 }, { dock: dock.top, padding: 12 } ,
       [ Label, struct_join(label_struct, { text: "[scale,1.5][ci_accent]UTE - raptor Unit Test Engine", }), { position: [48,32]} ],
-      [ Label, struct_join(label_struct, { text: "[scale,1.5]Discovered Test Suites", }), { position: [48,84], name: "middel"} ],
+      [ Label, struct_join(label_struct, { text: "[scale,1.5]Discovered Test Suites", }), { position: [48,84]} ],
       [ Label, struct_join(label_struct, { text: "[scale,1.5]Detailled Test Results", }), { position: [968, 84]} ],
   ],
 
   [ ScrollPanel, struct_join(scrpanel_struct, { min_width:1000, }), { 
-      name:        "der_rechte",
       dock:        dock.right,
       content_autofill:  [true, 4],
       content_object:    [UnitTestResultsViewer, { detail_mode: true, }]
@@ -21,7 +20,6 @@ A style-array looks like this:
   ],
 
   [ ScrollPanel, scrpanel_struct, { 
-      name:        "new_style",
       dock:        dock.fill,
       content_autofill:  [true, 4],
       content_object:    [UnitTestResultsViewer, { detail_mode: false, }]
