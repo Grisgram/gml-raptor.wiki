@@ -24,9 +24,9 @@ There are two ways, how you can create a `MessageBox`:
 
 ### Option 1 - The MessageBox constructor
 ```js
-/// @func	MessageBox(window_object, popup_group_name, message_title, message_text)
+/// @func	MessageBox(window_object, popup_group_name, message_title, message_text, flavor = "")
 /// @desc	Create a new messagebox window with a specified window object
-function MessageBox(window_object, popup_group_name, message_title, message_text) constructor {
+function MessageBox(window_object, popup_group_name, message_title, message_text, flavor = "") constructor {
 ```
 ```js
 // Create a MessageBox of type MESSAGEBOX_WINDOW on a popup layer group, with the specified title and text
@@ -90,7 +90,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 
 ## msg\_show\_ok
 ```JS
-/// @function		msg_show_ok(title, text, ok_callback = undefined)
+/// @function		msg_show_ok(title, text, ok_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with only an OK button
 /// @param {string} title	title bar text
 /// @param {string} text	text to show
@@ -100,7 +100,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 
 ## msg\_show\_ok\_cancel
 ```JS
-/// @function		msg_show_ok_cancel(title, text, ok_callback = undefined, cancel_callback = undefined)
+/// @function		msg_show_ok_cancel(title, text, ok_callback = undefined, cancel_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with OK and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
@@ -111,7 +111,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 
 ## msg\_show\_yes\_no
 ```JS
-/// @function		msg_show_yes_no(title, text, yes_callback = undefined, no_callback = undefined)
+/// @function		msg_show_yes_no(title, text, yes_callback = undefined, no_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with Yes and No buttons
 /// @param {string} title	 title bar text
 /// @param {string} text	 text to show
@@ -123,7 +123,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 ## msg\_show\_yes\_no\_cancel
 ```JS
 /// @function		msg_show_yes_no_cancel(title, text, 
-///                        yes_callback = undefined, no_callback = undefined, cancel_callback = undefined)
+///                        yes_callback = undefined, no_callback = undefined, cancel_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with Yes, No and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
@@ -136,7 +136,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 ## msg\_show\_retry\_ignore
 ```JS
 /// @function		msg_show_retry_ignore(title, text, 
-///                         retry_callback = undefined, ignore_callback = undefined)
+///                         retry_callback = undefined, ignore_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with Retry and Ignore buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
@@ -148,7 +148,7 @@ The second way to use the MessageBox functions is through the premade wrappers f
 ## msg\_show\_save\_cancel
 ```JS
 /// @function		msg_show_save_cancel(title, text, 
-///                         save_callback = undefined, cancel_callback= undefined)
+///                         save_callback = undefined, cancel_callback= undefined, flavor = "")
 /// @description	Show a MessageBox with Save and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
