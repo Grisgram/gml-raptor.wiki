@@ -32,7 +32,7 @@ A style-array looks like this:
 
 Let's go through this, step by step.
 * It must be an array (and not a struct) because the order matters and structs can not guarantee to have a constant order of items.
-* You always create _one single array_ which contains several sub-arrays. Speaking of json or GML, you always create `[ ...content... ]`.
+* You always create _one single array_ which contains several sub-arrays. Speaking of json or GML, you always create<br/>`[ ...content... ]`.
 * Each of the sub-arrays follows this structure:
    * `[ type_to_create, <init_struct>, <style_struct> ]` for any non-container item (like the `Label` objects above) _or_
    * `[ type_to_create, <init_struct>, <style_struct>, [ next-level-subarray], ... ]` for containers (like the `Panel` above, which contains the Labels)
