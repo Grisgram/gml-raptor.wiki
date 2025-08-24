@@ -13,14 +13,14 @@ A style-array looks like this:
   ],
 
   [ ScrollPanel, struct_join(scrpanel_struct, { min_width:1000, }), { 
-      dock:        dock.right,
+      dock:              dock.right,
       content_autofill:  [true, 4],
       content_object:    [UnitTestResultsViewer, { detail_mode: true, }]
     }
   ],
 
   [ ScrollPanel, scrpanel_struct, { 
-      dock:        dock.fill,
+      dock:              dock.fill,
       content_autofill:  [true, 4],
       content_object:    [UnitTestResultsViewer, { detail_mode: false, }]
     }
