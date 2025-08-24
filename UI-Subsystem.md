@@ -1,33 +1,118 @@
-With `Release 3.0` of raptor, a complete rewrite of the UI took place.
-All controls, windows and MessageBoxes have been rewritten and now offer functionality that you know from Windows Development (if you ever did that...)
+## Basic Information About UI in Raptor
+* All controls are implemented to auto-resolve strings through the [[LG Localization]] subsystem and format text through [Scribble](https://github.com/JujuAdams/Scribble).
+* All controls can be `docked`, `aligned`, `anchored` or `positioned freely` in their _container_.
+* Available containers are `the desktop/game ui layer` (accessible through the `UI_ROOT` macro), the `Window` control or the invisible `Panel` control.
 
-## Control layers
-First thing to know is, that there are _two layers of controls_ available in `raptor`.<br/>
-There are the _base controls_, which reside in `UI\controls` folder of raptor and are all prefixed with "Raptor" in their name (like `RaptorLabel`, `RaptorTextButton`,...).<br/>
-⛔ **You should _not modify these controls_!**
+## 4 Ways to create your UI
+### 1. Draw them in the Room
+The most simple and visual way is to draw your UI directly on a specific layer in the Room Editor. However, this approach has several major disadvantages:
+  * You lose all ability of a dynamic interface as it's drawn on static coordinates. Screen Resolution changes might become a nightmare.
+  * You can not put controls in containers and build a control hierarchy.
+  * You can not "dock" or "align" controls to their neighbors.
+  * You can not "center" or "spread to 66% of screen size" anything, you have to tinker and calculate it all by hand.
+  * Many controls change/adapt their sprites at runtime (through the skin for instance), therefore the "preview" you see in the Room Editor will never match what is actually displayed during the running game. This quite eliminates all the "visual" advantages you might see at first glance, when dragging things in the Room Editor.
+  * on_click callbacks need to be public functions when set directly in the variable definitions of the room editor. Again: No dynamics here.
+  * ...this list could be continued for quite a while...
 
-The second layer, are "your" controls, which are located in the `_gml_raptor_ui_` folder in the root of your project.<br/>
-✅ **These controls are here, to be adapted to your own needs.**
+### 2. Use the ControlTree object (classic)
+Coding your UI through the [[ControlTree]] gives you flexibility with callbacks, enables docking, aligning and all other layouting features of the raptor UI subsystem and makes changes easy to implement.
 
-They are all "empty" child object of the `Raptor*` internal controls. 
-Change variables, sprites, behavior, add code, do whatever you need to do with these controls.
+Building your UI with the ControlTree is a matter of using the builder pattern in a simple and intuitive way. This example here shows the entire UI of the _Unit Test Room_ that comes with Raptor Pro:
+```js
+UI_ROOT
+  .clear_children()
+  .add_control(Panel, { min_height: 144 })
+    .set_dock(dock.top)
+    .set_padding_all(12)
+    .add_control(Label, struct_join(label_struct, {  text: "[scale,1.5][ci_accent]UTE - raptor Unit Test Engine", }))
+    .set_position(48, 32)
+    .add_control(Label, struct_join(label_struct, {  text: "[scale,1.5]Discovered Test Suites", }))
+    .set_position(48, 84)
+    .add_control(Label, struct_join(label_struct, {  text: "[scale,1.5]Detailled Test Results", }))
+    .set_position(900, 84)
+  .build()
+  .add_control(ScrollPanel, struct_join(scrpanel_struct, { min_width:1000, }))
+    .set_content_autofill(true, 4)
+    .set_content_object(UnitTestResultsViewer, { detail_mode: true, })
+    .set_dock(dock.right)
+  .build()
+  .add_control(ScrollPanel, scrpanel_struct)
+    .set_content_autofill(true, 4)
+    .set_content_object(UnitTestResultsViewer, { detail_mode: false, })
+    .set_dock(dock.fill)
+  .build()
+.build();
+```
+It can be "read like a book", with intuitive function names, a clear hierarchy and when you do your indendation cleanly, you can cleary see, what's going on.
 
-Why are there two layers?<br/>
-With 3.0, raptor was split into several smaller packages. The `raptor core` contains everything raptor, as it always has been. _In addition to that_, there are now some smaller packages available, that are safe from being changed through a raptor update. So far, when you tinkered with the internal controls of raptor, you were always at risk, when updating, that I might have changed something in the controls and maybe your work gets overwritten.<br/>With the new system, you are safe. You can update raptor any time, but your controls will not be affected.
+### 3. Use the ControlTree object (styled)
+As you can see in the example above, while the structure is clear, there's quite a lot function calls to write. This is not a performance problem, as the UI is built only once during the _RoomStart_ event.
 
-## Ways to create your UI
-With that being said, let's take a look at what is contained in the `raptor UI subsystem`:
-* All controls are implemented to auto-resolve strings through the [[LG Localization]] subsystem and format text through [Scribble](https://github.com/JujuAdams/Scribble)
-* All controls can be `docked`, `aligned`, `anchored` or `positioned freely` in their _container_
-* Available containers are `the desktop/game ui layer`, the `Window` control or the invisible `Panel` control
-* You add controls in one of these ways:
-  * Create your hierarchy/layout through the [[ControlTree]] in code (this is the _new recommended way since 3.0_)
-  * Add them to the "desktop" of your game by adding controls to the `UI_ROOT` panel, which is available globally in every room (Each room has its own `UI_ROOT`), declared in the [[RoomController]]
-  * Place them freely in the _Room Editor_, as you always did
-  * _Future Feature:_ Use the UI Designer tool (working on it, not yet released)
+There is a second way to write your interface, with the so-called `style_struct`. If you're closer to web development, you might be used to such structs (or xml-attributes) like "padding_left: 25" and things like that. If you prefer this way of communication with the ControlTree, then maybe the approach shown here is more for you:
 
-## Theming
-Also, new with release 3.0, there's _theming_ and _skins_ implemented in raptor. Basically, this is a set of predefined colors you want to use throughout your game's ui. All controls are set up to use the app theme through defined constants. Activate your _initial Skin and Theme_ in the `Game_Configuration`. They can be changed later on-the-fly during the running game.
+The key element here is also the `.add_control` method of the ControlTree. It offers a third argument, the `style_struct`. In this struct you can write all properties supported by the ControlTree without having to write the function calls.
+
+The same control tree for the _Unit Test Room_ using the style-struct would look like this (the code below delivers the same layout as the example above):
+```js
+UI_ROOT
+  .clear_children()
+  .add_control(Panel, { min_height: 144 }, { dock: dock.top, padding: 12 })
+    .add_control(Label, struct_join(label_struct, { text: "[scale,1.5][ci_accent]UTE - raptor Unit Test Engine", }), { position: [48,32]})
+    .add_control(Label, struct_join(label_struct, { text: "[scale,1.5]Discovered Test Suites", }), { position: [48,84]})
+    .add_control(Label, struct_join(label_struct, { text: "[scale,1.5]Detailled Test Results", }), { position: [968, 84]})
+  .build()
+  .add_control(ScrollPanel, struct_join(scrpanel_struct, { min_width:1000, }), { 
+      dock:              dock.right,
+      content_autofill:  [true, 4],
+      content_object:    [UnitTestResultsViewer, { detail_mode: true, }]
+    })
+  .build()
+  .add_control(ScrollPanel, scrpanel_struct, { 
+      dock:              dock.fill,
+      content_autofill:  [true, 4],
+      content_object:    [UnitTestResultsViewer, { detail_mode: false, }]
+    })
+  .build()
+.build();
+```
+
+### 3. Use RichJson and the `style-array` feature
+The style-array feature is the most sophisticated way to create your UI. You can do this in a json struct or directly in code by creating an array for the control hierarchy, as shown here (again: It doesn't matter how you build this array. Dynamically in your game, through rich json or by simply coding the array).
+
+```js
+[
+  [ Panel, { min_height: 144 }, { dock: dock.top, padding: 12 } ,
+      [ Label, struct_join(label_struct, { text: "[scale,1.5][ci_accent]UTE - raptor Unit Test Engine", }), { position: [48,32]} ],
+      [ Label, struct_join(label_struct, { text: "[scale,1.5]Discovered Test Suites", }), { position: [48,84], name: "middel"} ],
+      [ Label, struct_join(label_struct, { text: "[scale,1.5]Detailled Test Results", }), { position: [968, 84]} ],
+  ],
+
+  [ ScrollPanel, struct_join(scrpanel_struct, { min_width:1000, }), { 
+      name:        "der_rechte",
+      dock:        dock.right,
+      content_autofill:  [true, 4],
+      content_object:    [UnitTestResultsViewer, { detail_mode: true, }]
+    }
+  ],
+
+  [ ScrollPanel, scrpanel_struct, { 
+      name:        "new_style",
+      dock:        dock.fill,
+      content_autofill:  [true, 4],
+      content_object:    [UnitTestResultsViewer, { detail_mode: false, }]
+    }
+  ]
+]
+```
+
+With such an array at hand, you just send it to one of the two available global functions for [[Styled UI]]:
+* `styled_ui_create_room(_style_array)` for creating the room UI. Use this to apply the array to the `UI_ROOT` of the room.
+* `styled_ui_create(_container_or_tree, _layer_or_depth, _init_struct, _style_array)` to apply the array to _any control tree_. This function can even create a new instance for you. As an example, you could create your window layout as a style-array and send it to this function, which will not only render the layout, it will even create the window instance for you and apply the layout in that window.
+
+Read more details about this feature on the [[Styled UI]] page.
+
+## Skins and Themes
+Also, there's _theming_ and _skins_ implemented in raptor. Basically, this is a set of predefined colors you want to use throughout your game's ui. All controls are set up to use the app theme through defined constants. Activate your _initial Skin and Theme_ in the `Game_Configuration`. They can be changed later on-the-fly during the running game.
 
 [[UI Themes]] and [[UI Skins]] tell you everything, you need to know about this feature.
 Skins and Themes are also capable of being dynamically loaded at runtime and fully support the [[Raptor RichJson Format]].
