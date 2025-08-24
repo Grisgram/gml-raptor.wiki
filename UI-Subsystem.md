@@ -120,7 +120,7 @@ Skins and Themes are also capable of being dynamically loaded at runtime and ful
 
 ## Available controls
 The controls are built object-oriented (as far as GML allows this) and follow this hierarchy:
-<img width="855" height="454" alt="raptor-objects-ui drawio" src="https://github.com/user-attachments/assets/3ae4454b-ac20-4fdc-a870-e7db9ce2c1ce" />
+<img width="855" height="454" alt="raptor-objects-ui drawio" src="https://github.com/user-attachments/assets/fa3b7ed3-9875-4c14-ab66-d487298ab6e9" />
 
 |Control|Description|
 |---|---|
