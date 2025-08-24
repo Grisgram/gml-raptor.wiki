@@ -74,7 +74,7 @@ datafiles/
 * For every other room, simply create a folder with the room name and raptor will load and initialize all particles in there when you enter the room with that name
 
 ## 4b. The `setup_particle_types` Function
-Another way (the _old way_, prior to Particle Editor 2.0) is to use the generated particles is through the script named `Particle_Configuration`. It is located in the `_GAME_SETUP_` section of the project template. It contains only one single function:
+Another way (the _old way_, prior to Particle Editor 2.0) to use the generated particles is through the `setup_particle_types` Function. It is also contained in the `Particle_Configuration` script.
 ```js
 function setup_particle_types() {
 	
