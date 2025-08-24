@@ -50,8 +50,31 @@ And this second, special case, when you have more than one layer for particles, 
 
 ---
 
-## 4. The `Game_ParticleTypes` script
-In the `_GAME_SETUP_` section of the project template you will find a script named `Game_ParticleTypes`. It contains only one single function:
+## 4a. Load the json Files directly
+Since the _Particle Editor 2.0_ has been released, raptor contains a loading system which will load the particles automatically for the current room from the _Included Files_ of your project. All you have to do is to place the particle files there.
+
+The `Particle_Configuration` script in the `_GAME_SETUP_` folder of the project contains the configuration constants about the paths, where to put the files.
+
+Here is a short example:
+```
+datafiles/
+    particles/
+        global/
+            darksmoke.particle
+        rmMain/
+            menu_sparks.particle
+            sand_storm.particle
+        rmSettings/
+            checkbox_anim.particle
+...and so on...
+```
+
+* You create a root folder in the datafiles that will hold all your games' particles
+* In this folder, create a folder `global` and put all particle files in there, that shall be available _in every room of the game_.
+* For every other room, simply create a folder with the room name and raptor will load and initialize all particles in there when you enter the room with that name
+
+## 4b. The `Game_ParticleTypes` script
+One way to use the generated particles is through the script named `Particle_Configuration`. It is located in the `_GAME_SETUP_` section of the project template. It contains only one single function:
 ```js
 function setup_particle_types() {
 	
