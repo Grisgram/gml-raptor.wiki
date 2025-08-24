@@ -52,6 +52,25 @@ When reaching the end of the top-level array, `.build()` is invoked on the maste
 
 With this feature, you can create UIs without any knowledge about the [[ControlTree]] itself, aside of knowing the functions, that are supported for the `style_struct`.
 
+## Public Functions That Use The style-array
+Raptor offers two public functions, that will render this style-array for you:
+```js
+/// @func	styled_ui_create_room(_style_array)
+/// @desc	Submit a style_array to the UI_ROOT for the
+///		main ui of the current room.
+///		UI_ROOT.clear_children() is invoked, before the
+///		array gets applied.
+///		This function always returns the UI_ROOT for chainability.
+function styled_ui_create_room(_style_array) {
+```
+
+```js
+/// @func	styled_ui_create(_container_or_tree, _layer_or_depth, _init_struct, _style_array)
+/// @desc	Submit a style_array to any styleable control (i.e. any _baseContainerControl).
+///			You can create panels or windows or any other container.
+///			instance_create(...) is called for you and the created control will be returned.
+```
+
 ## Style-Struct Functions
 In short terms, every `set_*` function in ControlTree can be used as a property in the style-struct. You do not have to write "set_". When you write `dock: dock.fill`, raptor translates this into a call to `set_dock(dock.fill)`.
 
