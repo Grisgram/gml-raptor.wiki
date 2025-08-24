@@ -101,7 +101,8 @@ The second way to use the MessageBox functions is through the premade wrappers f
 
 ## msg\_show\_ok\_cancel
 ```JS
-/// @function		msg_show_ok_cancel(title, text, ok_callback = undefined, cancel_callback = undefined, flavor = "")
+/// @function		msg_show_ok_cancel(title, text, 
+///                        ok_callback = undefined, cancel_callback = undefined, flavor = "")
 /// @description	Show a MessageBox with OK and Cancel buttons
 /// @param {string} title	    title bar text
 /// @param {string} text	    text to show
