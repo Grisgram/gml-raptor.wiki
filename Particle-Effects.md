@@ -46,6 +46,7 @@ And this second, special case, when you have more than one layer for particles, 
 
 > [!NOTE] 
 > The _layer type_ of all layers that shall render particles must be `Instance Layer`!
+> If you do not want to render your particles on static layers, the render mode `emitter_render.local` might be, what you are looking for. Read more about this in [[The ParticleEmitter Object]].
 
 ---
 
