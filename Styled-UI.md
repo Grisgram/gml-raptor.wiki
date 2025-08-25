@@ -76,6 +76,10 @@ function styled_ui_create(_container_or_tree, _layer_or_depth, _init_struct, _st
 ## Style-Struct Functions
 In short terms, every `set_*` function in ControlTree can be used as a property in the style-struct. You do not have to write "set_". When you write `dock: dock.fill`, raptor translates this into a call to `set_dock(dock.fill)`.
 
+> [!NOTE]
+> In addition to the calls in the table below, you may add any of the _Variable Definitions_, the control has. Examples are `text`, `font_to_use`, `text_color`, etc. Just look in the inspector of the variables for any of the controls to find out, what you can style here.<br/>
+> To be exact, even if you write a variable here, that does not exist yet, it will be created in the instance! If you write `my_cool_variable: true` in the style struct, your instance will have this as a member variable.
+
 **Available commands in a standard `ControlTree`**
 |Command|Arguments|Description|
 |---|---|---|
