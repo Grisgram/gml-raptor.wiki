@@ -77,15 +77,15 @@ static set_padding_bottom	= function(_padding) {
 ## The add_control function
 
 ```js
-/// @func	add_control(_objtype, _init_struct = undefined, _style_struct = undefined)
-static add_control = function(_objtype, _init_struct = undefined, _style_struct = undefined) {
+/// @func	add_control(_objtype, _style_struct = undefined)
+static add_control = function(_objtype, _style_struct = undefined) {
 ```
-You simply tell the tree the object type and an optional initialization/style struct, and the control will be added.
+You simply tell the tree the object type and an optional style struct, and the control will be added.
 
 > [!NOTE]
 > These function also _immediately_ invokes `create_instance` and the object will exist from the moment, you call `add_control`!
 
-After adding a control, you tell the tree, what it shall do with it, how it shall be placed in the client area of the container, by invoking the `set_*` functions.
+After adding a control, you tell the tree, what it shall do with it, how it shall be placed in the client area of the container, by invoking the `set_*` functions (if you did not specify already that in the style struct).
 
 ## The remove_control function
 Sometimes you will need to remove controls from the tree, if the layout shall change dynamically.
