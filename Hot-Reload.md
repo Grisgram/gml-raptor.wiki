@@ -4,7 +4,7 @@ With the implementation of the [Scriptor Scripting Language](https://github.com/
 
 This means, many things that can go wrong in your game will be placed _outside of the GameMaker project_, in json files and scriptor scripts.
 
-With classic coding you are forced to restart your game, edit bugs, start again, reach the critical point, try again, and restart until it is fixed. With Raptor you can simply reload your game logic while the game is running, if you want you can restart the room and try again without having to quit the game!
+With classic coding you are forced to restart your game, edit bugs, start again, reach the critical point, try again, and restart until it is fixed. With Raptor you can simply reload your game logic while the game is running. If you want you can restart the room and try again without having to quit the game!
 
 ## The RaptorHotReloadManager Class
 There is always one instance of this class active while the game runs in `CONFIGURATION_DEV` (i.e. the "Default" configuration or any config derived from it). In `Beta` and `Release` modes, hot reloading is disabled, as all external assets are encrypted and can't be modified.
