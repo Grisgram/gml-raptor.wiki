@@ -59,14 +59,16 @@ This script gets executed in the `on_execute` function of the module and copies 
 Here (a bit shortened to fit better on the page) the execute method, how this script is run:
 ```js
 shell_run_wait($"call \"{game_save_id}{__SCRIPTOR_HOT_RELOAD_SCRIPT_NAME}\"",
-    function(_data) { 
+    function(_data) { // <-- this is the finished_callback when the script is done.
         SCRIPTOR_SCRIPTS = {};
         SCRIPTOR_BROKER.clear();
 
         // this function reads and recompiles all scripts
         scriptor_read_script_tree_async(
-	    function(_data, _modname) { 
+            function(_data, _modname) { 
                 // Tell the manager to close the progress window
-		RAPTOR_HOT_RELOAD_MANAGER.hotreload_finished(_modname);
-	);
+                RAPTOR_HOT_RELOAD_MANAGER.hotreload_finished(_modname);
+        );
+    }
+);
 ```
