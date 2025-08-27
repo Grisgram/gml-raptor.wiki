@@ -55,3 +55,18 @@ file_write_text_file(__SCRIPTOR_HOT_RELOAD_SCRIPT_NAME, string_join("\r\n",
 ```
 
 This script gets executed in the `on_execute` function of the module and copies all script files to the VM. [[Shell Execute]] offers a callback when the copying is done, and in this callback the module just tells scriptor to compile all scripts. Et voilà! Everything is updated!
+
+Here (a bit shortened to fit better on the page) the execute method, how this script is run:
+```js
+shell_run_wait($"call \"{game_save_id}{__SCRIPTOR_HOT_RELOAD_SCRIPT_NAME}\"",
+    function(_data) { 
+        SCRIPTOR_SCRIPTS = {};
+        SCRIPTOR_BROKER.clear();
+
+        // this function reads and recompiles all scripts
+        scriptor_read_script_tree_async(
+	    function(_data, _modname) { 
+                // Tell the manager to close the progress window
+		RAPTOR_HOT_RELOAD_MANAGER.hotreload_finished(_modname);
+	);
+```
