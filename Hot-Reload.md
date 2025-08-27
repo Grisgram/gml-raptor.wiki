@@ -44,13 +44,13 @@ RAPTOR_HOT_RELOAD_MANAGER.register_module(new RaptorHotReloadModule("your-module
 ### Create Your Copy Script
 Raptor supports you here through its build script `pre_project_step.bat`. This script generates a temporary json file when you compile your game. This json file contains the source code location (the current folder of your yyp project) and is picked up from the `GameStarter` object of raptor. 
 
-There is a constant/macro available in the game, `__RAPTOR_HOT_RELOAD_SOURCE`, which contains exactly this folder. You can use this constant to create a temporary copy script which transfers your files to the VM.
+There is a constant/macro available in the game, `RAPTOR_HOT_RELOAD_SOURCE`, which contains exactly this folder. You can use this constant to create a temporary copy script which transfers your files to the VM.
 
 Less theory, more action! As an example, here is the gml-code from the Scriptor module which copies all scripts to the running VM:
 ```js
 file_write_text_file(__SCRIPTOR_HOT_RELOAD_SCRIPT_NAME, string_join("\r\n",
 	"@ECHO OFF",
-	$"XCOPY {__RAPTOR_HOT_RELOAD_SOURCE}\\datafiles\\{SCRIPTOR_ROOT_FOLDER}\\*.* {working_directory}{SCRIPTOR_ROOT_FOLDER} /E /Y",
+	$"XCOPY {RAPTOR_HOT_RELOAD_SOURCE}\\datafiles\\{SCRIPTOR_ROOT_FOLDER}\\*.* {working_directory}{SCRIPTOR_ROOT_FOLDER} /E /Y",
 ));
 ```
 
