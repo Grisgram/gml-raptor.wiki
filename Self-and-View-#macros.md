@@ -73,7 +73,20 @@ These can be used inside objects (`self` must be an object instance).<br/>
 |`SELF_VIEW_RIGHT_EDGE`|Own right edge in the room|`(x + SELF_RIGHT_EDGE)`|
 |`SELF_VIEW_BOTTOM_EDGE`|Own bottom edge in the room|`(y + SELF_BOTTOM_EDGE)`|
 
-## SELF_UI macros
+## SELF query macros
+| Macro Name | Description | Code |
+|------------|-------------|------|
+|`SELF_DRAW_ON_GUI`|Has the `draw_on_gui` flag active, if it exists|`(self[$ "draw_on_gui"] ?? false)`|
+|`SELF_MOUSE_IS_OVER`|The mouse is currently over this|`(self[$ "mouse_is_over"] ?? false)`|
+|`SELF_IS_ENABLED`|This is enabled|`(self[$ "is_enabled"] ?? true)`|
+|`SELF_IS_TOUCHABLE`|This is touchable|`(self[$ "is_touchable"] ?? true)`|
+|`SELF_IS_INTERACTIVE`|This is touchable _and_ enabled|`(SELF_IS_TOUCHABLE && SELF_IS_ENABLED)`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_IS_CONTROL`|This is any kind of UI control|`(is_child_of(self, _baseControl))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_IS_CONTAINER`|This is any kind of UI container control|`(is_child_of(self, _baseContainerControl))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_IS_WINDOW`|This is a windows|`(is_child_of(self, Window))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_HAS_WINDOW`|This is part of a window|`(is_child_of(invoke_if_exists(self, "get_window"), Window))`|
+
+## ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) SELF_UI macros
 These can be used inside objects (`self` must be an object instance).<br/>
 **NOTE:** These macros behave identically to the `SELF_*` macros above, but they deliver their values from the GUI layer coordinates and also take UI_SCALE into account.
 
