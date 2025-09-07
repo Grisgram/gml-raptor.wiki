@@ -95,10 +95,10 @@ These can be used inside objects (`self` must be an object instance).<br/>
 |`SELF_IS_ENABLED`|This is enabled|`(self[$ "is_enabled"] ?? true)`|
 |`SELF_IS_TOUCHABLE`|This is touchable|`(self[$ "is_touchable"] ?? true)`|
 |`SELF_IS_INTERACTIVE`|This is touchable _and_ enabled|`(SELF_IS_TOUCHABLE && SELF_IS_ENABLED)`|
-|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_IS_CONTROL`|This is any kind of UI control|`(is_child_of(self, _baseControl))`|
-|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_IS_CONTAINER`|This is any kind of UI container control|`(is_child_of(self, _baseContainerControl))`|
-|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_IS_WINDOW`|This is a windows|`(is_child_of(self, Window))`|
-|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_HAS_WINDOW`|This is part of a window|`(is_child_of(invoke_if_exists(self, "get_window"), Window))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)`SELF_IS_CONTROL`|This is any kind of UI control|`(is_child_of(self, _baseControl))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)`SELF_IS_CONTAINER`|This is any kind of UI container control|`(is_child_of(self, _baseContainerControl))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)`SELF_IS_WINDOW`|This is a windows|`(is_child_of(self, Window))`|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)`SELF_HAS_WINDOW`|This is part of a window|`(is_child_of(invoke_if_exists(self, "get_window"), Window))`|
 
 ## Advanced options for the CAM and VIEW macros
 If you looked closely at the code of the macros above, you might have recognized the `CAM_INDEX` and `VIEWPORT_INDEX` macros used in some of them, but those are never declared here.<br/>
