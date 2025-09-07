@@ -35,6 +35,61 @@ Its best used for world maps, mini maps or any other scrolling content, like the
 |`mouse_drag_multiplier`|Sometimes you might want to show some really _huge_ thing as scrollable content. By default, dragging is translated 1:1 from your mouse movement to the drag position (you move the mouse 100 pixels, and so does the content).<br/>However, if your content is really huge, you might want to have this movement a bit faster. This value is the multiplier for the translation from your mouse movement to the drag distance.|
 |`wheel_scroll_lines`|Named identically to the other controls with mouse-support, this values sets "how much" vertical scroll happens, when you use the mouse wheel. The default 3 Lines are roughly like 36 pixels (3 lines á 12px font size, which is the default).|
 
+### ScrollPanel Functions
+```js
+/// @func	set_scroll_position_uv(_xuv, _yuv)
+/// @desc	Set the scroll position in uv coordinates (0..1)
+///			To scroll to "top-left", send 0,0
+///			To scroll to "bottom-right", send 1,1
+///			To center, send 0.5,0.5
+set_scroll_position_uv = function(_xuv, _yuv) {
+```
+
+```js
+/// @func	set_content_autofill(_autofill, _inner_padding)
+/// @desc	Set a value (default is true, if you never call this)
+///			indicating whether the content object shall be resized
+///			via scale_sprite_to(...) to the visible area inside the
+///			scrollpanel.
+///			By default, the content is resized to fit with an optional
+///			_inner_padding. This padding might vanish if the content grows
+///			as it can be scrolled freely. Keep that in mind.
+set_content_autofill = function(_autofill, _inner_padding) {
+```
+
+```js
+/// @func	set_content(_instance, _custom_draw_method = undefined)
+/// @desc	Sets the content instance for this scroll panel.
+///			You may supply a method name in the instance to draw the
+///			instance, if you have some custom draw mechanism.
+///			If you don't specify one, GameMaker's "draw_self()"
+///			method will be used to draw the clipped content.
+///			By default, the "__draw_self()" of raptor's control classes
+///			will be detected and invoked, you don't need to specify a
+///			custom draw, when setting any raptor control as content.
+set_content = function(_instance, _custom_draw_method = undefined) {
+```
+
+```js
+/// @func	set_content_object(_object_type, _init_struct = undefined, _custom_draw_method = undefined)
+/// @desc	Convenience shortcut to set the content through an object type
+///			This method will call "instance_create" on the object type 
+///			for you and supply the init struct.
+set_content_object = function(_object_type, _init_struct = undefined, _custom_draw_method = undefined) {
+```
+
+```js
+/// @func	clear_content()
+/// @desc	Removes the content object
+clear_content = function() {
+```
+
+```js
+/// @func mouse_over_content()
+/// @desc Determines, whether the mouse is currently over the clipping area
+mouse_over_content = function() {
+```
+
 ## The Window Object
 This control allows you to create your game's UI windows, be it the _Settings_, _Statistics_ or any other kind of detail window in a strategy game, whatever you can imagine. Create your layout by adding controls to the [[ControlTree]] of the window.
 
