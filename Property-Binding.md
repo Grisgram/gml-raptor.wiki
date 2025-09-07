@@ -2,7 +2,7 @@ You may know the concept of data-binding, or property-binding, from other enviro
 
 `raptor3` offers `Property Binding` too and takes the concept one step further.
 
-# What is it used for?
+## What is it used for?
 There are many situations, where property binding reduces boilerplate code and keeps things nice and tidy.
 
 ### Example: Bind an object's position
@@ -36,6 +36,28 @@ This is just two of many thinkable scenarios, where you can keep your code simpl
 > You can bind **any** property of your current object to **any** property of a source instance or struct. There's no restriction!<br/>
 > In the example above, a "text" property of a TextBox is bound to a sell_value of an item, and above that the position of one item is mirrored to another one.
 > You can even bind struct-members (or entire structs!) freely.
+
+## Group Bindings
+Especially in cases when you want to "bind two objects together" (like a kind of shield surrounding your player) you will face the situation, that you need to bind multiple properties from object A to object B, like `x, y and image_angle` or something similar.
+
+It can become very tedious to bind multiple properties one-by-one from one object to another despite the fact, that multiple bindings need multiple calls per step and therefore put a higher burden on your framerate.
+
+For these cases the binding system of `raptor` offers _group bindings_. Instead of a single property you may send an array of properties to any of the `bind_*` functions explained further down this page.
+
+Instead of writing
+```js
+binder.bind_pull("x", player_instance, "x");
+binder.bind_pull("y", player_instance, "y");
+binder.bind_pull("image_angle", player_instance, "image_angle");
+```
+
+you may simply write
+```js
+binder.bind_pull([ "x", "y", "image_angle" ], player_instance, []);
+```
+
+> [!TIP]
+> Look closely at the example above. You see that there is no need to repeat the entire array of bound properties. Just provide an empty array `[]` and the function will mirror the first array into the second one for you. Of course, this only works, if the property names of the target instance are the same than those of the source instance. 
 
 ## Pull and Push binding
 In the examples above you have seen, that a method called `bind_pull` was used. It also has a counterpart, `bind_push`.
@@ -168,20 +190,38 @@ static unbind_all = function() {
 ```
 
 ## Converter Functions
-These are small functions, that take one input value (the new value from the _source_ of the binding), and convert it to a target value/format, the _receiving object_ can use or assign.
+These are small functions, that can convert the new value of a property. They get invoked every frame and receive 3 arguments:
+```js
+<converter_function>(_name, _new_value, _source_instance)
+```
 
 Here are two examples of "standard" converters, which are delivered with `raptor`:
 ```js
-#macro STRING_TO_NUMBER_CONVERTER	function(_value) { return real(_value); }
+#macro STRING_TO_NUMBER_CONVERTER	function(_name, _value) { return real(_value); }
 ```
 ```js
-#macro NUMBER_TO_STRING_CONVERTER	function(_value) { return string(_value); }
+#macro NUMBER_TO_STRING_CONVERTER	function(_name, _value) { return string(_value); }
+```
+
+> [!CAUTION]
+> As the converter functions determine, whether a value will change, they are _invoked every frame_. Keep the logic in these function at a minimum.\
+> If the returned value differs from the last known value of a property, the `on_value_changed` callback will be invoked afterwards.
+
+### Example: Bind position with an offset
+Another example for a converter function could be a binding of the position between two objects, where object shall follow another with some offset/distance. It could be achieved like this:
+```js
+binder().bind_push(["x","y"], my_shield, [], function(_name, _value) {
+    // Just for demonstration, we follow the object
+    // with an offset of 100 in x and -50 in y
+    if (_name == "x") return _value + 100 else return _value + 50;
+});
 ```
 
 ## on_value_changed
-This callback can be added to any binding and will receive 3 parameters, but as always is GML, you only need to declare those, you need.
+This callback can be added to any binding and will receive 4 arguments.\
+It gets invoked whener _any_ of the bound properties changes (see _Group Bindings_). That's why the first argument will contain the name of the property that changed its value.
 
 ```js
-on_value_changed(new_value, old_value, source_instance)
+on_value_changed(name, new_value, old_value, source_instance)
 ```
 
