@@ -91,15 +91,11 @@ This callback gets invoked, when `myval` changes.
 Of course, everything comes with a performance cost, but for this feature it is extremely low. I have tested with `1500 bindings` in a scene with roughly `200 active moving objects` and multiple particle emitters active. On my machine (3070RTX), GameMaker still rendered way more than 1000 FPS in 1080p. If you create _many thousands_ of bindings, you might run into performance issues, but I don't think, that's a standard case. There's no problem in binding a couple, or even _some hundreds_ of objects to each other, or to bind values like the _Score_ or _Game Time_ to some UI Element. It just reduces code.<br/>
 Go ahead! Feel free to bind what you want!
 
-# "binder" and "binder()"
-Each child of `_raptorBase` holds a variable called `binder`.<br/>
+# "binder()"
+Each child of `_raptorBase` offers a function called `binder()`.<br/>
 With this, you can bind any value of the current object to any value from a source object (your current object is always the _receiver_ of a bound value, not the _sender_).
 
-> [!TIP]
-> _Object instances_, that are child of _raptorBase_, hold a `binder` variable.<br/>
-> _Struct classes_, like the _StateMachine_ or _Animation_ or any _Bindable()_ child, hold a `binder()` function.
-
-This `binder` is of type `PropertyBinder` and offers these functions:
+This `binder()` is of type `PropertyBinder` and offers these functions:
 
 ### bind_pull
 ```js
