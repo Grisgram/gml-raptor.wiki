@@ -192,7 +192,7 @@ static unbind_all = function() {
 ## Converter Functions
 These are small functions, that can convert the new value of a property. They get invoked every frame and receive 3 arguments:
 ```js
-<converter_function>(_name, _new_value, _source_instance)
+<converter_function>(_name, _value, _source_instance)
 ```
 
 Here are two examples of "standard" converters, which are delivered with `raptor`:
