@@ -87,8 +87,8 @@ These can be used inside objects (`self` must be an object instance).<br/>
 |![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) `SELF_HAS_WINDOW`|This is part of a window|`(is_child_of(invoke_if_exists(self, "get_window"), Window))`|
 
 ## ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) SELF_UI macros
-These can be used inside objects (`self` must be an object instance).<br/>
-**NOTE:** These macros behave identically to the `SELF_*` macros above, but they deliver their values from the GUI layer coordinates and also take UI_SCALE into account.
+**raptor-pro only.** These can be used inside objects (`self` must be an object instance).<br/>
+**NOTE:** These macros behave identically to the `SELF_VIEW_*` macros above, but they deliver their values from the GUI layer coordinates and also take UI_SCALE into account.
 
 | Macro Name | Description | Code |
 |------------|-------------|------|
