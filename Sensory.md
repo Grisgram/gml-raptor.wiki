@@ -12,7 +12,7 @@ sensor = {
     target_types: [StatefulObject],
     on_enter: function(_collision) { ... }
 };
-implement(self, ISensor); // its important to implement the interface after the configuration
+implement(self, ISensor); // it's important to implement the interface after the configuration
 
 radar = {
     radius: 300,
