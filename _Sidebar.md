@@ -49,7 +49,7 @@
     * [[Animation Functions (Class)]]
     * [[Animation Functions (Global)]]
     * [[abort() vs finish()]]
-* Interfaces
+* [[Interfaces]]
     * [[Sensory]]
 * [[Tools, other Objects and Helpers]]
     * [[Audio]]
@@ -73,6 +73,12 @@
 ## ![Image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png) Raptor Pro Modules
 * [[Shaders]]
     * [[GrayScaleShader]]
+* [[RACE (The Random Content Engine)]]
+    * [[Race Flags and the Chance]]
+    * [[Race File Specifications]]
+    * [[Race Functions]]
+    * [[Race Item Filters]]
+    * [[RaceResult]]
 * [[Savegame System]]
     * [[Save and Load your Game]]
     * [[The Saveable Object]]
@@ -84,12 +90,6 @@
     * [[Unrecoverable classes]]
     * [[Savegame data-only mode]]
     * [[Savegame functions]]
-* [[RACE (The Random Content Engine)]]
-    * [[Race Flags and the Chance]]
-    * [[Race File Specifications]]
-    * [[Race Functions]]
-    * [[Race Item Filters]]
-    * [[RaceResult]]
 * [[UI Subsystem]]
     * [[UI Configuration]]
     * [[Styled UI]]
@@ -108,6 +108,8 @@
     * [[InputBox]]
     * [[Mouse Cursor]]
     * [[ControlTree]]
+* [RichJson (JSON extension)](https://github.com/coldrockgames/doc-rich-json/wiki)
+* [Scriptor (script language)](https://github.com/coldrockgames/doc-scriptor/wiki)
 * [[Tools, other Objects and Helpers]]
     * [[File Access (Sync/Async)]]
     * [[Hot Reload]]
