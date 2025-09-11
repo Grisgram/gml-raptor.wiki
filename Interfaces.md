@@ -45,6 +45,20 @@ What happens here?
 * Then the `ctor` function is invoked (if it exists).
 * After executing, `ctor` is removed from the instance.
 
+```mermaid
+flowchart TD
+
+    A["implement(ILoggable)"] --> C["inst = New ILoggable();"]
+    C --> D["struct_join(target, inst);"]
+    D --> E[Add to interfaces list]
+    E --> F{"ctor exists?"}
+    F -- Yes --> G["ctor();"]
+    G --> H["struct_remove(self, ctor);"]
+    H --> I
+    F -- No --> I[end]
+
+```
+
 
 ## Interface Implementation Functions
 As you can see in the jdoc below, interface functions may even have arguments! You can use _any_ constructor in your game as interface to rebind it (or: _implement it_) in any other instance, no matter whether it's a code class or a game object.
@@ -58,6 +72,7 @@ As you can see in the jdoc below, interface functions may even have arguments! Y
 ///		all implemented interfaces, so you can always ask "if (implements(interface))..."
 ///		NOTE: Up to 15 constructor arguments are allowed for "_interface"
 ///		This function will create one instance and copy/rebind all elements to self.
+function implement(_interface) {
 ```
 
 
