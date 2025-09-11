@@ -34,7 +34,7 @@ implement(self, ICollisionRadar);
 - **Enemy AI**: Detect when a player or NPC enters a guard’s detection zone (`on_enter`) and trigger pursuit.  
 - **Stealth Mechanics**: Use `detail_mode` to know exactly how close the player is and raise alerts gradually.  
 - **Power-ups or Collectibles**: Detect when the player comes within range to highlight or attract items.  
-- **Multiplayer/Allies**: Show nearby teammates on a minimap or radar UI.  
+- **Multiplayer/Allies**: Show nearby team mates on a minimap or radar UI.  
 - **Environmental Hazards**: Trigger traps, turrets, or alarms when an object enters a danger zone.  
 
 ## Configuration
@@ -49,7 +49,7 @@ Each sensor is enriched with default properties:
 - **`target_instances`** *(array)*: Specific instances to detect.  
 - **`target_types`** *(array)*: Object types to detect.
 
-And there are a view more for `ICollisionRadar`:
+And there are a few more for `ICollisionRadar`:
 
 - **`exclude_myself`** *(bool)*: Whether the radar should ignore its own instance during detection. Default: `true`.  
 
