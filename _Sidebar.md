@@ -7,6 +7,12 @@
     * [[Project Setup]]
     * [[The Setup Utility]]
     * [[Project Template Overview]]
+
+## Raptor Tools
+* [[Json Compiler]]
+* [[Log Viewer]]
+* [[Particle Editor]]
+
 ## Raptor Free Modules
 * [[raptor's object model]]
     * [[_raptorBase]]
