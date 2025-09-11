@@ -60,10 +60,7 @@ Sensors can define these optional callbacks for custom behavior:
 
 When a sensor or radar detects a collision, it can return detailed information in a structured format if `detail_mode` is enabled. These structs typically include the following fields:
 
-- **`is_collider_first`** *(bool)*  
-  Indicates whether this is the first time the sensor has detected this instance. Useful for triggering `on_enter` only once per collision.
-
-- **`other_sensor` / `other_cradar` / `other_radar`** *(ID)*  
+- **`other_inst`
   The ID of the other instance that was detected by the sensor or radar.
 
 - **`distance_to_other`** *(number)*  
