@@ -7,13 +7,29 @@
 ### How to use:
 
 ```js
-implement(self, IRadar);
+sensor = {
+    radius: 300,
+    target_types: [StatefulObject],
+    on_enter: function(_collision) { ... }
+};
+
+implement(self, ISensor);
 
 radar = {
     radius: 300,
     target_types: [StatefulObject],
     on_enter: function(_collision) { ... }
 };
+
+implement(self, IRadar);
+
+cradar = {
+    radius: 300,
+    target_types: [StatefulObject],
+    on_enter: function(_collision) { ... }
+};
+
+implement(self, ICollisionRadar);
 ```
 
 ### They can be used for:
