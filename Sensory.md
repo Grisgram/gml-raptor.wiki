@@ -1,8 +1,8 @@
 # Interfaces
 
 - `ISensor` for general event-driven collision awareness.  
-- `ICollisionRadar` for precise, mask-based collision needs.  
 - `IRadar` for fast, lightweight proximity checks.
+- `ICollisionRadar` for precise, mask-based collision needs.  
 
 ### How to use:
 
