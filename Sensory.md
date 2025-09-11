@@ -12,15 +12,13 @@ sensor = {
     target_types: [StatefulObject],
     on_enter: function(_collision) { ... }
 };
-
-implement(self, ISensor);
+implement(self, ISensor); // its improtant to implement the interface after the configuration
 
 radar = {
     radius: 300,
     target_types: [StatefulObject],
     on_enter: function(_collision) { ... }
 };
-
 implement(self, IRadar);
 
 cradar = {
@@ -28,7 +26,6 @@ cradar = {
     target_types: [StatefulObject],
     on_enter: function(_collision) { ... }
 };
-
 implement(self, ICollisionRadar);
 ```
 
