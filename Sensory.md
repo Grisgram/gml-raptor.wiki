@@ -1,8 +1,20 @@
-# Sensory
+# Interfaces
 
 - `ISensor` for general event-driven collision awareness.  
 - `ICollisionRadar` for precise, mask-based collision needs.  
-- `IRadar` for fast, lightweight proximity checks.  
+- `IRadar` for fast, lightweight proximity checks.
+
+### How to use:
+
+```js
+implement(self, IRadar);
+
+radar = {
+    radius: 300,
+    target_types: [StatefulObject],
+    on_enter: function(_collision) { ... }
+};
+```
 
 ### They can be used for:
 
@@ -12,7 +24,7 @@
 - **Multiplayer/Allies**: Show nearby teammates on a minimap or radar UI.  
 - **Environmental Hazards**: Trigger traps, turrets, or alarms when an object enters a danger zone.  
 
-### Configuration
+## Configuration
 
 Each sensor is enriched with default properties:
 
@@ -40,9 +52,25 @@ And there are a view more for `ICollisionRadar`:
 
 Sensors can define these optional callbacks for custom behavior:
 
-- **`on_enter(collision)`** → Runs when a new collision is detected.  
-- **`on_step(collision)`** → Runs each update while a collision persists.  
-- **`on_leave(collision)`** → Runs when a collision ends.
+- **`on_enter(_collision)`** → Runs when a new collision is detected.  
+- **`on_step(_collision)`** → Runs each update while a collision persists.  
+- **`on_leave(_collision)`** → Runs when a collision ends.
+
+## Collision Structs
+
+When a sensor or radar detects a collision, it can return detailed information in a structured format if `detail_mode` is enabled. These structs typically include the following fields:
+
+- **`is_collider_first`** *(bool)*  
+  Indicates whether this is the first time the sensor has detected this instance. Useful for triggering `on_enter` only once per collision.
+
+- **`other_sensor` / `other_cradar` / `other_radar`** *(ID)*  
+  The ID of the other instance that was detected by the sensor or radar.
+
+- **`distance_to_other`** *(number)*  
+  The distance between the sensor’s center and the detected instance.
+
+- **`distance_to_border`** *(number)*  
+  The distance from the detected instance to the edge of the sensor or radar radius (calculated as `radius - distance_to_other`).
 
 ## Sensory lifecycle
 ```mermaid
