@@ -49,6 +49,8 @@
     * [[Animation Functions (Class)]]
     * [[Animation Functions (Global)]]
     * [[abort() vs finish()]]
+* Interfaces
+    * [[Sensory]]
 * [[Tools, other Objects and Helpers]]
     * [[Audio]]
     * [[Broadcasting]]
