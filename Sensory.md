@@ -73,7 +73,7 @@ Sensors can define these optional callbacks for custom behavior:
 
 When a sensor or radar detects a collision, it can return detailed information in a structured format if `detail_mode` is enabled. These structs typically include the following fields:
 
-- **`other_inst`
+- **`other_inst`** *(id)* \
   The ID of the other instance that was detected by the sensor or radar.
 
 - **`distance_to_other`** *(number)*  
