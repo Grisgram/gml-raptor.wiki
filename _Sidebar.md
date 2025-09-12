@@ -73,6 +73,7 @@
     * [[ListPool]]
     * [[Little Helpers]]
     * [[ObjectPool]]
+    * [[Scene Locking]]
     * [[Shell Execute]]
     * [[TileScanner]]
 
