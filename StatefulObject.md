@@ -60,6 +60,9 @@ If you placed some broadcasts in a sprite like here...
 ...then, like with keyboard and mouse events, you will receive a `Broadcast state`. It's optional, like the input events, but you _may_ listen to a sprite broadcast in your object, if you want.
 
 > [!TIP]
+> To send multiple broadcasts from one sprite frame, create a _comma seperated list_, like `footstep, crunch`.
+
+> [!TIP]
 > _Sprite broadcasts_ are prefixed with `bc:` from the `StatefulObject`, followed by the string of the broadcast.<br/>
 > In the example above, the state you receive, would be `bc:footstep`
 
