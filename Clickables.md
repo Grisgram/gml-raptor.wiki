@@ -15,6 +15,10 @@ All controls that can be clicked (the Buttons, the [[InputBox]] and all [[Checka
 |`hotkey_left_click`<br/>`hotkey_middle_click`<br/>`hotkey_right_click`|Enter the string representation of a hotkey here, that shall trigger the event.<br/>Examples: `vk_enter`, `vk_escape`, `A`, `F5`. See [GameMaker Keyboard Input](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/Keyboard_Input.htm)|
 |`hotkey_only_when_topmost`|If true, the hotkey only works, if this control is not hidden in any way. See `GUI_EVENTs` at [[Utility and Helper #macros]]|
 
+> [!TIP]
+> In some cases you might want to have a control react to multiple keys, like `Enter or Space` or `W or Up-Arrow`.\
+> You may pipe multiple keys in those properties, like `vk_space|vk_return`. The hotkey will be triggered if _any_ of the mentioned keys is pressed.
+
 ## TextButton and ImageButton
 The two button controls add these variable definitions:
 
