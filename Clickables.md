@@ -17,7 +17,7 @@ All controls that can be clicked (the Buttons, the [[InputBox]] and all [[Checka
 
 > [!TIP]
 > In some cases you might want to have a control react to multiple keys, like `Enter or Space` or `W or Up-Arrow`.\
-> You may pipe multiple keys in those properties, like `vk_space|vk_return`. The hotkey will be triggered if _any_ of the mentioned keys is pressed.
+> You may pipe multiple keys in the hotkey-properties, like `vk_space|vk_return`. The hotkey will be triggered if _any_ of the mentioned keys is pressed.
 
 ## TextButton and ImageButton
 The two button controls add these variable definitions:
