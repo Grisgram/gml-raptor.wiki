@@ -1,9 +1,9 @@
 ## Transaction Data
 
-The Transaction data is a data structs that is going to be returned as result, when the transactions has been executed. It contains the following properties:
+The Transaction data is a data structs that is going to be returned as a result, when the transaction has been executed. It contains the following properties:
 
 - **inventory**: The inventory instance on which the transaction was executed.
-- **owner**: Reference to the owner of the transaction, usually the entity performing the action.
+- **owner**: Reference to the owner of the transaction, usually the owner of the inventory performing the action.
 - **items_before**: Array of item instances before the transaction occurred.
 - **sub_transactions**: Array of any sub-transactions triggered during execution
 - **begin_time_stamp**: Timestamp when the transaction started execution.
