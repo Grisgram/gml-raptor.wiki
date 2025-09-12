@@ -6,8 +6,10 @@ With raptor, a comfortable solution to this problem is at hand:
 
 ## set_scene_locked<br/>set_scene_unlocked
 There's a pair of global function available which lets you lock the entire screen.
+
 - No mouse events
 - No keyboard events
+
 will reach your controls and game objects (as long as they are a child of `_raptorBase`).
 
 ```js
