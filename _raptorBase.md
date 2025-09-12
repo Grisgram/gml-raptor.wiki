@@ -25,7 +25,7 @@ Set this to any function to receive a callback, when the `is_enabled` state of a
 > This function checks, whether the state has changed, and if it has, it invokes the callback, if one is set.
 
 ## skin_flavor
-The [[UI Subsystem]] and the [[Skin|UI Skins]]/[[Theme|UI Themes]] system of raptor pro allow you styling of _all objects_ in raptor. UI, Bullets, Heroes, everything can be skinned and together with the [[RichJson|Raptor RichJson Format]] system, this is one of the most powerful abilities in this framework,
+The [[UI Subsystem]] and the [[Skin|UI Skins]]/[[Theme|UI Themes]] system of raptor pro allow you styling of _all objects_ in raptor. UI, Bullets, Heroes, everything can be skinned and together with the [RichJson](https://github.com/coldrockgames/doc-rich-json/wiki) system, this is one of the most powerful abilities in this framework,
 
 ## The `is_topmost(...)` Function in _raptorBase
 This function in `_raptorBase` is another good reason, to use it as base for your objects.
@@ -37,8 +37,39 @@ By invoking `is_topmost(x,y)`, you can check any position, whether the object is
 > And, as if that would not be enough, this check is performed in the room _and_ the UI layer!
 > So, if you get a `true` return value from this function, you can be sure, it is visible for the user and ready for interaction (from an event point-of-view)
 
+# ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) _raptorTooltipBase
+In raptor-pro, there is another super base object available.
+
+Most objects in raptor-pro derive from the `_raptorTooltipBase` which enriches the `_raptorBase` by tooltip functionality without being a UI control. This means, _every object_ in your game can display a tooltip if you want!
+
+For this, some more variable definitions are added:
+
+<img width="564" height="80" alt="image" src="https://github.com/user-attachments/assets/27bb1098-e90d-4729-91ab-918a4c1c5ec3" />
+
+|Variable|Type|Default|Description|
+|--------|----|-------|-----------|
+|`tooltip_text`|`string`|`""`|The text to be displayed. This is a fully [[LG|LG Localization]] compatible text and will be resolved when the tooltip gets shown|
+|`tooltip_object`|`type`|`Tooltip`|The object to instantiate when displaying a tooltip. This _must be a child_ of the `Tooltip` object|
+|`auto_show_tooltip`|`bool`|`true`|Automatically show the tooltip after `TOOLTIP_DELAY_FRAMES` frames. This value can be changed in the `UI_Configuration` script|
+
+### onTooltipShowing
+There's also a callback defined which you may override in your Create event. It allows you to manipulate the tooltip text right before it gets rendered on screen. 
+
+> [!TIP]
+> Return an empty string `""` or `undefined` from this callback to suppress the display of the tooltip!
+
+```js
+/// @func	onTooltipShowing(_tooltip_text)
+/// @desc	Invoked before the tooltip gets rendered.
+///		Return the text that shall be displayed for the tooltip.
+///		The default is to simply return the provided _tooltip_text.
+///		NOTE: If you return an empty string or undefined here,
+///		no tooltip will be shown.
+onTooltipShowing = function(_tooltip_text) {
+    return _tooltip_text;
+}
+```
+
 ---
 
-I hope, I could give you good reasons, to use this object as the base object for your game.
-
-Now either head back to [[raptor's object model]], if you didn't finish it yet, or read on in the section about [[Macros]].
+Next read: [[Macros]].
