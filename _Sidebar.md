@@ -122,7 +122,7 @@
     * [[Unit Testing]]
     * [[VersionedDataStruct]]
 ## ![Image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png) Raptor Pro Libraries
-* [[gml-inventory]]
+* [[gml‐inventory]]
     * [[Inventory Types]]
     * [[Inventory Transactions]]
     * [[Inventory Transaction Factory]]
