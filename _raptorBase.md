@@ -48,7 +48,7 @@ For this, some more variable definitions are added:
 
 |Variable|Type|Default|Description|
 |--------|----|-------|-----------|
-|`tooltip_text`|`string`|`""`|The text to be displayed. This is a fully [[LG|LG Localization]] compatible text and will be resolved when the tooltip gets shown|
+|`tooltip_text`|`string`|`""`|The text to be displayed. This is a fully [[LG Localization]] compatible text and will be resolved when the tooltip gets shown|
 |`tooltip_object`|`type`|`Tooltip`|The object to instantiate when displaying a tooltip. This _must be a child_ of the `Tooltip` object|
 |`auto_show_tooltip`|`bool`|`true`|Automatically show the tooltip after `TOOLTIP_DELAY_FRAMES` frames. This value can be changed in the `UI_Configuration` script|
 
@@ -72,4 +72,4 @@ onTooltipShowing = function(_tooltip_text) {
 
 ---
 
-Next read: [[Macros]].
+Next read: [[Macros]]
