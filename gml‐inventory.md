@@ -1,5 +1,5 @@
 ## Overview
-The `_Inventory` class is a **base class** that represents an item container. It should be derived from when implementing specific inventories (e.g., player inventory, chest, shop inventory). It provides built-in logic for item management through transactions (adding, removing, splitting, joining, swapping, etc.).
+The `_Inventory` class is a **base class** that represents an item container. It should be derived from when implementing specific inventories (e.g. player inventory, chest, shop inventory). It provides built-in logic for item management through transactions (adding, removing, splitting, joining, swapping, etc.).
 
 The system enforces **size, weight, and stacking constraints** unless these are disabled by setting them to `-1` (unlimited).
 
