@@ -20,6 +20,6 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_DATA_GAME_SAVED`|When the `savegame_save_struct_async` function finished saving a data-only savegame file|- none -|
 |**Other Broadcasts**|||
 |`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`|When the application window size has changed.<br/>`NOTE:` This broadcast only occurs, when you have set `WATCH_FOR_WINDOW_SIZE_CHANGE` to `true` in the `Game_Configuration` script, or when running HTML5.|- none -|
-|`RAPTOR_BROADCAST_SCENE_LOCKED`|Sent by the `set_scene_locked` function (See [[Scene Locking]]).|- none -|
-|`RAPTOR_BROADCAST_SCENE_UNLOCKED`|Sent by the `set_scene_unlocked` function (See [[Scene Locking]]).|- none -|
+|`RAPTOR_BROADCAST_SCENE_LOCKED`|Sent by the `set_scene_locked` function<br/>(See [[Scene Locking]]).|- none -|
+|`RAPTOR_BROADCAST_SCENE_UNLOCKED`|Sent by the `set_scene_unlocked` function<br/>(See [[Scene Locking]]).|- none -|
 
