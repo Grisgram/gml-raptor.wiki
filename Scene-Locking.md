@@ -12,6 +12,8 @@ There's a pair of global function available which lets you lock the entire scree
 
 will reach your controls and game objects (as long as they are a child of `_raptorBase`).
 
+These function also send a broadcast, `RAPTOR_BROADCAST_SCENE_LOCKED` and `RAPTOR_BROADCAST_SCENE_UNLOCKED` respectively.
+
 ```js
 /// @func	set_scene_locked(_lock_mouse = true, _lock_keyboard = true)
 /// @desc	Set the entire scene in a "lock" state. This means, mouse and keyboard
