@@ -42,6 +42,7 @@
 * [[LG Localization]]
     * [[The LG(...) Function]]
     * [[Other LG Functions]]
+    * [[The LGTextObject]]
 * [[StateMachine]]
     * [[StateMachine Functions]]
     * [[StatefulObject]]
