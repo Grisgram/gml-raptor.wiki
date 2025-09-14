@@ -6,6 +6,7 @@ It offers a `text` property which gets automatically resolved through LG when th
 
 The reason, why we spend this object its own wiki page is the function it offers:
 
+## LG_reapply
 ```js
 /// @func	LG_reapply()
 /// @desc	Re-evaluates the original LG string provided when this object
