@@ -12,6 +12,7 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_POPUP_HIDDEN`|When the `show_popup` function of `raptor` gets called|Holds the name of the layer group that has been made invisible<br/>`{ layer_group_name: "layer_wildcard" }`|
 |**Game Loading Broadcasts** ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)|||
 |`RAPTOR_BROADCAST_GAME_LOADING`|When the `savegame_load_game` function started loading a savegame|- none -|
+|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`|When the savegame system has switched to the target room|- none -|
 |`RAPTOR_BROADCAST_GAME_LOADED`|When the `savegame_load_game` function finished loading a savegame|- none -|
 |`RAPTOR_BROADCAST_DATA_GAME_LOADED`|When the `savegame_load_struct_async` function finished loading a data-only savegame file|- none -|
 |**Game Saving Broadcasts**|||
