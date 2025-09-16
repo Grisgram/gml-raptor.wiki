@@ -20,6 +20,63 @@ snd.add_receiver(self, "achievement_counter", "*_died", my_achievement_counter_f
 snd.send(self, "dragon_died");
 ```
 
+## BROADCASTER functions
+The `Sender` instance can be reached through the `BROADCASTER` macro and offers these functions:
+```js
+/// @func	add_receiver(_owner, _name, _message_filter, _callback)
+/// @desc	adds a listener for a specific kind of message.
+///		NOTE: If a receiver with that name already exists, it gets overwritten!
+///		The _message_filter is a wildcard string, that may
+///		contain "*" as placeholder according to the string_match specifications
+static add_receiver = function(_owner, _name, _message_filter, _callback) {
+```
+
+```js
+/// @func	remove_receiver(_name)
+/// @desc	Removes the receiver with the specified name and returns true, if found.
+///		If it does not exist, it is silently ignored, but false is returned.
+static remove_receiver = function(_name) {
+```
+
+```js
+/// @func	remove_owner(_owner)
+/// @desc	Removes ALL receivers with the specified owner and returns the number of removed receivers.
+///		NOTE: If your object is a child of _raptorBase, you do not need to call this,
+///		because the base object removes all owned receivers in the CleanUp event
+static remove_owner = function(_owner) {
+```
+
+```js
+/// @func	receiver_exists(_name)
+/// @desc	Checks whether a receiver with the specified name exists
+static receiver_exists = function(_name) {
+```
+
+```js
+/// @func	receiver_count(_name_or_owner)
+/// @desc	Counts the existing receivers.
+///		Supply a (wildcard-)string as argument to count
+///		receivers that match a specified name or supply
+///		an owner instance to count the number of receivers
+///		registered for this instance.
+static receiver_count = function(_name_or_owner) {
+```
+
+```js
+/// @func	send(_from, _title, _data = undefined)
+/// @desc	Sends a broadcast and returns self for call chaining if you want to
+///		send multiple broadcasts.
+///		Set .handled to true in the broadcast object delivered to the function
+///		to stop the send-loop from sending the same message to the remaining recipients.
+static send = function(_from, _title, _data = undefined) {	
+```
+
+```js
+/// @func	clear()
+/// @desc	Removes all receivers.	
+static clear = function() {
+```
+
 ## Naming your messages and receivers
 It is very important to know, that the `name`s of your receivers must be **system-wide unique**!<br/>
 If you add a receiver with an already existing name, it will replace the former one.
@@ -41,13 +98,15 @@ As an example, the achievement receiver in the code shown above shall only count
 The title of a message is a string defined by you. So you should set up a naming system for your messages to make them filterable.
 
 ## Supported filter types
-The `message_filter` uses the `string_match` function from the string utilities script, which is also part of `raptor`. This function supports four types of wildcards:
+The `message_filter` uses raptors `string_match` function.
 
 |Wildcard|Syntax|Description|
 |---|---|---|
 |`*anything`|`*` at the beginning|Matches all string that _end with_ "anything"|
 |`anything*`|`*` at the end|Matches all string that _start with_ "anything"|
 |`*anything*`|`*` at the beginning _and_ the end|Matches all string that _contain_ "anything"|
+|`any*ing`|`*` in the inner string| Matchs strings that _start with_ "any" and _end with_ "ing"|
+|`*`|`*` alone|Get _all_ broadcasts (**ATTENTION! They are many!**)|
 |`anything`|No `*` at all|Exact match|
 
 ## The constructors
