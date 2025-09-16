@@ -27,7 +27,7 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_SCENE_UNLOCKED`|Sent by the `set_scene_unlocked` function<br/>(See [[Scene Locking]]).|- none -|
 
 ## RAPTOR Broadcast Filters
-There are also macros defined that create a message filter for groups of raptor broadcasts
+There are also macros defined that create a message filter for groups of raptor broadcasts:
 |Name (#macro)|Covers|
 |--|--|
 |`RAPTOR_MESSAGEBOX_BROADCAST_FILTER`|Catches open/close broadcasts for message boxes.|
