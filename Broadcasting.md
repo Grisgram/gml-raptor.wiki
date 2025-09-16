@@ -98,7 +98,7 @@ As an example, the achievement receiver in the code shown above shall only count
 The title of a message is a string defined by you. So you should set up a naming system for your messages to make them filterable.
 
 ## Supported filter types
-The `message_filter` uses raptors `string_match` function.
+The `message_filter` uses raptors [string_match](https://github.com/coldrockgames/gml-raptor/wiki/Little-Helpers#string_match) function.
 
 |Wildcard|Syntax|Description|
 |---|---|---|
