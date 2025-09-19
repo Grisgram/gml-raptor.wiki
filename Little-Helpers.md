@@ -300,12 +300,20 @@ A comfortable wildcard engine, allowing you to create mask- oder filter-expressi
 
 Filter character is `*` and can be placed like this:
 |Position|Description|Example|
-|---|---|---
+|---|---|---|
 |`*` at the start of the string|Means "string ends with"|`*llo` -> `hello`|
 |`*` at the end of the string|Means "string starts with"|`he*` -> `hello`|
 |`*` at both ends|Means "contains"|`*ell*` -> `hello`|
 |`*` somewhere in the middle|Means "start and end with"|`he*o` -> `hello` but also `hey-ho`|
 |Combine `*` freely!|Any number, any place|`He*o*Wo*d*` matches `Hello, World` too|
+
+Negation character is `!` and can be placed like this:
+|Position|Description|Example|
+|---|---|---|
+|`!` at the start of the string|Means "string is not"|`!hello` -> `hello` -> false|
+|`!` at the start of a filter|Means "string does not contain and ends"|`!*ol` -> `hello` -> true|
+|`!` at the start of a filter wich is at both ends|Means "string does not contain"|`!*tt*` -> `hello` -> true|
+|`!` somewhere in the middle|Means "starts and dose not end with"|`he*!h` -> `hello` -> true|
 
 ```js
 /// @func	string_match(str, wildcard_str)
@@ -321,6 +329,11 @@ Filter character is `*` and can be placed like this:
 ///		string_match("hello", "hel*") -> true
 ///		string_match("hello", "*hel*") -> true
 ///		string_match("hello", "*hel") -> false
+///             Negation character is `!` and can be placed like this:
+///             ! at the start of the string means "string is not" (hello -> !hello -> false)
+///             ! at the start of a filter means "string does not contain and ends" (hello -> !*ol -> true)
+///             ! at the start of a filter wich is at both ends means "string does not contain" (hello -> *tt* -> true)
+///             ! somewhere in the middle means "starts and not end with" (hello -> he*!h -> true)
 /// @returns {bool}	
 function string_match(str, wildcard_str) {
 ```
