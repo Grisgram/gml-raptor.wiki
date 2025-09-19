@@ -329,11 +329,11 @@ Negation character is `!` and can be placed like this:
 ///		string_match("hello", "hel*") -> true
 ///		string_match("hello", "*hel*") -> true
 ///		string_match("hello", "*hel") -> false
-///             Negation character is `!` and can be placed like this:
-///             ! at the start of the string means "string is not" (hello -> !hello -> false)
-///             ! at the start of a filter means "string does not contain and ends" (hello -> !*ol -> true)
-///             ! at the start of a filter wich is at both ends means "string does not contain" (hello -> *tt* -> true)
-///             ! somewhere in the middle means "starts and not end with" (hello -> he*!h -> true)
+///     Negation character is `!` and can be placed like this:
+///     ! at the start of the string means "string is not" (hello -> !hello -> false)
+///     ! at the start of a filter means "string does not contain and ends" (hello -> !*ol -> true)
+///     ! at the start of a filter wich is at both ends means "string does not contain" (hello -> *tt* -> true)
+///     ! somewhere in the middle means "starts and not end with" (hello -> he*!h -> true)
 /// @returns {bool}	
 function string_match(str, wildcard_str) {
 ```
