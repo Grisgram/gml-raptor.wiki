@@ -314,6 +314,9 @@ Negation character is `!` and can be placed like this:
 |`!` at the start of a filter|Means "string does not contain and ends"|`!*ol` -> `hello` -> true|
 |`!` at the start of a filter wich is at both ends|Means "string does not contain"|`!*tt*` -> `hello` -> true|
 |`!` somewhere in the middle|Means "starts and dose not end with"|`he*!h` -> `hello` -> true|
+|`\\!`|Escape the `!`|A `!` will be placed in the string and not interpreted as "not"|
+|`!!`|Double negation turns the interpretation back to "positive expected"|`Hello*!,!!*World` means "Start with `Hello`, followed NOT by a comma `,` and end with `World`<br/>"Hello! World!" vs `Hello*!,!!*World` -> true<br/>"Hello!, World" vs `Hello*!,!!*World` -> false|
+|Combine `\\!` and `!` and `!!`|A bit tricky to read, but works sequential like this|`"Hello\\!*!,!!*World"` means "Start with `Hello!` (the first ! is escaped), followed not by `,` but then again positive !! end width `World`|
 
 ```js
 /// @func	string_match(str, wildcard_str)
