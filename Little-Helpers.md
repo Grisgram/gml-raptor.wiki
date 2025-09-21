@@ -316,27 +316,11 @@ Negation character is `!` and can be placed like this:
 |`!` somewhere in the middle|Means "starts and dose not end with"|`he*!h` -> `hello` -> true|
 |`\\!`|Escape the `!`|A `!` will be placed in the string and not interpreted as "not"|
 |`!!`|Double negation turns the interpretation back to "positive expected"|`Hello*!,!!*World` means "Start with `Hello`, followed NOT by a comma `,` and end with `World`<br/>"Hello! World!" vs `Hello*!,!!*World` -> true<br/>"Hello!, World" vs `Hello*!,!!*World` -> false|
-|Combine `\\!` and `!` and `!!`|A bit tricky to read, but works sequential like this|`"Hello\\!*!,!!*World"` means "Start with `Hello!` (the first ! is escaped), followed not by `,` but then again positive !! end width `World`|
+|Combine `\\!` and `!` and `!!`|A bit tricky to read, but works sequential like this|`"Hello\\!*!,!!*World"` means "Start with `Hello!` (the first ! is escaped), followed not by `,` but then again positive !! end width `*World`|
 
 ```js
 /// @func	string_match(str, wildcard_str)
 /// @desc	Checks whether a string matches a specific wildcard string.
-///		Wildcard character is '*' and it can appear anywhere in the string, any number of times.
-///		* at the beginning means "ends_with" (hello -> *llo)
-///		* at the end means "starts_with" (hello -> he*)
-///		* on both ends means "contains" (hello -> *ell*)
-///		* somewhere in the middle means "starts with and ends with" (hello -> he*o)
-///		You may combine the above in any way you like! ("Hello, World" -> "He*o*Wo*d*")
-///		NOTE: if no '*' is in wildcard_str, then a == exact match counts!
-///		Examples:
-///		string_match("hello", "hel*") -> true
-///		string_match("hello", "*hel*") -> true
-///		string_match("hello", "*hel") -> false
-///     Negation character is `!` and can be placed like this:
-///     ! at the start of the string means "string is not" (hello -> !hello -> false)
-///     ! after the filter means "string does not contain and ends" (hello -> *!ol -> true)
-///     ! at the start of a filter wich is at both ends means "string does not contain" (hello -> *!tt* -> true)
-///     ! somewhere in the middle means "starts and not end with" (hello -> he*!h*o -> true)
 /// @returns {bool}	
 function string_match(str, wildcard_str) {
 ```
