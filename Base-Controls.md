@@ -9,7 +9,7 @@ As you have seen in the image of the object hierarchy in [[UI Subsystem]], the c
 ## Variable definitions: _baseControl
 This object is the _base of all controls_. All the variable definitions you see here, are available in _every raptor control_.
 
-![image](https://github.com/user-attachments/assets/06156e11-f809-4ba7-b00c-0cfa6ec44557)
+<img width="640" height="850" alt="image" src="https://github.com/user-attachments/assets/7bd99530-17cf-4e1d-8da7-1c743dc4f5fc" />
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@ This object is the _base of all controls_. All the variable definitions you see 
 |`outline_color`|If you use a baked outline font from `scribble`, you can set the outline color of the text here|
 |`shadow_color`<br/>`shadow_alpha`|If you use a baked outline font from `scribble`, you can set the shadow values of the text here|
 |`startup_width`<br/>`startup_height`|If you set those to something different, than `-1`, the control will be rendered with these dimensions, when created. Leave it at `-1`, to make use of `autosize` and/or the drawn dimensions in the _Room Editor_|
-|`min_width`<br/>`min_height`|Minimum render dimensions|
+|`min_width`<br/>`min_height`<br/>`max_width`<br/>`max_height`|Minimum/Maximum render dimensions|
 |`scribble_text_align`|What you enter here will be prefixed to the `text` before it gets rendered. This can reduce the amount of formatting commands in your LG files greatly and makes it easier for translators to convert to other languages|
 |`text_xoffset`<br/>`text_yoffset`|You can offset the text in addition to the nine-slicing of the underlying sprite|
 |`text_angle`|Independent from the `image_angle` of the underlying sprite, you can set any angle for the text|
