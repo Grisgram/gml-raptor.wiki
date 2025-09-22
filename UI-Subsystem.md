@@ -116,7 +116,7 @@ Read more details about this feature on the [[Styled UI]] page.
 Also, there's _theming_ and _skins_ implemented in raptor. Basically, this is a set of predefined colors you want to use throughout your game's ui. All controls are set up to use the app theme through defined constants. Activate your _initial Skin and Theme_ in the `Game_Configuration`. They can be changed later on-the-fly during the running game.
 
 [[UI Themes]] and [[UI Skins]] tell you everything, you need to know about this feature.
-Skins and Themes are also capable of being dynamically loaded at runtime and fully support the [[Raptor RichJson Format]].
+Skins and Themes are also capable of being dynamically loaded at runtime and fully support the [RichJson Format (JSON extension)](https://github.com/coldrockgames/doc-rich-json/wiki).
 
 ## Available controls
 The controls are built object-oriented (as far as GML allows this) and follow this hierarchy:
