@@ -37,7 +37,7 @@ In case, when an object shall simply have a "fixed size" (it shall neither shrin
 
 A fixed size will be applied to all three pairs of dimensions (startup/min/max) in one go. It is an array with 2 entries: `x` and `y`.
 
-Here is an example in _RichJson_:
+Here is an example in [RichJson](https://github.com/coldrockgames/doc-rich-json/wiki):
 ```json
 "Label.AP": {
 	"name": "lblAP",
