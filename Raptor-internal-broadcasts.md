@@ -25,7 +25,7 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_GAME_SAVED`|`raptor_gamefile_saved`|filename|
 |`RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`|`raptor_savegame_version_check`|filename, version|
 |**Other Broadcasts**|||
-|`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`<br/>⚠️ Occurs only in HTML5 or when `WATCH_FOR_WINDOW_SIZE_CHANGE == true`|`raptor_window_size_changed`|-|
+|`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`<br/>⚠️ Occurs only in HTML5 or when<br/>`WATCH_FOR_WINDOW_SIZE_CHANGE == true`|`raptor_window_size_changed`|-|
 |`RAPTOR_BROADCAST_SCENE_LOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_locked`||
 |`RAPTOR_BROADCAST_SCENE_UNLOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_unlocked`||
 |`RAPTOR_BROADCAST_MOUSE_UI_ENTER`<br/>(Mouse entered any UI control, world scene will receive no events)|`raptor_mouse_ui_enter`||
