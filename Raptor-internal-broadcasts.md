@@ -12,14 +12,14 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_POPUP_SHOWN`|`raptor_popup_shown`|name|
 |`RAPTOR_BROADCAST_POPUP_HIDDEN`|`raptor_popup_hidden`|name|
 |`RAPTOR_BROADCAST_POPUP_DESTROYED`|`raptor_popup_destroyed`|name|
-|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) **Game Loading Broadcasts**|||
+|**Game Loading Broadcasts**|||
 |`RAPTOR_BROADCAST_DATA_GAME_LOADING`|`raptor_gamefile_datamode_loading`|filename|
 |`RAPTOR_BROADCAST_DATA_GAME_LOADED`|`raptor_gamefile_datamode_loaded`|filename,<br/>data|
 |`RAPTOR_BROADCAST_GAME_LOADING`|`raptor_gamefile_loading`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADED`|`raptor_gamefile_loaded`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`<br/>⚠️ The green `room` variable holds the (new) current room|`raptor_gamefile_loading_new_room`|filename|
 |`RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`|`raptor_savegame_version_check`|filename,<br/>version|
-|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) **Game Saving Broadcasts**|||
+|**Game Saving Broadcasts**|||
 |`RAPTOR_BROADCAST_DATA_GAME_SAVING`|`raptor_gamefile_datamode_saving`|filename|
 |`RAPTOR_BROADCAST_DATA_GAME_SAVED`|`raptor_gamefile_datamode_saved`|filename,<br/>success|
 |`RAPTOR_BROADCAST_GAME_SAVING`|`raptor_gamefile_saving`|filename|
@@ -28,7 +28,7 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`<br/>⚠️ Occurs only in HTML5 or when<br/>`WATCH_FOR_WINDOW_SIZE_CHANGE == true`|`raptor_window_size_changed`|-|
 |`RAPTOR_BROADCAST_SCENE_LOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_locked`||
 |`RAPTOR_BROADCAST_SCENE_UNLOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_unlocked`||
-|`RAPTOR_BROADCAST_MOUSE_UI_ENTER`<br/>(Mouse entered any UI control, world scene will receive no events)|`raptor_mouse_ui_enter`||
+|`RAPTOR_BROADCAST_MOUSE_UI_ENTER`<br/>(Mouse entered any UI control,<br/>world scene will receive no events)|`raptor_mouse_ui_enter`||
 |`RAPTOR_BROADCAST_MOUSE_UI_LEAVE`|`raptor_mouse_ui_leave`||
 
 ## RAPTOR Broadcast Filters
