@@ -17,7 +17,7 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_DATA_GAME_LOADED`|`raptor_gamefile_datamode_loaded`|filename,<br/>data|
 |`RAPTOR_BROADCAST_GAME_LOADING`|`raptor_gamefile_loading`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADED`|`raptor_gamefile_loaded`|filename|
-|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`<br/>⚠️ The green `room` variable holds the (new) current room|`raptor_gamefile_loading_new_room`|filename|
+|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`<br/>⚠️ The green `room` variable<br/>holds the (new) current room|`raptor_gamefile_loading_new_room`|filename|
 |`RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`|`raptor_savegame_version_check`|filename,<br/>version|
 |**Game Saving Broadcasts**|||
 |`RAPTOR_BROADCAST_DATA_GAME_SAVING`|`raptor_gamefile_datamode_saving`|filename|
