@@ -18,12 +18,12 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_GAME_LOADING`|`raptor_gamefile_loading`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADED`|`raptor_gamefile_loaded`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`<br/>⚠️ The green `room` variable holds the (new) current room|`raptor_gamefile_loading_new_room`|filename|
+|`RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`|`raptor_savegame_version_check`|filename,<br/>version|
 |![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) **Game Saving Broadcasts**|||
 |`RAPTOR_BROADCAST_DATA_GAME_SAVING`|`raptor_gamefile_datamode_saving`|filename|
 |`RAPTOR_BROADCAST_DATA_GAME_SAVED`|`raptor_gamefile_datamode_saved`|filename,<br/>success|
 |`RAPTOR_BROADCAST_GAME_SAVING`|`raptor_gamefile_saving`|filename|
 |`RAPTOR_BROADCAST_GAME_SAVED`|`raptor_gamefile_saved`|filename,<br/>success|
-|`RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`|`raptor_savegame_version_check`|filename,<br/>version|
 |**Other Broadcasts**|||
 |`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`<br/>⚠️ Occurs only in HTML5 or when<br/>`WATCH_FOR_WINDOW_SIZE_CHANGE == true`|`raptor_window_size_changed`|-|
 |`RAPTOR_BROADCAST_SCENE_LOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_locked`||
