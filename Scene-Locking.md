@@ -29,7 +29,7 @@ function set_scene_locked(_lock_mouse = true, _lock_keyboard = true) {
 function set_scene_unlocked(_unlock_mouse = true, _unlock_keyboard = true) {
 ```
 
-If you created objects that are not part of the inheritance of raptor objects, they will not be locked. The locking mechanism of raptor works for all `StatefulObject`s and for all UI controls (i.e. children of `_baseControl`).
+If you created objects that are not part of the inheritance chain of raptor objects, they will not be locked. The locking mechanism of raptor works for all `StatefulObject`s and for all UI controls (i.e. children of `_baseControl`).
 
 > [!NOTE]
 > The locking only keeps your scene from receiving _input_ events! Animations, broadcasts, sprite broadcasts, network traffic and all other external parallel things running in your game are **not affected by scene locking**. It's just a full input lock.
