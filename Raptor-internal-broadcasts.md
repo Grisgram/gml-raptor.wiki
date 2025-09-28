@@ -4,27 +4,32 @@ However, it might be handy to listen to some of the `raptor`-internal messages, 
 
 ## RAPTOR_* Broadcasts
 Here is a list of the internal messages sent by `raptor`.
-|Name (#macro)|Sent when|Data|
+|#macro|string|data|
 |--|--|--|
 |**Popup and MessageBox Broadcasts**|||
-|`RAPTOR_BROADCAST_MSGBOX_OPENED`|When a MessageBox instance gets shown in the screen (Whenever any of the `msg_show_*` functions is called or a `MessageBox` instance is created and the `show` function is called)|-|
-|`RAPTOR_BROADCAST_MSGBOX_CLOSED`|When a MessageBox instance is closed|-|
-|`RAPTOR_BROADCAST_POPUP_SHOWN`|When the `show_popup` function of `raptor` gets called|name|
-|`RAPTOR_BROADCAST_POPUP_HIDDEN`|When the `show_popup` function of `raptor` gets called|name|
-|`RAPTOR_BROADCAST_POPUP_DESTROYED`|When the `popup_destroy` function gets called|name|
-|**Game Loading Broadcasts** ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)|||
-|`RAPTOR_BROADCAST_GAME_LOADING`|When the `savegame_load_game` function started loading a savegame|filename|
-|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`|When the savegame system has switched to the target room|filename, new_room|
-|`RAPTOR_BROADCAST_GAME_LOADED`|When the `savegame_load_game` function finished loading a savegame|filename|
-|`RAPTOR_BROADCAST_DATA_GAME_LOADED`|When the `savegame_load_struct_async` function finished loading a data-only savegame file|filename|
-|**Game Saving Broadcasts**|||
-|`RAPTOR_BROADCAST_GAME_SAVING`|When the `savegame_save_game` function started saving a savegame|filename|
-|`RAPTOR_BROADCAST_GAME_SAVED`|When the `savegame_save_game` function finished saving a savegame|filename|
-|`RAPTOR_BROADCAST_DATA_GAME_SAVED`|When the `savegame_save_struct_async` function finished saving a data-only savegame file|filename|
+|`RAPTOR_BROADCAST_MSGBOX_OPENED`|`raptor_msgbox_opened`|-|
+|`RAPTOR_BROADCAST_MSGBOX_CLOSED`|`raptor_msgbox_closed`|-|
+|`RAPTOR_BROADCAST_POPUP_SHOWN`|`raptor_popup_shown`|name|
+|`RAPTOR_BROADCAST_POPUP_HIDDEN`|`raptor_popup_hidden`|name|
+|`RAPTOR_BROADCAST_POPUP_DESTROYED`|`raptor_popup_destroyed`|name|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) **Game Loading Broadcasts**|||
+|`RAPTOR_BROADCAST_DATA_GAME_LOADING`|`raptor_gamefile_datamode_loading`|filename|
+|`RAPTOR_BROADCAST_DATA_GAME_LOADED`|`raptor_gamefile_datamode_loaded`|filename|
+|`RAPTOR_BROADCAST_DATA_GAME_SAVING`|`raptor_gamefile_datamode_saving`|filename|
+|`RAPTOR_BROADCAST_DATA_GAME_SAVED`|`raptor_gamefile_datamode_saved`|filename|
+|`RAPTOR_BROADCAST_GAME_LOADING`|`raptor_gamefile_loading`|filename|
+|`RAPTOR_BROADCAST_GAME_LOADED`|`raptor_gamefile_loaded`|filename|
+|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`|`raptor_gamefile_loading_new_room`|filename, new_room|
+|![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) **Game Saving Broadcasts**|||
+|`RAPTOR_BROADCAST_GAME_SAVING`|`raptor_gamefile_saving`|filename|
+|`RAPTOR_BROADCAST_GAME_SAVED`|`raptor_gamefile_saved`|filename|
+|`RAPTOR_BROADCAST_SAVEGAME_VERSION_CHECK`|`raptor_savegame_version_check`|filename, version|
 |**Other Broadcasts**|||
-|`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`|When the application window size has changed.<br/>`NOTE:` This broadcast only occurs, when you have set `WATCH_FOR_WINDOW_SIZE_CHANGE` to `true` in the `Game_Configuration` script, or when running HTML5.|-|
-|`RAPTOR_BROADCAST_SCENE_LOCKED`|Sent by the `set_scene_locked` function<br/>(See [[Scene Locking]]).|-|
-|`RAPTOR_BROADCAST_SCENE_UNLOCKED`|Sent by the `set_scene_unlocked` function<br/>(See [[Scene Locking]]).|-|
+|`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`<br/>⚠️ Occurs only in HTML5 or when `WATCH_FOR_WINDOW_SIZE_CHANGE == true`|`raptor_window_size_changed`|-|
+|`RAPTOR_BROADCAST_SCENE_LOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_locked`||
+|`RAPTOR_BROADCAST_SCENE_UNLOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_unlocked`||
+|`RAPTOR_BROADCAST_MOUSE_UI_ENTER`<br/>(Mouse entered any UI control, world scene will receive no events)|`raptor_mouse_ui_enter`||
+|`RAPTOR_BROADCAST_MOUSE_UI_LEAVE`|`raptor_mouse_ui_leave`||
 
 ## RAPTOR Broadcast Filters
 There are also macros defined that create a message filter for groups of raptor broadcasts:
