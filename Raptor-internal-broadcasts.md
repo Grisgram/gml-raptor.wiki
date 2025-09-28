@@ -7,24 +7,24 @@ Here is a list of the internal messages sent by `raptor`.
 |Name (#macro)|Sent when|Data|
 |--|--|--|
 |**Popup and MessageBox Broadcasts**|||
-|`RAPTOR_BROADCAST_MSGBOX_OPENED`|When a MessageBox instance gets shown in the screen (Whenever any of the `msg_show_*` functions is called or a `MessageBox` instance is created and the `show` function is called)|- no data attached -|
-|`RAPTOR_BROADCAST_MSGBOX_CLOSED`|When a MessageBox instance is closed|- no data attached -|
-|`RAPTOR_BROADCAST_POPUP_SHOWN`|When the `show_popup` function of `raptor` gets called|Holds the name of the popup that has been made visible<br/>`{ name: "name" }`|
-|`RAPTOR_BROADCAST_POPUP_HIDDEN`|When the `show_popup` function of `raptor` gets called|Holds the name of the popup that has been made invisible<br/>`{ name: "name" }`|
-|`RAPTOR_BROADCAST_POPUP_DESTROYED`|When the `popup_destroy` function gets called|Holds the name of the popup that has been destroyed<br/>`{ name: "name" }`|
+|`RAPTOR_BROADCAST_MSGBOX_OPENED`|When a MessageBox instance gets shown in the screen (Whenever any of the `msg_show_*` functions is called or a `MessageBox` instance is created and the `show` function is called)|-|
+|`RAPTOR_BROADCAST_MSGBOX_CLOSED`|When a MessageBox instance is closed|-|
+|`RAPTOR_BROADCAST_POPUP_SHOWN`|When the `show_popup` function of `raptor` gets called|name: "name"|
+|`RAPTOR_BROADCAST_POPUP_HIDDEN`|When the `show_popup` function of `raptor` gets called|name: "name"|
+|`RAPTOR_BROADCAST_POPUP_DESTROYED`|When the `popup_destroy` function gets called|name: "name"|
 |**Game Loading Broadcasts** ![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true)|||
-|`RAPTOR_BROADCAST_GAME_LOADING`|When the `savegame_load_game` function started loading a savegame|- none -|
-|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`|When the savegame system has switched to the target room|- none -|
-|`RAPTOR_BROADCAST_GAME_LOADED`|When the `savegame_load_game` function finished loading a savegame|- none -|
-|`RAPTOR_BROADCAST_DATA_GAME_LOADED`|When the `savegame_load_struct_async` function finished loading a data-only savegame file|- none -|
+|`RAPTOR_BROADCAST_GAME_LOADING`|When the `savegame_load_game` function started loading a savegame|-|
+|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`|When the savegame system has switched to the target room|-|
+|`RAPTOR_BROADCAST_GAME_LOADED`|When the `savegame_load_game` function finished loading a savegame|-|
+|`RAPTOR_BROADCAST_DATA_GAME_LOADED`|When the `savegame_load_struct_async` function finished loading a data-only savegame file|-|
 |**Game Saving Broadcasts**|||
-|`RAPTOR_BROADCAST_GAME_SAVING`|When the `savegame_save_game` function started saving a savegame|- none -|
-|`RAPTOR_BROADCAST_GAME_SAVED`|When the `savegame_save_game` function finished saving a savegame|- none -|
-|`RAPTOR_BROADCAST_DATA_GAME_SAVED`|When the `savegame_save_struct_async` function finished saving a data-only savegame file|- none -|
+|`RAPTOR_BROADCAST_GAME_SAVING`|When the `savegame_save_game` function started saving a savegame|-|
+|`RAPTOR_BROADCAST_GAME_SAVED`|When the `savegame_save_game` function finished saving a savegame|-|
+|`RAPTOR_BROADCAST_DATA_GAME_SAVED`|When the `savegame_save_struct_async` function finished saving a data-only savegame file|-|
 |**Other Broadcasts**|||
-|`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`|When the application window size has changed.<br/>`NOTE:` This broadcast only occurs, when you have set `WATCH_FOR_WINDOW_SIZE_CHANGE` to `true` in the `Game_Configuration` script, or when running HTML5.|- none -|
-|`RAPTOR_BROADCAST_SCENE_LOCKED`|Sent by the `set_scene_locked` function<br/>(See [[Scene Locking]]).|- none -|
-|`RAPTOR_BROADCAST_SCENE_UNLOCKED`|Sent by the `set_scene_unlocked` function<br/>(See [[Scene Locking]]).|- none -|
+|`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`|When the application window size has changed.<br/>`NOTE:` This broadcast only occurs, when you have set `WATCH_FOR_WINDOW_SIZE_CHANGE` to `true` in the `Game_Configuration` script, or when running HTML5.|-|
+|`RAPTOR_BROADCAST_SCENE_LOCKED`|Sent by the `set_scene_locked` function<br/>(See [[Scene Locking]]).|-|
+|`RAPTOR_BROADCAST_SCENE_UNLOCKED`|Sent by the `set_scene_unlocked` function<br/>(See [[Scene Locking]]).|-|
 
 ## RAPTOR Broadcast Filters
 There are also macros defined that create a message filter for groups of raptor broadcasts:
