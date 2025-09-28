@@ -17,7 +17,7 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_DATA_GAME_LOADED`|`raptor_gamefile_datamode_loaded`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADING`|`raptor_gamefile_loading`|filename|
 |`RAPTOR_BROADCAST_GAME_LOADED`|`raptor_gamefile_loaded`|filename|
-|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`|`raptor_gamefile_loading_new_room`|filename, new_room|
+|`RAPTOR_BROADCAST_GAME_LOADING_NEW_ROOM`<br/>⚠️ The green `room` variable holds the (new) current room|`raptor_gamefile_loading_new_room`|filename|
 |![image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png?raw=true) **Game Saving Broadcasts**|||
 |`RAPTOR_BROADCAST_DATA_GAME_SAVING`|`raptor_gamefile_datamode_saving`|filename|
 |`RAPTOR_BROADCAST_DATA_GAME_SAVED`|`raptor_gamefile_datamode_saved`|filename|
