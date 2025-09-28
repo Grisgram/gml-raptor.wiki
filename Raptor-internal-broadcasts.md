@@ -28,9 +28,9 @@ Here is a list of the internal messages sent by `raptor`.
 
 ## RAPTOR Broadcast Filters
 There are also macros defined that create a message filter for groups of raptor broadcasts:
-|Name (#macro)|Covers|
-|--|--|
-|`RAPTOR_MESSAGEBOX_BROADCAST_FILTER`|Catches open/close broadcasts for message boxes.|
-|`RAPTOR_POPUP_BROADCAST_FILTER`|Catches the show/hide/destroy broadcasts for popups.|
-|`RAPTOR_SAVEGAME_BROADCAST_FILTER`|Catches all loading and saving broadcasts from the savegame system (data files and full savegames)|
-|`RAPTOR_MOUSE_UI_BROADCAST_FILTER`|Catches the mouse-over-ui enter/leave broadcasts.|
+|#macro|string|Covers|
+|--|--|--|
+|`RAPTOR_MESSAGEBOX_BROADCAST_FILTER`|`raptor_msgbox_*`|Catches open/close broadcasts for message boxes.|
+|`RAPTOR_POPUP_BROADCAST_FILTER`|`raptor_popup_*`|Catches the show/hide/destroy broadcasts for popups.|
+|`RAPTOR_SAVEGAME_BROADCAST_FILTER`|`raptor_gamefile_*`|Catches all loading and saving broadcasts from the savegame system (data files and full savegames)|
+|`RAPTOR_MOUSE_UI_BROADCAST_FILTER`|`raptor_mouse_ui_*`|Catches the mouse-over-ui enter/leave broadcasts.|
