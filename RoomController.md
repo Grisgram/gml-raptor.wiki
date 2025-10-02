@@ -88,92 +88,84 @@ run_delayed(WAIT_BEFORE_MOVE_BACK, function() {
 
 # Camera animation functions
 
+## The Cam Stack
+When you start manipulating the camera, one question arises quite quickly: "How do I remember where that camera has been before all that move action?". This is especially true when you want to just "do a quick zoom to look at x/y and then go back".
+
+For this, the cam stack of the room controller jumps in to help you out.
+
+### camera_push
+```js
+/// @func	camera_push()
+/// @desc	Push the current camera position an size on a stack
+camera_push = function() {
+```
+
+### camera_pop
+```js
+/// @func	camera_pop(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove)
+/// @desc	Restore the last stored position and size of the camera
+///		optionally with an animation time and animation curves
+camera_pop = function(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove) {
+```
+
 ## screen_shake
 ```JS
-/// @function		screen_shake(frames, xintensity, yintensity, camera_index = 0)
-/// @description	Lets rumble! This function shakes the screen in a decreasing intensity over time.
-/// @param {int} frames 	Duration of the effect in frames.
-/// @param {real} xintensity	Horizontal intensity (in pixels).
-/// @param {real} yintensity	Vertical intensity (in pixels).
-/// @param {int=0} camera_index	Index of the camera to shake.
-/// @returns {camera_action_data} struct The runtime struct for the effect.
+/// @func	screen_shake(frames, xintensity, yintensity, camera_index = 0)
+/// @desc	lets rumble! NOTE: Ignored, if already rumbling!
 screen_shake = function(frames, xintensity, yintensity, camera_index = 0) {
 ```
 
 ## camera_zoom_to
 ```JS
-/// @function		camera_zoom_to(frames, new_width, enqueue_if_running = true, camera_index = 0)
-/// @description	Zoom the camera animated to a new size, keeping the aspect ratio.
-/// @param {int} frames			Duration of the movement in frames.
-/// @param {real} new_width		The target width of the camera.
-/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
-///					will be queued to start afterwards.
-/// @param {int=0} camera_index		Index of the camera to zoom.
-/// @returns {camera_action_data} struct The runtime struct for the effect.
-camera_zoom_to = function(frames, new_width, enqueue_if_running = true, camera_index = 0) {
+/// @func	camera_zoom_to(frames, new_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @desc	zoom the camera animated by X pixels
+camera_zoom_to = function(frames, new_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_zoom_by
 ```JS
-/// @function		camera_zoom_by(frames, width_delta, enqueue_if_running = true, camera_index = 0)
-/// @description	Zoom the camera animated to a new size, keeping the aspect ratio.
-/// @param {int} frames			Duration of the movement in frames.
-/// @param {real} width_delta		The amount of pixels to modify the camera width.
-/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
-///					will be queued to start afterwards.
-/// @param {int=0} camera_index		Index of the camera to zoom.
-/// @returns {camera_action_data} struct The runtime struct for the effect.
-camera_zoom_by = function(frames, width_delta, min_width, max_width, enqueue_if_running = true, camera_index = 0) {
+/// @func	camera_zoom_by(frames, width_delta, min_width, max_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @desc	zoom the camera animated by X pixels
+camera_zoom_by = function(frames, width_delta, min_width, max_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_move_to
 ```JS
-/// @function		camera_move_to(frames, target_x, target_y, enqueue_if_running = true, 
-///					camera_align = cam_align.top_left, camera_index = 0)
-/// @description	move the camera animated over time to a specified position with an optional alignment.
+/// @func	camera_move_to(frames, target_x, target_y, curve = acLinearMove, camera_align = cam_align.top_left, enqueue_if_running = true, camera_index = 0)
+/// @desc	move the camera animated to a specified position with an optional alignment.
 ///			The cam_align enum can be used to specify a different alignment than
 ///			the default of top_left. For instance, if you specify align.middle_center here,
 ///			this function works like a kind of "look at that point", as the CENTER of the view
 ///			will be at target_x, target_y coordinates.
-/// @param {int} frames			Duration of the movement in frames.
-/// @param {real} target_x		The amount of pixels to move the camera.
-/// @param {real} target_y		The amount of pixels to move the camera.
-/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
-///					will be queued to start afterwards.
-/// @param {camera_align} 		Alignment of the target coordinates. Default is cam_align.top_left.
-/// @param {int=0} camera_index		Index of the camera to move.
-/// @returns {camera_action_data} struct The runtime struct for the effect.
-camera_move_to = function(frames, target_x, target_y, enqueue_if_running = true, camera_align = cam_align.top_left, camera_index = 0) {
+camera_move_to = function(frames, target_x, target_y, curve = acLinearMove, camera_align = cam_align.top_left, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_move_by
 ```JS
-/// @function		camera_move_by(frames, distance_x, distance_y, enqueue_if_running = true, camera_index = 0)
-/// @description	Move the camera to a new position, relative to the current one, animated over time.
-/// @param {int} frames			Duration of the movement in frames.
-/// @param {real} distance_x		The amount of pixels to move the camera.
-/// @param {real} distance_y		The amount of pixels to move the camera.
-/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
-///					will be queued to start afterwards.
-/// @param {int=0} camera_index		Index of the camera to move.
-/// @returns {camera_action_data} struct The runtime struct for the effect.
-camera_move_by = function(frames, distance_x, distance_y, enqueue_if_running = true, camera_index = 0) {
+/// @func	camera_move_by(frames, distance_x, distance_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @desc	move the camera animated by a specified distance
+camera_move_by = function(frames, distance_x, distance_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_look_at
 ```JS
-/// @function				camera_look_at(frames, target_x, target_y, enqueue_if_running = true, 
-///                                                    camera_index = 0)
-/// @description			move the camera animated so that target_x and target_y are in the center
-///                                     of the screen when finished.
-/// @param {int} frames			Duration of the movement in frames.
-/// @param {real} target_x		The x-position to look at.
-/// @param {real} target_y		The y-position to look at.
-/// @param {bool} enqueue_if_running	Defaults to true. If another camera action is running, this one
-///					will be queued to start afterwards.
-/// @param {int=0} camera_index		Index of the camera to move.
-/// @returns {camera_action_data} struct The runtime struct for the effect.
-camera_look_at = function(frames, target_x, target_y, enqueue_if_running = true, camera_index = 0) {
+/// @func	camera_look_at(frames, target_x, target_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @desc	move the camera animated so that target_x and target_y are in the center of the screen when finished.
+camera_look_at = function(frames, target_x, target_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
+```
+
+## camera_bump_x
+```js
+/// @func	camera_bump_x(frames, distance_x, enqueue_if_running = true, camera_index = 0)
+/// @desc	A bump animation horizontal
+camera_bump_x = function(frames, distance_x, enqueue_if_running = true, camera_index = 0) {
+```
+
+## camera_bump_y
+```js
+/// @func	camera_bump_y(frames, distance_x, enqueue_if_running = true, camera_index = 0)
+/// @desc	A bump animation vertical
+camera_bump_y = function(frames, distance_y, enqueue_if_running = true, camera_index = 0) {
 ```
 
 # Other Callbacks
