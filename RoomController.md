@@ -117,41 +117,54 @@ screen_shake = function(frames, xintensity, yintensity, camera_index = 0) {
 
 ## camera_zoom_to
 ```JS
-/// @func	camera_zoom_to(frames, new_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @func	camera_zoom_to(frames, new_width, 
+///		curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
 /// @desc	zoom the camera animated by X pixels
-camera_zoom_to = function(frames, new_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
+camera_zoom_to = function(frames, new_width, 
+                 curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_zoom_by
 ```JS
-/// @func	camera_zoom_by(frames, width_delta, min_width, max_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @func	camera_zoom_by(frames, width_delta, min_width, max_width, 
+///		curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
 /// @desc	zoom the camera animated by X pixels
-camera_zoom_by = function(frames, width_delta, min_width, max_width, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
+camera_zoom_by = function(frames, width_delta, min_width, max_width, 
+                 curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_move_to
 ```JS
-/// @func	camera_move_to(frames, target_x, target_y, curve = acLinearMove, camera_align = cam_align.top_left, enqueue_if_running = true, camera_index = 0)
+/// @func	camera_move_to(frames, target_x, target_y, 
+///		curve = acLinearMove, camera_align = cam_align.top_left, 
+///		enqueue_if_running = true, camera_index = 0)
 /// @desc	move the camera animated to a specified position with an optional alignment.
 ///			The cam_align enum can be used to specify a different alignment than
 ///			the default of top_left. For instance, if you specify align.middle_center here,
-///			this function works like a kind of "look at that point", as the CENTER of the view
-///			will be at target_x, target_y coordinates.
-camera_move_to = function(frames, target_x, target_y, curve = acLinearMove, camera_align = cam_align.top_left, enqueue_if_running = true, camera_index = 0) {
+///			this function works like a kind of "look at that point", 
+///			as the CENTER of the view will be at target_x, target_y coordinates.
+camera_move_to = function(frames, target_x, target_y, 
+                 curve = acLinearMove, camera_align = cam_align.top_left, 
+                 enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_move_by
 ```JS
-/// @func	camera_move_by(frames, distance_x, distance_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @func	camera_move_by(frames, distance_x, distance_y, 
+///		curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
 /// @desc	move the camera animated by a specified distance
-camera_move_by = function(frames, distance_x, distance_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
+camera_move_by = function(frames, distance_x, distance_y, 
+                 curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_look_at
 ```JS
-/// @func	camera_look_at(frames, target_x, target_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
-/// @desc	move the camera animated so that target_x and target_y are in the center of the screen when finished.
-camera_look_at = function(frames, target_x, target_y, curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
+/// @func	camera_look_at(frames, target_x, target_y, 
+///		curve = acLinearMove, enqueue_if_running = true, camera_index = 0)
+/// @desc	move the camera animated so that target_x and target_y 
+///		are in the center of the screen when finished.
+camera_look_at = function(frames, target_x, target_y, 
+                 curve = acLinearMove, enqueue_if_running = true, camera_index = 0) {
 ```
 
 ## camera_bump_x
