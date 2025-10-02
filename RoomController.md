@@ -93,14 +93,14 @@ When you start manipulating the camera, one question arises quite quickly: "How 
 
 For this, the cam stack of the room controller jumps in to help you out.
 
-### camera_push
+**camera_push**
 ```js
 /// @func	camera_push()
 /// @desc	Push the current camera position an size on a stack
 camera_push = function() {
 ```
 
-### camera_pop
+**camera_pop**
 ```js
 /// @func	camera_pop(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove)
 /// @desc	Restore the last stored position and size of the camera
@@ -108,7 +108,7 @@ camera_push = function() {
 camera_pop = function(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove) {
 ```
 
-### camera_pop_all
+**camera_pop_all**
 ```js
 /// @func	camera_pop_all(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove)
 /// @desc	Similar to camera_pop but it skips all the in-between steps and returns the camera
