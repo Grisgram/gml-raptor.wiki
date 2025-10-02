@@ -108,6 +108,14 @@ camera_push = function() {
 camera_pop = function(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove) {
 ```
 
+### camera_pop_all
+```js
+/// @func	camera_pop_all(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove)
+/// @desc	Similar to camera_pop but it skips all the in-between steps and returns the camera
+///		to the FIRST stored position. The entire cam stack is cleared afterwards.
+camera_pop_all = function(_frames = 0, _pos_curve = acLinearMove, _zoom_curve = acLinearMove) {
+```
+
 ## screen_shake
 ```JS
 /// @func	screen_shake(frames, xintensity, yintensity, camera_index = 0)
