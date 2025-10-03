@@ -61,7 +61,7 @@ flowchart TD
 
 
 ## Interface Implementation Functions
-As you can see in the jdoc below, interface functions may even have arguments! You can use _any_ constructor in your game as interface to rebind it (or: _implement it_) in any other instance, no matter whether it's a code class or a game object.
+As you can see in the jsdoc below, interface functions may even have arguments! You can use _any_ constructor in your game as interface to rebind it (or: _implement it_) in any other instance, no matter whether it's a code class or a game object.
 
 ### implement(interface_type)
 ```js
