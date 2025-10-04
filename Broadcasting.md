@@ -73,7 +73,7 @@ static add_receiver = function(_owner, _name, _message_filter, _callback) {
 ```
 |argument|description|
 |---|---|
-|`owner`|Who owns this receiver? In most cases this is also `self`.<br/>A bit down this page you will see why this is important|
+|`owner`|Who owns this receiver? In most cases this is also `self`.<br/>This can become handy if you want to clean up your instance by calling `remove_owner` (explained a bit down this page under "Other Functions")|
 |`name`|The _name of the receiver_. This must be a system-wide unique string to identify this receiver.<br/>Practice Tipp: Construct the name using the macro `MY_NAME` or `MY_CLASS_NAME` (for code classees) of raptor, like `$"{MY_NAME}_monster_death"` as they resolve to instancename+id and are always unique _and_ they are quite readable (like "GameController-00012345_monster_death" in this case|
 |`message_filter`|A [wildcard string](https://github.com/coldrockgames/gml-raptor/wiki/Little-Helpers#string_match) telling which messages shall arrive here.<br/>For the example above, something like `*_MONSTER_*` would fit good|
 |`callback`|A function receiving one argument `bc` which is the broadcast.|
