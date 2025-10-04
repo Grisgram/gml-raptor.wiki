@@ -45,7 +45,7 @@ on_die = function() {
 }
 ```
 
-Next thing to look at is, who and how can this message be received.
+Next thing to look at is the "who and how" to receive this message.
 
 ## The Receiver
 GameMaker offers a concept for many of its events that we call here "pre/main/post". 
