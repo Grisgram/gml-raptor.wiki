@@ -62,6 +62,7 @@ To be able to receive a message, you must create a `Receiver`.
 |`BROADCASTER`|The _normal_ receiver. This is your _Step_ in the GameMaker pattern.<br/>Yes, this is the same macro that also offers the `send` method!|
 |`POST_BROADCASTER`|The _POST_ receiver. This is your _End Step_ in the GameMaker pattern.|
 
+Each of those three offers this function:
 ```js
 /// @func	add_receiver(_owner, _name, _message_filter, _callback)
 /// @desc	adds a listener for a specific kind of message.
