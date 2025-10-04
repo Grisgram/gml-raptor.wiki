@@ -1,4 +1,112 @@
-The `Broadcasting` subsystem in raptor consists of three main components:
+The `Broadcasting` subsystem in raptor is similar to the signal system you might know from the Godot engine.
+
+You can _send messages_ like a radio station sends a song.\
+You create _receivers_ which act like a radio.\
+If you turn it on, you can hear the song.\
+If you turn it off, you will not hear anything.
+
+And just like the frequency a radio station uses to send its songs, your receivers have _filters_ to receive only those messages you want to hear (normally you don't want to hear all songs of all radio stations at once, that would be a horrific noise).
+
+Now let's take a look at how this concept is implemented and used.
+
+## `BROADCASTER` (The Sender)
+This is your radio station. 
+
+Raptor provides only one sender. This is all you need. It can be reached through the `BROADCASTER` macro.
+
+To send a message just invoke the `send` method:
+
+```js
+/// @func	send(_from, _title, _data = undefined)
+/// @desc	Sends a broadcast and returns self for call chaining if you want to
+///		send multiple broadcasts.
+///		Set .handled to true in the broadcast object delivered to the function
+///		to stop the send-loop from sending the same message to the remaining recipients.
+static send = function(_from, _title, _data = undefined) {
+```
+
+A broadcast consists of these elements:
+|member|description|
+|---|---|
+|`from`|Who is sending this? In most cases you will provide `self` here|
+|`title`|The _name_ of the broadcast (the _song name_, to keep the analogy up)|
+|`data`|_Any struct_ you want to attach (the _lyrics_ of the song or the _EventArgs_ if you prefer the C# pattern)|
+
+Example:
+```js
+// Imagine this is the death-function of your "Monster" object
+// You send the message and attach your hp to it.
+// Your hp may be negative, so an "overkill" can be detected
+// (just an imaginary situation!)
+on_die = function() {
+    BROADCASTER.send(self, "BC_MONSTER_DIED", { 
+        hp: my_hp
+    });
+}
+```
+
+Next thing to look at is, who and how can this message be received.
+
+## The Receiver
+GameMaker offers a concept for many of its events that we call here "pre/main/post". 
+
+Examples are _Begin Draw / Draw / End Draw_ or _Begin Step / Step / End Step_.
+
+Raptor offers the same pattern for broadcast messages, so you always have the chance to be "the first" or "the last" to receive a broadcast. But similar to the GameMaker pattern, the "normal" mode (Draw or Step) is the most widely used. Still, you have the _option_ to receive it as _PRE_ or _POST_ message if you need it.
+
+To be able to receive a message, you must create a `Receiver`.
+
+|#macro|Description|
+|---|---|
+|`PRE_BROADCASTER`|The _PRE_ receiver. This is your _Begin Step_ in the GameMaker pattern.|
+|`BROADCASTER`|The _normal_ receiver. This is your _Step_ in the GameMaker pattern.<br/>Yes, this is the same macro that also offers the `send` method!|
+|`POST_BROADCASTER`|The _POST_ receiver. This is your _End Step_ in the GameMaker pattern.|
+
+```js
+/// @func	add_receiver(_owner, _name, _message_filter, _callback)
+/// @desc	adds a listener for a specific kind of message.
+///		NOTE: If a receiver with that name already exists, it gets overwritten!
+///		The _message_filter is a wildcard string, that may
+///		contain "*" as placeholder according to the string_match specifications
+static add_receiver = function(_owner, _name, _message_filter, _callback) {
+```
+|argument|description|
+|---|---|
+|`owner`|Who owns this receiver? In most cases this is also `self`.<br/>A bit down this page you will see why this is important|
+|`name`|The _name of the receiver_. This must be a system-wide unique string to identify this receiver.<br/>Practice Tipp: Construct the name using the `SUID` macro of raptor ("string-unique-id"), like `$"monster_death_{SUID}"`|
+|`message_filter`|A wildcard string telling which messages shall arrive here.<br/>For the example above, something like `*_MONSTER_*` would fit good|
+|`callback`|A function receiving one argument `bc` which is the broadcast.|
+
+This example shows the receiving part of the death message of the monster we sent above:
+```js
+BROADCASTER.add_receiver(self, $"monster_death_{SUID}", "*_MONSTER_*",
+    function(bc) {
+        switch (bc.title) {
+            case "BC_MONSTER_DIED":
+                if (bc.data.hp < 0) ilog("Overkill!");
+                array_remove(alive_monsters, bc.from);
+                break;
+        }
+    }
+);
+```
+
+The `bc` argument in the callback offers exactly the members of a broadcast plus some extra information:
+|Member|Datatype|Contains|
+|---|---|---|
+|`uniqueid`|int|Every broadcast has a uniqueid. It's a numeric value, unique for each `send` call, counting up|
+|`handled`|bool|Initialized with `false`. Set it to true, to mark this broadcast as being `done`.<br/>The `send` loop will abort then and stop sending this broadcast to the remaining recipients|
+|`from`|instance|The `sender` of this broadcast|
+|`title`|string|The string you set as `title` argument to the send method|
+|`data`|struct|Any custom data struct you supplied to the `send` method|
+
+
+
+
+
+
+
+---
 
 | Class | Description |
 |---|---|
