@@ -6,7 +6,7 @@ It takes one uniform argument:
 __u_shadow_alpha = shader_get_uniform(DropShadowShader, "u_vShadowAlpha");
 ```
 
-This shader is meant to be used to draw with an offset (it's not a surface shader, so it doesn't render the object with offset by itself, instead it render _the object as shadow_.
+This shader is meant to be used to draw with an offset (it's not a surface shader, so it doesn't render the object with offset by itself, instead it renders _the object as shadow_.
 
 This example code shows how the [[Window]] object of raptor draws its drop shadow:
 
