@@ -81,6 +81,7 @@
 ## ![Image](https://github.com/coldrockgames/.github/blob/main/public_images/raptor-pro-tag.png) Raptor Pro Modules
 * [[Shaders]]
     * [[GrayScaleShader]]
+    * [[DropShadowShader]]
 * [[RACE (The Random Content Engine)]]
     * [[Race Flags and the Chance]]
     * [[Race File Specifications]]
