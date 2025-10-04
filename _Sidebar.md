@@ -8,7 +8,7 @@
     * [[The Setup Utility]]
     * [[Project Template Overview]]
 
-## Raptor Tools
+## Raptor Tools (Work in Progress)
 * [[Json Compiler]]
 * [[Log Viewer]]
 * [[Particle Editor]]
