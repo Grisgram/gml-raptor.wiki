@@ -119,7 +119,7 @@ You supply an array or struct to process, the number of microseconds (_not milli
 The first one, the `_item_callback` will be invoked for every item from the loop and you can do your calculations with it.\
 The second one gets invoked only once, when the entire loop has completed.
 
-### `_item_callback`
+### _item_callback
 For every item in the array or struct, this callback gets invoked.
 
 It receives 3 or 4 arguments, depending on the type:
@@ -159,7 +159,7 @@ foreach_async(mystruct, 500,
 }
 ```
 
-### `_finished_callback`
+### _finished_callback
 As you could see in the example above, the `_finished_callback` receives 1 argument: The entire array (or struct), when processing is finished.## address_of
 > [!NOTE]
 > This function is extremely powerful, as it reliably is capable of uniquely identifying struct- and object points even in the HTML runtime!
