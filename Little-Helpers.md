@@ -188,6 +188,21 @@ function method_exists(_instance, _method) {
 function invoke_if_exists(_instance, _method) {
 ```
 
+## with_interface
+```js
+/// @func	with_interface(_interface, _func, _data = undefined)
+/// @desc	Works like a with(...) statement but scans ALL object instances
+///			whether they implement a specific interface and invokes the
+///			_func as method on them.
+///			The _data supplied will be sent to each to the function as argument.
+///			NOTE: The function is temporary bound to the instance, so
+///			the code IN the function will run in the scope of the instance!
+///			NOTE: with(all) only catches OBJECT INSTANCES!
+///			Implemented interfaces on code class instances will NOT be reached by
+///			this function!
+function with_interface(_interface, _func, _data = undefined) {
+```
+
 ## with_tag
 ```js
 /// @function 		with_tag(_tag, _func, _data = undefined)
