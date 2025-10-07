@@ -184,6 +184,17 @@ function address_of(_instance) {
 function get_sprite_scale_for(_target_width, _target_height, _into = undefined) {
 ```
 
+## invoke_if_exists
+```js
+/// @function 		invoke_if_exists(_instance, _method, ...)
+/// @description 	Invoke the method, if it exists, with all arguments specified after the
+///			_instance and _method arguments.
+///			NOTE: GameMaker supports a maximum of 16 arguments, 2 are already used for
+///			_instance and _method, so this leaves a maximum of 14 arguments for your call
+/// @returns {any} 	The return value of the method or undefined, if the method does not exist
+function invoke_if_exists(_instance, _method) {
+```
+
 ## is_any_of
 ```js
 /// @function			is_any_of(val, ...)
@@ -248,22 +259,12 @@ function is_class_of(_struct, _class_name) {
 function layer_of(_instance) {
 ```
 
-## method_exists<br/>invoke_if_exists
+## method_exists
 ```js
 /// @function 		method_exists(_instance, _method)
 /// @description 	Checks, whether a method with the specified name exists in _instance
 /// @returns {bool}	True, if a method with that name exists, otherwise false
 function method_exists(_instance, _method) {
-```
-
-```js
-/// @function 		invoke_if_exists(_instance, _method, ...)
-/// @description 	Invoke the method, if it exists, with all arguments specified after the
-///			_instance and _method arguments.
-///			NOTE: GameMaker supports a maximum of 16 arguments, 2 are already used for
-///			_instance and _method, so this leaves a maximum of 14 arguments for your call
-/// @returns {any} 	The return value of the method or undefined, if the method does not exist
-function invoke_if_exists(_instance, _method) {
 ```
 
 ## name_of
