@@ -1,3 +1,9 @@
+> [!NOTE]
+> Due to its content (raptor-pro source code) this demo repository is not publicly available at the moment!\
+> We are working on an information source for you where to grab example code. We're a small team, please be patient with us!
+
+---
+
 [The gml-raptor-demo repository](https://github.com/coldrockgames/gml-raptor-demo) contains an example project.<br/>
 It contains a very small demo application showing a main menu (hover over the items to see tooltips!) and you can even start a small game, that... to be honest... doesn't make any sense as a game itself, but demonstrates the use of the [[StateMachine]] and [[Animation]] systems quite well.
 
