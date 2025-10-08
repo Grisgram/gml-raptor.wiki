@@ -1,6 +1,8 @@
 > [!NOTE]
 > Due to its content (raptor-pro source code) this demo repository is not publicly available at the moment!\
-> We are working on an information source for you where to grab example code. We're a small team, please be patient with us!
+> We are working on an information source for you where to grab example code.\
+> Still the information here might be useful and give you an idea, what is possible with raptor.\
+> We're a small team, please be patient with us!
 
 ---
 
