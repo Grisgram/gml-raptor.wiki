@@ -92,6 +92,7 @@ BROADCASTER.add_receiver(self, $"monster_death_{SUID}", "*_MONSTER_*",
 );
 ```
 
+### Contents of the `bc` argument
 The `bc` argument in the callback offers exactly the members of a broadcast plus some extra information:
 |Member|Datatype|Contains|
 |---|---|---|
