@@ -10,7 +10,7 @@ All controls that can be clicked (the Buttons, the [[InputBox]] and all [[Checka
 
 | | |
 |---|---|
-|`on_left_click`<br/>`on_middle_click`<br/>`on_right_click`<br/>`on_double_click`|A callback to be invoked when the event occurs.<br/>**NOTE:** You must enter the function name _without braces_!<br/>The callback receives 1 argument: The `sender` (= the clicked control)<br/>See example at the bottom of this page|
+|`on_left_click`<br/>`on_middle_click`<br/>`on_right_click`<br/>`on_double_click`|A callback to be invoked when the event occurs.<br/>**NOTE:** You must enter the function name _without braces_!<br/>See example at the bottom of this page<br/>The callback receives 1 argument: The `sender` (= the clicked control)|
 |`on_enter_sound`<br/>`on_leave_sound`<br/>`on_click_sound`|Pick or enter the name of a sound asset here to have it played when the event occurs|
 |`hotkey_left_click`<br/>`hotkey_middle_click`<br/>`hotkey_right_click`|Enter the string representation of a hotkey here, that shall trigger the event.<br/>Examples: `vk_enter`, `vk_escape`, `A`, `F5`. See [GameMaker Keyboard Input](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/Keyboard_Input.htm)|
 |`hotkey_only_when_topmost`|If true, the hotkey only works, if this control is not hidden in any way. See `GUI_EVENTs` at [[Utility and Helper #macros]]|
