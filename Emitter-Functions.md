@@ -31,12 +31,12 @@ static stream = function(name_or_emitter, particles_per_frame = 1, particle_name
 static stream_at = function(xpos, ypos, name_or_emitter, particles_per_frame = 1, particle_name = undefined) {
 ```
 
-### stream_stop
+### stop
 ```js
 /// @function		stream_stop(name_or_emitter)
 /// @description	stop streaming particles.
 /// @param {string} name_or_emitter	The emitter name you set in the Particle Editor
-static stream_stop = function(name_or_emitter) {
+static stop = function(name_or_emitter) {
 ```
 
 ### burst
