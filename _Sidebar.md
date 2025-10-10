@@ -117,7 +117,7 @@
     * [[InputBox]]
     * [[Mouse Cursor]]
     * [[ControlTree]]
-* [RichJson (JSON extension)](https://github.com/coldrockgames/doc-rich-json/wiki)
+* [RichJSON (JSON extension)](https://github.com/coldrockgames/doc-rich-json/wiki)
 * [Scriptor (script language)](https://github.com/coldrockgames/doc-scriptor/wiki)
 * [[Tools, other Objects and Helpers]]
     * [[File Access (Sync/Async)]]
