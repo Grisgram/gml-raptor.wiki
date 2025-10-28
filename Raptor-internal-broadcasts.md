@@ -36,10 +36,13 @@ Here is a list of the internal messages sent by `raptor`.
 |`RAPTOR_BROADCAST_CRADAR_LEAVE`|`raptor_cradar.leave`|-|
 |**Other Broadcasts**|||
 |`RAPTOR_BROADCAST_WINDOW_SIZE_CHANGED`<br/>⚠️ Occurs only in HTML5 or when<br/>`WATCH_FOR_WINDOW_SIZE_CHANGE == true`|`raptor_window_size_changed`|-|
-|`RAPTOR_BROADCAST_SCENE_LOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_locked`||
-|`RAPTOR_BROADCAST_SCENE_UNLOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_unlocked`||
-|`RAPTOR_BROADCAST_MOUSE_UI_ENTER`<br/>(Mouse entered any UI control,<br/>world scene will receive no events)|`raptor_mouse_ui_enter`||
-|`RAPTOR_BROADCAST_MOUSE_UI_LEAVE`|`raptor_mouse_ui_leave`||
+|`RAPTOR_BROADCAST_SCENE_LOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_locked`|-|
+|`RAPTOR_BROADCAST_SCENE_UNLOCKED`<br/>⚠️ See [[Scene Locking]]|`raptor_scene_unlocked`|-|
+|`RAPTOR_BROADCAST_MOUSE_UI_ENTER`<br/>(Mouse entered any UI control,<br/>world scene will receive no events)|`raptor_mouse_ui_enter`|-|
+|`RAPTOR_BROADCAST_MOUSE_UI_LEAVE`|`raptor_mouse_ui_leave`|-|
+|`RAPTOR_BROADCAST_CAMERA_FLIGHT_STARTED`|`raptor_camera_flight_started`|cam_index,<br/>frames|
+|`RAPTOR_BROADCAST_CAMERA_FLIGHT_FINISHED`|`raptor_camera_flight_finished`|cam_index,<br/>frames|
+
 
 ## RAPTOR Broadcast Filters
 There are also macros defined that create a message filter for groups of raptor broadcasts:
@@ -50,6 +53,7 @@ There are also macros defined that create a message filter for groups of raptor 
 |`RAPTOR_SAVEGAME_BROADCAST_FILTER`|`raptor_gamefile_*`|Catches all loading and saving broadcasts from the savegame system (data files and full savegames)|
 |`RAPTOR_SCENE_LOCK_FILTER`|`raptor_scene_*`|Catches the scene_locked/unlocked broadcasts.|
 |`RAPTOR_MOUSE_UI_BROADCAST_FILTER`|`raptor_mouse_ui_*`|Catches the mouse-over-ui enter/leave broadcasts.|
+|`RAPTOR_CAMERA_FLIGHT_BROADCAST_FILTER`|`raptor_camera_flight_*`||
 |`RAPTOR_SENSOR_BROADCAST_FILTER`|`raptor_sensor.*`||
 |`RAPTOR_RADAR_BROADCAST_FILTER`|`raptor_radar.*`||
 |`RAPTOR_COLLISION_RADAR_BROADCAST_FILTER`|`raptor_cradar.*`||
