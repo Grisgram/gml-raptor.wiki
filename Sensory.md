@@ -78,6 +78,9 @@ When a sensor or radar detects a collision, it can return detailed information i
 - **`distance_other`** *(number)*  
   The distance between the sensor’s center and the detected instance.
 
+### for Sensors:
+- distance_overlap (number): The overlap distance from both sensor radii (calculated as r1 + r2 - distance_other).
+### for Radars:
 - **`distance_border`** *(number)*  
   The distance from the detected instance to the edge of the sensor or radar radius (calculated as `radius - distance_other`).
 
