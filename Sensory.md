@@ -42,7 +42,6 @@ implement(ICollisionRadar);
 Each sensor is enriched with default properties:
 
 - **`is_enabled`** *(bool)*: Whether the sensor is active. Default: `true`.  
-- **`detail_mode`** *(bool)*: Whether to store rich collision data or just IDs. Default: `true`.  
 - **`interval`** *(number)*: Update interval (steps between checks). Default: `5`.  
 - **`radius`** *(number)*: Detection radius. Default: `30`.  
 - **`offset`** *(array [x,y])*: Position offset relative to the instance. Default: `[0, 0]`.  
@@ -73,13 +72,13 @@ Sensors can define these optional callbacks for custom behavior:
 
 When a sensor or radar detects a collision, it can return detailed information in a structured format if `detail_mode` is enabled. These structs typically include the following fields:
 
-- **`other_inst`** *(id)* \
+- **`other`** *(id)* \
   The ID of the other instance that was detected by the sensor or radar.
 
-- **`distance_to_other`** *(number)*  
+- **`distance_other`** *(number)*  
   The distance between the sensor’s center and the detected instance.
 
-- **`distance_to_border`** *(number)*  
+- **`distance_border`** *(number)*  
   The distance from the detected instance to the edge of the sensor or radar radius (calculated as `radius - distance_to_other`).
 
 ## Sensory lifecycle
