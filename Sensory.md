@@ -79,7 +79,7 @@ When a sensor or radar detects a collision, it can return detailed information i
   The distance between the sensor’s center and the detected instance.
 
 - **`distance_border`** *(number)*  
-  The distance from the detected instance to the edge of the sensor or radar radius (calculated as `radius - distance_to_other`).
+  The distance from the detected instance to the edge of the sensor or radar radius (calculated as `radius - distance_other`).
 
 ## Sensory lifecycle
 ```mermaid
