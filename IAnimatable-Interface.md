@@ -140,4 +140,4 @@ A definition like this will make your Monster run an idle animation every time i
 },
 ```
 
-This will launch the "idle" animation every time the Guardian enters the "idle" state.
+This will launch the "idle" animation every time the Monster enters the "idle" state.
