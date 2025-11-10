@@ -141,5 +141,5 @@ This will launch the "idle" animation every time the Monster enters the "idle" s
 
 Short and sweet. And the best thing about this is:
 * It works for _all Monsters_ even those that haven't been created in your project yet.
-* You do not need to write a single line of code. Just make your Monster children of the "Monster" base object.
+* You do not need to write a single line of code. Just make your Monsters children of the "Monster" base object.
 * You do only need to "implement" the interface once: In your base object. All children will use it.
