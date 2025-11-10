@@ -41,6 +41,7 @@
 * [[Animation]]
     * [[Using AnimCurves]]
     * [[Animation meets StateMachine]]
+    * [[IAnimatable Interface]]
     * [[Animation Triggers]]
     * [[Animation Chaining]]
     * [[Animation Functions (Class)]]
