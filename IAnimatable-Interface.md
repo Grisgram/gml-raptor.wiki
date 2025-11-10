@@ -42,7 +42,7 @@ Just set your behavior (auto_start, auto_stop, exclusive) and define your animat
 
 Let's examine those hooks a little closer:
 * They can be either functions in GML (simply set them directly in the AnimationEntry instance)
-* They can be `#script:` commands of RichJson and point to [Scriptor](https://github.com/coldrockgames/doc-scriptor/wiki) scripts.
+* They can be `#script:` commands of [RichJson](https://github.com/coldrockgames/doc-rich-json/wiki) and point to [Scriptor](https://github.com/coldrockgames/doc-scriptor/wiki) scripts.
 
 The timing of the callbacks is as follows:
 * `before_start` will be invoked after the animation has been created. In your object now is a member `event_anim` set to point to this animation. You may use `event_anim` in the function or in the scriptor script.
