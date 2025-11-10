@@ -129,15 +129,17 @@ A definition like this will make your Monster run an idle animation every time i
   "animations": {
     "idle::#macro:animation": {
       "auto_play":     true,
-      "delay":         0,
       "frames":        60,
       "curve":         "#asset:acDefaultIdleAnim",
       "before_start":  "#script:game/dungeon/monster/default_animations@idle_starting",
-      "on_started":    null,
-      "on_finished":   null,
     },
   },      
 },
 ```
 
 This will launch the "idle" animation every time the Monster enters the "idle" state.
+
+Short and sweet. And the best thing about this is:
+* It works for _all Monsters_ even those that haven't been created in your project yet.
+* You do not need to write a single line of code. Just make your Monster children of the "Monster" base object.
+* You do only need to "implement" the interface once: In your base object. All children will use it.
