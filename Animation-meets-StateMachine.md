@@ -132,5 +132,7 @@ Buffering the next state change request is optional (but enabled by default). To
 states.lock_animation(animation_run(self, 0, 25, acLinearScale), false);
 ```
 
+## Automating Animations Through State Changes
+Make sure to read the [[IAnimatable Interface]] page to see the great possibilities you have to even play animations automatically.
 
 Next to read: [[Animation Triggers]]
