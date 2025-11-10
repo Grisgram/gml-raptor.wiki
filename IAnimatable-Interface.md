@@ -25,6 +25,7 @@ function AnimationEntry(_name = undefined, _ianimatable = undefined) constructor
 	exclusive		= false;     // If true, will call animation_finish_all(self) before starting
 	delay			= 0;	     // animation arguments
 	frames			= 0;	     // animation arguments
+	repeats			= 1;	     // animation arguments
 	curve			= undefined; // animation arguments
 	before_start	= undefined; // scriptor script (richjson) or callback (gml) to be launched
 	on_started		= undefined; // scriptor script (richjson) or callback (gml) to be launched
