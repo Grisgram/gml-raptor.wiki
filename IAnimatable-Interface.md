@@ -23,6 +23,8 @@ function AnimationEntry(_name = undefined, _ianimatable = undefined) constructor
 	auto_play		= false;     // will start automatically when the named state is entered
 	auto_stop		= true;	     // will stop automatically when the named state is left
 	exclusive		= false;     // If true, will call animation_finish_all(self) before starting
+	state			= true;	     // If true, will call add_event_state(name, state_after)
+	state_after		= undefined; // return_to_state after event animation (if state==true)
 	delay			= 0;	     // animation arguments
 	frames			= 0;	     // animation arguments
 	repeats			= 1;	     // animation arguments
@@ -58,6 +60,7 @@ This interface adds some functions to your object as well as some member variabl
 |---|---|---|
 |`animations`|`struct`|All your state animations are stored in this struct|
 |`event_anim`|`Animation`|The currently active state animation or `undefined`, if no animation is running|
+|`event_anim_data`|`struct`|Add here any information you would like to have accessible in the script/callback. The receiving function may access this under the same name, event_anim_data.|
 
 ### Functions
 ```js
