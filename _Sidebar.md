@@ -59,6 +59,7 @@
     * [[The LGTextObject]]
 * [[Interfaces]]
     * [[Sensory]]
+    * [IAnimatable](https://github.com/coldrockgames/gml-raptor/wiki/IAnimatable-Interface)
 * [[Tools, other Objects and Helpers]]
     * [[Audio]]
     * [[Broadcasting]]
