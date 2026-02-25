@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/coldrockgames/gml-raptor/blob/dev/_assets_/logos_and_banners/2025/gml-raptor-anim-trans.gif"></p>
+<p align="center"><img src="https://github.com/coldrockgames/.github/blob/main/public_images/gml-raptor-anim-trans.gif"></p>
 
 # Welcome to the `raptor3` wiki!
 When you create a new game from the template, you will find a preset structure of folders and rooms in the project.
